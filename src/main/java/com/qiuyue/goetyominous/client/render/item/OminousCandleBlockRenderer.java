@@ -45,9 +45,9 @@ public class OminousCandleBlockRenderer {
         poseStack.mulPose(Axis.YN.rotationDegrees(50.0F));
         poseStack.mulPose(Axis.ZP.rotationDegrees(335.0F));
         poseStack.translate(-0.9375F, -0.0625F, 0.0F);
-        poseStack.translate(0.5F, 0.5F, 0.25F);
-        poseStack.mulPose(Axis.YN.rotationDegrees(180.0F));
-        poseStack.translate(0.0F, 0.0F, 0.28125F);
+        // 到这里与 1.8 剑格挡（Nostalgic Tweaks SwordBlockingRenderer）完全一致。
+        // 24x24 蜡烛贴图的握把与 16x16 剑贴图握把在模型空间只差约 1px，锚点约定相同，
+        // 因此这里不能再叠加任何精灵位移/翻转，否则整把武器会离开手掌。
     }
 
     private static void applyItemTransformInverse(LivingEntity entity, ItemStack stack,
