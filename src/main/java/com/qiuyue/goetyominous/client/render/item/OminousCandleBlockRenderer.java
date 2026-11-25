@@ -31,9 +31,12 @@ public class OminousCandleBlockRenderer {
 
     private static void applyItemBlockingTransform(PoseStack poseStack, boolean leftHand) {
         float dir = leftHand ? -1.0F : 1.0F;
-        poseStack.translate(dir * 0.05F, 0.0F, -0.1F);
-        poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(dir * 45.0F));
+        poseStack.mulPose(Axis.XP.rotationDegrees(-70.0F));
+        poseStack.mulPose(Axis.YP.rotationDegrees(dir * -30.0F));
+        poseStack.translate(0.0F, 0.25F, 0.03125F);
+        poseStack.mulPose(Axis.YP.rotationDegrees(dir * -90.0F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(dir * 55.0F));
+        poseStack.scale(0.85F, 0.85F, 0.85F);
     }
 
     private static void applyItemTransformInverse(LivingEntity entity, ItemStack stack,
