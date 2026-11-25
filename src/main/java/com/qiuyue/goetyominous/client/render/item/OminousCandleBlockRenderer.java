@@ -30,24 +30,10 @@ public class OminousCandleBlockRenderer {
     }
 
     private static void applyItemBlockingTransform(PoseStack poseStack, boolean leftHand) {
-        poseStack.translate((leftHand ? 1.0F : -1.0F) / 16.0F, 0.4375F, 0.0625F);
-        poseStack.translate(leftHand ? -0.035F : 0.05F, leftHand ? 0.045F : 0.0F, leftHand ? -0.135F : -0.1F);
-        poseStack.mulPose(Axis.YP.rotationDegrees((leftHand ? -1.0F : 1.0F) * -50.0F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-10.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees((leftHand ? -1.0F : 1.0F) * -60.0F));
-        poseStack.translate(0.0F, 0.1875F, 0.0F);
-        poseStack.scale(0.625F, 0.625F, 0.625F);
-        poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
-        poseStack.mulPose(Axis.XN.rotationDegrees(-100.0F));
-        poseStack.mulPose(Axis.YN.rotationDegrees(leftHand ? 35.0F : 45.0F));
-        poseStack.translate(0.0F, -0.3F, 0.0F);
-        poseStack.scale(1.5F, 1.5F, 1.5F);
-        poseStack.mulPose(Axis.YN.rotationDegrees(50.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(335.0F));
-        poseStack.translate(-0.9375F, -0.0625F, 0.0F);
-        // 到这里与 1.8 剑格挡（Nostalgic Tweaks SwordBlockingRenderer）完全一致。
-        // 24x24 蜡烛贴图的握把与 16x16 剑贴图握把在模型空间只差约 1px，锚点约定相同，
-        // 因此这里不能再叠加任何精灵位移/翻转，否则整把武器会离开手掌。
+        float dir = leftHand ? -1.0F : 1.0F;
+        poseStack.translate(dir * 0.05F, 0.0F, -0.1F);
+        poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(dir * 45.0F));
     }
 
     private static void applyItemTransformInverse(LivingEntity entity, ItemStack stack,
@@ -68,7 +54,11 @@ public class OminousCandleBlockRenderer {
                     angleY * ((float) Math.PI / 180.0F),
                     angleZ * ((float) Math.PI / 180.0F));
             quaternion.conjugate();
-            poseStack.scale(1.0F / transform.scale.x(), 1.0F / transform.scale.y(), 1.0F / transform.scale.z());
+            float scaleX = transform.scale.x() == 0 ? 1.0F : transform.scale.x();
+            float scaleY = transform.scale.y() == 0 ? 1.0F : transform.scale.y();
+            float scaleZ = transform.scale.z() == 0 ? 1.0F : transform.scale.z();
+            poseStack.scale(1.0F / scaleX, 1.0F / scaleY, 1.0F / scaleZ);
+
             poseStack.mulPose(quaternion);
             poseStack.translate((leftHand ? -1.0F : 1.0F) * -transform.translation.x(),
                     -transform.translation.y(), -transform.translation.z());
