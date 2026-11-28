@@ -126,6 +126,7 @@ public class GoetyOminous {
         ModPotions.init();
         ModBannerPatterns.init();
         ModLootFunctions.register(modEventBus);
+        ModRecipeSerializers.register(modEventBus);
         ModEnchantments.init();
         ModItems.init();
         ModBlocks.register(modEventBus);

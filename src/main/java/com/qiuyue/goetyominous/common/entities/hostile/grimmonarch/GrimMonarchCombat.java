@@ -45,6 +45,11 @@ final class GrimMonarchCombat {
                 .registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(COMBO), boss);
     }
 
+    private static DamageSource guardPiercingSource(GrimMonarchEntity boss) {
+        return new DamageSource(boss.level().registryAccess()
+                .registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(COMBO), boss, null);
+    }
+
     static void sweptDashHit(GrimMonarchEntity boss, Vec3 from, Vec3 to, double damageMultiplier) {
         AABB a = boss.getBoundingBox().move(from.subtract(boss.position()));
         AABB b = boss.getBoundingBox().move(to.subtract(boss.position()));
@@ -142,7 +147,10 @@ final class GrimMonarchCombat {
         if (amount <= 0.0F) {
             return false;
         }
-        DamageSource source = shieldPiercing ? comboSource(boss) : boss.damageSources().mobAttack(boss);
+        boolean guardPiercing = boss.action().calamity() && !(victim instanceof Player);
+        DamageSource source = guardPiercing
+                ? guardPiercingSource(boss)
+                : shieldPiercing ? comboSource(boss) : boss.damageSources().mobAttack(boss);
         boolean blocking = victim.isDamageSourceBlocked(source);
         ItemStack shield = victim.getUseItem();
         float before = victim.getHealth();
@@ -153,6 +161,12 @@ final class GrimMonarchCombat {
         boolean result = victim.hurt(source, amount);
         if (!result && ignoreInvulnerability) {
             victim.invulnerableTime = previousInvulnerability;
+        }
+        if (guardPiercing) {
+            victim.setLastHurtByMob(boss);
+        }
+        if (result) {
+            GrimMonarchAntiHeal.apply(victim);
         }
         if (melee && blocking && victim instanceof Player player
                 && GrimMonarchConstants.SHIELD_DISABLE_SECONDS > 0.0D) {

@@ -188,6 +188,11 @@ public class ZGuzzler extends ZPiglinServant {
     }
 
     @Override
+    public LivingEntity getControllingPassenger() {
+        return null;
+    }
+
+    @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(ANIM_STATE, ANIM_IDLE);

@@ -2,6 +2,7 @@ package com.qiuyue.goetyominous.common.init;
 
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.utils.EnchantWithLevelsFunction;
+import com.qiuyue.goetyominous.utils.PlushieSizeFunction;
 import com.qiuyue.goetyominous.utils.SetOminousBottleAmplifierFunction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
@@ -20,6 +21,10 @@ public class ModLootFunctions {
     public static final RegistryObject<LootItemFunctionType> ENCHANT_WITH_LEVELS =
             LOOT_FUNCTIONS.register("enchant_with_levels",
                     () -> new LootItemFunctionType(new EnchantWithLevelsFunction.Serializer()));
+
+    public static final RegistryObject<LootItemFunctionType> PLUSHIE_SIZE =
+            LOOT_FUNCTIONS.register("plushie_size",
+                    () -> new LootItemFunctionType(new PlushieSizeFunction.Serializer()));
 
     public static void register(IEventBus modEventBus) {
         LOOT_FUNCTIONS.register(modEventBus);

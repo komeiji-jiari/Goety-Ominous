@@ -189,6 +189,11 @@ public class Guzzler extends AbstractPiglinServant {
         MobUtil.setBaseAttributes(this.getAttribute(Attributes.MAX_HEALTH), this.getConfiguredMaxHealth());
     }
 
+    @Override
+    public LivingEntity getControllingPassenger() {
+        return null;
+    }
+
     private void addUpgradePoints(int gain) {
         int before = this.upgradeLevel;
         this.upgradePoints += gain;

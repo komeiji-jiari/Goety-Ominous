@@ -11,7 +11,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goetyominous:plushie_lyuezhuo"
+          "name": "goetyominous:plushie_lyuezhuo",
+          "functions": [
+            {
+              "function": "goetyominous:plushie_size"
+            }
+          ]
         }
       ],
       "rolls": 1.0

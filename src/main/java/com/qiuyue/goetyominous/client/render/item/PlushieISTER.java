@@ -42,6 +42,7 @@ public class PlushieISTER extends BlockEntityWithoutLevelRenderer {
         if (!(block instanceof PlushieBlock)) {
             return;
         }
+        int size = context == ItemDisplayContext.GUI ? 1 : PlushieBlock.getItemSize(stack);
         if (context == ItemDisplayContext.GUI) {
             poseStack.pushPose();
             poseStack.translate(0.5F, 0.5F, 0.5F);
@@ -50,11 +51,11 @@ public class PlushieISTER extends BlockEntityWithoutLevelRenderer {
             poseStack.translate(-0.5F, -0.5F, -0.5F);
             poseStack.translate(0.0F, 0.25F, 0.0F);
             PlushieBlockEntityRenderer.renderItemPlushie(stack, block.defaultBlockState(),
-                    180.0F, poseStack, buffer, light);
+                    180.0F, size, poseStack, buffer, light);
             poseStack.popPose();
         } else {
             PlushieBlockEntityRenderer.renderItemPlushie(stack, block.defaultBlockState(),
-                    180.0F, poseStack, buffer, light);
+                    180.0F, size, poseStack, buffer, light);
         }
     }
 }

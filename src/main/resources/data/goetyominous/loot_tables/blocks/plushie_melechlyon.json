@@ -11,7 +11,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goetyominous:plushie_melechlyon"
+          "name": "goetyominous:plushie_melechlyon",
+          "functions": [
+            {
+              "function": "goetyominous:plushie_size"
+            }
+          ]
         }
       ],
       "rolls": 1.0

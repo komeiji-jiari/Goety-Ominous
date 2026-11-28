@@ -57,6 +57,8 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> CultStatueBindLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> CultStatueReviveCost;
     public static final ForgeConfigSpec.ConfigValue<Boolean> GrimMonarchBossBar;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> GrimMonarchAntiHeal;
+    public static final ForgeConfigSpec.ConfigValue<Double> GrimMonarchAntiHealThreshold;
 
     static {
         BUILDER.push("Servant Limits");
@@ -204,6 +206,12 @@ public class MobsConfig {
         GrimMonarchBossBar = BUILDER
                 .comment("Whether the Grim Monarch shows a boss bar (Default: true)")
                 .define("grimMonarchBossBar", true);
+        GrimMonarchAntiHeal = BUILDER
+                .comment("Whether successful Grim Monarch hits prevent mobs from healing for 20 seconds (Default: false)")
+                .define("grimMonarchAntiHeal", false);
+        GrimMonarchAntiHealThreshold = BUILDER
+                .comment("Anti-heal only applies to mobs whose max health is above this value (Default: 600)")
+                .defineInRange("grimMonarchAntiHealThreshold", 600.0D, 0.0D, Double.MAX_VALUE);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

@@ -12,6 +12,10 @@ public class ModTags {
             Registries.ITEM,
             new ResourceLocation(GoetyOminous.MOD_ID, "fungus_packs"));
 
+    public static final TagKey<Item> PLUSHIE_DISMANTLABLE = TagKey.create(
+            Registries.ITEM,
+            new ResourceLocation(GoetyOminous.MOD_ID, "plushie_dismantlable"));
+
     public static class EntityTypes {
         public static final TagKey<EntityType<?>> FEL_HEAL =
                 com.goety_soul_witch.registry.ModTags.EntityTypes.FEL_HEAL;

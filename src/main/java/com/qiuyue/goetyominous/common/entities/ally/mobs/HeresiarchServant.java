@@ -16,6 +16,7 @@ import com.Polarice3.Goety.common.entities.util.EffectBlastTrap;
 import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.common.network.ModNetwork;
 import com.Polarice3.Goety.common.network.server.SRepositionPacket;
+import com.Polarice3.Goety.config.ItemConfig;
 import com.Polarice3.Goety.init.ModSounds;
 import com.Polarice3.Goety.init.ModTags;
 import com.Polarice3.Goety.utils.BlockFinder;
@@ -258,6 +259,7 @@ public class HeresiarchServant extends CultistServant {
             flyingItem.setOwner(this.getTrueOwner());
             flyingItem.setItem(itemStack);
             flyingItem.setParticle(com.Polarice3.Goety.client.particles.ModParticleTypes.TOTEM_EFFECT.get());
+            flyingItem.setSecondsCool(ItemConfig.ReviveSecondsCool.get());
             this.level().addFreshEntity(flyingItem);
         }
 

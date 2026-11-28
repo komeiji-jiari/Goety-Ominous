@@ -447,6 +447,9 @@ public class AllyPiglinShaman extends AbstractPiglinServant {
             return true;
         }
         for (MobEffectInstance instance : this.getActiveEffects()) {
+            if (isReviveDebuff(instance.getEffect())) {
+                continue;
+            }
             if (instance.getEffect().getCategory() == MobEffectCategory.HARMFUL) {
                 return true;
             }
@@ -468,7 +471,24 @@ public class AllyPiglinShaman extends AbstractPiglinServant {
         if (this.isEyeInFluidType(ForgeMod.WATER_TYPE.get())) {
             return true;
         }
-        return MobUtil.isInWeb(this) || MobUtil.hasLongNegativeEffects(this);
+        return MobUtil.isInWeb(this) || this.hasLongNegativeEffectOtherThanReviveDebuffs();
+    }
+
+    private static boolean isReviveDebuff(MobEffect effect) {
+        return effect == GoetyEffects.WOUNDED.get() || effect == GoetyEffects.CRIPPLED.get();
+    }
+
+    private boolean hasLongNegativeEffectOtherThanReviveDebuffs() {
+        for (MobEffectInstance instance : this.getActiveEffects()) {
+            if (isReviveDebuff(instance.getEffect())) {
+                continue;
+            }
+            if (instance.getEffect().getCategory() == MobEffectCategory.HARMFUL
+                    && instance.getDuration() > 100) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -1165,7 +1185,7 @@ public class AllyPiglinShaman extends AbstractPiglinServant {
                     } else if (this.random.nextFloat() <= 0.15F && MobUtil.isInWeb(this)
                             && !this.hasEffect(GoetyEffects.CLIMBING.get())) {
                         selection.mobEffects.add(new MobEffectInstance(GoetyEffects.CLIMBING.get(), 3600));
-                    } else if (this.random.nextFloat() < 0.05F && MobUtil.hasLongNegativeEffects(this)) {
+                    } else if (this.random.nextFloat() < 0.05F && this.hasLongNegativeEffectOtherThanReviveDebuffs()) {
                         selection.brewEffects.add(new BrewEffectInstance(new PurifyBrewEffect(
                                 "purify_debuff", 0, 0, MobEffectCategory.BENEFICIAL, 3692632, true)));
                     }
