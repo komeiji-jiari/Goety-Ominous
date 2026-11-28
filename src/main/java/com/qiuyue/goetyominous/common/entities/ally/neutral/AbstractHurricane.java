@@ -102,6 +102,7 @@ public abstract class AbstractHurricane extends Summoned implements ProjectileDe
     private Vec3 retreatFrom;
     @Nullable
     private BlockState goetyominous$inBlockState;
+    private float deathRotation;
 
     public AbstractHurricane(EntityType<? extends Owned> type, Level level) {
         super(type, level);
@@ -249,6 +250,10 @@ public abstract class AbstractHurricane extends Summoned implements ProjectileDe
     @Override
     public void tick() {
         super.tick();
+        if (this.isDeadOrDying()) {
+            this.setYRot(this.deathRotation);
+            this.setYBodyRot(this.deathRotation);
+        }
         if (this.level().isClientSide && this.isAlive()) {
             if (this.jumpActive && !this.onGround()) {
                 this.emitJumpTrailParticles();
@@ -461,6 +466,7 @@ public abstract class AbstractHurricane extends Summoned implements ProjectileDe
 
     @Override
     public void die(DamageSource cause) {
+        this.deathRotation = this.getYRot();
         this.setAnimationState(ANIM_DEATH);
         this.haltMovement();
         super.die(cause);
@@ -484,6 +490,8 @@ public abstract class AbstractHurricane extends Summoned implements ProjectileDe
             }
             this.remove(Entity.RemovalReason.KILLED);
         }
+        this.setYRot(this.deathRotation);
+        this.setYBodyRot(this.deathRotation);
     }
 
     public float getDeathFade(float partialTicks) {

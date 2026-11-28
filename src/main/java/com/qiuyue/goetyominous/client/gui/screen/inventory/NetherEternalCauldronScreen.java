@@ -2,6 +2,7 @@ package com.qiuyue.goetyominous.client.gui.screen.inventory;
 
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.inventory.container.NetherEternalCauldronContainer;
+import com.qiuyue.goetyominous.config.ClientConfig;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -34,6 +35,10 @@ public class NetherEternalCauldronScreen extends AbstractContainerScreen<NetherE
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         int x = (this.width - this.imageWidth) / 2;
         int y = (this.height - this.imageHeight) / 2;
-        graphics.blit(GUI_TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight);
+        if (ClientConfig.SpecialUiTextures.get()) {
+            graphics.blit(GUI_TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight);
+        } else {
+            VanillaContainerPanel.render(graphics, x, y, 80, 35);
+        }
     }
 }

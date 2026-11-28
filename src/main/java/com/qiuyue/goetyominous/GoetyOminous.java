@@ -57,6 +57,7 @@ import com.qiuyue.goetyominous.common.entities.hostile.piglin.PiglinShaman;
 import com.qiuyue.goetyominous.common.entities.hostile.piglin.ZHostileFungusThrower;
 import com.qiuyue.goetyominous.common.items.ModItems;
 import com.qiuyue.goetyominous.config.AttributesConfig;
+import com.qiuyue.goetyominous.config.ClientConfig;
 import com.qiuyue.goetyominous.compat.curios.CuriosIntegration;
 import com.qiuyue.goetyominous.config.WeaponConfig;
 import com.qiuyue.goetyominous.utils.BuiltinPacksRegistry;
@@ -228,6 +229,11 @@ public class GoetyOminous {
                 "goetyominous/goetyominous-worldgen.toml");
         WorldGenConfig.loadConfig(WorldGenConfig.SPEC,
                 FMLPaths.CONFIGDIR.get().resolve("goetyominous/goetyominous-worldgen.toml").toString());
+
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC,
+                "goetyominous/goetyominous-client.toml");
+        ClientConfig.loadConfig(ClientConfig.SPEC,
+                FMLPaths.CONFIGDIR.get().resolve("goetyominous/goetyominous-client.toml").toString());
 
     }
 

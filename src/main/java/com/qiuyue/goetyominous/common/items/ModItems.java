@@ -10,6 +10,7 @@ import com.qiuyue.goetyominous.common.entities.ally.mobs.Warg;
 import com.qiuyue.goetyominous.common.init.ModBlocks;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.common.init.ModSounds;
+import com.qiuyue.goetyominous.common.items.armor.FrostHunterArmorItem;
 import com.qiuyue.goetyominous.common.items.curios.*;
 import com.qiuyue.goetyominous.common.research.ResearchList;
 import net.minecraft.client.Minecraft;
@@ -109,6 +110,18 @@ public class ModItems {
 
     public static final RegistryObject<DarkBlackBeastArmorItem> DARK_BLACK_BEAST_ARMOR = ITEMS.register(
             "black_beast_dark_armor", () -> new DarkBlackBeastArmorItem(new Item.Properties()));
+
+    public static final RegistryObject<FrostHunterArmorItem> FROST_HUNTER_HELMET = ITEMS.register(
+            "frost_hunter_helmet", () -> new FrostHunterArmorItem(ArmorItem.Type.HELMET));
+
+    public static final RegistryObject<FrostHunterArmorItem> FROST_HUNTER_CHESTPLATE = ITEMS.register(
+            "frost_hunter_chestplate", () -> new FrostHunterArmorItem(ArmorItem.Type.CHESTPLATE));
+
+    public static final RegistryObject<FrostHunterArmorItem> FROST_HUNTER_LEGGINGS = ITEMS.register(
+            "frost_hunter_leggings", () -> new FrostHunterArmorItem(ArmorItem.Type.LEGGINGS));
+
+    public static final RegistryObject<FrostHunterArmorItem> FROST_HUNTER_BOOTS = ITEMS.register(
+            "frost_hunter_boots", () -> new FrostHunterArmorItem(ArmorItem.Type.BOOTS));
 
     public static final RegistryObject<Item> MACE = ITEMS.register("mace",
             () -> new MaceItem(new Item.Properties().durability(500).rarity(Rarity.EPIC)));

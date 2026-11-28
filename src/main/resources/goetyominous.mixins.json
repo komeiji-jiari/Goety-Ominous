@@ -66,6 +66,7 @@
     "OminousCandleInstantBlockMixin",
     "OminousCandleShieldCooldownMixin",
     "LivingEntityRemoveMixin",
+    "FrostHunterBootsFrictionMixin",
     "WebBlockMixin",
     "DecoratedPotPatternsMixin",
     "trial.DecoratedPotLootMixin",

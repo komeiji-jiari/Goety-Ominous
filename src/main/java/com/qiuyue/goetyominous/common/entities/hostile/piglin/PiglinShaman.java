@@ -168,6 +168,7 @@ public class PiglinShaman extends Monster {
     private int tradeTick;
     @Nullable
     private UUID tradePlayerUUID;
+    private float deathRotation;
 
     public PiglinShaman(EntityType<? extends PiglinShaman> type, Level level) {
         super(type, level);
@@ -319,6 +320,10 @@ public class PiglinShaman extends Monster {
     @Override
     public void tick() {
         super.tick();
+        if (this.isDeadOrDying()) {
+            this.setYRot(this.deathRotation);
+            this.setYBodyRot(this.deathRotation);
+        }
         if (this.level().isClientSide) {
             return;
         }
@@ -482,6 +487,7 @@ public class PiglinShaman extends Monster {
 
     @Override
     public void die(DamageSource source) {
+        this.deathRotation = this.getYRot();
         this.setAnimState(ANIM_DEATH);
         this.actionTick = 0;
         this.getNavigation().stop();
@@ -508,6 +514,8 @@ public class PiglinShaman extends Monster {
                     SoundEvents.ENDERMAN_TELEPORT, this.getSoundSource(), 1.0F, 0.75F);
             this.remove(Entity.RemovalReason.KILLED);
         }
+        this.setYRot(this.deathRotation);
+        this.setYBodyRot(this.deathRotation);
     }
 
     @Override

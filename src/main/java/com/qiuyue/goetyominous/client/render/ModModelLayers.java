@@ -51,6 +51,16 @@ public class ModModelLayers {
                     new net.minecraft.resources.ResourceLocation(
                             com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "hurricane_punch"), "main");
 
+    public static final net.minecraft.client.model.geom.ModelLayerLocation FROST_HUNTER_ARMOR_OUTER =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "frost_hunter_armor"), "main");
+
+    public static final net.minecraft.client.model.geom.ModelLayerLocation FROST_HUNTER_ARMOR_INNER =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "frost_hunter_armor_inner"), "main");
+
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ModEntityLayers.CONQUILLAGER_SERVANT_LAYER,
@@ -129,6 +139,12 @@ public class ModModelLayers {
 
         event.registerLayerDefinition(ModEntityLayers.CURSED_BLACK_BEAST_ARMOR_LAYER,
                 CursedBlackBeastArmorModel::createBodyLayer);
+
+        event.registerLayerDefinition(FROST_HUNTER_ARMOR_OUTER,
+                FrostHunterArmorModel::createOuterLayer);
+
+        event.registerLayerDefinition(FROST_HUNTER_ARMOR_INNER,
+                FrostHunterArmorModel::createInnerLayer);
 
         event.registerLayerDefinition(ModEntityLayers.FUNGUS_PACK_LAYER, FungusPackModel::createBodyLayer);
 

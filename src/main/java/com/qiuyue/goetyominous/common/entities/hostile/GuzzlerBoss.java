@@ -112,6 +112,7 @@ public class GuzzlerBoss extends Monster {
     private int leapTicks;
     private BlockPos nearestRepellent;
     private int repellentPacifyTicks;
+    private float deathRotation;
 
     public GuzzlerBoss(EntityType<? extends GuzzlerBoss> type, Level level) {
         super(type, level);
@@ -192,17 +193,23 @@ public class GuzzlerBoss extends Monster {
             }
         });
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<Player>(this, Player.class, true) {
-            @Override
-            public boolean canUse() {
-                return !GuzzlerBoss.this.isSitting() && super.canUse();
-            }
+        if (this.isHostileToPlayers()) {
+            this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<Player>(this, Player.class, true) {
+                @Override
+                public boolean canUse() {
+                    return !GuzzlerBoss.this.isSitting() && super.canUse();
+                }
 
-            @Override
-            public boolean canContinueToUse() {
-                return !GuzzlerBoss.this.isSitting() && super.canContinueToUse();
-            }
-        });
+                @Override
+                public boolean canContinueToUse() {
+                    return !GuzzlerBoss.this.isSitting() && super.canContinueToUse();
+                }
+            });
+        }
+    }
+
+    protected boolean isHostileToPlayers() {
+        return true;
     }
 
     @Override
@@ -218,6 +225,10 @@ public class GuzzlerBoss extends Monster {
     @Override
     public void tick() {
         super.tick();
+        if (this.isDeadOrDying()) {
+            this.setYRot(this.deathRotation);
+            this.setYBodyRot(this.deathRotation);
+        }
         if (!this.level().isClientSide) {
             if (this.slamCooldown > 0) {
                 --this.slamCooldown;
@@ -356,7 +367,7 @@ public class GuzzlerBoss extends Monster {
             boolean approached = this.nearbyKnown && nearby && !this.playerNearby;
             this.playerNearby = nearby;
             this.nearbyKnown = true;
-            if (approached) {
+            if (approached && this.isHostileToPlayers()) {
                 this.beginStandUp();
             }
         }
@@ -527,6 +538,7 @@ public class GuzzlerBoss extends Monster {
 
     @Override
     public void die(DamageSource source) {
+        this.deathRotation = this.getYRot();
         this.setAnimState(ANIM_DEATH);
         this.stopLeap();
         this.getNavigation().stop();
@@ -550,6 +562,8 @@ public class GuzzlerBoss extends Monster {
             }
             this.remove(Entity.RemovalReason.KILLED);
         }
+        this.setYRot(this.deathRotation);
+        this.setYBodyRot(this.deathRotation);
     }
 
     @Override

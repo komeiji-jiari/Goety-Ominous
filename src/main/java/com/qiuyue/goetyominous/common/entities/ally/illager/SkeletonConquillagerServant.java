@@ -43,7 +43,7 @@ public class SkeletonConquillagerServant extends SkeletonPillagerServant {
                 .add(Attributes.FOLLOW_RANGE, 32.0D)
                 .add(Attributes.MAX_HEALTH, AttributesConfig.ConquillagerHealth.get())
                 .add(Attributes.ARMOR, AttributesConfig.ConquillagerArmor.get())
-                .add(Attributes.MOVEMENT_SPEED, 0.35D)
+                .add(Attributes.MOVEMENT_SPEED, 0.25D)
                 .add(Attributes.ATTACK_DAMAGE, 5.0D);
     }
 
@@ -76,7 +76,7 @@ public class SkeletonConquillagerServant extends SkeletonPillagerServant {
     public AbstractIllagerServant.IllagerServantArmPose getArmPose() {
         if (this.isChargingCrossbow()) {
             return AbstractIllagerServant.IllagerServantArmPose.CROSSBOW_CHARGE;
-        } else if (this.isHolding(item -> item.getItem() instanceof CrossbowItem)) {
+        } else if (this.isAggressive() && this.isHolding(item -> item.getItem() instanceof CrossbowItem)) {
             return AbstractIllagerServant.IllagerServantArmPose.CROSSBOW_HOLD;
         } else {
             return this.isAggressive() ? AbstractIllagerServant.IllagerServantArmPose.ATTACKING

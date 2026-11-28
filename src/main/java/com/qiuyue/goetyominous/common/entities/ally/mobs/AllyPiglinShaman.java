@@ -193,6 +193,7 @@ public class AllyPiglinShaman extends AbstractPiglinServant {
     private UUID tradePlayerUUID;
     @Nullable
     private DamageSource lastDeathSource;
+    private float deathRotation;
     private int dismissMessageIndex = -1;
     private final CombatTracker dismissCombatTracker = new CombatTracker(this) {
         @Override
@@ -365,6 +366,10 @@ public class AllyPiglinShaman extends AbstractPiglinServant {
     @Override
     public void tick() {
         super.tick();
+        if (this.isDeadOrDying()) {
+            this.setYRot(this.deathRotation);
+            this.setYBodyRot(this.deathRotation);
+        }
         if (this.level().isClientSide) {
             return;
         }
@@ -580,6 +585,7 @@ public class AllyPiglinShaman extends AbstractPiglinServant {
 
     @Override
     public void die(DamageSource source) {
+        this.deathRotation = this.getYRot();
         this.lastDeathSource = source;
         this.dismissMessageIndex = source.is(ModDamageSource.DISMISSED)
                 ? this.random.nextInt(DISMISS_MESSAGES.length) : -1;
@@ -655,6 +661,8 @@ public class AllyPiglinShaman extends AbstractPiglinServant {
             this.returnShamanTotem();
             this.remove(Entity.RemovalReason.KILLED);
         }
+        this.setYRot(this.deathRotation);
+        this.setYBodyRot(this.deathRotation);
     }
 
     private void returnShamanTotem() {

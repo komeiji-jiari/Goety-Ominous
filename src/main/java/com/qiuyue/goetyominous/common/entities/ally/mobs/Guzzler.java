@@ -123,6 +123,7 @@ public class Guzzler extends AbstractPiglinServant {
     private final Map<Item, Integer> fedFoodCounts = new HashMap<>();
     private BlockPos nearestRepellent;
     private int repellentPacifyTicks;
+    private float deathRotation;
 
     public Guzzler(EntityType<? extends Owned> type, Level level) {
         super(type, level);
@@ -635,6 +636,22 @@ public class Guzzler extends AbstractPiglinServant {
             }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
+        if (owner && stack.is(Items.WATER_BUCKET) && this.isDyed()) {
+            if (!this.level().isClientSide) {
+                this.setDyed(false);
+                if (!player.getAbilities().instabuild) {
+                    ItemStack bucket = new ItemStack(Items.BUCKET);
+                    stack.shrink(1);
+                    if (stack.isEmpty()) {
+                        player.setItemInHand(hand, bucket);
+                    } else if (!player.getInventory().add(bucket)) {
+                        player.drop(bucket, false);
+                    }
+                }
+                this.playSound(SoundEvents.BUCKET_EMPTY, 1.0F, 1.0F);
+            }
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        }
         if (owner && stack.is(Items.COCOA_BEANS)) {
             if (!this.level().isClientSide) {
                 this.noSleepTicks = COCOA_NO_SLEEP_TICKS;
@@ -692,6 +709,10 @@ public class Guzzler extends AbstractPiglinServant {
     @Override
     public void tick() {
         super.tick();
+        if (this.isDeadOrDying()) {
+            this.setYRot(this.deathRotation);
+            this.setYBodyRot(this.deathRotation);
+        }
         if (!this.level().isClientSide) {
             if (this.slamCooldown > 0) {
                 --this.slamCooldown;
@@ -929,6 +950,7 @@ public class Guzzler extends AbstractPiglinServant {
 
     @Override
     public void die(DamageSource source) {
+        this.deathRotation = this.getYRot();
         this.setAnimState(ANIM_DEATH);
         this.stopLeap();
         this.getNavigation().stop();
@@ -955,6 +977,8 @@ public class Guzzler extends AbstractPiglinServant {
             }
             this.remove(Entity.RemovalReason.KILLED);
         }
+        this.setYRot(this.deathRotation);
+        this.setYBodyRot(this.deathRotation);
     }
 
     @Override

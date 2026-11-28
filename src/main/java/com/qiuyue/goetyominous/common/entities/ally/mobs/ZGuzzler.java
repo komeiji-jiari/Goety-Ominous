@@ -102,6 +102,7 @@ public class ZGuzzler extends ZPiglinServant {
     private int leapTicks;
     private int upgradeLevel;
     private int upgradePoints;
+    private float deathRotation;
 
     public ZGuzzler(EntityType<? extends Summoned> type, Level level) {
         super(type, level);
@@ -437,6 +438,22 @@ public class ZGuzzler extends ZPiglinServant {
             }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
+        if (owner && stack.is(Items.WATER_BUCKET) && this.isDyed()) {
+            if (!this.level().isClientSide) {
+                this.setDyed(false);
+                if (!player.getAbilities().instabuild) {
+                    ItemStack bucket = new ItemStack(Items.BUCKET);
+                    stack.shrink(1);
+                    if (stack.isEmpty()) {
+                        player.setItemInHand(hand, bucket);
+                    } else if (!player.getInventory().add(bucket)) {
+                        player.drop(bucket, false);
+                    }
+                }
+                this.playSound(SoundEvents.BUCKET_EMPTY, 1.0F, 1.0F);
+            }
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        }
         if (owner && stack.is(Items.COCOA_BEANS)) {
             if (!this.level().isClientSide) {
                 this.noSleepTicks = COCOA_NO_SLEEP_TICKS;
@@ -457,6 +474,10 @@ public class ZGuzzler extends ZPiglinServant {
     @Override
     public void tick() {
         super.tick();
+        if (this.isDeadOrDying()) {
+            this.setYRot(this.deathRotation);
+            this.setYBodyRot(this.deathRotation);
+        }
         if (!this.level().isClientSide) {
             if (this.slamCooldown > 0) {
                 --this.slamCooldown;
@@ -612,6 +633,7 @@ public class ZGuzzler extends ZPiglinServant {
 
     @Override
     public void die(DamageSource source) {
+        this.deathRotation = this.getYRot();
         this.setAnimState(ANIM_DEATH);
         this.stopLeap();
         this.getNavigation().stop();
@@ -635,6 +657,8 @@ public class ZGuzzler extends ZPiglinServant {
             }
             this.remove(Entity.RemovalReason.KILLED);
         }
+        this.setYRot(this.deathRotation);
+        this.setYBodyRot(this.deathRotation);
     }
 
     @Override
