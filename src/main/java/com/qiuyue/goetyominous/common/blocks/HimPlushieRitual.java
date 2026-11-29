@@ -68,14 +68,44 @@ public final class HimPlushieRitual {
 
     public static void convertToHim(ServerLevel level, BlockPos pos) {
         BlockState old = level.getBlockState(pos);
-        BlockState him = ModBlocks.PLUSHIE_HIM.get().defaultBlockState();
-        if (old.hasProperty(PlushieBlock.ROTATION)) {
-            him = him.setValue(PlushieBlock.ROTATION, old.getValue(PlushieBlock.ROTATION));
+        if (old.getBlock() instanceof PlushieBlock && old.getValue(PlushieBlock.SIZE) > 1) {
+            int size = old.getValue(PlushieBlock.SIZE);
+            BlockPos master = PlushieBlock.masterPos(pos, old);
+            Direction away = old.getValue(PlushieBlock.FACING);
+            Direction left = away.getCounterClockWise();
+            int rotation = old.getValue(PlushieBlock.ROTATION);
+            for (int k = 0; k < size; k++) {
+                for (int i = 0; i < size; i++) {
+                    for (int j = 0; j < size; j++) {
+                        BlockPos p = master.offset(i * away.getStepX() + j * left.getStepX(), k,
+                                i * away.getStepZ() + j * left.getStepZ());
+                        BlockState other = level.getBlockState(p);
+                        if (!(other.getBlock() instanceof PlushieBlock)) {
+                            continue;
+                        }
+                        level.setBlockAndUpdate(p, ModBlocks.PLUSHIE_HIM.get().defaultBlockState()
+                                .setValue(PlushieBlock.SIZE, size)
+                                .setValue(PlushieBlock.PART, i + j * size)
+                                .setValue(PlushieBlock.LAYER, k)
+                                .setValue(PlushieBlock.FACING, away)
+                                .setValue(PlushieBlock.ROTATION, rotation)
+                                .setValue(PlushieBlock.WATERLOGGED, other.getValue(PlushieBlock.WATERLOGGED)));
+                    }
+                }
+            }
+        } else {
+            BlockState him = ModBlocks.PLUSHIE_HIM.get().defaultBlockState();
+            if (old.hasProperty(PlushieBlock.FACING)) {
+                him = him.setValue(PlushieBlock.FACING, old.getValue(PlushieBlock.FACING));
+            }
+            if (old.hasProperty(PlushieBlock.ROTATION)) {
+                him = him.setValue(PlushieBlock.ROTATION, old.getValue(PlushieBlock.ROTATION));
+            }
+            if (old.hasProperty(PlushieBlock.WATERLOGGED)) {
+                him = him.setValue(PlushieBlock.WATERLOGGED, old.getValue(PlushieBlock.WATERLOGGED));
+            }
+            level.setBlockAndUpdate(pos, him);
         }
-        if (old.hasProperty(PlushieBlock.WATERLOGGED)) {
-            him = him.setValue(PlushieBlock.WATERLOGGED, old.getValue(PlushieBlock.WATERLOGGED));
-        }
-        level.setBlockAndUpdate(pos, him);
 
         level.sendParticles(ModParticleTypes.ELECTRIC.get(),
                 pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,

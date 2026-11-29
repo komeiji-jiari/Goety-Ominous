@@ -4,7 +4,6 @@ import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.entities.ally.ac.*;
 import com.qiuyue.goetyominous.common.entities.projectile.*;
 import com.qiuyue.goetyominous.common.entities.util.ac.ExtinctionCatalystEntity;
-import com.qiuyue.goetyominous.common.entities.util.ac.PureDarkVoid;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -321,13 +320,6 @@ public class AcEntityRegistry {
                             .setShouldReceiveVelocityUpdates(true)
                             .setUpdateInterval(1)
                             .build(GoetyOminous.MOD_ID + ":candicorn_servant"));
-
-    public static final RegistryObject<EntityType<PureDarkVoid>> PURE_DARK_VOID =
-            AC_ENTITIES.register("dark_void",
-                    () -> EntityType.Builder.<PureDarkVoid>of((type, worldIn) -> new PureDarkVoid(type, worldIn), MobCategory.MISC)
-                            .sized(0.2F, 0.2F)
-                            .setTrackingRange(12)
-                            .build(GoetyOminous.MOD_ID + ":dark_void"));
 
     public static final RegistryObject<EntityType<ExtinctionCatalystEntity>> EXTINCTION_CATALYST =
             AC_ENTITIES.register("extinction_catalyst",

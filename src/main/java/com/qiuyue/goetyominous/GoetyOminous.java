@@ -14,6 +14,8 @@ import com.qiuyue.goetyominous.common.explore.ExploreEvents;
 import com.qiuyue.goetyominous.common.blocks.trial.TrialSounds;
 import com.qiuyue.goetyominous.common.entities.ally.illager.ConquillagerServant;
 import com.qiuyue.goetyominous.common.entities.ally.illager.InquillagerServant;
+import com.qiuyue.goetyominous.common.entities.ally.illager.SkeletonConquillagerServant;
+import com.qiuyue.goetyominous.common.entities.ally.illager.ZInquillagerServant;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractDredenEntity;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractHurricane;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractMiredEntity;
@@ -55,6 +57,7 @@ import com.qiuyue.goetyominous.common.entities.hostile.piglin.PiglinShaman;
 import com.qiuyue.goetyominous.common.entities.hostile.piglin.ZHostileFungusThrower;
 import com.qiuyue.goetyominous.common.items.ModItems;
 import com.qiuyue.goetyominous.config.AttributesConfig;
+import com.qiuyue.goetyominous.config.ClientConfig;
 import com.qiuyue.goetyominous.compat.curios.CuriosIntegration;
 import com.qiuyue.goetyominous.config.WeaponConfig;
 import com.qiuyue.goetyominous.utils.BuiltinPacksRegistry;
@@ -124,6 +127,7 @@ public class GoetyOminous {
         ModPotions.init();
         ModBannerPatterns.init();
         ModLootFunctions.register(modEventBus);
+        ModRecipeSerializers.register(modEventBus);
         ModEnchantments.init();
         ModItems.init();
         ModBlocks.register(modEventBus);
@@ -226,6 +230,11 @@ public class GoetyOminous {
         WorldGenConfig.loadConfig(WorldGenConfig.SPEC,
                 FMLPaths.CONFIGDIR.get().resolve("goetyominous/goetyominous-worldgen.toml").toString());
 
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC,
+                "goetyominous/goetyominous-client.toml");
+        ClientConfig.loadConfig(ClientConfig.SPEC,
+                FMLPaths.CONFIGDIR.get().resolve("goetyominous/goetyominous-client.toml").toString());
+
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -299,8 +308,9 @@ public class GoetyOminous {
     private void addAttributes(final EntityAttributeCreationEvent event) {
         event.put(ModEntityTypes.CONQUILLAGER_SERVANT.get(), ConquillagerServant.setCustomAttributes().build());
         event.put(ModEntityTypes.INQUILLAGER_SERVANT.get(), InquillagerServant.setCustomAttributes().build());
-        event.put(ModEntityTypes.ZINQUILLAGER_SERVANT.get(), InquillagerServant.setCustomAttributes().build());
-        event.put(ModEntityTypes.SKELETON_CONQUILLAGER_SERVANT.get(), ConquillagerServant.setCustomAttributes().build());
+        event.put(ModEntityTypes.ZINQUILLAGER_SERVANT.get(), ZInquillagerServant.setCustomAttributes().build());
+        event.put(ModEntityTypes.SKELETON_CONQUILLAGER_SERVANT.get(),
+                SkeletonConquillagerServant.setCustomAttributes().build());
         event.put(ModEntityTypes.PYROLOGER_SERVANT.get(), PyrologerServant.setCustomAttributes().build());
         event.put(ModEntityTypes.PYROLOGER.get(), Pyrologer.createAttributes().build());
         event.put(ModEntityTypes.BOUND_PYROLOGER.get(), BoundPyrologer.setCustomAttributes().build());
@@ -348,6 +358,7 @@ public class GoetyOminous {
         event.put(ModEntityTypes.FUNGUS_THROWER.get(), HostileFungusThrower.createAttributes().build());
         event.put(ModEntityTypes.ZFUNGUS_THROWER.get(), ZHostileFungusThrower.createAttributes().build());
         event.put(ModEntityTypes.PIGLIN_SHAMAN.get(), PiglinShaman.createAttributes().build());
+        event.put(ModEntityTypes.ALLY_SHAMAN.get(), com.qiuyue.goetyominous.common.entities.ally.mobs.AllyPiglinShaman.createAttributes().build());
         event.put(ModEntityTypes.FUNGUS_THROWER_SERVANT.get(), FungusThrower.createAttributes().build());
         event.put(ModEntityTypes.ZFUNGUS_THROWER_SERVANT.get(), ZPiglinServant.setCustomAttributes().build());
         event.put(ModEntityTypes.ELITE_FUNGUS_THROWER.get(), EliteFungusThrower.createAttributes().build());

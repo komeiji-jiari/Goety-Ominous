@@ -11,7 +11,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goetyominous:plushie_pyko01"
+          "name": "goetyominous:plushie_pyko01",
+          "functions": [
+            {
+              "function": "goetyominous:plushie_size"
+            }
+          ]
         }
       ],
       "rolls": 1.0

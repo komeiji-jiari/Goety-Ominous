@@ -56,7 +56,7 @@ public class PitchforkItem extends Item implements Vanishable {
             if (i >= 10) {
                 stack.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(entityLiving.getUsedItemHand()));
                 PitchforkEntity pitchfork = new PitchforkEntity(worldIn, player, stack);
-                pitchfork.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.5F + 1.5F, 1.0F);
+                pitchfork.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.5F, 1.0F);
                 if (player.getAbilities().instabuild) {
                     pitchfork.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
                 }

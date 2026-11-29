@@ -1,7 +1,9 @@
 package com.qiuyue.goetyominous.common.entities.hostile;
 
+import com.Polarice3.Goety.common.entities.util.CameraShake;
 import com.Polarice3.Goety.common.network.ModServerBossInfo;
 import com.Polarice3.Goety.config.MainConfig;
+import com.Polarice3.Goety.utils.MiscCapHelper;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.qiuyue.goetyominous.common.entities.ai.CenteredGroundNavigation;
 import com.qiuyue.goetyominous.common.entities.ai.GuzzlerBossAttackGoal;
@@ -16,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -25,14 +28,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.AnimationState;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
@@ -42,16 +38,21 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.ForgeEventFactory;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
 
 public class GuzzlerBoss extends Monster {
     public static final int ANIM_IDLE = 0;
@@ -78,6 +79,10 @@ public class GuzzlerBoss extends Monster {
     private static final float SLEEP_CHANCE = 0.25F;
     private static final int SIT_ANIM_TICKS = 20;
     private static final int DEATH_TICKS = 44;
+    private static final int DEATH_SHAKE_TICK = 29;
+    private static final int REPELLENT_PACIFY_TICKS = 200;
+    private static final double REPELLENT_DISTANCE = 8.0D;
+    private static final ResourceLocation MYND_WARPED_FUNGUS_COLONY = new ResourceLocation("mynethersdelight", "warped_fungus_colony");
 
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState walkAnimationState = new AnimationState();
@@ -105,6 +110,9 @@ public class GuzzlerBoss extends Monster {
     private boolean nearbyKnown;
     private boolean leaping;
     private int leapTicks;
+    private BlockPos nearestRepellent;
+    private int repellentPacifyTicks;
+    private float deathRotation;
 
     public GuzzlerBoss(EntityType<? extends GuzzlerBoss> type, Level level) {
         super(type, level);
@@ -135,6 +143,11 @@ public class GuzzlerBoss extends Monster {
                 .add(Attributes.MOVEMENT_SPEED, 0.25D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D)
                 .add(Attributes.FOLLOW_RANGE, 32.0D);
+    }
+
+    @Override
+    public LivingEntity getControllingPassenger() {
+        return null;
     }
 
     @Override
@@ -180,17 +193,23 @@ public class GuzzlerBoss extends Monster {
             }
         });
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<Player>(this, Player.class, true) {
-            @Override
-            public boolean canUse() {
-                return !GuzzlerBoss.this.isSitting() && super.canUse();
-            }
+        if (this.isHostileToPlayers()) {
+            this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<Player>(this, Player.class, true) {
+                @Override
+                public boolean canUse() {
+                    return !GuzzlerBoss.this.isSitting() && super.canUse();
+                }
 
-            @Override
-            public boolean canContinueToUse() {
-                return !GuzzlerBoss.this.isSitting() && super.canContinueToUse();
-            }
-        });
+                @Override
+                public boolean canContinueToUse() {
+                    return !GuzzlerBoss.this.isSitting() && super.canContinueToUse();
+                }
+            });
+        }
+    }
+
+    protected boolean isHostileToPlayers() {
+        return true;
     }
 
     @Override
@@ -206,6 +225,10 @@ public class GuzzlerBoss extends Monster {
     @Override
     public void tick() {
         super.tick();
+        if (this.isDeadOrDying()) {
+            this.setYRot(this.deathRotation);
+            this.setYBodyRot(this.deathRotation);
+        }
         if (!this.level().isClientSide) {
             if (this.slamCooldown > 0) {
                 --this.slamCooldown;
@@ -240,6 +263,80 @@ public class GuzzlerBoss extends Monster {
             }
             this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
         }
+        MiscCapHelper.updateMobTarget(this);
+    }
+
+    @Override
+    public void aiStep() {
+        if (this.level() instanceof ServerLevel serverLevel && !this.isDeadOrDying()) {
+            Optional<BlockPos> repellent = (this.tickCount + this.getId()) % 20 == 0
+                    ? this.findNearestRepellent(serverLevel)
+                    : Optional.ofNullable(this.nearestRepellent);
+            if (repellent.isPresent()) {
+                if (this.nearestRepellent == null) {
+                    this.getNavigation().stop();
+                    if (this.isSitting()) {
+                        this.beginStandUp();
+                    }
+                }
+                this.nearestRepellent = repellent.get();
+                this.repellentPacifyTicks = REPELLENT_PACIFY_TICKS;
+            } else {
+                this.nearestRepellent = null;
+            }
+            if (this.repellentPacifyTicks > 0) {
+                --this.repellentPacifyTicks;
+                this.setTarget(null);
+            }
+            if (this.nearestRepellent != null) {
+                Vec3 center = this.nearestRepellent.getCenter();
+                if (this.position().closerThan(center, REPELLENT_DISTANCE) && this.getNavigation().isDone()) {
+                    this.fleeRepellent(center);
+                }
+            }
+        }
+        super.aiStep();
+    }
+
+    private void fleeRepellent(Vec3 center) {
+        for (int i = 0; i < 10; ++i) {
+            Vec3 away = LandRandomPos.getPosAway(this, 16, 7, center);
+            if (away == null) {
+                continue;
+            }
+            Path path = this.getNavigation().createPath(away.x, away.y, away.z, 0);
+            if (path != null && path.canReach()) {
+                this.getNavigation().moveTo(path, 1.0D);
+                break;
+            }
+        }
+    }
+
+    private Optional<BlockPos> findNearestRepellent(ServerLevel serverLevel) {
+        return BlockPos.findClosestMatch(this.blockPosition(), 8, 4,
+                pos -> this.isRepellent(serverLevel.getBlockState(pos)));
+    }
+
+    private boolean isRepellent(BlockState state) {
+        return state.is(Blocks.WARPED_FUNGUS)
+                || state.is(Blocks.POTTED_WARPED_FUNGUS)
+                || state.getBlock().builtInRegistryHolder().key().location().equals(MYND_WARPED_FUNGUS_COLONY);
+    }
+
+    @Override
+    public void setTarget(LivingEntity target) {
+        if (target != null && this.repellentPacifyTicks > 0) {
+            return;
+        }
+        super.setTarget(target);
+    }
+
+    @Override
+    public float getWalkTargetValue(BlockPos pos, LevelReader levelReader) {
+        if (this.nearestRepellent != null && this.nearestRepellent.closerThan(pos, REPELLENT_DISTANCE)) {
+            return -1.0F;
+        }
+        return super.getWalkTargetValue(pos, levelReader);
     }
 
     private void tickSleep() {
@@ -270,7 +367,7 @@ public class GuzzlerBoss extends Monster {
             boolean approached = this.nearbyKnown && nearby && !this.playerNearby;
             this.playerNearby = nearby;
             this.nearbyKnown = true;
-            if (approached) {
+            if (approached && this.isHostileToPlayers()) {
                 this.beginStandUp();
             }
         }
@@ -372,6 +469,14 @@ public class GuzzlerBoss extends Monster {
         this.playSound(ModSounds.GUZZLER_HURT.get(), 1.0F, this.getVoicePitch());
     }
 
+    public void playSkillConversionSound() {
+        this.playSound(ModSounds.GUZZLER_BREATHE.get(), this.getSoundVolume(), this.getVoicePitch());
+    }
+
+    public void playSkillConvertedSound() {
+        this.playConvertedSound();
+    }
+
     protected void finishConversion(ServerLevel serverLevel) {
         ZGuzzlerBoss zombified = new ZGuzzlerBoss(ModEntityTypes.ZGUZZLER_BOSS.get(), serverLevel);
         zombified.copyPosition(this);
@@ -433,6 +538,7 @@ public class GuzzlerBoss extends Monster {
 
     @Override
     public void die(DamageSource source) {
+        this.deathRotation = this.getYRot();
         this.setAnimState(ANIM_DEATH);
         this.stopLeap();
         this.getNavigation().stop();
@@ -445,6 +551,9 @@ public class GuzzlerBoss extends Monster {
     protected void tickDeath() {
         ++this.deathTime;
         this.getNavigation().stop();
+        if (!this.level().isClientSide && this.deathTime == DEATH_SHAKE_TICK) {
+            CameraShake.cameraShake(this.level(), this.position(), 25.0F, 0.15F, 0, 20);
+        }
         if (!this.level().isClientSide && this.deathTime >= DEATH_TICKS && !this.isRemoved()) {
             if (this.level() instanceof ServerLevel serverLevel) {
                 serverLevel.sendParticles(ParticleTypes.POOF,
@@ -453,6 +562,8 @@ public class GuzzlerBoss extends Monster {
             }
             this.remove(Entity.RemovalReason.KILLED);
         }
+        this.setYRot(this.deathRotation);
+        this.setYBodyRot(this.deathRotation);
     }
 
     @Override
@@ -603,6 +714,7 @@ public class GuzzlerBoss extends Monster {
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
         this.playSound(ModSounds.GUZZLER_STEP.get(), 0.2F, this.getVoicePitch());
+        CameraShake.cameraShake(this.level(), this.position(), 10.0F, 0.01F, 5, 0);
     }
 
     @Override

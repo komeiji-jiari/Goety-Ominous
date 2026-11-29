@@ -11,7 +11,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goetyominous:plushie_jibinipong"
+          "name": "goetyominous:plushie_jibinipong",
+          "functions": [
+            {
+              "function": "goetyominous:plushie_size"
+            }
+          ]
         }
       ],
       "rolls": 1.0

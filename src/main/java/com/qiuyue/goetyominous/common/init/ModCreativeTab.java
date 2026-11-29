@@ -13,6 +13,7 @@ import com.qiuyue.goetyominous.common.items.WargSpawnEggItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -47,7 +48,7 @@ public class ModCreativeTab {
 
     public static final RegistryObject<CreativeModeTab> MAIN_TAB = CREATIVE_MODE_TABS
             .register(GoetyOminous.MOD_ID, () -> CreativeModeTab.builder()
-                    .icon(() -> ModItems.DARK_ANKH.get().getDefaultInstance())
+                    .icon(() -> ModItems.SHAMAN_TOTEM.get().getDefaultInstance())
                     .title(Component.translatable("itemGroup." + GoetyOminous.MOD_ID))
                     .withSearchBar()
                     .displayItems((parameters, output) -> {
@@ -139,8 +140,25 @@ public class ModCreativeTab {
                 int robeIndex = buckets.curios.indexOf(com.goety_soul_witch.registry.GoetyOminousItems.CRONE_ROBE.get());
                 buckets.curios.add(robeIndex < 0 ? buckets.curios.size() : robeIndex, croneHat);
             }
+            buckets.other.remove(ModItems.MUSIC_DISC_SPORE.get());
+            buckets.other.remove(ModItems.MUSIC_DISC_GUZZLER.get());
+            int shamanTotemIndex = buckets.revive.indexOf(ModItems.SHAMAN_TOTEM.get());
+            if (shamanTotemIndex >= 0 && buckets.other.remove(ModItems.BROKEN_SHAMAN_TOTEM.get())) {
+                buckets.revive.add(shamanTotemIndex + 1, ModItems.BROKEN_SHAMAN_TOTEM.get());
+            }
+            int blackBeast = buckets.armor.indexOf(ModItems.DARK_BLACK_BEAST_ARMOR.get());
+            if (blackBeast >= 0) {
+                buckets.armor.add(blackBeast + 1, ModItems.MUSIC_DISC_SPORE.get());
+                buckets.armor.add(blackBeast + 2, ModItems.MUSIC_DISC_GUZZLER.get());
+            } else {
+                int beastIndex = buckets.other.indexOf(ModItems.DARK_BLACK_BEAST_ARMOR.get());
+                buckets.other.add(beastIndex + 1, ModItems.MUSIC_DISC_SPORE.get());
+                buckets.other.add(beastIndex + 2, ModItems.MUSIC_DISC_GUZZLER.get());
+            }
             sortMaterials(buckets.materials);
+            sortCurios(buckets.curios);
             sortOther(buckets.other);
+            sortBlocks(buckets.blocks);
             return buckets;
         }
     }
@@ -223,6 +241,8 @@ public class ModCreativeTab {
                     buckets.weapons.add(item);
                 } else if (isMobArmor(item)) {
                     buckets.armor.add(item);
+                } else if (isBlockLike(item)) {
+                    buckets.blocks.add(item);
                 } else if (item instanceof ReviveServantItem) {
                     buckets.revive.add(item);
                 } else if (isMaterial(item)) {
@@ -253,9 +273,37 @@ public class ModCreativeTab {
         }));
     }
 
+    private static final List<TagKey<Item>> CURIO_SLOT_TAGS = List.of(
+            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "head")),
+            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "necklace")),
+            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "back")),
+            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "body")),
+            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "bracelet")),
+            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "hands")),
+            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "ring")),
+            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "belt")),
+            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "charm")),
+            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "curio"))
+    );
+
+    private static void sortCurios(List<Item> items) {
+        items.sort(Comparator.comparingInt(ModCreativeTab::curioSlotPriority));
+    }
+
+    private static int curioSlotPriority(Item item) {
+        ItemStack stack = item.getDefaultInstance();
+        for (int i = 0; i < CURIO_SLOT_TAGS.size(); i++) {
+            if (stack.is(CURIO_SLOT_TAGS.get(i))) {
+                return i;
+            }
+        }
+        return CURIO_SLOT_TAGS.size();
+    }
+
     private static void sortOther(List<Item> items) {
         List<Item> order = new ArrayList<>();
         order.add(ModItems.THUNDER_HORN.get());
+        order.add(ModItems.ANCIENT_HORN.get());
         order.add(ModItems.BASTION_SCROLL.get());
         order.add(ModItems.ACID_FUNGUS.get());
         order.add(ModItems.BURNING_POTION.get());
@@ -265,6 +313,33 @@ public class ModCreativeTab {
             int index = order.indexOf(item);
             return index < 0 ? order.size() : index;
         }));
+    }
+
+    private static void sortBlocks(List<Item> items) {
+        List<Item> order = new ArrayList<>();
+        order.add(ModItems.WOLF_TOTEM.get());
+        order.add(ModItems.CULT_STATUE.get());
+        order.add(ModItems.GOLDEN_PIGLIN_STATUE.get());
+        order.add(ModItems.WHIRLING_CAGE.get());
+        order.add(ModItems.HURRICANE_CORE.get());
+        order.add(ModItems.CURSED_METAL_GRATE.get());
+        order.add(ModItems.POLAR_CRYSTAL.get());
+
+        items.sort(Comparator.comparingInt(item -> {
+            int index = order.indexOf(item);
+            return index < 0 ? order.size() : index;
+        }));
+    }
+
+    private static Set<Item> blockLikeItems;
+
+    private static boolean isBlockLike(Item item) {
+        if (blockLikeItems == null) {
+            Set<Item> items = new HashSet<>();
+            items.add(ModItems.HURRICANE_CORE.get());
+            blockLikeItems = items;
+        }
+        return blockLikeItems.contains(item);
     }
 
     private static Set<Item> materialItems;
@@ -280,6 +355,7 @@ public class ModCreativeTab {
             items.add(ModItems.COLD_HEART.get());
             items.add(ModItems.NETHER_WART_POTION.get());
             items.add(ModItems.BROKEN_STORM_CROWN.get());
+            items.add(ModItems.SHATTERED_MANUSCRIPT.get());
             materialItems = items;
         }
         return materialItems.contains(item);

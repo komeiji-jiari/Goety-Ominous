@@ -11,7 +11,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goetyominous:plushie_xin_tiris"
+          "name": "goetyominous:plushie_xin_tiris",
+          "functions": [
+            {
+              "function": "goetyominous:plushie_size"
+            }
+          ]
         }
       ],
       "rolls": 1.0

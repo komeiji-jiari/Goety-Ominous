@@ -27,11 +27,9 @@ import com.qiuyue.goetyominous.common.entities.ally.ac.TremorsaurusServant;
 import com.qiuyue.goetyominous.common.entities.ally.ac.TremorzillaServant;
 import com.qiuyue.goetyominous.common.entities.ally.ac.VallumraptorServant;
 import com.qiuyue.goetyominous.common.entities.ally.ac.VesperServant;
-import com.Polarice3.Goety.api.ritual.RitualType;
 import com.qiuyue.goetyominous.common.events.ac.*;
 import com.qiuyue.goetyominous.common.init.ac.*;
 import com.qiuyue.goetyominous.common.items.ac.AcItems;
-import com.qiuyue.goetyominous.common.ritual.ac.PureDarkRitualType;
 import com.qiuyue.goetyominous.compat.curios.CuriosIntegration;
 import com.qiuyue.goetyominous.compat.mod.PatchouliCompat;
 import com.qiuyue.goetyominous.config.ac.AcConfig;
@@ -56,7 +54,6 @@ public class AcCompatManager {
                 CuriosIntegration.registerCompatCurio(AcItems.RAYCAT_AMULET);
                 AcParticles.register(modEventBus);
                 AcEffects.register(modEventBus);
-                RitualType.addRitualType("dim", new PureDarkRitualType("dim"));
 
                 MinecraftForge.EVENT_BUS.register(CataclysmKeySpellHandler.class);
                 MinecraftForge.EVENT_BUS.register(NucleeperNukeProtectionHandler.class);

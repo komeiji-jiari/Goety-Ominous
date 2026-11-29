@@ -89,11 +89,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The scroll records some of the big, hulking figures among ancient Piglins, but unfortunately they appear to be extinct. However, by studying the habits of those giant Piglins in the scroll, you have realized a way to combine a Hoglin with a Piglin."
+      "text": "The scroll records some of the big, hulking figures among ancient Piglins, but unfortunately they are rare and thoroughly wild. However, by studying the habits of those giant Piglins in the scroll, you have realized a way to combine a Hoglin with a Piglin."
     },
     {
       "type": "patchouli:text",
-      "text": "This massive, voracious Piglin bearing Hoglin traits can accept any kind of food rather than only a few specific types. Right-clicking them with food lets them eat it and accumulate Satiety, reaching a certain Satiety grants them a buff to their abilities. When buffing, note that they are a little picky about food and will not keep eating the same item, except for Crimson Fungus, Warped Fungus, and Nether Wart. Sneak-right-clicking instead places the food normally into their inventory."
+      "text": "This massive, voracious Piglin bearing Hoglin traits can accept any kind of food rather than only a few specific types. Right-clicking them with food lets them eat it and accumulate Satiety; reaching a certain Satiety grants them a buff to their abilities. When buffed, note that they are a little picky about food and will not keep eating the same item—except for Crimson Fungi, Warped Fungi, and Nether Wart. Sneak-right-clicking instead places the food normally into their inventory. Right-clicking them with Red Dye applies a tattoo, and right-clicking them with a Water Bucket washes it off."
     },
     {
       "type": "patchouli:spotlight",

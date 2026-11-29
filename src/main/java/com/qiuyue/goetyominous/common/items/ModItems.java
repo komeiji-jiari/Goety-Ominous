@@ -10,11 +10,8 @@ import com.qiuyue.goetyominous.common.entities.ally.mobs.Warg;
 import com.qiuyue.goetyominous.common.init.ModBlocks;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.common.init.ModSounds;
+import com.qiuyue.goetyominous.common.items.armor.FrostHunterArmorItem;
 import com.qiuyue.goetyominous.common.items.curios.*;
-import com.qiuyue.goetyominous.common.items.revive.BrokenStormCrown;
-import com.qiuyue.goetyominous.common.items.revive.StormSoulJar;
-import com.qiuyue.goetyominous.common.items.revive.SunkenSoulJar;
-import com.qiuyue.goetyominous.common.items.revive.ThunderHorn;
 import com.qiuyue.goetyominous.common.research.ResearchList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -78,8 +75,9 @@ public class ModItems {
     public static final RegistryObject<Item> OMINOUS_ICON = ITEMS.register("ominous_icon",
             () -> new OminousIconItem(new Item.Properties().stacksTo(1)));
 
-    public static final RegistryObject<Item> SHATTERED_MANUSCRIPT = ITEMS.register("shattered_manuscript",
-            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SHATTERED_MANUSCRIPT = ITEMS.register(
+            "shattered_manuscript",
+            () -> new Item(new Item.Properties().fireResistant()));
 
     public static final RegistryObject<Item> COLD_HEART = ITEMS.register("cold_heart",
             () -> new ColdHeartItem());
@@ -112,6 +110,18 @@ public class ModItems {
 
     public static final RegistryObject<DarkBlackBeastArmorItem> DARK_BLACK_BEAST_ARMOR = ITEMS.register(
             "black_beast_dark_armor", () -> new DarkBlackBeastArmorItem(new Item.Properties()));
+
+    public static final RegistryObject<FrostHunterArmorItem> FROST_HUNTER_HELMET = ITEMS.register(
+            "frost_hunter_helmet", () -> new FrostHunterArmorItem(ArmorItem.Type.HELMET));
+
+    public static final RegistryObject<FrostHunterArmorItem> FROST_HUNTER_CHESTPLATE = ITEMS.register(
+            "frost_hunter_chestplate", () -> new FrostHunterArmorItem(ArmorItem.Type.CHESTPLATE));
+
+    public static final RegistryObject<FrostHunterArmorItem> FROST_HUNTER_LEGGINGS = ITEMS.register(
+            "frost_hunter_leggings", () -> new FrostHunterArmorItem(ArmorItem.Type.LEGGINGS));
+
+    public static final RegistryObject<FrostHunterArmorItem> FROST_HUNTER_BOOTS = ITEMS.register(
+            "frost_hunter_boots", () -> new FrostHunterArmorItem(ArmorItem.Type.BOOTS));
 
     public static final RegistryObject<Item> MACE = ITEMS.register("mace",
             () -> new MaceItem(new Item.Properties().durability(500).rarity(Rarity.EPIC)));
@@ -152,6 +162,12 @@ public class ModItems {
     public static final RegistryObject<Item> PIGLIN_PRIDE = ITEMS.register("piglin_pride",
             () -> new PiglinPrideItem());
 
+    public static final RegistryObject<Item> SHAMAN_TOTEM = ITEMS.register("shaman_totem",
+            () -> new ShamanTotemItem());
+
+    public static final RegistryObject<Item> BROKEN_SHAMAN_TOTEM = ITEMS.register("broken_shaman_totem",
+            () -> new BrokenShamanTotemItem());
+
     public static final RegistryObject<Item> BASTION_SCROLL = ITEMS.register("bastion_scroll",
             () -> new ScrollItem(ResearchList.BASTION));
 
@@ -160,6 +176,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> STORM_SOUL_JAR = ITEMS.register("storm_soul_jar",
             () -> new StormSoulJar());
+
+    public static final RegistryObject<Item> ANCIENT_HORN = ITEMS.register("ancient_horn",
+            () -> new AncientHornItem());
 
     public static final RegistryObject<Item> THUNDER_HORN = ITEMS.register("thunder_horn",
             () -> new ThunderHorn());
@@ -213,6 +232,14 @@ public class ModItems {
     public static final RegistryObject<Item> MUSIC_DISC_PRECIPICE = ITEMS.register("music_disc_precipice",
             () -> new RecordItem(13, ModSounds.MUSIC_DISC_PRECIPICE.get(),
                     new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 5980));
+
+    public static final RegistryObject<Item> MUSIC_DISC_SPORE = ITEMS.register("music_disc_spore",
+            () -> new RecordItem(14, ModSounds.MUSIC_DISC_SPORE.get(),
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 4921));
+
+    public static final RegistryObject<Item> MUSIC_DISC_GUZZLER = ITEMS.register("music_disc_guzzler",
+            () -> new RecordItem(15, ModSounds.MUSIC_DISC_GUZZLER.get(),
+                    new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 2386));
 
     public static final RegistryObject<Item> HURRICANE_CORE = ITEMS.register("hurricane_core",
             () -> new HurricaneCoreItem());
@@ -454,6 +481,14 @@ public class ModItems {
     public static final RegistryObject<ForgeSpawnEggItem> ZFUNGUS_THROWER_SPAWN_EGG = ITEMS.register(
             "zfungus_thrower_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.ZFUNGUS_THROWER, 0xE6918B, 0x8B1A1A, egg()));
+
+    public static final RegistryObject<ForgeSpawnEggItem> PIGLIN_SHAMAN_SPAWN_EGG = ITEMS.register(
+            "piglin_shaman_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.PIGLIN_SHAMAN, 0x29343D, 0xF5DA2A, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> ALLY_SHAMAN_SPAWN_EGG = ITEMS.register(
+            "ally_shaman_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.ALLY_SHAMAN, 0x3A1A00, 0xF4DA29, egg()));
 
     public static final RegistryObject<ServantSpawnEggItem> FUNGUS_THROWER_SERVANT_SPAWN_EGG = ITEMS.register(
             "fungus_thrower_servant_spawn_egg",

@@ -35,15 +35,20 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
                        MultiBufferSource buffer, int combinedLight, int combinedOverlay) {
         BlockState blockstate = blockEntity.getBlockState();
         float rotateY = 22.5F * blockstate.getValue(PlushieBlock.ROTATION);
-        renderPlushie(blockEntity, partialTicks, rotateY, poseStack, buffer, combinedLight);
+        renderPlushie(blockEntity, partialTicks, rotateY, blockstate, poseStack, buffer, combinedLight);
     }
 
     public static void renderPlushie(PlushieBlockEntity blockEntity, float partialTicks, float rotateY,
-                                     PoseStack poseStack, MultiBufferSource buffer, int light) {
+                                     BlockState blockstate, PoseStack poseStack, MultiBufferSource buffer, int light) {
         PlushieModel plushieModel = model();
+        int size = blockstate.getValue(PlushieBlock.SIZE);
+        net.minecraft.core.Direction away = blockstate.getValue(PlushieBlock.FACING);
+        net.minecraft.core.Direction left = away.getCounterClockWise();
+        double centerX = 0.5D + (size - 1) * 0.5D * (away.getStepX() + left.getStepX());
+        double centerZ = 0.5D + (size - 1) * 0.5D * (away.getStepZ() + left.getStepZ());
         poseStack.pushPose();
-        poseStack.translate(0.5D, 0.0D, 0.5D);
-        poseStack.scale(-1.0F, -1.0F, 1.0F);
+        poseStack.translate(centerX, 0.0D, centerZ);
+        poseStack.scale(-(float) size, -(float) size, (float) size);
         float f = blockEntity.getAnimation(partialTicks);
         VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(getTexture(blockEntity.getBlockState())));
         plushieModel.setupAnim(f, rotateY, 0.0F);
@@ -51,13 +56,14 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
         poseStack.popPose();
     }
 
-    public static void renderItemPlushie(ItemStack stack, BlockState blockState, float rotateY,
+    public static void renderItemPlushie(ItemStack stack, BlockState blockState, float rotateY, int size,
                                          PoseStack poseStack, MultiBufferSource buffer, int light) {
         PlushieModel plushieModel = model();
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.0D, 0.5D);
         poseStack.scale(-1.0F, -1.0F, 1.0F);
-        poseStack.scale(0.5F, 0.5F, 0.5F);
+        float scale = 0.5F * size;
+        poseStack.scale(scale, scale, scale);
         VertexConsumer consumer = ItemRenderer.getFoilBufferDirect(buffer,
                 RenderType.entityTranslucent(getTexture(blockState)), true, stack.hasFoil());
         plushieModel.setupAnim(0.0F, rotateY, 0.0F);

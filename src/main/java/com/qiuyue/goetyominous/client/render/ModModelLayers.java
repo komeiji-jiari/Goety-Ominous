@@ -51,6 +51,16 @@ public class ModModelLayers {
                     new net.minecraft.resources.ResourceLocation(
                             com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "hurricane_punch"), "main");
 
+    public static final net.minecraft.client.model.geom.ModelLayerLocation FROST_HUNTER_ARMOR_OUTER =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "frost_hunter_armor"), "main");
+
+    public static final net.minecraft.client.model.geom.ModelLayerLocation FROST_HUNTER_ARMOR_INNER =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "frost_hunter_armor_inner"), "main");
+
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ModEntityLayers.CONQUILLAGER_SERVANT_LAYER,
@@ -130,6 +140,12 @@ public class ModModelLayers {
         event.registerLayerDefinition(ModEntityLayers.CURSED_BLACK_BEAST_ARMOR_LAYER,
                 CursedBlackBeastArmorModel::createBodyLayer);
 
+        event.registerLayerDefinition(FROST_HUNTER_ARMOR_OUTER,
+                FrostHunterArmorModel::createOuterLayer);
+
+        event.registerLayerDefinition(FROST_HUNTER_ARMOR_INNER,
+                FrostHunterArmorModel::createInnerLayer);
+
         event.registerLayerDefinition(ModEntityLayers.FUNGUS_PACK_LAYER, FungusPackModel::createBodyLayer);
 
         event.registerLayerDefinition(ModEntityLayers.PITCHFORK_LAYER, PitchforkModel::createBodyLayer);
@@ -143,9 +159,6 @@ public class ModModelLayers {
 
         event.registerLayerDefinition(ModEntityLayers.SUNKEN_NECROMANCER_LAYER,
                 SunkenNecromancerModel::createBodyLayer);
-
-        event.registerLayerDefinition(ModEntityLayers.AXOLOTL_SERVANT_LAYER,
-                AxolotlServantModel::createBodyLayer);
 
         event.registerLayerDefinition(ModEntityLayers.HERESIARCH_SERVANT_LAYER,
                 HeresiarchServantModel::createBodyLayer);
@@ -195,9 +208,12 @@ public class ModModelLayers {
         event.registerLayerDefinition(ModEntityLayers.ROGUE_CHASSEUR_LAYER,
                 RogueChasseurModel::createBodyLayer);
 
-        event.registerLayerDefinition(ModEntityLayers.PIGLIN_SERVANT_LAYER,
-                () -> net.minecraft.client.model.geom.builders.LayerDefinition.create(
-                        PiglinServantModel.createMesh(net.minecraft.client.model.geom.builders.CubeDeformation.NONE), 64, 64));
+        event.registerLayerDefinition(ModEntityLayers.FUNGUS_THROWER_LAYER,
+                () -> LayerDefinition.create(
+                        PiglinServantModel.createMesh(CubeDeformation.NONE), 64, 64));
+
+        event.registerLayerDefinition(ModEntityLayers.ZFUNGUS_THROWER_LAYER,
+                com.Polarice3.Goety.client.render.model.ZPiglinModel::createBodyLayer);
 
         event.registerLayerDefinition(ModEntityLayers.PIGLIN_SERVANT_INNER_ARMOR_LAYER,
                 () -> LayerDefinition.create(
@@ -221,10 +237,10 @@ public class ModModelLayers {
                 event.registerEntityRenderer(ModEntityTypes.CONQUILLAGER_SERVANT.get(),
                 ConquillagerServantRenderer::new);
                 event.registerEntityRenderer(ModEntityTypes.INQUILLAGER_SERVANT.get(), InquillagerServantRenderer::new);
-                event.registerEntityRenderer(ModEntityTypes.ZINQUILLAGER_SERVANT.get(), InquillagerServantRenderer::new);
+                event.registerEntityRenderer(ModEntityTypes.ZINQUILLAGER_SERVANT.get(),
+                        ZInquillagerServantRenderer::new);
                 event.registerEntityRenderer(ModEntityTypes.SKELETON_CONQUILLAGER_SERVANT.get(),
-                context -> new ConquillagerServantRenderer<>(context,
-                        ModEntityLayers.SKELETON_CONQUILLAGER_SERVANT_LAYER));
+                        SkeletonConquillagerServantRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.CRIMSON_GUARD.get(), CrimsonGuardRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.CRIMSON_GUARD_SERVANT.get(), CrimsonGuardRenderer::new);
@@ -241,19 +257,19 @@ public class ModModelLayers {
 
         event.registerEntityRenderer(ModEntityTypes.PIGLIN_BRUTE_SERVANT.get(),
                 (context) -> new PiglinServantRenderer(context,
-                        ModEntityLayers.PIGLIN_SERVANT_LAYER,
+                        ModEntityLayers.PIGLIN_BRUTE_SERVANT_LAYER,
                         ModEntityLayers.PIGLIN_SERVANT_INNER_ARMOR_LAYER,
                         ModEntityLayers.PIGLIN_SERVANT_OUTER_ARMOR_LAYER));
 
         event.registerEntityRenderer(ModEntityTypes.STRONG_PIGLIN_BRUTE_SERVANT.get(),
                 (context) -> new PiglinServantRenderer(context,
-                        ModEntityLayers.PIGLIN_SERVANT_LAYER,
+                        ModEntityLayers.PIGLIN_BRUTE_SERVANT_LAYER,
                         ModEntityLayers.PIGLIN_SERVANT_INNER_ARMOR_LAYER,
                         ModEntityLayers.PIGLIN_SERVANT_OUTER_ARMOR_LAYER));
 
         event.registerEntityRenderer(ModEntityTypes.ELITE_PIGLIN_BRUTE_SERVANT.get(),
                 (context) -> new PiglinServantRenderer(context,
-                        ModEntityLayers.PIGLIN_SERVANT_LAYER,
+                        ModEntityLayers.PIGLIN_BRUTE_SERVANT_LAYER,
                         ModEntityLayers.PIGLIN_SERVANT_INNER_ARMOR_LAYER,
                         ModEntityLayers.PIGLIN_SERVANT_OUTER_ARMOR_LAYER) {
                     @Override
@@ -444,6 +460,8 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.ZPIGLIN_DRUMMER.get(), ZPiglinDrummerRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.PIGLIN_SHAMAN.get(), PiglinShamanRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.ALLY_SHAMAN.get(), AllyPiglinShamanRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.PIGLIN_SHAMAN_BREW.get(), ThrownItemRenderer::new);
 

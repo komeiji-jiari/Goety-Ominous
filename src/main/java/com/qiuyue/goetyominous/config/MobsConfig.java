@@ -10,6 +10,7 @@ public class MobsConfig {
     public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
 
+    public static final ForgeConfigSpec.ConfigValue<Integer> ShamanServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> WargLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> BreezeServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> HurricaneServantLimit;
@@ -56,9 +57,14 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> CultStatueBindLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> CultStatueReviveCost;
     public static final ForgeConfigSpec.ConfigValue<Boolean> GrimMonarchBossBar;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> GrimMonarchAntiHeal;
+    public static final ForgeConfigSpec.ConfigValue<Double> GrimMonarchAntiHealThreshold;
 
     static {
         BUILDER.push("Servant Limits");
+        ShamanServantLimit = BUILDER
+                .comment("Maximum number of Piglin Shaman Servants that an individual player can have in total (Default: 2)")
+                .defineInRange("shamanServantLimit", 2, 0, 100);
         WargLimit = BUILDER
                 .comment("Maximum number of Wargs that can be summoned (Default: 3)")
                 .defineInRange("wargLimit", 3, 1, 100);
@@ -200,6 +206,12 @@ public class MobsConfig {
         GrimMonarchBossBar = BUILDER
                 .comment("Whether the Grim Monarch shows a boss bar (Default: true)")
                 .define("grimMonarchBossBar", true);
+        GrimMonarchAntiHeal = BUILDER
+                .comment("Whether successful Grim Monarch hits prevent mobs from healing for 20 seconds (Default: false)")
+                .define("grimMonarchAntiHeal", false);
+        GrimMonarchAntiHealThreshold = BUILDER
+                .comment("Anti-heal only applies to mobs whose max health is above this value (Default: 600)")
+                .defineInRange("grimMonarchAntiHealThreshold", 600.0D, 0.0D, Double.MAX_VALUE);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }
