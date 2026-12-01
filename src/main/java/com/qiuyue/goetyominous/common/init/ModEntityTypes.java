@@ -744,6 +744,21 @@ public class ModEntityTypes {
                     .clientTrackingRange(8)
                     .build(MOD_ID + ":ominous_bone_lord"));
 
+    public static final RegistryObject<EntityType<OminousBroodMother>> OMINOUS_BROOD_MOTHER = ENTITY_TYPES.register(
+            "ominous_brood_mother",
+            () -> EntityType.Builder.of(OminousBroodMother::new, MobCategory.MONSTER)
+                    .sized(3.2F, 1.8F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":ominous_brood_mother"));
+
+    public static final RegistryObject<EntityType<LavaChickenEntity>> LAVA_CHICKEN = ENTITY_TYPES.register(
+            "lava_chicken",
+            () -> EntityType.Builder.of(LavaChickenEntity::new, MobCategory.MONSTER)
+                    .fireImmune()
+                    .sized(0.4F, 0.7F)
+                    .clientTrackingRange(10)
+                    .build(MOD_ID + ":lava_chicken"));
+
     public static void register(IEventBus modEventBus) {
         ENTITY_TYPES.register(modEventBus);
     }

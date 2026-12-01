@@ -5,6 +5,9 @@ import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.client.init.ModEntityLayers;
 import com.qiuyue.goetyominous.client.render.layer.CursedWolfArmorLayer;
 import com.qiuyue.goetyominous.client.render.model.*;
+import com.qiuyue.goetyominous.client.render.model.block.ApostlePlushieModel;
+import com.qiuyue.goetyominous.client.render.model.block.GreenSmithPlushieModel;
+import com.qiuyue.goetyominous.client.render.model.block.NamelessOnePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.equipment.BoneCudgelModel;
 import com.qiuyue.goetyominous.client.render.model.projectile.AcidFungus;
 import com.qiuyue.goetyominous.client.render.model.projectile.PitchforkModel;
@@ -230,6 +233,18 @@ public class ModModelLayers {
 
         event.registerLayerDefinition(ModEntityLayers.OMINOUS_BONE_LORD_LAYER,
                 OminousBoneLordModel::createBodyLayer);
+
+        event.registerLayerDefinition(LavaChickenModel.LAYER_LOCATION,
+                LavaChickenModel::createBodyLayer);
+
+        event.registerLayerDefinition(ApostlePlushieModel.LAYER_LOCATION,
+                ApostlePlushieModel::createBodyLayer);
+
+        event.registerLayerDefinition(GreenSmithPlushieModel.LAYER_LOCATION,
+                GreenSmithPlushieModel::createBodyLayer);
+
+        event.registerLayerDefinition(NamelessOnePlushieModel.LAYER_LOCATION,
+                NamelessOnePlushieModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -378,6 +393,9 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.OMINOUS_BONE_LORD.get(),
                 com.qiuyue.goetyominous.client.render.OminousBoneLordRenderer::new);
 
+        event.registerEntityRenderer(ModEntityTypes.OMINOUS_BROOD_MOTHER.get(),
+                com.qiuyue.goetyominous.client.render.OminousBroodMotherRenderer::new);
+
         event.registerEntityRenderer(ModEntityTypes.GRIM_MONARCH.get(),
                 com.qiuyue.goetyominous.client.render.GrimMonarchRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.GRIM_MONARCH_ECHO.get(),
@@ -497,6 +515,8 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.PYROLOGER_SERVANT.get(), PyrologerRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.PYROLOGER.get(), context -> new PyrologerRenderer<>(context, false));
         event.registerEntityRenderer(ModEntityTypes.BOUND_PYROLOGER.get(), BoundPyrologerRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.LAVA_CHICKEN.get(), LavaChickenRenderer::new);
     }
 
     @SubscribeEvent

@@ -42,6 +42,22 @@
         },
         {
           "type": "minecraft:item",
+          "name": "goetyominous:urbhadhach_leather",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 3.0
+              },
+              "add": false
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "goety:grave_dust",
           "weight": 3,
           "functions": [

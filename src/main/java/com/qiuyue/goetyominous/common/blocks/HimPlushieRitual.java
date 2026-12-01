@@ -19,6 +19,9 @@ public final class HimPlushieRitual {
     }
 
     public static boolean isPlushie(BlockState state) {
+        if (state.getBlock() instanceof ApostlePlushieBlock) {
+            return false;
+        }
         return state.getBlock() instanceof PlushieBlock
                 || state.getBlock() instanceof com.Polarice3.Goety.common.blocks.PlushieBlock;
     }

@@ -220,10 +220,10 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
-    implementation fg.deobf("curse.maven:goety-586095:9474033")
+    implementation fg.deobf("curse.maven:goety-586095:9881969")
     implementation fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1")
     // Goety:Soul Witch 库：更新时替换 libs/goety_soul_witch-<version>.jar 即可
-    implementation fg.deobf(files('libs/goety_soul_witch-1.0.13.jar'))
+    implementation fg.deobf(files('libs/goety_soul_witch-1.0.15-all.jar'))
     implementation 'io.github.llamalad7:mixinextras-forge:0.5.5'
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.5"))
     compileOnly fg.deobf("curse.maven:patchouli-306770:7731017")
@@ -244,7 +244,7 @@ dependencies {
     compileOnly fg.deobf("curse.maven:jade-324717:8479276")
     compileOnly fg.deobf("curse.maven:illager-invasion-891324:6192869")
     compileOnly fg.deobf("curse.maven:piglin-proliferation-657831:8065407")
-    compileOnly files('libs/[Forge]RevelationFix-1.20.1-4.9.jar')
+    compileOnly files('libs/[Forge]RevelationFix-1.20.1-4.4.jar')
 
     compileOnly fg.deobf("curse.maven:touhou-little-maid-355044:8061847")
     compileOnly fg.deobf("curse.maven:goety-delight-1363736:8712123")

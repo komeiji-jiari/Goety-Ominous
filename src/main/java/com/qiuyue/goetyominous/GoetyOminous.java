@@ -22,12 +22,14 @@ import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractMiredEntity;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractUrbhadhach;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.CrimsonSpiderServant;
 import com.qiuyue.goetyominous.common.entities.hostile.Scorch;
+import com.qiuyue.goetyominous.common.entities.hostile.LavaChickenEntity;
 import com.qiuyue.goetyominous.common.entities.hostile.cultists.Disciple;
 import com.qiuyue.goetyominous.common.entities.hostile.BoggedEntity;
 import com.qiuyue.goetyominous.common.entities.hostile.BreezeEntity;
 import com.qiuyue.goetyominous.common.entities.hostile.GuzzlerBoss;
 import com.qiuyue.goetyominous.common.entities.hostile.ZGuzzlerBoss;
 import com.qiuyue.goetyominous.common.entities.hostile.OminousBoneLord;
+import com.qiuyue.goetyominous.common.entities.hostile.OminousBroodMother;
 import com.qiuyue.goetyominous.common.entities.hostile.OminousSkullLord;
 import com.qiuyue.goetyominous.common.entities.hostile.cultists.*;
 import com.qiuyue.goetyominous.common.init.*;
@@ -371,6 +373,7 @@ public class GoetyOminous {
         event.put(ModEntityTypes.ZGUZZLER_BOSS.get(), ZGuzzlerBoss.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_SKULL_LORD.get(), OminousSkullLord.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_BONE_LORD.get(), OminousBoneLord.createAttributes().build());
+        event.put(ModEntityTypes.OMINOUS_BROOD_MOTHER.get(), OminousBroodMother.createAttributes().build());
         event.put(ModEntityTypes.PIGLIN_MERCHANT.get(), PiglinMerchant.createAttributes().build());
         event.put(ModEntityTypes.PIGLIN_DRUMMER.get(), PiglinDrummer.createAttributes().build());
         event.put(ModEntityTypes.ZPIGLIN_DRUMMER.get(), ZPiglinDrummer.createAttributes().build());
@@ -418,6 +421,7 @@ public class GoetyOminous {
                 .add(Attributes.ATTACK_DAMAGE, AttributesConfig.PiglinHunterServantDamage.get()
                         + AttributesConfig.PiglinHunterServantEvolvedDamageBonus.get()
                         + AttributesConfig.PiglinHunterServantEvolved2DamageBonus.get()).build());
+        event.put(ModEntityTypes.LAVA_CHICKEN.get(), LavaChickenEntity.createAttributes().build());
 
     }
 

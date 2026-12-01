@@ -13,6 +13,7 @@
     "BerserkFungusMixin",
     "RaidMixin",
     "SpiderEggMixin",
+    "SpiderMotherDenOminousMixin",
     "SpawnEggItemMixin",
     "RitualMixin",
     "RitualRequirementsMixin",

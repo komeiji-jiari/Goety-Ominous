@@ -1,0 +1,35 @@
+{
+  "name": "霜猎盔甲",
+  "icon": "goetyominous:frost_hunter_helmet",
+  "category": "goety:ominous_crafts/equipment",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "据说一些寒冷之地的居民会用熊皮来制作护具，不过你觉得普通的北极熊并不能提供你想要的魔法材料。幸好你从某些只会出现在月圆之夜的雪地里的亡灵熊身上找到了灵感，据此你设计出了一种可怕的熊皮护甲。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "这套盔甲不仅提供了盔甲韧性，而且让你能够有效地无视冰冻伤害以及部分魔法伤害。每件物品还提供使用灵魂能量的折扣，无论是用于施法、治疗仆从还是修复某些物品。不幸的是，它的灵魂能量折扣在合成物品或举行仪式期间不会生效。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:frost_hunter_helmet"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:frost_hunter_chestplate"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:frost_hunter_leggings"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:frost_hunter_boots"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "除此以外，这套盔甲能够让穿戴者免疫亡灵化，并且能够享受到亡灵化带来的治疗效果。当你穿着靴子时，你能够在细雪上行走并且不会在冰面上打滑。在黑暗中时，这套盔甲还会自我修复，仿佛其本身就是黑暗的一部分。"
+    }
+  ]
+}

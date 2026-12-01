@@ -61,6 +61,7 @@ public class ModBlocks {
     public static final List<RegistryObject<PlushieBlock>> PLUSHIES = new ArrayList<>();
 
     public static final RegistryObject<PlushieBlock> PLUSHIE_1122XIAOLD = plushie("plushie_1122xiaold", "1122xiaold");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_9527FIX = plushie("plushie_9527fix", "9527fix");
     public static final RegistryObject<PlushieBlock> PLUSHIE_ADVCAGE = plushie("plushie_advcage", "advcage");
     public static final RegistryObject<PlushieBlock> PLUSHIE_ALASJ_XIAONIAO = plushie("plushie_alasj_xiaoniao", "alasj_xiaoniao");
     public static final RegistryObject<PlushieBlock> PLUSHIE_ANT_TENNA_1225 = plushie("plushie_ant_tenna_1225", "ant_tenna_1225");
@@ -72,11 +73,14 @@ public class ModBlocks {
     public static final RegistryObject<PlushieBlock> PLUSHIE_DH1003 = plushie("plushie_dh1003", "dh1003");
     public static final RegistryObject<PlushieBlock> PLUSHIE_DREAM = plushie("plushie_dream", "dream");
     public static final RegistryObject<PlushieBlock> PLUSHIE_EUNICE_CARRILL = plushie("plushie_eunice_carrill", "eunice_carrill");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_FEARDEEPWINDIS = plushie("plushie_feardeepwindis", "feardeepwindis");
     public static final RegistryObject<PlushieBlock> PLUSHIE_GUZHENGXING = plushie("plushie_guzhengxing", "guzhengxing");
     public static final RegistryObject<PlushieBlock> PLUSHIE_HELLHUNTER134 = plushie("plushie_hellhunter134", "hellhunter134");
     public static final RegistryObject<PlushieBlock> PLUSHIE_HIM = plushie("plushie_him", "him");
     public static final RegistryObject<PlushieBlock> PLUSHIE_HSZSDRX = plushie("plushie_hszsdrx", "hszsdrx");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_HUASHENG520 = plushie("plushie_huasheng520", "huasheng520");
     public static final RegistryObject<PlushieBlock> PLUSHIE_JIBINIPONG = plushie("plushie_jibinipong", "jibinipong");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_KUN_KUN = plushie("plushie_kun_kun", "kun_kun");
     public static final RegistryObject<PlushieBlock> PLUSHIE_LCW2X = plushie("plushie_lcw2x", "lcw2x");
     public static final RegistryObject<PlushieBlock> PLUSHIE_LECUTEFOX = plushie("plushie_lecutefox", "lecutefox");
     public static final RegistryObject<PlushieBlock> PLUSHIE_LGDLY = plushie("plushie_lgdly", "lgdly");
@@ -106,14 +110,41 @@ public class ModBlocks {
     public static final RegistryObject<PlushieBlock> PLUSHIE_TECHNOBLADE = plushie("plushie_technoblade", "technoblade");
     public static final RegistryObject<PlushieBlock> PLUSHIE_TENKENAMAINU = plushie("plushie_tenkenamainu", "tenkenamainu");
     public static final RegistryObject<PlushieBlock> PLUSHIE_UINVE = plushie("plushie_uinve", "uinve");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_UUFGGTYDTHD = plushie("plushie_uufggtydthd", "uufggtydthd");
     public static final RegistryObject<PlushieBlock> PLUSHIE_WU1WU2 = plushie("plushie_wu1wu2", "wu1wu2");
     public static final RegistryObject<PlushieBlock> PLUSHIE_XIAN_REN2 = plushie("plushie_xian_ren2", "xian_ren2");
     public static final RegistryObject<PlushieBlock> PLUSHIE_XIN_TIRIS = plushie("plushie_xin_tiris", "xin_tiris");
     public static final RegistryObject<PlushieBlock> PLUSHIE_XINJIMU = plushie("plushie_xinjimu", "xinjimu");
     public static final RegistryObject<PlushieBlock> PLUSHIE_XUEYUEFENG = plushie("plushie_xueyuefeng", "xueyuefeng");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_ZHOU2540 = plushie("plushie_zhou2540", "zhou2540");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_APOLLYON = apostlePlushie("plushie_apollyon", "apollyon");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_APOSTLE = apostlePlushie("plushie_apostle", "apostle");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_NETHER_APOLLYON = apostlePlushie("plushie_nether_apollyon", "nether_apollyon");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_URTSAR_APOSTLE = apostlePlushie("plushie_urtsar_apostle", "urtsar_apostle", "urtsar_apostle_glow");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_URTSAR_APOSTLE_SECOND = apostlePlushie("plushie_urtsar_apostle_second", "urtsar_apostle_second", "urtsar_apostle_second_glow");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_GREEN_SMITH = modeledPlushie("plushie_green_smith", "green_smith", ModeledPlushieBlock.Kind.GREEN_SMITH);
+    public static final RegistryObject<PlushieBlock> PLUSHIE_NAMELESS_ONE = modeledPlushie("plushie_nameless_one", "nameless_one", ModeledPlushieBlock.Kind.NAMELESS_ONE);
 
     private static RegistryObject<PlushieBlock> plushie(String name, String texture) {
         RegistryObject<PlushieBlock> block = BLOCKS.register(name, () -> new PlushieBlock(texture));
+        ModItems.ITEMS.register(name, () -> new PlushieBlockItem(block.get()));
+        PLUSHIES.add(block);
+        return block;
+    }
+
+    private static RegistryObject<PlushieBlock> apostlePlushie(String name, String texture) {
+        return apostlePlushie(name, texture, null);
+    }
+
+    private static RegistryObject<PlushieBlock> apostlePlushie(String name, String texture, String glowTexture) {
+        RegistryObject<PlushieBlock> block = BLOCKS.register(name, () -> new ApostlePlushieBlock(texture, glowTexture));
+        ModItems.ITEMS.register(name, () -> new PlushieBlockItem(block.get()));
+        PLUSHIES.add(block);
+        return block;
+    }
+
+    private static RegistryObject<PlushieBlock> modeledPlushie(String name, String texture, ModeledPlushieBlock.Kind kind) {
+        RegistryObject<PlushieBlock> block = BLOCKS.register(name, () -> new ModeledPlushieBlock(texture, kind));
         ModItems.ITEMS.register(name, () -> new PlushieBlockItem(block.get()));
         PLUSHIES.add(block);
         return block;

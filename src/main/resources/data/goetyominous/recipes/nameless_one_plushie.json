@@ -1,0 +1,8 @@
+{
+  "type": "goety:cursed_infuser_recipes",
+  "ingredient": {
+    "item": "goetyominous:plushie_green_smith"
+  },
+  "result": "goetyominous:plushie_nameless_one",
+  "cookingTime": 60
+}

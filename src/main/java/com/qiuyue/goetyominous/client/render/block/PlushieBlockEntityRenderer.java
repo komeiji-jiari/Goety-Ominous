@@ -5,9 +5,17 @@ import com.Polarice3.Goety.client.render.model.PlushieModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.client.render.model.block.ApostlePlushieModel;
+import com.qiuyue.goetyominous.client.render.model.block.GreenSmithPlushieModel;
+import com.qiuyue.goetyominous.client.render.model.block.ModeledPlushieModel;
+import com.qiuyue.goetyominous.client.render.model.block.NamelessOnePlushieModel;
+import com.qiuyue.goetyominous.common.blocks.ApostlePlushieBlock;
+import com.qiuyue.goetyominous.common.blocks.ModeledPlushieBlock;
 import com.qiuyue.goetyominous.common.blocks.PlushieBlock;
 import com.qiuyue.goetyominous.common.blocks.entities.PlushieBlockEntity;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -30,6 +38,20 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
         return new PlushieModel(Minecraft.getInstance().getEntityModels().bakeLayer(ModBlockLayer.PLUSHIE));
     }
 
+    private static ApostlePlushieModel apostleModel() {
+        return new ApostlePlushieModel(Minecraft.getInstance().getEntityModels()
+                .bakeLayer(ApostlePlushieModel.LAYER_LOCATION));
+    }
+
+    private static ModeledPlushieModel modeledModel(ModeledPlushieBlock.Kind kind) {
+        return switch (kind) {
+            case GREEN_SMITH -> new GreenSmithPlushieModel(Minecraft.getInstance().getEntityModels()
+                    .bakeLayer(GreenSmithPlushieModel.LAYER_LOCATION));
+            case NAMELESS_ONE -> new NamelessOnePlushieModel(Minecraft.getInstance().getEntityModels()
+                    .bakeLayer(NamelessOnePlushieModel.LAYER_LOCATION));
+        };
+    }
+
     @Override
     public void render(PlushieBlockEntity blockEntity, float partialTicks, PoseStack poseStack,
                        MultiBufferSource buffer, int combinedLight, int combinedOverlay) {
@@ -40,7 +62,6 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
 
     public static void renderPlushie(PlushieBlockEntity blockEntity, float partialTicks, float rotateY,
                                      BlockState blockstate, PoseStack poseStack, MultiBufferSource buffer, int light) {
-        PlushieModel plushieModel = model();
         int size = blockstate.getValue(PlushieBlock.SIZE);
         net.minecraft.core.Direction away = blockstate.getValue(PlushieBlock.FACING);
         net.minecraft.core.Direction left = away.getCounterClockWise();
@@ -51,14 +72,34 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
         poseStack.scale(-(float) size, -(float) size, (float) size);
         float f = blockEntity.getAnimation(partialTicks);
         VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(getTexture(blockEntity.getBlockState())));
-        plushieModel.setupAnim(f, rotateY, 0.0F);
-        plushieModel.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        if (blockstate.getBlock() instanceof ModeledPlushieBlock modeled) {
+            poseStack.scale(ModeledPlushieBlock.MODEL_SCALE, ModeledPlushieBlock.MODEL_SCALE, ModeledPlushieBlock.MODEL_SCALE);
+            ModeledPlushieModel plushieModel = modeledModel(modeled.getKind());
+            plushieModel.setupAnim(f, rotateY, 0.0F);
+            plushieModel.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        } else if (blockstate.getBlock() instanceof ApostlePlushieBlock) {
+            float ageSeconds = blockEntity.getLevel() != null
+                    ? (blockEntity.getLevel().getGameTime() % 800L + partialTicks) / 20.0F
+                    : 0.0F;
+            ApostlePlushieModel apostleModel = apostleModel();
+            apostleModel.setupAnim(f, rotateY, 0.0F, ageSeconds);
+            apostleModel.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            ResourceLocation glowTexture = getGlowTexture(blockstate);
+            if (glowTexture != null) {
+                VertexConsumer glowConsumer = buffer.getBuffer(RenderType.entityTranslucentEmissive(glowTexture));
+                apostleModel.renderToBuffer(poseStack, glowConsumer, LightTexture.FULL_BRIGHT,
+                        OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            }
+        } else {
+            PlushieModel plushieModel = model();
+            plushieModel.setupAnim(f, rotateY, 0.0F);
+            plushieModel.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        }
         poseStack.popPose();
     }
 
     public static void renderItemPlushie(ItemStack stack, BlockState blockState, float rotateY, int size,
                                          PoseStack poseStack, MultiBufferSource buffer, int light) {
-        PlushieModel plushieModel = model();
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.0D, 0.5D);
         poseStack.scale(-1.0F, -1.0F, 1.0F);
@@ -66,8 +107,27 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
         poseStack.scale(scale, scale, scale);
         VertexConsumer consumer = ItemRenderer.getFoilBufferDirect(buffer,
                 RenderType.entityTranslucent(getTexture(blockState)), true, stack.hasFoil());
-        plushieModel.setupAnim(0.0F, rotateY, 0.0F);
-        plushieModel.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        if (blockState.getBlock() instanceof ModeledPlushieBlock modeled) {
+            poseStack.scale(ModeledPlushieBlock.MODEL_SCALE, ModeledPlushieBlock.MODEL_SCALE, ModeledPlushieBlock.MODEL_SCALE);
+            ModeledPlushieModel plushieModel = modeledModel(modeled.getKind());
+            plushieModel.setupAnim(0.0F, rotateY, 0.0F);
+            plushieModel.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        } else if (blockState.getBlock() instanceof ApostlePlushieBlock) {
+            ApostlePlushieModel apostleModel = apostleModel();
+            float ageSeconds = (Util.getMillis() % 40000L) / 1000.0F;
+            apostleModel.setupAnim(0.0F, rotateY, 0.0F, ageSeconds);
+            apostleModel.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            ResourceLocation glowTexture = getGlowTexture(blockState);
+            if (glowTexture != null) {
+                VertexConsumer glowConsumer = buffer.getBuffer(RenderType.entityTranslucentEmissive(glowTexture));
+                apostleModel.renderToBuffer(poseStack, glowConsumer, LightTexture.FULL_BRIGHT,
+                        OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            }
+        } else {
+            PlushieModel plushieModel = model();
+            plushieModel.setupAnim(0.0F, rotateY, 0.0F);
+            plushieModel.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        }
         poseStack.popPose();
     }
 
@@ -79,5 +139,14 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
                     "textures/entity/plushie/" + plushieBlock.getPlushieName() + ".png");
         }
         return texture;
+    }
+
+    public static ResourceLocation getGlowTexture(BlockState blockState) {
+        Block block = blockState.getBlock();
+        if (block instanceof ApostlePlushieBlock apostle && apostle.getGlowTexture() != null) {
+            return new ResourceLocation(GoetyOminous.MOD_ID,
+                    "textures/entity/plushie/" + apostle.getGlowTexture() + ".png");
+        }
+        return null;
     }
 }

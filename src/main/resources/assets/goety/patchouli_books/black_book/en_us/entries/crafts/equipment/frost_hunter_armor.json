@@ -1,0 +1,35 @@
+{
+  "name": "Frost Hunter Armor",
+  "icon": "goetyominous:frost_hunter_helmet",
+  "category": "goety:ominous_crafts/equipment",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "It is said that some inhabitants of cold lands make protective gear from bear pelts, though you doubt an ordinary polar bear could provide the magical material you seek. Fortunately, inspiration struck from certain undead bears that appear only in snowy lands on the night of a full moon, and from them you designed a fearsome set of bear-pelt armor."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "This armor not only provides armor toughness, but also lets you effectively ignore freezing damage as well as a portion of magic damage. Each pieces also provides a discount on using Soul Energy, whether it's used to cast spells, heal servants and repairing certain items. It doesn't discount usage in crafting or rituals unfortunately. Wearing allows summons to grant Soul Energy when they kill a mob."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:frost_hunter_helmet"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:frost_hunter_chestplate"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:frost_hunter_leggings"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:frost_hunter_boots"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Beyond that, this armor makes the wearer immune to Necrosis, and allows them to benefit from the healing granted by Necrosis. While wearing the boots, you can walk on powder snow and will not slip on ice. In darkness, the armor also repairs itself, as though it were itself a part of the dark."
+    }
+  ]
+}

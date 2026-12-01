@@ -6,6 +6,7 @@ import com.Polarice3.Goety.utils.MobUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.player.Player;
 
 public final class ServantAllyUtil {
 
@@ -38,6 +39,10 @@ public final class ServantAllyUtil {
         return ownerAttacker != null && ownerAttacker == target
                 || ownerTarget != null && ownerTarget == attacker
                 || ownerAttacker != null && ownerAttacker == ownerTarget;
+    }
+
+    public static boolean isPlayerKill(Entity killer) {
+        return killer instanceof Player || getOwner(killer) instanceof Player;
     }
 
     private static LivingEntity getOwner(Entity entity) {

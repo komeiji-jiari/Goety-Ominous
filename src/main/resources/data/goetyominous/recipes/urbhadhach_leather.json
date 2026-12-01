@@ -1,0 +1,8 @@
+{
+  "type": "goety:cursed_infuser_recipes",
+  "ingredient": {
+    "item": "goetyominous:urbhadhach_leather"
+  },
+  "result": "minecraft:leather",
+  "cookingTime": 20
+}

@@ -59,6 +59,7 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Boolean> GrimMonarchBossBar;
     public static final ForgeConfigSpec.ConfigValue<Boolean> GrimMonarchAntiHeal;
     public static final ForgeConfigSpec.ConfigValue<Double> GrimMonarchAntiHealThreshold;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> LavaChickenJoinWorld;
 
     static {
         BUILDER.push("Servant Limits");
@@ -185,11 +186,11 @@ public class MobsConfig {
         DredenSpawnMaxCount = BUILDER.comment("Dreden spawn pack max (Default: 2)")
                 .defineInRange("dredenSpawnMaxCount", 2, 1, 10);
         RaidCaptainDropsOminousBottle = BUILDER
-                .comment("Whether raid captains not in a raid drop an Ominous Bottle (I-V, equal chance) on death instead of giving Bad Omen (Default: false)")
-                .define("trialCaptainDropsOminousBottle", false);
+                .comment("Whether raid captains not in a raid drop an Ominous Bottle (I-V, equal chance) on death instead of giving Bad Omen (Default: true)")
+                .define("trialCaptainDropsOminousBottle", true);
         RaidOmen = BUILDER
-                .comment("Whether Bad Omen becomes a 30-second Raid Omen in a village and starts the raid when it expires, as in 1.21. When false, the 1.20 behavior is kept (Default: false)")
-                .define("raidOmen", false);
+                .comment("Whether Bad Omen becomes a 30-second Raid Omen in a village and starts the raid when it expires, as in 1.21. When false, the 1.20 behavior is kept (Default: true)")
+                .define("raidOmen", true);
         ProtectTrialChambers = BUILDER
                 .comment("Whether trial chamber structures are protected from worldgen features replacing their solid blocks (Default: true)")
                 .define("protectTrialChambers", true);
@@ -212,6 +213,11 @@ public class MobsConfig {
         GrimMonarchAntiHealThreshold = BUILDER
                 .comment("Anti-heal only applies to mobs whose max health is above this value (Default: 600)")
                 .defineInRange("grimMonarchAntiHealThreshold", 600.0D, 0.0D, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Easter Eggs");
+        LavaChickenJoinWorld = BUILDER
+                .comment("Whether the Lava Chicken is allowed to join the world. When false, /summon and every other spawn attempt fail; already-saved Lava Chickens are kept (Default: false)")
+                .define("lavaChickenJoinWorld", false);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

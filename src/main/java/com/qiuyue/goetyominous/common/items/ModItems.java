@@ -82,6 +82,9 @@ public class ModItems {
     public static final RegistryObject<Item> COLD_HEART = ITEMS.register("cold_heart",
             () -> new ColdHeartItem());
 
+    public static final RegistryObject<Item> URBHADHACH_LEATHER = ITEMS.register("urbhadhach_leather",
+            () -> new Item(new Item.Properties()));
+
     public static final RegistryObject<Item> ACID_FUNGUS = ITEMS.register("acid_fungus",
             () -> new AcidFungusItem());
 
@@ -325,6 +328,10 @@ public class ModItems {
     public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_SKULL_LORD_SPAWN_EGG = ITEMS.register(
             "ominous_skull_lord_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_SKULL_LORD, 0xD3D3D3, 0x74F1F5, egg()));
+
+    public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_BROOD_MOTHER_SPAWN_EGG = ITEMS.register(
+            "ominous_brood_mother_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER, 0x4A3020, 0x8FA0F0, egg()));
 
     public static final RegistryObject<ServantSpawnEggItem> MIRED_SERVANT_SPAWN_EGG = ITEMS.register(
             "mired_servant_spawn_egg",

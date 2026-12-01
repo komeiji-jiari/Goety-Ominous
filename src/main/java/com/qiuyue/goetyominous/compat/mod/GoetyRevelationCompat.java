@@ -40,4 +40,35 @@ public class GoetyRevelationCompat {
             return false;
         }
     }
+
+    public static boolean isApollyon(LivingEntity entity) {
+        return isLoaded() && RevelationApollyonHelper.isApollyon(entity);
+    }
+
+    private static final class RevelationApollyonHelper {
+        private static Class<?> helperClass;
+        private static java.lang.reflect.Method isApollyonMethod;
+        private static boolean resolved;
+
+        private static boolean isApollyon(LivingEntity entity) {
+            if (!resolved) {
+                resolved = true;
+                try {
+                    helperClass = Class.forName("z1gned.goetyrevelation.util.ApollyonAbilityHelper");
+                    isApollyonMethod = helperClass.getMethod("allTitlesApostle_1_20_1$isApollyon");
+                } catch (ReflectiveOperationException e) {
+                    helperClass = null;
+                    isApollyonMethod = null;
+                }
+            }
+            if (helperClass == null || isApollyonMethod == null || !helperClass.isInstance(entity)) {
+                return false;
+            }
+            try {
+                return (Boolean) isApollyonMethod.invoke(entity);
+            } catch (ReflectiveOperationException e) {
+                return false;
+            }
+        }
+    }
 }

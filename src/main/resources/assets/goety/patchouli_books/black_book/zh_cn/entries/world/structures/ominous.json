@@ -1,0 +1,18 @@
+{
+  "name": "不祥之兆",
+  "icon": "goetyominous:ominous_bottle",
+  "category": "goety:ominous_world/bestiary",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "你最近发现了一些让你感到不安的魔法。灾厄村民利用它发动袭击，某些地下的巨型密室中发现的刷怪笼会在它的作用下发生性质转变，甚至一些强大的生物，比如废弃矿山里的巨型蜘蛛，会在它的影响下变得更加危险..."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goetyominous:ominous_bottle",
+      "title": "不祥之兆",
+      "text": "你意识到这种魔法对你来说不仅意味着风险，更给你带来了更多的机遇。被魔法影响的强大生物将会掉落更好的战利品，密室里的刷怪笼将产出更丰厚的奖励..."
+    }
+  ]
+}

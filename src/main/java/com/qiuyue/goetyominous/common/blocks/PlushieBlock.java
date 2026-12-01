@@ -52,6 +52,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -70,6 +71,20 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
     public static final String EXPLOSION_PROOF_TEXTURE = "him";
     private static final String MESSAGE_KEY_PREFIX = "message.goetyominous.plushie.";
     private static final float PLUSHIE_MESSAGE_CHANCE = 0.3F;
+    private static final SoundEvent[] CONDUIT_SOUNDS = new SoundEvent[]{
+            SoundEvents.CONDUIT_ACTIVATE,
+            SoundEvents.CONDUIT_AMBIENT,
+            SoundEvents.CONDUIT_AMBIENT_SHORT,
+            SoundEvents.CONDUIT_ATTACK_TARGET,
+            SoundEvents.CONDUIT_DEACTIVATE
+    };
+    private static final List<RegistryObject<SoundEvent>> NECROMANCER_SOUNDS = List.of(
+            ModSounds.NECROMANCER_AMBIENT,
+            ModSounds.NECROMANCER_HURT,
+            ModSounds.NECROMANCER_DEATH,
+            ModSounds.NECROMANCER_STEP,
+            ModSounds.NECROMANCER_LAUGH
+    );
 
     protected PlushieBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -107,9 +122,17 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         return this.name;
     }
 
+    public boolean canUpgrade() {
+        return true;
+    }
+
+    public boolean isIndestructible() {
+        return EXPLOSION_PROOF_TEXTURE.equals(this.name);
+    }
+
     @Override
     public float getExplosionResistance() {
-        if (EXPLOSION_PROOF_TEXTURE.equals(this.name)) {
+        if (this.isIndestructible()) {
             return Float.MAX_VALUE;
         }
         return super.getExplosionResistance();
@@ -127,6 +150,18 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         }
         if ("wu1wu2".equals(this.name)) {
             return SoundEvents.GENERIC_SPLASH;
+        }
+        if (this instanceof ApostlePlushieBlock) {
+            return ModSounds.APOSTLE_AMBIENT.get();
+        }
+        if (this instanceof ModeledPlushieBlock) {
+            return NECROMANCER_SOUNDS.get(level.random.nextInt(NECROMANCER_SOUNDS.size())).get();
+        }
+        if ("kun_kun".equals(this.name)) {
+            return level.random.nextBoolean() ? SoundEvents.CHICKEN_HURT : SoundEvents.CHICKEN_DEATH;
+        }
+        if ("feardeepwindis".equals(this.name)) {
+            return CONDUIT_SOUNDS[level.random.nextInt(CONDUIT_SOUNDS.length)];
         }
         return ModSounds.PLUSHIE_SQUEEZE.get();
     }

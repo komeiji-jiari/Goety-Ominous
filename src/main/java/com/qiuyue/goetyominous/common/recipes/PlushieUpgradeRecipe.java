@@ -24,7 +24,11 @@ public class PlushieUpgradeRecipe extends CustomRecipe {
             return false;
         }
         ItemStack center = container.getItem(4);
-        if (!(center.getItem() instanceof PlushieBlockItem) || PlushieBlock.getItemSize(center) >= 3) {
+        if (!(center.getItem() instanceof PlushieBlockItem blockItem)) {
+            return false;
+        }
+        if (!(blockItem.getBlock() instanceof PlushieBlock plushie) || !plushie.canUpgrade()
+                || PlushieBlock.getItemSize(center) >= 3) {
             return false;
         }
         for (int i = 0; i < 9; i++) {

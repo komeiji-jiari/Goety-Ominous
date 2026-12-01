@@ -1,0 +1,18 @@
+{
+  "name": "Bad Omen",
+  "icon": "goetyominous:ominous_bottle",
+  "category": "goety:ominous_world/bestiary",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Recently you have discovered some unsettling magic. The Illagers use it to launch raids, spawners found in certain massive underground chambers undergo a change in nature under its influence, and even some powerful creatures—such as the giant spiders in abandoned mineshafts—become far more dangerous under its effect..."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goetyominous:ominous_bottle",
+      "title": "Ominous Omen",
+      "text": "You realize this magic means not only risk for you, but also greater opportunity. Powerful creatures affected by the magic will drop better loot, and spawners within those chambers will yield richer rewards..."
+    }
+  ]
+}

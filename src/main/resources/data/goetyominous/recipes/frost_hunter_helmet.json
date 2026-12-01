@@ -1,0 +1,27 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "minecraft:leather_helmet"
+  },
+  "craftType": "forge",
+  "soulCost": 1,
+  "duration": 10,
+  "ingredients": [
+    {
+      "item": "goetyominous:urbhadhach_leather"
+    },
+    {
+      "item": "goetyominous:urbhadhach_leather"
+    },
+    {
+      "item": "goety:ice_cube"
+    },
+    {
+      "item": "goety:savage_tooth"
+    }
+  ],
+  "result": {
+    "item": "goetyominous:frost_hunter_helmet"
+  }
+}

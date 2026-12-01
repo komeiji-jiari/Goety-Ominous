@@ -1,0 +1,30 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "minecraft:leather_leggings"
+  },
+  "craftType": "forge",
+  "soulCost": 1,
+  "duration": 10,
+  "ingredients": [
+    {
+      "item": "goetyominous:urbhadhach_leather"
+    },
+    {
+      "item": "goetyominous:urbhadhach_leather"
+    },
+    {
+      "item": "goetyominous:urbhadhach_leather"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    }
+  ],
+  "result": {
+    "item": "goetyominous:frost_hunter_leggings"
+  }
+}
