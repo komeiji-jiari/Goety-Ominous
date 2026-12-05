@@ -244,9 +244,6 @@ public class ModItems {
             () -> new RecordItem(15, ModSounds.MUSIC_DISC_GUZZLER.get(),
                     new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 2386));
 
-    public static final RegistryObject<Item> HURRICANE_CORE = ITEMS.register("hurricane_core",
-            () -> new HurricaneCoreItem());
-
     public static final RegistryObject<Item> BREEZE_FOCUS = ITEMS.register("breeze_focus",
             () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.BreezeSpell()));
 
@@ -294,6 +291,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> WHIRLING_CAGE = ITEMS.register("whirling_cage",
             () -> new BlockItemBase(ModBlocks.WHIRLING_CAGE.get()));
+
+    public static final RegistryObject<Item> HURRICANE_CORE = ITEMS.register("hurricane_core",
+            () -> new HurricaneCoreItem());
 
     public static final RegistryObject<Item> HEAVY_CORE = ITEMS.register("heavy_core",
             () -> new BlockItemBase(ModBlocks.HEAVY_CORE.get()));

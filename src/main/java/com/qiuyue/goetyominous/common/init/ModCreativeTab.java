@@ -140,25 +140,12 @@ public class ModCreativeTab {
                 int robeIndex = buckets.curios.indexOf(com.goety_soul_witch.registry.GoetyOminousItems.CRONE_ROBE.get());
                 buckets.curios.add(robeIndex < 0 ? buckets.curios.size() : robeIndex, croneHat);
             }
-            buckets.other.remove(ModItems.MUSIC_DISC_SPORE.get());
-            buckets.other.remove(ModItems.MUSIC_DISC_GUZZLER.get());
             int shamanTotemIndex = buckets.revive.indexOf(ModItems.SHAMAN_TOTEM.get());
             if (shamanTotemIndex >= 0 && buckets.other.remove(ModItems.BROKEN_SHAMAN_TOTEM.get())) {
                 buckets.revive.add(shamanTotemIndex + 1, ModItems.BROKEN_SHAMAN_TOTEM.get());
             }
-            int blackBeast = buckets.armor.indexOf(ModItems.DARK_BLACK_BEAST_ARMOR.get());
-            if (blackBeast >= 0) {
-                buckets.armor.add(blackBeast + 1, ModItems.MUSIC_DISC_SPORE.get());
-                buckets.armor.add(blackBeast + 2, ModItems.MUSIC_DISC_GUZZLER.get());
-            } else {
-                int beastIndex = buckets.other.indexOf(ModItems.DARK_BLACK_BEAST_ARMOR.get());
-                buckets.other.add(beastIndex + 1, ModItems.MUSIC_DISC_SPORE.get());
-                buckets.other.add(beastIndex + 2, ModItems.MUSIC_DISC_GUZZLER.get());
-            }
             sortMaterials(buckets.materials);
             sortCurios(buckets.curios);
-            sortOther(buckets.other);
-            sortBlocks(buckets.blocks);
             return buckets;
         }
     }
@@ -264,8 +251,10 @@ public class ModCreativeTab {
         order.add(com.goety_soul_witch.registry.GoetyOminousItems.BAT_WING.get());
         order.add(com.goety_soul_witch.registry.GoetyOminousItems.WORMY_APPLE.get());
         order.add(ModItems.COLD_HEART.get());
+        order.add(ModItems.URBHADHACH_LEATHER.get());
         order.add(ModItems.NETHER_WART_POTION.get());
         order.add(ModItems.BROKEN_STORM_CROWN.get());
+        order.add(ModItems.SHATTERED_MANUSCRIPT.get());
 
         items.sort(Comparator.comparingInt(item -> {
             int index = order.indexOf(item);
@@ -300,37 +289,6 @@ public class ModCreativeTab {
         return CURIO_SLOT_TAGS.size();
     }
 
-    private static void sortOther(List<Item> items) {
-        List<Item> order = new ArrayList<>();
-        order.add(ModItems.THUNDER_HORN.get());
-        order.add(ModItems.ANCIENT_HORN.get());
-        order.add(ModItems.BASTION_SCROLL.get());
-        order.add(ModItems.ACID_FUNGUS.get());
-        order.add(ModItems.BURNING_POTION.get());
-        order.add(ModItems.WITCH_BOMB.get());
-
-        items.sort(Comparator.comparingInt(item -> {
-            int index = order.indexOf(item);
-            return index < 0 ? order.size() : index;
-        }));
-    }
-
-    private static void sortBlocks(List<Item> items) {
-        List<Item> order = new ArrayList<>();
-        order.add(ModItems.WOLF_TOTEM.get());
-        order.add(ModItems.CULT_STATUE.get());
-        order.add(ModItems.GOLDEN_PIGLIN_STATUE.get());
-        order.add(ModItems.WHIRLING_CAGE.get());
-        order.add(ModItems.HURRICANE_CORE.get());
-        order.add(ModItems.CURSED_METAL_GRATE.get());
-        order.add(ModItems.POLAR_CRYSTAL.get());
-
-        items.sort(Comparator.comparingInt(item -> {
-            int index = order.indexOf(item);
-            return index < 0 ? order.size() : index;
-        }));
-    }
-
     private static Set<Item> blockLikeItems;
 
     private static boolean isBlockLike(Item item) {
@@ -353,6 +311,7 @@ public class ModCreativeTab {
             items.add(com.goety_soul_witch.registry.GoetyOminousItems.BAT_WING.get());
             items.add(com.goety_soul_witch.registry.GoetyOminousItems.WORMY_APPLE.get());
             items.add(ModItems.COLD_HEART.get());
+            items.add(ModItems.URBHADHACH_LEATHER.get());
             items.add(ModItems.NETHER_WART_POTION.get());
             items.add(ModItems.BROKEN_STORM_CROWN.get());
             items.add(ModItems.SHATTERED_MANUSCRIPT.get());
