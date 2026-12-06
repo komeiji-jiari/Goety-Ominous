@@ -24,6 +24,7 @@ import net.minecraftforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -32,6 +33,7 @@ public final class WindShrineBlend {
     private static final ThreadLocal<int[]> SUPPRESSED = ThreadLocal.withInitial(() -> new int[1]);
     private static final int SEARCH_MARGIN_CHUNKS = 2;
     private static final int AREA_CACHE_LIMIT = 1024;
+    private static final int AREA_CACHE_EVICT = AREA_CACHE_LIMIT / 8;
     private static final ConcurrentHashMap<CacheKey, Optional<Area>> AREA_CACHES = new ConcurrentHashMap<>();
     private static volatile MinecraftServer areaCacheOwner;
     private static final double FILL_GRADIENT = 10.0D / 128.0D;
@@ -211,10 +213,21 @@ public final class WindShrineBlend {
         }
         Optional<Area> area = Optional.ofNullable(areaAt(randomState, server, minX, minZ, minX + 15, minZ + 15));
         if (AREA_CACHES.size() >= AREA_CACHE_LIMIT) {
-            AREA_CACHES.clear();
+            Iterator<CacheKey> iterator = AREA_CACHES.keySet().iterator();
+            for (int i = 0; i < AREA_CACHE_EVICT && iterator.hasNext(); i++) {
+                iterator.next();
+                iterator.remove();
+            }
         }
         Optional<Area> stored = AREA_CACHES.putIfAbsent(key, area);
         return stored != null ? stored : area;
+    }
+
+    public static void clearCaches() {
+        synchronized (AREA_CACHES) {
+            AREA_CACHES.clear();
+            areaCacheOwner = null;
+        }
     }
 
     private record CacheKey(RandomState randomState, long chunk) {
@@ -283,12 +296,42 @@ public final class WindShrineBlend {
         }
 
         public double fill(int x, int y, int z, double density) {
-            double[] column = this.column(x, z);
+            double[] column = this.columnForFill(x, z);
             if (column.length == 0 || column[1] <= column[0] + 0.5D || y <= column[0] || y > column[1] + FILL_TOP_MARGIN) {
                 return density;
             }
             double depth = column[1] - y;
             return Math.max(density, depth * FILL_GRADIENT * (depth > 0.0D ? 4.0D : 1.0D));
+        }
+
+        private double[] columnForFill(int x, int z) {
+            LastColumn last = LAST_COLUMN.get();
+            double[] column = last.get(this.columns, x, z);
+            if (column == null) {
+                column = this.column(x, z);
+                last.set(this.columns, x, z, column);
+            }
+            return column;
+        }
+
+        private static final ThreadLocal<LastColumn> LAST_COLUMN = ThreadLocal.withInitial(LastColumn::new);
+
+        private static final class LastColumn {
+            private Long2ObjectOpenHashMap<double[]> columns;
+            private int x;
+            private int z;
+            private double[] value;
+
+            double[] get(Long2ObjectOpenHashMap<double[]> columns, int x, int z) {
+                return this.columns == columns && this.x == x && this.z == z ? this.value : null;
+            }
+
+            void set(Long2ObjectOpenHashMap<double[]> columns, int x, int z, double[] value) {
+                this.columns = columns;
+                this.x = x;
+                this.z = z;
+                this.value = value;
+            }
         }
 
         synchronized double[] column(int x, int z) {

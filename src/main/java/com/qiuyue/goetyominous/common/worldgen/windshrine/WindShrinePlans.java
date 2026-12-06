@@ -30,6 +30,7 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import org.jetbrains.annotations.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -38,6 +39,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 public final class WindShrinePlans {
     public static final ResourceLocation ID = new ResourceLocation(GoetyOminous.MOD_ID, "wind_shrine");
@@ -53,9 +59,15 @@ public final class WindShrinePlans {
             new ResourceLocation(GoetyOminous.MOD_ID, "wind_shrine_expansion_g"),
             new ResourceLocation(GoetyOminous.MOD_ID, "wind_shrine_expansion_h"));
     private static final int CACHE_SIZE = 512;
+    private static final int PLAN_WAIT_SECONDS = 120;
     private static final Map<CacheKey, Map<Long, Optional<Plan>>> CACHES = new LinkedHashMap<>();
+    private static final Map<PlanKey, CompletableFuture<Optional<Plan>>> IN_FLIGHT = new ConcurrentHashMap<>();
+    private static final ThreadLocal<int[]> DEPTH = ThreadLocal.withInitial(() -> new int[1]);
 
     private record CacheKey(ChunkGenerator generator, long seed) {
+    }
+
+    private record PlanKey(ChunkGenerator generator, long seed, long candidate) {
     }
 
     public record Resolver(RegistryAccess registryAccess, ChunkGenerator generator, RandomState randomState, StructureTemplateManager templates, long seed, LevelHeightAccessor heightAccessor) {
@@ -256,31 +268,61 @@ public final class WindShrinePlans {
     }
 
     private static final int RESERVED_MARGIN = 200;
+    private static final ThreadLocal<ReserveMemo> RESERVE = ThreadLocal.withInitial(ReserveMemo::new);
+
+    private static final class ReserveMemo {
+        private WeakReference<ChunkGenerator> generator;
+        private long seed;
+        private long chunk;
+        private boolean valid;
+        private boolean value;
+
+        boolean matches(ChunkGenerator generator, long seed, long chunk) {
+            return this.valid && this.generator.get() == generator && this.seed == seed && this.chunk == chunk;
+        }
+
+        void set(ChunkGenerator generator, long seed, long chunk, boolean value) {
+            this.generator = new WeakReference<>(generator);
+            this.seed = seed;
+            this.chunk = chunk;
+            this.valid = true;
+            this.value = value;
+        }
+    }
 
     public static boolean reservesSurface(Structure structure, RegistryAccess registryAccess, ChunkGenerator generator, RandomState randomState, StructureTemplateManager templates, long seed, LevelHeightAccessor heightAccessor, ChunkPos chunkPos) {
         if (isMainShrine(structure, registryAccess) || structure instanceof WindShrineExpansionStructure || structure instanceof CryptStructure || structure instanceof CryptWingStructure || structure.step() != GenerationStep.Decoration.SURFACE_STRUCTURES) {
             return false;
         }
-        if (!possibleIn(CryptTerrain.structureState()) || WorldGenConfig.classicWindShrine()) {
+        ChunkGeneratorStructureState state = CryptTerrain.structureState();
+        if (!possibleIn(state) || WorldGenConfig.classicWindShrine()) {
             return false;
         }
         Optional<WindShrineStructure> shrine = shrine(registryAccess);
         if (shrine.isEmpty()) {
             return false;
         }
+        ReserveMemo memo = RESERVE.get();
+        long chunk = chunkPos.toLong();
+        if (memo.matches(generator, seed, chunk)) {
+            return memo.value;
+        }
         Resolver resolver = new Resolver(registryAccess, generator, randomState, templates, seed, heightAccessor);
         int reachChunks = Math.floorDiv(shrine.get().maxDistanceFromCenter + RESERVED_MARGIN, 16) + 2;
-        for (ChunkPos candidate : candidates(registryAccess, seed, chunkPos, reachChunks, CryptTerrain.structureState())) {
+        boolean reserved = false;
+        for (ChunkPos candidate : candidates(registryAccess, seed, chunkPos, reachChunks, state)) {
             Optional<Plan> plan = plan(resolver, candidate);
             if (plan.isPresent()) {
                 BoundingBox hull = plan.get().hull();
                 if (chunkPos.getMaxBlockX() >= hull.minX() - RESERVED_MARGIN && chunkPos.getMinBlockX() <= hull.maxX() + RESERVED_MARGIN
                         && chunkPos.getMaxBlockZ() >= hull.minZ() - RESERVED_MARGIN && chunkPos.getMinBlockZ() <= hull.maxZ() + RESERVED_MARGIN) {
-                    return true;
+                    reserved = true;
+                    break;
                 }
             }
         }
-        return false;
+        memo.set(generator, seed, chunk, reserved);
+        return reserved;
     }
 
     public static Optional<Plan> plan(Resolver resolver, ChunkPos candidate) {
@@ -294,6 +336,37 @@ public final class WindShrinePlans {
         if (cached != null) {
             return cached;
         }
+        if (DEPTH.get()[0] > 0) {
+            return compute(resolver, candidate, cache);
+        }
+        PlanKey key = new PlanKey(resolver.generator(), resolver.seed(), candidate.toLong());
+        CompletableFuture<Optional<Plan>> mine = new CompletableFuture<>();
+        CompletableFuture<Optional<Plan>> existing = IN_FLIGHT.putIfAbsent(key, mine);
+        if (existing == null) {
+            try {
+                Optional<Plan> plan = compute(resolver, candidate, cache);
+                mine.complete(plan);
+                return plan;
+            } catch (RuntimeException | Error throwable) {
+                mine.completeExceptionally(throwable);
+                throw throwable;
+            } finally {
+                IN_FLIGHT.remove(key, mine);
+            }
+        }
+        try {
+            return existing.get(PLAN_WAIT_SECONDS, TimeUnit.SECONDS);
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+        } catch (ExecutionException | TimeoutException failed) {
+        }
+        return compute(resolver, candidate, cache);
+    }
+
+    private static Optional<Plan> compute(Resolver resolver, ChunkPos candidate, Map<Long, Optional<Plan>> cache) {
+        int[] depth = DEPTH.get();
+        depth[0]++;
+        Map<Long, Optional<Plan>> partial = PARTIAL.get();
         Optional<Plan> plan = Optional.empty();
         WindShrineBlend.suppress();
         try {
@@ -301,8 +374,16 @@ public final class WindShrinePlans {
             if (shrine.isPresent()) {
                 StructureStart start = resolver.generate(shrine.get(), candidate);
                 if (start.isValid()) {
+                    BlockPos center = WindShrineExits.center(start.getPieces());
+                    List<Optional<Door>> doors = WindShrineExits.doors(start.getPieces(), resolver.templates(), resolver.seed(), center);
+                    List<BoundingBox> parentBoxes = new ArrayList<>();
+                    for (StructurePiece piece : start.getPieces()) {
+                        if (piece instanceof PoolElementStructurePiece) {
+                            parentBoxes.add(piece.getBoundingBox());
+                        }
+                    }
                     List<Optional<StructureStart>> wings = new ArrayList<>();
-                    Plan current = planFor(resolver, shrine.get(), candidate, start, wings);
+                    Plan current = planFor(resolver, shrine.get(), candidate, start, wings, parentBoxes, center, doors);
                     partial.put(candidate.toLong(), Optional.of(current));
                     Registry<Structure> structures = resolver.registryAccess().registryOrThrow(Registries.STRUCTURE);
                     for (int door = 0; door < WINGS.size(); door++) {
@@ -314,7 +395,7 @@ public final class WindShrinePlans {
                             wingStart = generated.isValid() ? Optional.of(generated) : Optional.empty();
                         }
                         wings.add(wingStart);
-                        current = planFor(resolver, shrine.get(), candidate, start, wings);
+                        current = planFor(resolver, shrine.get(), candidate, start, wings, parentBoxes, center, doors);
                         partial.put(candidate.toLong(), Optional.of(current));
                     }
                     plan = Optional.of(current);
@@ -323,6 +404,7 @@ public final class WindShrinePlans {
         } finally {
             WindShrineBlend.resume();
             partial.remove(candidate.toLong());
+            depth[0]--;
         }
         Optional<Plan> stored = cache.putIfAbsent(candidate.toLong(), plan);
         return stored != null ? stored : plan;
@@ -330,10 +412,9 @@ public final class WindShrinePlans {
 
     private static final ThreadLocal<Map<Long, Optional<Plan>>> PARTIAL = ThreadLocal.withInitial(java.util.HashMap::new);
 
-    private static Plan planFor(Resolver resolver, WindShrineStructure shrine, ChunkPos chunk, StructureStart start, List<Optional<StructureStart>> wings) {
+    private static Plan planFor(Resolver resolver, WindShrineStructure shrine, ChunkPos chunk, StructureStart start, List<Optional<StructureStart>> wings, List<BoundingBox> parentBoxes, BlockPos center, List<Optional<Door>> doors) {
         Map<Long, Footprint> byBox = new LinkedHashMap<>();
         List<Footprint> stairs = new ArrayList<>();
-        List<BoundingBox> parentBoxes = new ArrayList<>();
         List<List<BoundingBox>> wingBoxes = new ArrayList<>();
         BoundingBox hull = null;
         List<StructureStart> all = new ArrayList<>();
@@ -358,9 +439,6 @@ public final class WindShrinePlans {
                     continue;
                 }
                 BoundingBox box = piece.getBoundingBox();
-                if (current == start) {
-                    parentBoxes.add(box);
-                }
                 if (box.getXSpan() <= 3 && box.getZSpan() <= 3 || box.getXSpan() <= 2 || box.getZSpan() <= 2) {
                     continue;
                 }
@@ -389,8 +467,6 @@ public final class WindShrinePlans {
         if (hull == null) {
             hull = start.getBoundingBox();
         }
-        BlockPos center = WindShrineExits.center(start.getPieces());
-        List<Optional<Door>> doors = WindShrineExits.doors(start.getPieces(), resolver.templates, resolver.seed, center);
         return new Plan(resolver.seed, chunk, shrine.summitY, shrine.slopeRadius, center, doors, List.copyOf(parentBoxes), List.copyOf(wingBoxes), footprints, hull);
     }
 
@@ -459,5 +535,12 @@ public final class WindShrinePlans {
             }
             return cache;
         }
+    }
+
+    public static void clearCaches() {
+        synchronized (CACHES) {
+            CACHES.clear();
+        }
+        IN_FLIGHT.clear();
     }
 }

@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkStatus;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,7 +25,7 @@ public abstract class BiomeWindShrineMixin {
             return;
         }
         Holder<Biome> biome = chunk.getNoiseBiome(pos.getX() >> 2, pos.getY() >> 2, pos.getZ() >> 2);
-        if (biome.is(WindShrineTerrain.WINDSWEPT_PEAKS_BIOME) || biome.is(Biomes.PLAINS)) {
+        if (biome.is(WindShrineTerrain.WINDSWEPT_PEAKS_BIOME)) {
             cir.setReturnValue(false);
         }
     }

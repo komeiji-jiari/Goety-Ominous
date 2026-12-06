@@ -1,5 +1,7 @@
 package com.qiuyue.goetyominous.common.explore;
 
+import com.qiuyue.goetyominous.common.worldgen.windshrine.WindShrineBlend;
+import com.qiuyue.goetyominous.common.worldgen.windshrine.WindShrinePlans;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -30,6 +32,8 @@ public final class ExploreEvents {
         StructureIndex.invalidate();
         DimensionLootPool.invalidate();
         LootResolver.invalidateOreIndex();
+        WindShrinePlans.clearCaches();
+        WindShrineBlend.clearCaches();
     }
 
     @SubscribeEvent

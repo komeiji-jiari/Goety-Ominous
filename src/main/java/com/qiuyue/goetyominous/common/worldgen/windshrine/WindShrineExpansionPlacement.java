@@ -36,17 +36,51 @@ public class WindShrineExpansionPlacement extends StructurePlacement {
         this.shrineSpread = new RandomSpreadStructurePlacement(spacing, separation, RandomSpreadType.LINEAR, salt);
     }
 
+    private static final ThreadLocal<PlacementMemo> MEMO = ThreadLocal.withInitial(PlacementMemo::new);
+
+    private static final class PlacementMemo {
+        private long seed;
+        private int x;
+        private int z;
+        private int spacing;
+        private int separation;
+        private int salt;
+        private int searchChunks;
+        private boolean valid;
+        private boolean value;
+    }
+
     @Override
     protected boolean isPlacementChunk(ChunkGeneratorStructureState state, int x, int z) {
+        long seed = state.getLevelSeed();
+        PlacementMemo memo = MEMO.get();
+        if (memo.valid && memo.seed == seed && memo.x == x && memo.z == z && memo.spacing == this.spacing
+                && memo.separation == this.separation && memo.salt == this.shrineSalt && memo.searchChunks == this.searchChunks) {
+            return memo.value;
+        }
+        boolean found = false;
         for (int rx = Math.floorDiv(x - this.searchChunks, this.spacing); rx <= Math.floorDiv(x + this.searchChunks, this.spacing); rx++) {
             for (int rz = Math.floorDiv(z - this.searchChunks, this.spacing); rz <= Math.floorDiv(z + this.searchChunks, this.spacing); rz++) {
-                ChunkPos candidate = this.shrineSpread.getPotentialStructureChunk(state.getLevelSeed(), rx * this.spacing, rz * this.spacing);
+                ChunkPos candidate = this.shrineSpread.getPotentialStructureChunk(seed, rx * this.spacing, rz * this.spacing);
                 if (candidate.getChessboardDistance(new ChunkPos(x, z)) <= this.searchChunks) {
-                    return true;
+                    found = true;
+                    break;
                 }
             }
+            if (found) {
+                break;
+            }
         }
-        return false;
+        memo.seed = seed;
+        memo.x = x;
+        memo.z = z;
+        memo.spacing = this.spacing;
+        memo.separation = this.separation;
+        memo.salt = this.shrineSalt;
+        memo.searchChunks = this.searchChunks;
+        memo.valid = true;
+        memo.value = found;
+        return found;
     }
 
     @Override
