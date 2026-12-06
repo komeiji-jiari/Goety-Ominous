@@ -90,7 +90,7 @@ public class SoulBombSpell extends MultiUseSpell {
 
     @Override
     protected void executeSpellEffect(ServerLevel worldIn, LivingEntity caster, ItemStack staff, SpellStat spellStat) {
-        boolean necro = staff.is(com.Polarice3.Goety.common.items.ModItems.NECRO_STAFF.get());
+        boolean nameless = staff.is(com.Polarice3.Goety.common.items.ModItems.NAMELESS_STAFF.get());
         int potency = WandUtil.getPotencyLevel(caster) + spellStat.getPotency();
         float damage = SpellConfig.SoulBombDamage.get().floatValue() + potency;
         float radius = BASE_RADIUS
@@ -105,7 +105,7 @@ public class SoulBombSpell extends MultiUseSpell {
 
         SoulBombProjectile bomb = new SoulBombProjectile(caster, worldIn);
         bomb.setDamage(damage);
-        bomb.setNecro(necro);
+        bomb.setNecro(nameless);
         bomb.setExplosionRadius(radius);
         bomb.setSoulBurnTicks(soulBurnTicks);
         bomb.shootFromRotation(caster, caster.getXRot(), caster.getYRot(), 0.0F, velocity, INACCURACY);
