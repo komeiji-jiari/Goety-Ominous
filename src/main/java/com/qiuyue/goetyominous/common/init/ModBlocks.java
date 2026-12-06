@@ -36,6 +36,13 @@ public class ModBlocks {
                     .sound(HeavyCoreBlock.HEAVY_CORE_SOUND)
                     .strength(10.0F, 1200.0F)));
 
+    public static final RegistryObject<Block> HURRICANE_CORE = BLOCKS.register("hurricane_core",
+            () -> new HeavyCoreBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .instrument(NoteBlockInstrument.SNARE)
+                    .sound(HeavyCoreBlock.HEAVY_CORE_SOUND)
+                    .strength(10.0F, 1200.0F)));
+
     public static final RegistryObject<Block> CURSED_METAL_GRATE = BLOCKS.register("cursed_metal_grate",
             () -> new HalfTransparentBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BLACK)

@@ -293,7 +293,7 @@ public class ModItems {
             () -> new BlockItemBase(ModBlocks.WHIRLING_CAGE.get()));
 
     public static final RegistryObject<Item> HURRICANE_CORE = ITEMS.register("hurricane_core",
-            () -> new HurricaneCoreItem());
+            () -> new HurricaneCoreItem(ModBlocks.HURRICANE_CORE.get()));
 
     public static final RegistryObject<Item> HEAVY_CORE = ITEMS.register("heavy_core",
             () -> new BlockItemBase(ModBlocks.HEAVY_CORE.get()));
