@@ -3,6 +3,7 @@ package com.qiuyue.goetyominous.common.init;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.blocks.PiglinMerchantSpawnerBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.CultStatueBlockEntity;
+import com.qiuyue.goetyominous.common.blocks.entities.HurricaneCoreBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.PlushieBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.WolfTotemBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.trial.TrialBlocks;
@@ -35,6 +36,12 @@ public class ModBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             PiglinMerchantSpawnerBlockEntity::new,
                             ModBlocks.PIGLIN_MERCHANT_SPAWNER.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<HurricaneCoreBlockEntity>> HURRICANE_CORE =
+            BLOCK_ENTITIES.register("hurricane_core",
+                    () -> BlockEntityType.Builder.of(
+                            HurricaneCoreBlockEntity::new,
+                            ModBlocks.HURRICANE_CORE.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<WolfTotemBlockEntity>> WOLF_TOTEM =
             BLOCK_ENTITIES.register("wolf_totem",

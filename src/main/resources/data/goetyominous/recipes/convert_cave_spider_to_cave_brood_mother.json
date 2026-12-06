@@ -1,0 +1,32 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:convert_tamed",
+  "activation_item": {
+    "item": "goety:savage_tooth"
+  },
+  "craftType": "geoturgy",
+  "entity_to_convert": {
+    "tag": "goety:cave_spider_convert",
+    "display_name": "entity.minecraft.cave_spider"
+  },
+  "entity_to_convert_into": "goetyominous:brood_mother_cave_servant",
+  "soulCost": 5,
+  "duration": 10,
+  "ingredients": [
+    {
+      "tag": "forge:gems/lapis"
+    },
+    {
+      "item": "goety:venomous_fang"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "tag": "forge:gems/amethyst"
+    }
+  ],
+  "result": {
+    "item": "goety:jei_dummy/none"
+  }
+}

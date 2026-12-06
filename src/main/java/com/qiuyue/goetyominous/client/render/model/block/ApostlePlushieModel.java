@@ -25,6 +25,8 @@ import org.joml.Vector3f;
 public class ApostlePlushieModel extends HierarchicalModel<Entity> {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
             new ResourceLocation(GoetyOminous.MOD_ID, "apostle_plushie"), "main");
+    public static final ModelLayerLocation NO_NOSE_LAYER_LOCATION = new ModelLayerLocation(
+            new ResourceLocation(GoetyOminous.MOD_ID, "apostle_plushie_no_nose"), "main");
     private static final Vector3f ANIMATION_VECTOR = new Vector3f();
     private final ModelPart root;
     private final ModelPart plushie;
@@ -35,6 +37,14 @@ public class ApostlePlushieModel extends HierarchicalModel<Entity> {
     }
 
     public static LayerDefinition createBodyLayer() {
+        return createBodyLayer(true);
+    }
+
+    public static LayerDefinition createNoNoseLayer() {
+        return createBodyLayer(false);
+    }
+
+    private static LayerDefinition createBodyLayer(boolean withNose) {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
 
@@ -50,9 +60,11 @@ public class ApostlePlushieModel extends HierarchicalModel<Entity> {
         PartDefinition head = plushie.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(0, 0).addBox(-4.0F, -9.0F, -3.0F, 8.0F, 10.0F, 8.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, 0.0F, 0.0F));
-        head.addOrReplaceChild("outer", CubeListBuilder.create()
-                        .texOffs(24, 0).addBox(-1.0F, -2.0F, -5.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.0F)),
-                PartPose.offset(0.0F, 0.0F, 0.0F));
+        if (withNose) {
+            head.addOrReplaceChild("outer", CubeListBuilder.create()
+                            .texOffs(24, 0).addBox(-1.0F, -2.0F, -5.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.0F)),
+                    PartPose.offset(0.0F, 0.0F, 0.0F));
+        }
 
         PartDefinition brim = head.addOrReplaceChild("brim", CubeListBuilder.create(),
                 PartPose.offsetAndRotation(0.0F, 1.0F, 1.0F, -1.5708F, 0.0F, 0.0F));

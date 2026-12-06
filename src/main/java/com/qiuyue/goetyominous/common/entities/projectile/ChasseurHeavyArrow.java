@@ -1,8 +1,10 @@
 package com.qiuyue.goetyominous.common.entities.projectile;
 
 import com.Polarice3.Goety.common.entities.projectiles.HeavyArrow;
+import com.qiuyue.goetyominous.common.entities.hostile.illagers.ImperialChasseur;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.level.Level;
 
 public class ChasseurHeavyArrow extends HeavyArrow {
@@ -12,6 +14,21 @@ public class ChasseurHeavyArrow extends HeavyArrow {
     public ChasseurHeavyArrow(Level level, LivingEntity shooter) {
         super(level, shooter);
         this.setNoGravity(true);
+    }
+
+    @Override
+    protected boolean canHitEntity(Entity target) {
+        if (!super.canHitEntity(target)) {
+            return false;
+        }
+        Entity owner = this.getOwner();
+        if (owner == null) {
+            return true;
+        }
+        if (target == owner) {
+            return false;
+        }
+        return !(owner instanceof ImperialChasseur && target instanceof Raider);
     }
 
     @Override

@@ -20,7 +20,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class ModNetwork {
-    private static final String PROTOCOL_VERSION = "9";
+    private static final String PROTOCOL_VERSION = "10";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(GoetyOminous.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
@@ -75,6 +75,10 @@ public class ModNetwork {
                 GrimMonarchNightPacket::encode,
                 GrimMonarchNightPacket::decode,
                 GrimMonarchNightPacket::handle);
+        register(SRecoilPacket.class,
+                SRecoilPacket::encode,
+                SRecoilPacket::decode,
+                SRecoilPacket::handle);
     }
 
     public static <T> void register(Class<T> messageType,

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cave_spider",
+    "goety:cave_spider_servant"
+  ]
+}

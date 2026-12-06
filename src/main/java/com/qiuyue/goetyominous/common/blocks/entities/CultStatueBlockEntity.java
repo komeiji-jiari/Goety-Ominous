@@ -8,6 +8,7 @@ import com.Polarice3.Goety.utils.EntityFinder;
 import com.qiuyue.goetyominous.common.blocks.CultStatueBlock;
 import com.qiuyue.goetyominous.common.blocks.GoldenPiglinStatueBlock;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
+import com.qiuyue.goetyominous.common.entities.hostile.GuzzlerBoss;
 import com.qiuyue.goetyominous.common.init.ModBlockEntities;
 import com.qiuyue.goetyominous.common.init.ModBlocks;
 import com.qiuyue.goetyominous.config.MobsConfig;
@@ -21,7 +22,10 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -72,11 +76,18 @@ public class CultStatueBlockEntity extends OwnedBlockEntity {
     private void tickEnabled(ServerLevel level, BlockPos pos, BlockState state) {
         ++this.buffTickCount;
         if (this.buffTickCount % BUFF_INTERVAL == 0) {
-            List<Cultist> cultists = level.getEntitiesOfClass(Cultist.class,
-                    new AABB(pos.getX(), pos.getY(), pos.getZ(),
-                            pos.getX(), pos.getY() - 4.0D, pos.getZ()).inflate(8.0D));
-            for (Cultist cultist : cultists) {
-                cultist.addEffect(new MobEffectInstance(GoetyEffects.BUFF.get(), BUFF_DURATION));
+            AABB area = new AABB(
+                    pos.getX(), pos.getY(), pos.getZ(),
+                    pos.getX() + 1.0D, pos.getY() + 1.0D, pos.getZ() + 1.0D
+            ).inflate(128.0D);
+            List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, area,
+                    entity -> entity instanceof Cultist
+                            || entity instanceof AbstractPiglin
+                            || entity instanceof GuzzlerBoss);
+            for (LivingEntity target : targets) {
+                target.addEffect(new MobEffectInstance(GoetyEffects.BUFF.get(), BUFF_DURATION));
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, BUFF_DURATION, 0));
+                target.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, BUFF_DURATION, 0));
             }
         }
         if (state.getValue(CultStatueBlock.POWERED)) {

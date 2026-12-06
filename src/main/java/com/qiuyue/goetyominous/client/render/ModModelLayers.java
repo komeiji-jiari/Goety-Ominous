@@ -8,6 +8,7 @@ import com.qiuyue.goetyominous.client.render.model.*;
 import com.qiuyue.goetyominous.client.render.model.block.ApostlePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.GreenSmithPlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.NamelessOnePlushieModel;
+import com.qiuyue.goetyominous.client.render.model.block.OldAZhaiPlushieModel;
 import com.qiuyue.goetyominous.client.render.model.equipment.BoneCudgelModel;
 import com.qiuyue.goetyominous.client.render.model.projectile.AcidFungus;
 import com.qiuyue.goetyominous.client.render.model.projectile.PitchforkModel;
@@ -63,6 +64,16 @@ public class ModModelLayers {
             new net.minecraft.client.model.geom.ModelLayerLocation(
                     new net.minecraft.resources.ResourceLocation(
                             com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "frost_hunter_armor_inner"), "main");
+
+    public static final net.minecraft.client.model.geom.ModelLayerLocation CAVE_BROOD_MOTHER =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "cave_brood_mother"), "main");
+
+    public static final net.minecraft.client.model.geom.ModelLayerLocation BROOD_MOTHER_ICY =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "brood_mother_icy"), "main");
 
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -148,6 +159,12 @@ public class ModModelLayers {
 
         event.registerLayerDefinition(FROST_HUNTER_ARMOR_INNER,
                 FrostHunterArmorModel::createInnerLayer);
+
+        event.registerLayerDefinition(CAVE_BROOD_MOTHER,
+                CaveBroodMotherModel::createBodyLayer);
+
+        event.registerLayerDefinition(BROOD_MOTHER_ICY,
+                IcyBroodMotherModel::createBodyLayer);
 
         event.registerLayerDefinition(ModEntityLayers.FUNGUS_PACK_LAYER, FungusPackModel::createBodyLayer);
 
@@ -239,6 +256,12 @@ public class ModModelLayers {
 
         event.registerLayerDefinition(ApostlePlushieModel.LAYER_LOCATION,
                 ApostlePlushieModel::createBodyLayer);
+
+        event.registerLayerDefinition(ApostlePlushieModel.NO_NOSE_LAYER_LOCATION,
+                ApostlePlushieModel::createNoNoseLayer);
+
+        event.registerLayerDefinition(OldAZhaiPlushieModel.LAYER_LOCATION,
+                OldAZhaiPlushieModel::createBodyLayer);
 
         event.registerLayerDefinition(GreenSmithPlushieModel.LAYER_LOCATION,
                 GreenSmithPlushieModel::createBodyLayer);
@@ -396,6 +419,24 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.OMINOUS_BROOD_MOTHER.get(),
                 com.qiuyue.goetyominous.client.render.OminousBroodMotherRenderer::new);
 
+        event.registerEntityRenderer(ModEntityTypes.BROOD_MOTHER_CAVE.get(),
+                com.qiuyue.goetyominous.client.render.CaveBroodMotherRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.BROOD_MOTHER_CAVE_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.CaveBroodMotherRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.OMINOUS_BROOD_MOTHER_CAVE.get(),
+                com.qiuyue.goetyominous.client.render.OminousCaveBroodMotherRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.BROOD_MOTHER_ICY.get(),
+                com.qiuyue.goetyominous.client.render.IcyBroodMotherRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.BROOD_MOTHER_ICY_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.IcyBroodMotherRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.OMINOUS_BROOD_MOTHER_ICY.get(),
+                com.qiuyue.goetyominous.client.render.OminousIcyBroodMotherRenderer::new);
+
         event.registerEntityRenderer(ModEntityTypes.GRIM_MONARCH.get(),
                 com.qiuyue.goetyominous.client.render.GrimMonarchRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.GRIM_MONARCH_ECHO.get(),
@@ -509,6 +550,9 @@ public class ModModelLayers {
 
         event.registerEntityRenderer(ModEntityTypes.PYROMANCER_FIREBALL.get(),
                 context -> new ThrownItemRenderer<PyromancerFireball>(context, 3.0F, true));
+
+        event.registerEntityRenderer(ModEntityTypes.SOUL_BOMB_PROJECTILE.get(),
+                com.qiuyue.goetyominous.client.render.projectile.SoulBombProjectileRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.FIRE_WALL.get(), FireWallRenderer::new);
 

@@ -1,0 +1,8 @@
+{
+  "type": "goety:cursed_infuser_recipes",
+  "ingredient": {
+    "item": "goetyominous:plushie_apostle2"
+  },
+  "result": "goetyominous:plushie_apostle",
+  "cookingTime": 60
+}

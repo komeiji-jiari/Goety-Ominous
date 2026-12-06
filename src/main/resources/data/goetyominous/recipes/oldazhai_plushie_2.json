@@ -1,0 +1,8 @@
+{
+  "type": "goety:cursed_infuser_recipes",
+  "ingredient": {
+    "item": "goetyominous:plushie_oldazhai_2"
+  },
+  "result": "goetyominous:plushie_oldazhai_plus_variant",
+  "cookingTime": 60
+}

@@ -24,6 +24,22 @@
     {
       "id": "goetyominous:pedestal_galena",
       "required": false
+    },
+    {
+      "id": "goetyominous:pedestal_cinder",
+      "required": false
+    },
+    {
+      "id": "goetyominous:pedestal_coprolith",
+      "required": false
+    },
+    {
+      "id": "goetyominous:pedestal_frosted_gingerbread",
+      "required": false
+    },
+    {
+      "id": "goetyominous:pedestal_smooth_bone",
+      "required": false
     }
   ]
 }

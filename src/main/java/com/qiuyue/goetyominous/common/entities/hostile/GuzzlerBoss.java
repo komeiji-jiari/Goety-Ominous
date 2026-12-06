@@ -225,6 +225,12 @@ public class GuzzlerBoss extends Monster {
     @Override
     public void tick() {
         super.tick();
+        if (this.tickCount <= 2) {
+            this.yBodyRot = this.getYRot();
+            this.yBodyRotO = this.yBodyRot;
+            this.yHeadRot = this.getYRot();
+            this.yHeadRotO = this.yHeadRot;
+        }
         if (this.isDeadOrDying()) {
             this.setYRot(this.deathRotation);
             this.setYBodyRot(this.deathRotation);
@@ -296,6 +302,12 @@ public class GuzzlerBoss extends Monster {
             }
         }
         super.aiStep();
+    }
+
+    public void wakeUp() {
+        if (!this.level().isClientSide && this.isSitting()) {
+            this.beginStandUp();
+        }
     }
 
     private void fleeRepellent(Vec3 center) {
@@ -534,6 +546,10 @@ public class GuzzlerBoss extends Monster {
         this.jumpCooldown = tag.getInt("JumpCooldown");
         this.timeInOverworld = tag.getInt("TimeInOverworld");
         this.setAnimState(tag.contains("Sleeping") && !tag.getBoolean("Sleeping") ? ANIM_IDLE : ANIM_REST);
+        this.yBodyRot = this.getYRot();
+        this.yBodyRotO = this.yBodyRot;
+        this.yHeadRot = this.getYRot();
+        this.yHeadRotO = this.yHeadRot;
     }
 
     @Override

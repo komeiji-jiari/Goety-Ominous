@@ -1,5 +1,6 @@
 package com.qiuyue.goetyominous.common.items;
 
+import com.Polarice3.Goety.common.items.magic.MagicFocus;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import com.Polarice3.Goety.common.items.ServantSpawnEggItem;
@@ -189,6 +190,12 @@ public class ModItems {
     public static final RegistryObject<Item> BROKEN_STORM_CROWN = ITEMS.register("broken_storm_crown",
             () -> new BrokenStormCrown());
 
+    public static final RegistryObject<Item> IRON_HIDE_AMULET = ITEMS.register("iron_hide_amulet",
+            () -> new IronHideAmulet());
+
+    public static final RegistryObject<Item> RING_OF_ORIGIN = ITEMS.register("ring_of_origin",
+            () -> new RingOfOriginItem());
+
     public static final RegistryObject<Item> DARK_ANKH = ITEMS.register("dark_ankh",
             () -> new DarkAnkh());
 
@@ -252,6 +259,10 @@ public class ModItems {
 
     public static final RegistryObject<Item> SOULSTAR_FOCUS = ITEMS.register("soulstar_focus",
             () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.SoulStarSpell()));
+
+    public static final RegistryObject<MagicFocus> SOUL_BOMB_FOCUS = ITEMS.register(
+            "soul_bomb_focus",
+            () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.SoulBombSpell()));
 
     public static final RegistryObject<Item> DREDEN_FOCUS = ITEMS.register("rigid_focus",
             () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.DredenSpell()));
@@ -332,6 +343,30 @@ public class ModItems {
     public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_BROOD_MOTHER_SPAWN_EGG = ITEMS.register(
             "ominous_brood_mother_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER, 0x4A3020, 0x8FA0F0, egg()));
+
+    public static final RegistryObject<ForgeSpawnEggItem> BROOD_MOTHER_CAVE_SPAWN_EGG = ITEMS.register(
+            "brood_mother_cave_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.BROOD_MOTHER_CAVE, 0x1E4B4A, 0xB02E26, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> BROOD_MOTHER_CAVE_SERVANT_SPAWN_EGG = ITEMS.register(
+            "brood_mother_cave_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.BROOD_MOTHER_CAVE_SERVANT, 0xB02E26, 0x1E4B4A, egg()));
+
+    public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_BROOD_MOTHER_CAVE_SPAWN_EGG = ITEMS.register(
+            "ominous_brood_mother_cave_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER_CAVE, 0x1E4B4A, 0x8FA0F0, egg()));
+
+    public static final RegistryObject<ForgeSpawnEggItem> BROOD_MOTHER_ICY_SPAWN_EGG = ITEMS.register(
+            "brood_mother_icy_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.BROOD_MOTHER_ICY, 0xAEC6CC, 0x13A5FF, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> BROOD_MOTHER_ICY_SERVANT_SPAWN_EGG = ITEMS.register(
+            "brood_mother_icy_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.BROOD_MOTHER_ICY_SERVANT, 0x13A5FF, 0xAEC6CC, egg()));
+
+    public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_BROOD_MOTHER_ICY_SPAWN_EGG = ITEMS.register(
+            "ominous_brood_mother_icy_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER_ICY, 0xAEC6CC, 0x8FA0F0, egg()));
 
     public static final RegistryObject<ServantSpawnEggItem> MIRED_SERVANT_SPAWN_EGG = ITEMS.register(
             "mired_servant_spawn_egg",

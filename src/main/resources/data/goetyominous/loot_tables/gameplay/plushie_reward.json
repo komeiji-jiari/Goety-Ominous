@@ -7,6 +7,7 @@
         { "type": "minecraft:empty", "weight": 1 },
 
         { "type": "minecraft:item", "name": "goetyominous:plushie_1122xiaold", "weight": 2 },
+        { "type": "minecraft:item", "name": "goetyominous:plushie_422628022", "weight": 2 },
         { "type": "minecraft:item", "name": "goetyominous:plushie_9527fix", "weight": 2 },
         { "type": "minecraft:item", "name": "goetyominous:plushie_advcage", "weight": 2 },
         { "type": "minecraft:item", "name": "goetyominous:plushie_alasj_xiaoniao", "weight": 2 },

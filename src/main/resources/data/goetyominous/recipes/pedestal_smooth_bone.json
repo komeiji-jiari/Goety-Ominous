@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "l",
+    "s",
+    "l"
+  ],
+  "key": {
+    "l": {
+      "item": "alexscaves:smooth_bone_slab"
+    },
+    "s": {
+      "item": "alexscaves:smooth_bone"
+    }
+  },
+  "result": {
+    "item": "goetyominous:pedestal_smooth_bone",
+    "count": 1
+  }
+}

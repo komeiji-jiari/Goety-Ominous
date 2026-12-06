@@ -1,7 +1,7 @@
 {
   "type": "goety:cursed_infuser_recipes",
   "ingredient": {
-    "item": "goetyominous:ominous_trial_key"
+    "tag": "goetyominous:ominous_trial_keys"
   },
   "result": "goetyominous:ominous_reset_key",
   "cookingTime": 60

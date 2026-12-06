@@ -1,0 +1,41 @@
+{
+  "name": "Brood Mothers",
+  "icon": "minecraft:cobweb",
+  "category": "goety:ominous_mutations",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Not just ordinary Spiders, you can transform many more kinds of spiders into terrifying Brood Mothers, using the same dark magic and only slightly different reagents."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:convert_cave_spider_to_cave_brood_mother"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:brood_mother_cave_servant",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The cave variant of the Brood Mother is something of a misnomer, it does not lay eggs or spit webs, but instead pounces and bites creatures ferociously. Though it has lower health, it moves faster and can gnaw on creatures to heal itself."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:convert_icy_spider_to_icy_brood_mother"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:brood_mother_icy_servant",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "These frigid Brood Mother variants excel at tormenting creatures with bitter cold. They can exhale frost breath, fire ice spikes instead of weaving webs, and unleash a terrifying chilling roar that damages nearby creatures."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "All these arachnids can be healed by feeding it meat much like other spider servants, and can passively heal if their owner dons a Wild Robe."
+    }
+  ]
+}

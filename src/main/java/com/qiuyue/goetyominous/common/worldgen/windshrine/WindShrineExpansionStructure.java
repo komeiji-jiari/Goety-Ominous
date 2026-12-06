@@ -2,7 +2,6 @@ package com.qiuyue.goetyominous.common.worldgen.windshrine;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.mixin.StructurePiecesBuilderAccessor;

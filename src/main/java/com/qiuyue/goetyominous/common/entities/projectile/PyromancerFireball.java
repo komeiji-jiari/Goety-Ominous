@@ -30,6 +30,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.phys.EntityHitResult;
@@ -334,10 +335,26 @@ public class PyromancerFireball extends ModFireball {
         return ForgeEventFactory.getMobGriefingEvent(level, owner);
     }
 
+    private static boolean isHostileAlly(Entity owner, Entity target) {
+        if (owner == target) {
+            return true;
+        }
+        if (!(owner instanceof Raider) || owner instanceof IOwned) {
+            return false;
+        }
+        return target instanceof Raider && !(target instanceof IOwned);
+    }
+
+    @Override
+    protected boolean canHitEntity(Entity entity) {
+        return !isHostileAlly(this.getOwner(), entity) && super.canHitEntity(entity);
+    }
+
     @Override
     protected void onHitEntity(EntityHitResult result) {
         Entity owner = this.getOwner();
-        if (owner != null && ServantAllyUtil.areAllied(owner, result.getEntity())) {
+        Entity target = result.getEntity();
+        if (isHostileAlly(owner, target) || ServantAllyUtil.areAllied(owner, target)) {
             return;
         }
         super.onHitEntity(result);
@@ -351,7 +368,7 @@ public class PyromancerFireball extends ModFireball {
             @Override
             public void explodeHurt(Entity target, DamageSource damageSource, double x, double y, double z,
                                     double seen, float actualDamage) {
-                if (ServantAllyUtil.areAllied(owner, target)) {
+                if (isHostileAlly(owner, target) || ServantAllyUtil.areAllied(owner, target)) {
                     return;
                 }
                 float damage = (float) (baseDamage * (seen * seen + seen) * 0.5D);

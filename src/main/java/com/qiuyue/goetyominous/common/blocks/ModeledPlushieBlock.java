@@ -19,14 +19,24 @@ public class ModeledPlushieBlock extends PlushieBlock {
             8.0D + 6.262D * MODEL_SCALE, 20.0D * MODEL_SCALE, 8.0D + 6.262D * MODEL_SCALE);
 
     private final Kind kind;
+    private final String glowTexture;
 
     public ModeledPlushieBlock(String name, Kind kind) {
+        this(name, kind, null);
+    }
+
+    public ModeledPlushieBlock(String name, Kind kind, String glowTexture) {
         super(name);
         this.kind = kind;
+        this.glowTexture = glowTexture;
     }
 
     public Kind getKind() {
         return this.kind;
+    }
+
+    public String getGlowTexture() {
+        return this.glowTexture;
     }
 
     @Override

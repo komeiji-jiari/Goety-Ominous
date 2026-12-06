@@ -1,0 +1,114 @@
+{
+  "parent": "goetyominous:goetyominous/kill_cultists",
+  "display": {
+    "icon": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.kill_all_cultists.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.kill_all_cultists.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "fanatic": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goetyominous:fanatic"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "zealot": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goetyominous:zealot"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "thug": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goetyominous:thug"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "beldam": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goetyominous:beldam"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "channeller": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goetyominous:channeller"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "disciple": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goetyominous:disciple"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fanatic",
+      "zealot",
+      "thug",
+      "beldam",
+      "channeller",
+      "disciple"
+    ]
+  ]
+}

@@ -48,6 +48,14 @@
     {
       "id": "goetyominous:pedestal_abyssmarine",
       "required": false
+    },
+    {
+      "id": "goetyominous:dark_altar_cinder",
+      "required": false
+    },
+    {
+      "id": "goetyominous:pedestal_cinder",
+      "required": false
     }
   ]
 }

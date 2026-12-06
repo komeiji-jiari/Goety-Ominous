@@ -58,6 +58,10 @@ public class SpellConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> SoulStarCastDuration;
     public static final ForgeConfigSpec.ConfigValue<Double> SoulStarDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> SoulStarSoulGain;
+    public static final ForgeConfigSpec.ConfigValue<Integer> SoulBombSoulCost;
+    public static final ForgeConfigSpec.ConfigValue<Double> SoulBombDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> SoulBombUses;
+    public static final ForgeConfigSpec.ConfigValue<Integer> SoulBombCooldown;
 
     static {
         BUILDER.push("Spells");
@@ -180,6 +184,16 @@ public class SpellConfig {
                 .defineInRange("soulStarDamage", 8.0, 1.0, 1000.0);
         SoulStarSoulGain = BUILDER.comment("Souls gained per Soul Eater level when Soul Star hits a soul-bearing target (Default: 1)")
                 .defineInRange("soulStarSoulGain", 1, 0, 1000);
+        BUILDER.pop();
+        BUILDER.push("Soul Bomb Spell");
+        SoulBombSoulCost = BUILDER.comment("Soul cost of Soul Bomb spell (Default: 16)")
+                .defineInRange("soulBombSoulCost", 16, 1, 100);
+        SoulBombDamage = BUILDER.comment("Base damage of Soul Bomb (Default: 12.0)")
+                .defineInRange("soulBombDamage", 12.0D, 0.0D, 1000.0D);
+        SoulBombUses = BUILDER.comment("Number of casts before cooldown (Default: 3)")
+                .defineInRange("soulBombUses", 3, 1, 100);
+        SoulBombCooldown = BUILDER.comment("Cooldown after all casts are used, in ticks (Default: 200)")
+                .defineInRange("soulBombCooldown", 200, 0, 5000);
         BUILDER.pop();
         BUILDER.pop();
         SPEC = BUILDER.build();

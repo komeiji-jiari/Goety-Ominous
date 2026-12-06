@@ -1,6 +1,9 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#minecraft:has_structure/bastion_remnant",
+  "biomes": [
+    "minecraft:crimson_forest",
+    "minecraft:nether_wastes"
+  ],
   "step": "underground_decoration",
   "spawn_overrides": {},
   "start_pool": "goetyominous:decapitated_statue/start",

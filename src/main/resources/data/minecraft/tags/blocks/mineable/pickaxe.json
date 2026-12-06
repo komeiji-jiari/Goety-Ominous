@@ -109,6 +109,30 @@
     {
       "id": "goetyominous:pedestal_galena",
       "required": false
+    },
+    {
+      "id": "goetyominous:dark_altar_cinder",
+      "required": false
+    },
+    {
+      "id": "goetyominous:dark_altar_coprolith",
+      "required": false
+    },
+    {
+      "id": "goetyominous:dark_altar_smooth_bone",
+      "required": false
+    },
+    {
+      "id": "goetyominous:pedestal_cinder",
+      "required": false
+    },
+    {
+      "id": "goetyominous:pedestal_coprolith",
+      "required": false
+    },
+    {
+      "id": "goetyominous:pedestal_smooth_bone",
+      "required": false
     }
   ]
 }

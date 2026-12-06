@@ -19,7 +19,8 @@ public final class HimPlushieRitual {
     }
 
     public static boolean isPlushie(BlockState state) {
-        if (state.getBlock() instanceof ApostlePlushieBlock) {
+        if (state.getBlock() instanceof ApostlePlushieBlock
+                || state.getBlock() instanceof ModeledPlushieBlock) {
             return false;
         }
         return state.getBlock() instanceof PlushieBlock

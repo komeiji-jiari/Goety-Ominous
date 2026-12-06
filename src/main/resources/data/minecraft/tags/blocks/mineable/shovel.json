@@ -8,6 +8,14 @@
     {
       "id": "goetyominous:pedestal_gingerbread",
       "required": false
+    },
+    {
+      "id": "goetyominous:dark_altar_frosted_gingerbread",
+      "required": false
+    },
+    {
+      "id": "goetyominous:pedestal_frosted_gingerbread",
+      "required": false
     }
   ]
 }

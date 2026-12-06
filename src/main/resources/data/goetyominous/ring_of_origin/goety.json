@@ -1,0 +1,54 @@
+{
+  "goety:frozen_zombie_servant": "goety:zombie_servant",
+  "goety:jungle_zombie_servant": "goety:zombie_servant",
+  "goety:husk_servant": "goety:zombie_servant",
+  "goety:drowned_servant": "goety:zombie_servant",
+  "goety:zombie_villager_servant": "goety:zombie_servant",
+  "goety:frayed_servant": "goety:zombie_servant",
+  "goety:zombie_vindicator_servant": "goety:zombie_servant",
+  "goety:zpiglin_servant": "goety:zombie_servant",
+  "goety:zpiglin_brute_servant": "goety:zombie_servant",
+
+  "goety:stray_servant": "goety:skeleton_servant",
+  "goety:rattled_servant": "goety:skeleton_servant",
+  "goety:mossy_skeleton_servant": "goety:skeleton_servant",
+  "goety:wither_skeleton_servant": "goety:skeleton_servant",
+  "goety:sunken_skeleton_servant": "goety:skeleton_servant",
+  "goety:skeleton_pillager_servant": "goety:skeleton_servant",
+
+  "goety:muck_wraith_servant": "goety:wraith_servant",
+  "goety:border_wraith_servant": "goety:wraith_servant",
+
+  "goety:cave_spider_servant": "goety:spider_servant",
+  "goety:icy_spider_servant": "goety:spider_servant",
+  "goety:bone_spider_servant": "goety:spider_servant",
+  "goety:web_spider_servant": "goety:spider_servant",
+
+  "goety:tropical_slime_servant": "goety:slime_servant",
+  "goety:crypt_slime_servant": "goety:slime_servant",
+  "goety:magma_cube_servant": "goety:slime_servant",
+
+  "goety:winter_wolf": "goety:black_wolf",
+  "goety:stormhound": "goety:black_wolf",
+  "goety:hellhound": "goety:black_wolf",
+  "goety:skeleton_wolf": "goety:black_wolf",
+  "goety:snapper": "goety:black_wolf",
+  "goety:twilight_goat": "goety:black_wolf",
+
+  "goety:blackguard_variant_servant": "goety:blackguard_servant",
+
+  "goety:inferno": "goety:blaze_servant",
+  "goety:malghast": "goety:ghast_servant",
+
+  "goety:polar_bear_servant": "goety:bear_servant",
+  "goety:hoglin_servant": "goety:bear_servant",
+  "goety:gnasher": "goety:bear_servant",
+
+  "goety:wavewhisperer": "goety:whisperer",
+  "goety:poison_anemone": "goety:poison_quill_vine",
+  "goety:quick_growing_kelp": "goety:quick_growing_vine",
+
+  "goety:redstone_ministrosity": "goety:stone_ministrosity",
+
+  "goety:grave_cube": "goety:redstone_cube"
+}

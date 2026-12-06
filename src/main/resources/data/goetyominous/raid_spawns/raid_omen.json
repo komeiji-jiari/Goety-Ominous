@@ -1,0 +1,54 @@
+{
+  "tiers": [
+    {
+      "minSoulEnergy": 2500,
+      "minWave": 1,
+      "maxWave": 5,
+      "waveModulo": 2,
+      "waveRemainder": 1,
+      "countMin": 1,
+      "countMax": 2,
+      "countMultiplier": 2,
+      "perEntry": false,
+      "entries": [
+        { "type": "goetyominous:fanatic", "weight": 1 },
+        { "type": "goetyominous:zealot", "weight": 1 }
+      ]
+    },
+    {
+      "minSoulEnergy": 10000,
+      "maxSoulEnergy": 11999,
+      "minWave": 6,
+      "countMin": 1,
+      "countMax": 2,
+      "perEntry": false,
+      "entries": [
+        { "type": "goetyominous:beldam", "weight": 1 }
+      ]
+    },
+    {
+      "minSoulEnergy": 12000,
+      "minWave": 6,
+      "countMin": 1,
+      "countMax": 2,
+      "perEntry": false,
+      "entries": [
+        { "type": "goetyominous:beldam", "weight": 1 },
+        { "type": "goetyominous:channeller", "weight": 1 },
+        { "type": "goetyominous:thug", "weight": 1 }
+      ]
+    },
+    {
+      "minSoulEnergy": 70000,
+      "minWave": 6,
+      "countMin": 1,
+      "countMax": 2,
+      "perEntry": true,
+      "entries": [
+        { "type": "goetyominous:crimson_guard" },
+        { "type": "goetyominous:imperial_chasseur" },
+        { "type": "goetyominous:pyrologer" }
+      ]
+    }
+  ]
+}

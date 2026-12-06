@@ -1,5 +1,6 @@
 package com.qiuyue.goetyominous.common.init.ac;
 
+import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACSoundTypes;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.blocks.ac.*;
@@ -120,40 +121,70 @@ public class AcBlockRegistry {
     public static final RegistryObject<Block> PEDESTAL_GALENA =
             AC_BLOCKS.register("pedestal_galena", () -> new AcPedestalBlock(galenaProps()));
 
+    public static final RegistryObject<Block> DARK_ALTAR_CINDER =
+            AC_BLOCKS.register("dark_altar_cinder", () -> new AcDarkAltarBlock(cinderProps()));
+
+    public static final RegistryObject<Block> DARK_ALTAR_COPROLITH =
+            AC_BLOCKS.register("dark_altar_coprolith", () -> new AcDarkAltarBlock(coprolithProps()));
+
+    public static final RegistryObject<Block> DARK_ALTAR_FROSTED_GINGERBREAD =
+            AC_BLOCKS.register("dark_altar_frosted_gingerbread", () -> new AcDarkAltarBlock(frostedGingerbreadProps()));
+
+    public static final RegistryObject<Block> DARK_ALTAR_SMOOTH_BONE =
+            AC_BLOCKS.register("dark_altar_smooth_bone", () -> new AcDarkAltarBlock(smoothBoneProps()));
+
+    public static final RegistryObject<Block> PEDESTAL_CINDER =
+            AC_BLOCKS.register("pedestal_cinder", () -> new AcPedestalBlock(cinderProps()));
+
+    public static final RegistryObject<Block> PEDESTAL_COPROLITH =
+            AC_BLOCKS.register("pedestal_coprolith", () -> new AcPedestalBlock(coprolithProps()));
+
+    public static final RegistryObject<Block> PEDESTAL_FROSTED_GINGERBREAD =
+            AC_BLOCKS.register("pedestal_frosted_gingerbread", () -> new AcPedestalBlock(frostedGingerbreadProps()));
+
+    public static final RegistryObject<Block> PEDESTAL_SMOOTH_BONE =
+            AC_BLOCKS.register("pedestal_smooth_bone", () -> new AcPedestalBlock(smoothBoneProps()));
+
     private static BlockBehaviour.Properties abyssmarineProps() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE)
-                .requiresCorrectToolForDrops().strength(2.5F, 50.0F)
-                .sound(SoundType.DEEPSLATE).noOcclusion();
+        return BlockBehaviour.Properties.copy(ACBlockRegistry.ABYSSMARINE.get()).noOcclusion();
     }
 
     private static BlockBehaviour.Properties guanostoneProps() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN)
-                .requiresCorrectToolForDrops().strength(1.3F, 2.0F)
-                .sound(SoundType.BASALT).noOcclusion();
+        return BlockBehaviour.Properties.copy(ACBlockRegistry.GUANOSTONE.get()).noOcclusion();
     }
 
     private static BlockBehaviour.Properties gingerbreadProps() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.DIRT)
-                .strength(1.0F, 1.5F).sound(ACSoundTypes.DENSE_CANDY)
-                .instrument(NoteBlockInstrument.BASS).noOcclusion();
+        return BlockBehaviour.Properties.copy(ACBlockRegistry.GINGERBREAD_BLOCK.get())
+                .noOcclusion().instrument(NoteBlockInstrument.BASS);
     }
 
     private static BlockBehaviour.Properties radrockProps() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN)
-                .requiresCorrectToolForDrops().strength(4.0F, 11.0F)
-                .sound(ACSoundTypes.RADROCK).noOcclusion();
+        return BlockBehaviour.Properties.copy(ACBlockRegistry.RADROCK.get()).noOcclusion();
     }
 
     private static BlockBehaviour.Properties limestoneProps() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW)
-                .requiresCorrectToolForDrops().strength(1.2F, 4.5F)
-                .sound(SoundType.DRIPSTONE_BLOCK).noOcclusion();
+        return BlockBehaviour.Properties.copy(ACBlockRegistry.LIMESTONE.get()).noOcclusion();
     }
 
     private static BlockBehaviour.Properties galenaProps() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
-                .requiresCorrectToolForDrops().strength(3.5F, 10.0F)
-                .sound(SoundType.DEEPSLATE).noOcclusion();
+        return BlockBehaviour.Properties.copy(ACBlockRegistry.GALENA.get()).noOcclusion();
+    }
+
+    private static BlockBehaviour.Properties cinderProps() {
+        return BlockBehaviour.Properties.copy(ACBlockRegistry.CINDER_BLOCK.get()).noOcclusion();
+    }
+
+    private static BlockBehaviour.Properties coprolithProps() {
+        return BlockBehaviour.Properties.copy(ACBlockRegistry.COPROLITH.get()).noOcclusion();
+    }
+
+    private static BlockBehaviour.Properties frostedGingerbreadProps() {
+        return BlockBehaviour.Properties.copy(ACBlockRegistry.FROSTED_GINGERBREAD_BLOCK.get())
+                .noOcclusion().instrument(NoteBlockInstrument.BASS);
+    }
+
+    private static BlockBehaviour.Properties smoothBoneProps() {
+        return BlockBehaviour.Properties.copy(ACBlockRegistry.SMOOTH_BONE.get()).noOcclusion();
     }
 
     public static void register(IEventBus modEventBus) {

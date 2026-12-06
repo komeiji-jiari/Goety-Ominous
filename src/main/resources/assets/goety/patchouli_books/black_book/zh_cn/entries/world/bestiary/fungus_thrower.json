@@ -1,0 +1,16 @@
+{
+  "name": "猪灵掷菌手",
+  "icon": "goetyominous:fungus_pack",
+  "category": "goety:ominous_world/bestiary",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这些更聪明一些的猪灵会把背囊里的真菌丢出去，落地后会产生大量酸液伤害生物。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:fungus_thrower",
+      "text": "当它们死亡后会掉落一个真菌背囊。"
+    }
+  ]
+}

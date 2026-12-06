@@ -1,0 +1,19 @@
+{
+  "name": "铁皮护身符",
+  "icon": "goetyominous:iron_hide_amulet",
+  "category": "goety:ominous_crafts/garment",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "同样被刌民们大量制造使用的常见护符，这种护符可以产生类似$(l:focuses/iron_hide_focus)铁皮聚晶$()的效果，让使用者的皮肤更加坚韧。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:iron_hide_amulet"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "你也可以将铁皮护身符交给一个灾厄村民仆从，当这名灾厄村民仆从每次杀死敌人时，敌人产出灵魂能量的一半会被存进护符里，收集足够的灵魂能量后，当这名灾厄村民发现敌人且没有铁皮效果后，饰品就会发动。饰品的效果可以被附魔增强。"
+    }
+  ]
+}

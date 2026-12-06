@@ -1,0 +1,21 @@
+{
+  "name": "贪食者聚落",
+  "icon": "minecraft:cake",
+  "category": "goety:ominous_world",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "据说在下界深处，猪灵们供奉着一个被他们奉为力量与权力的化身的可怕生物。这个贪婪的生物会吃下任何在他们嘴边的生物，甚至连小体型的猪灵都不例外..."
+    },
+    {
+      "type": "patchouli:image",
+      "images": ["goetyominous:textures/gui/entries/guzzler_settlement.png"],
+      "border": true
+    },
+    {
+      "type": "goety:ritual",
+      "advancement": "goety:goety/get_crystal_ball",
+      "recipe": "goetyominous:locate/guzzler_settlement"
+    }
+  ]
+}

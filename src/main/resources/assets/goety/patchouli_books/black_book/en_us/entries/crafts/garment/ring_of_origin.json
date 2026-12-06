@@ -1,0 +1,15 @@
+{
+  "name": "Ring of Origin",
+  "icon": "goetyominous:ring_of_origin",
+  "category": "goety:ominous_crafts/garment",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Sometimes you don't want to summon variant servants. You have crafted a ring, while wearing it, most summoned servants are converted into their base forms. For example, attempting to summon a Skeleton in snowy terrain will summon an ordinary Skeleton instead of a Stray."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:ring_of_origin"
+    }
+  ]
+}

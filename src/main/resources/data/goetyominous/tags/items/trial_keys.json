@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "goetyominous:trial_key",
+    "goetyominous:crypt_key",
+    "goetyominous:gale_key"
+  ]
+}

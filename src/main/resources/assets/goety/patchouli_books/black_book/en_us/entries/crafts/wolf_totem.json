@@ -17,11 +17,36 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Offer the Totem one piece of raw meat and one bone to summon two permanent Black Wolves with greater vitality. Hoppers can supply both offerings. The summoned breed follows the Totem's surroundings: Crypt blocks yield Skeleton Wolves, cold biomes yield Winter Wolves, storms may yield Stormhounds, and the Nether yields Hellhounds."
+      "text": "Offer the Totem one piece of raw meat and one bone to summon two permanent Black Wolves with greater vitality. Hoppers can supply both offerings. The requirements for training each kind of Black Wolf are shown below."
     },
     {
       "type": "patchouli:text",
       "text": "Bind a Waystone to the Totem, then use it on a compatible canine servant to make the Totem its respawn point. A filled Cursed Cage directly beneath it must supply the Soul Energy, with each resurrection costing 100 Soul Energy. A resurrected servant is left Wounded and cannot be resurrected again until it recovers."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Hellhound",
+      "text": "Requirements: $(li)Totem is located in the Nether $(br)$(l)OR$()$() $(li)25 Netherracks $(li)2 Fires"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Skeleton Wolf",
+      "text": "Requirements: $(li)Totem is located in a Crypt $(br)$(l)OR$()$() $(li)16 Bone Blocks $(li)4 Skull Piles"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Winter Wolf",
+      "text": "Requirements: $(li)Totem is located in a snowy biome $(br)$(l)OR$()$() $(li)20 Snow Any $(li)8 Ice Any"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Swamp Wolf",
+      "text": "Requirements: $(li)Totem is located in a swamp biome $(br)$(l)OR$()$() $(li)15 Mud Blocks $(li)1 Cauldron"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Stormhound",
+      "text": "Requirements: $(li)Totem is exposed to an active thunderstorm $(br)$(l)OR$()$() $(li)1 Lightning Rod $(li)8 Blocks of Copper"
     }
   ]
 }

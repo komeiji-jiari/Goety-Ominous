@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "goetyominous:guzzler_settlement",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 162,
+    "separation": 24,
+    "salt": 30084235
+  }
+}

@@ -20,6 +20,22 @@
     {
       "id": "goetyominous:dark_altar_galena",
       "required": false
+    },
+    {
+      "id": "goetyominous:dark_altar_cinder",
+      "required": false
+    },
+    {
+      "id": "goetyominous:dark_altar_coprolith",
+      "required": false
+    },
+    {
+      "id": "goetyominous:dark_altar_frosted_gingerbread",
+      "required": false
+    },
+    {
+      "id": "goetyominous:dark_altar_smooth_bone",
+      "required": false
     }
   ]
 }

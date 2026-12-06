@@ -72,7 +72,11 @@ public class AcBlockEntityRegistry {
                             AcBlockRegistry.DARK_ALTAR_GINGERBREAD.get(),
                             AcBlockRegistry.DARK_ALTAR_RADROCK.get(),
                             AcBlockRegistry.DARK_ALTAR_LIMESTONE.get(),
-                            AcBlockRegistry.DARK_ALTAR_GALENA.get()).build(null));
+                            AcBlockRegistry.DARK_ALTAR_GALENA.get(),
+                            AcBlockRegistry.DARK_ALTAR_CINDER.get(),
+                            AcBlockRegistry.DARK_ALTAR_COPROLITH.get(),
+                            AcBlockRegistry.DARK_ALTAR_FROSTED_GINGERBREAD.get(),
+                            AcBlockRegistry.DARK_ALTAR_SMOOTH_BONE.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<AcPedestalBlockEntity>> PEDESTAL =
             AC_BLOCK_ENTITIES.register("pedestal",
@@ -83,7 +87,11 @@ public class AcBlockEntityRegistry {
                             AcBlockRegistry.PEDESTAL_GINGERBREAD.get(),
                             AcBlockRegistry.PEDESTAL_RADROCK.get(),
                             AcBlockRegistry.PEDESTAL_LIMESTONE.get(),
-                            AcBlockRegistry.PEDESTAL_GALENA.get()).build(null));
+                            AcBlockRegistry.PEDESTAL_GALENA.get(),
+                            AcBlockRegistry.PEDESTAL_CINDER.get(),
+                            AcBlockRegistry.PEDESTAL_COPROLITH.get(),
+                            AcBlockRegistry.PEDESTAL_FROSTED_GINGERBREAD.get(),
+                            AcBlockRegistry.PEDESTAL_SMOOTH_BONE.get()).build(null));
 
     public static void register(IEventBus eventBus) {
         AC_BLOCK_ENTITIES.register(eventBus);

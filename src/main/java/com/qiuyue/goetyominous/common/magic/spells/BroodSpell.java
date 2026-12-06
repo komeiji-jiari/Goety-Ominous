@@ -1,21 +1,28 @@
 package com.qiuyue.goetyominous.common.magic.spells;
 
+import com.Polarice3.Goety.api.items.magic.IWand;
 import com.Polarice3.Goety.api.magic.SpellType;
 import com.Polarice3.Goety.common.enchantments.ModEnchantments;
 import com.Polarice3.Goety.common.entities.ModEntityType;
 import com.Polarice3.Goety.common.entities.ally.spider.BroodMotherServant;
+import com.Polarice3.Goety.common.entities.neutral.AbstractBroodMother;
 import com.Polarice3.Goety.common.magic.SpellStat;
 import com.Polarice3.Goety.common.magic.SummonSpell;
 import com.Polarice3.Goety.config.SpellConfig;
 import com.Polarice3.Goety.init.ModSounds;
 import com.Polarice3.Goety.utils.*;
+import com.qiuyue.goetyominous.common.entities.ally.mobs.CaveBroodMotherServant;
+import com.qiuyue.goetyominous.common.entities.ally.mobs.IcyBroodMotherServant;
+import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.StructureTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
@@ -64,7 +71,7 @@ public class BroodSpell extends SummonSpell {
 
     public Predicate<LivingEntity> summonPredicate() {
         return (livingEntity) -> {
-            return livingEntity instanceof BroodMotherServant;
+            return livingEntity instanceof BroodMotherServant || livingEntity instanceof CaveBroodMotherServant || livingEntity instanceof IcyBroodMotherServant;
         };
     }
 
@@ -82,15 +89,27 @@ public class BroodSpell extends SummonSpell {
         }
 
         if (!this.isShifting(caster)) {
+            boolean frostStaff = this.typeStaff(staff, SpellType.FROST);
+            boolean geoStaff = staff.getItem() instanceof IWand wand && wand.getSpellTypes().contains(SpellType.GEOMANCY);
             int i = 1;
             if (this.rightStaff(staff)) {
                 i += caster.getRandom().nextBoolean() ? 1 : 0;
             }
 
             for(int i1 = 0; i1 < i; ++i1) {
-                BroodMotherServant summonedentity = new BroodMotherServant((EntityType)ModEntityType.BROOD_MOTHER_SERVANT.get(), worldIn);
+                AbstractBroodMother summonedentity = frostStaff
+                        ? new IcyBroodMotherServant(ModEntityTypes.BROOD_MOTHER_ICY_SERVANT.get(), worldIn)
+                        : geoStaff
+                                ? new CaveBroodMotherServant(ModEntityTypes.BROOD_MOTHER_CAVE_SERVANT.get(), worldIn)
+                                : new BroodMotherServant((EntityType)ModEntityType.BROOD_MOTHER_SERVANT.get(), worldIn);
+                BlockPos blockPos = BlockFinder.SummonRadius(caster.blockPosition(), summonedentity, worldIn);
+                if (!frostStaff && !geoStaff && worldIn.getBiome(blockPos).is(net.minecraftforge.common.Tags.Biomes.IS_SNOWY)) {
+                    summonedentity = new IcyBroodMotherServant(ModEntityTypes.BROOD_MOTHER_ICY_SERVANT.get(), worldIn);
+                } else if (!frostStaff && !geoStaff && BlockFinder.findStructure(worldIn, blockPos, StructureTags.MINESHAFT)) {
+                    summonedentity = new CaveBroodMotherServant(ModEntityTypes.BROOD_MOTHER_CAVE_SERVANT.get(), worldIn);
+                }
                 summonedentity.setTrueOwner(caster);
-                summonedentity.moveTo(BlockFinder.SummonRadius(caster.blockPosition(), summonedentity, worldIn), 0.0F, 0.0F);
+                summonedentity.moveTo(blockPos, 0.0F, 0.0F);
                 MobUtil.moveDownToGround(summonedentity);
                 summonedentity.setPersistenceRequired();
                 summonedentity.setLimitedLife(MobUtil.getSummonLifespan(worldIn) * duration);

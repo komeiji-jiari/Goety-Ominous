@@ -1,0 +1,17 @@
+{
+  "name": "Guzzler",
+  "icon": "minecraft:cake",
+  "category": "goety:ominous_world/bestiary",
+  "advancement": "goetyominous:goetyominous/kill_a_guzzler",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This colossal Piglin has developed a thick layer of fat from years of constant feeding, which helps reduce a portion of the damage it takes. It excels at crushing opponents with sheer weight and mass rather than technique."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:guzzler_boss",
+      "text": ""
+    }
+  ]
+}

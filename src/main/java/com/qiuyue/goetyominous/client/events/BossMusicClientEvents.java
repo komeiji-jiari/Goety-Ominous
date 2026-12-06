@@ -3,6 +3,8 @@ package com.qiuyue.goetyominous.client.events;
 import com.Polarice3.Goety.client.events.ClientEvents;
 import com.Polarice3.Goety.utils.MiscCapHelper;
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractIcyBroodMother;
+import com.qiuyue.goetyominous.common.entities.hostile.CaveBroodMother;
 import com.qiuyue.goetyominous.common.entities.hostile.GuzzlerBoss;
 import com.qiuyue.goetyominous.common.entities.hostile.StormNecromancer;
 import com.qiuyue.goetyominous.common.entities.hostile.piglin.PiglinShaman;
@@ -38,6 +40,16 @@ public final class BossMusicClientEvents {
         } else if (boss instanceof GuzzlerBoss guzzler) {
             ClientEvents.playBossMusic(ModSounds.GUZZLER_BOSS.get(),
                     ModSounds.GUZZLER_BOSS_POST.get(), guzzler, 1.0F, 1.0F);
+        } else if (boss instanceof CaveBroodMother cave) {
+            ClientEvents.playBossMusic(
+                    com.Polarice3.Goety.init.ModSounds.BROOD_MOTHER_THEME.get(),
+                    com.Polarice3.Goety.init.ModSounds.BROOD_MOTHER_THEME_POST.get(),
+                    cave, 0.75F, 1.0F);
+        } else if (boss instanceof AbstractIcyBroodMother icy && icy.isHostile()) {
+            ClientEvents.playBossMusic(
+                    com.Polarice3.Goety.init.ModSounds.BROOD_MOTHER_THEME.get(),
+                    com.Polarice3.Goety.init.ModSounds.BROOD_MOTHER_THEME_POST.get(),
+                    icy, 0.75F, 1.0F);
         } else if (boss instanceof StormNecromancer storm) {
             ClientEvents.playBossMusic(
                     com.Polarice3.Goety.init.ModSounds.WITHER_NECROMANCER_THEME.get(),

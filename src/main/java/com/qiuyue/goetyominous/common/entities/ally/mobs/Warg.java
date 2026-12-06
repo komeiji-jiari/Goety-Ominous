@@ -373,6 +373,11 @@ public class Warg extends BlackWolf implements PlayerRideableJumping {
         return amount;
     }
 
+    @Override
+    public boolean canFreeze() {
+        return this.getVariant() != Variant.COLD && super.canFreeze();
+    }
+
     public boolean canBeAffected(MobEffectInstance effect) {
         if (this.getVariant() == Variant.SWAMP
                 && (effect.getEffect() == MobEffects.POISON
@@ -985,14 +990,15 @@ public class Warg extends BlackWolf implements PlayerRideableJumping {
 
     @Override
     public void setUpgraded(boolean upgraded) {
-        super.setUpgraded(upgraded);
+        boolean applied = upgraded && this.getVariant() != Variant.SKELETAL;
+        super.setUpgraded(applied);
         AttributeInstance health = this.getAttribute(Attributes.MAX_HEALTH);
         AttributeInstance armor = this.getAttribute(Attributes.ARMOR);
         AttributeInstance attack = this.getAttribute(Attributes.ATTACK_DAMAGE);
         if (health != null && armor != null && attack != null) {
-            health.setBaseValue(AttributesConfig.WargHealth.get() * (upgraded ? 1.5D : 1.0D));
-            armor.setBaseValue(AttributesConfig.WargArmor.get() + (upgraded ? 1.0D : 0.0D));
-            attack.setBaseValue(AttributesConfig.WargDamage.get() + (upgraded ? 1.0D : 0.0D));
+            health.setBaseValue(AttributesConfig.WargHealth.get() * (applied ? 1.5D : 1.0D));
+            armor.setBaseValue(AttributesConfig.WargArmor.get() + (applied ? 1.0D : 0.0D));
+            attack.setBaseValue(AttributesConfig.WargDamage.get() + (applied ? 1.0D : 0.0D));
         }
         this.setHealth(this.getMaxHealth());
     }
@@ -1059,6 +1065,9 @@ public class Warg extends BlackWolf implements PlayerRideableJumping {
 
     public void setVariant(Variant variant) {
         this.entityData.set(VARIANT, variant.ordinal());
+        if (variant == Variant.SKELETAL) {
+            this.setUpgraded(false);
+        }
     }
 
     public int getAttackType() {

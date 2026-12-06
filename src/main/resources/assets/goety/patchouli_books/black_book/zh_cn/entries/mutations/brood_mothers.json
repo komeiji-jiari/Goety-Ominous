@@ -1,0 +1,41 @@
+{
+  "name": "育母蜘蛛们",
+  "icon": "minecraft:cobweb",
+  "category": "goety:ominous_mutations",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "不只是普通的蜘蛛，你可以将更多种类的蜘蛛变成可怕的育母蜘蛛，只需要同样的黑魔法和稍有区别的试剂。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:convert_cave_spider_to_cave_brood_mother"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:brood_mother_cave_servant",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "洞穴版本的育母蜘蛛有点名不副实，它们不会产卵或者吐网，而是猛烈地扑击和撕咬生物，尽管它们的生命值较低，但移动速度更快且可以啃食生物来治疗自己。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:convert_icy_spider_to_icy_brood_mother"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:brood_mother_icy_servant",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "这些冰冷的育母蜘蛛变体擅长以极寒折磨生物，它们能够喷吐出霜冻之息，并不织网而是发射出冰刺，还会发出可怕的寒冷咆哮伤害周围的生物。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "所有育母蜘蛛可以像其他蜘蛛仆从一样通过喂食肉类来恢复生命值，并且如果它的主人穿上荒野长袍，它还能被动恢复生命值。"
+    }
+  ]
+}

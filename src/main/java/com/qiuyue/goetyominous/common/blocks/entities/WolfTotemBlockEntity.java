@@ -10,10 +10,12 @@ import com.Polarice3.Goety.common.entities.ally.undead.skeleton.SkeletonWolf;
 import com.Polarice3.Goety.config.AttributesConfig;
 import com.Polarice3.Goety.config.MainConfig;
 import com.Polarice3.Goety.init.ModSounds;
+import com.Polarice3.Goety.init.ModTags;
+import com.Polarice3.Goety.utils.BlockFinder;
 import com.Polarice3.Goety.utils.EntityFinder;
 import com.qiuyue.goetyominous.common.init.ModBlockEntities;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
-import net.minecraft.world.level.block.RespawnAnchorBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.phys.Vec3;
 import com.qiuyue.goetyominous.utils.GoetyOminousWolfArmorUtil;
 import net.minecraft.core.BlockPos;
@@ -36,7 +38,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -119,20 +120,34 @@ public class WolfTotemBlockEntity extends TrainingBlockEntity {
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
-        EntityType<?> entityType = ModEntityType.BLACK_WOLF.get();
         BlockPos spawnPos = blockPos.above();
-        if (serverLevel.dimension() == Level.NETHER || serverLevel.getBiome(spawnPos).is(BiomeTags.IS_NETHER)) {
+        EntityType<?> entityType = ModEntityType.BLACK_WOLF.get();
+        if (serverLevel.dimension() == Level.NETHER
+                || serverLevel.getBiome(spawnPos).is(BiomeTags.IS_NETHER)
+                || (this.getBlocks(state -> state.is(Blocks.NETHERRACK), 25)
+                && this.getBlocks(state -> state.getBlock() instanceof BaseFireBlock, 2))) {
             entityType = ModEntityType.HELLHOUND.get();
-        } else if (serverLevel.getBlockState(blockPos.below()).is(CRYPT_BLOCKS)) {
+        } else if (BlockFinder.findStructure(serverLevel, spawnPos, ModTags.Structures.CRYPT)
+                || (this.getBlocks(state -> state.is(Blocks.BONE_BLOCK), 16)
+                && this.getBlocks(state -> state.is(ModBlocks.SKULL_PILE.get()), 4))) {
             entityType = ModEntityType.SKELETON_WOLF.get();
-        } else if (serverLevel.getBiome(spawnPos).value().coldEnoughToSnow(spawnPos)) {
+        } else if (serverLevel.getBiome(spawnPos).value().coldEnoughToSnow(spawnPos)
+                || (this.getBlocks(state -> state.is(BlockTags.SNOW), 20)
+                && this.getBlocks(state -> state.is(BlockTags.ICE), 8))) {
             entityType = ModEntityType.WINTER_WOLF.get();
-        } else if (serverLevel.getBiome(spawnPos).is(Tags.Biomes.IS_SWAMP)) {
+        } else if (serverLevel.getBiome(spawnPos).is(Tags.Biomes.IS_SWAMP)
+                || (this.getBlocks(state -> state.is(Blocks.MUD), 15)
+                && this.getBlocks(state -> state.is(Blocks.CAULDRON), 1))) {
             entityType = ModEntityTypes.SWAMP_WOLF.get();
-        } else if (serverLevel.isThundering() && serverLevel.canSeeSky(spawnPos)) {
+        } else if ((serverLevel.isThundering() && serverLevel.canSeeSky(spawnPos))
+                || (this.getBlocks(state -> state.getBlock() instanceof LightningRodBlock, 1)
+                && this.getBlocks(state -> state.is(Tags.Blocks.STORAGE_BLOCKS_COPPER), 8))) {
             entityType = ModEntityType.STORMHOUND.get();
         }
-        this.setEntityType(entityType);
+        if (this.getTrainMob() != entityType) {
+            this.setEntityType(entityType);
+            this.markUpdated();
+        }
     }
 
     @Override

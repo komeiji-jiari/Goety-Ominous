@@ -188,6 +188,12 @@ public class ModEventHandler {
                         apostle.getX(), apostle.getY(), apostle.getZ(),
                         new ItemStack(ModBlocks.PLUSHIE_NETHER_APOLLYON.get().asItem())));
             }
+            if (apollyon && apostle.level().dimension() != Level.NETHER
+                    && apostle.getRandom().nextFloat() < 0.25F) {
+                event.getDrops().add(new ItemEntity(apostle.level(),
+                        apostle.getX(), apostle.getY(), apostle.getZ(),
+                        new ItemStack(ModBlocks.PLUSHIE_APOLLYON.get().asItem())));
+            }
             if (isUrTsarGloriousApostle(apostle)) {
                 event.getDrops().add(new ItemEntity(apostle.level(),
                         apostle.getX(), apostle.getY(), apostle.getZ(),

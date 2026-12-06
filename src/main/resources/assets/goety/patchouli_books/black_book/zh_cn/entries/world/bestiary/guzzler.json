@@ -1,0 +1,17 @@
+{
+  "name": "贪食蛮猪",
+  "icon": "minecraft:cake",
+  "category": "goety:ominous_world/bestiary",
+  "advancement": "goetyominous:goetyominous/kill_a_guzzler",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这种庞大的猪灵得益于其长年累月地进食获得了厚重的脂肪层，能够为他们减轻部分伤害。他们擅长使用绝对的重量优势碾压对手而非利用技巧。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:guzzler_boss",
+      "text": ""
+    }
+  ]
+}

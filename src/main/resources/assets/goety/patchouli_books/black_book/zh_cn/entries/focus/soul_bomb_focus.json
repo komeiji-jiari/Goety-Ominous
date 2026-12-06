@@ -1,0 +1,19 @@
+{
+  "name": "灵魂炸弹聚晶",
+  "icon": "goetyominous:soul_bomb_focus",
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这个法术允许你发射强大的灵魂炸弹轰炸你面前的生物。炸弹不仅会炸飞生物还会产生灵魂波纹，并灼伤受害者的灵魂。法术允许多段发射，按下重新装填键(默认R)即可再未耗尽发射次数的情况下重新装填。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:soulstar_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "使用聚魂魔杖施法，可以额外增加2次装填次数。死灵魔杖允许你发射出绿色的死灵炸弹，这种炸弹落地后会产生死灵池伤害生物并治疗你的亡灵仆从。"
+    }
+  ]
+}

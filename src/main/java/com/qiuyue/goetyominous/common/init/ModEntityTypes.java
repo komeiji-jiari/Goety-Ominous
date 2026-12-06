@@ -680,6 +680,14 @@ public class ModEntityTypes {
                     .updateInterval(10)
                     .build(MOD_ID + ":pyromancer_fireball"));
 
+    public static final RegistryObject<EntityType<SoulBombProjectile>> SOUL_BOMB_PROJECTILE = ENTITY_TYPES.register(
+            "soul_bomb_projectile",
+            () -> EntityType.Builder.<SoulBombProjectile>of(SoulBombProjectile::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build(MOD_ID + ":soul_bomb_projectile"));
+
     public static final RegistryObject<EntityType<FireWallEntity>> FIRE_WALL = ENTITY_TYPES.register(
             "fire_wall",
             () -> EntityType.Builder.<FireWallEntity>of(FireWallEntity::new, MobCategory.MISC)
@@ -750,6 +758,48 @@ public class ModEntityTypes {
                     .sized(3.2F, 1.8F)
                     .clientTrackingRange(8)
                     .build(MOD_ID + ":ominous_brood_mother"));
+
+    public static final RegistryObject<EntityType<CaveBroodMother>> BROOD_MOTHER_CAVE = ENTITY_TYPES.register(
+            "brood_mother_cave",
+            () -> EntityType.Builder.of(CaveBroodMother::new, MobCategory.MONSTER)
+                    .sized(2.56F, 1.44F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":brood_mother_cave"));
+
+    public static final RegistryObject<EntityType<CaveBroodMotherServant>> BROOD_MOTHER_CAVE_SERVANT = ENTITY_TYPES.register(
+            "brood_mother_cave_servant",
+            () -> EntityType.Builder.of(CaveBroodMotherServant::new, MobCategory.MISC)
+                    .sized(2.56F, 1.44F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":brood_mother_cave_servant"));
+
+    public static final RegistryObject<EntityType<OminousCaveBroodMother>> OMINOUS_BROOD_MOTHER_CAVE = ENTITY_TYPES.register(
+            "ominous_brood_mother_cave",
+            () -> EntityType.Builder.of(OminousCaveBroodMother::new, MobCategory.MONSTER)
+                    .sized(2.56F, 1.44F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":ominous_brood_mother_cave"));
+
+    public static final RegistryObject<EntityType<OminousIcyBroodMother>> OMINOUS_BROOD_MOTHER_ICY = ENTITY_TYPES.register(
+            "ominous_brood_mother_icy",
+            () -> EntityType.Builder.of(OminousIcyBroodMother::new, MobCategory.MONSTER)
+                    .sized(3.2F, 1.8F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":ominous_brood_mother_icy"));
+
+    public static final RegistryObject<EntityType<IcyBroodMother>> BROOD_MOTHER_ICY = ENTITY_TYPES.register(
+            "brood_mother_icy",
+            () -> EntityType.Builder.of(IcyBroodMother::new, MobCategory.MONSTER)
+                    .sized(3.2F, 1.8F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":brood_mother_icy"));
+
+    public static final RegistryObject<EntityType<IcyBroodMotherServant>> BROOD_MOTHER_ICY_SERVANT = ENTITY_TYPES.register(
+            "brood_mother_icy_servant",
+            () -> EntityType.Builder.of(IcyBroodMotherServant::new, MobCategory.MISC)
+                    .sized(3.2F, 1.8F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":brood_mother_icy_servant"));
 
     public static final RegistryObject<EntityType<LavaChickenEntity>> LAVA_CHICKEN = ENTITY_TYPES.register(
             "lava_chicken",

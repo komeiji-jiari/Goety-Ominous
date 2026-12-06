@@ -1,0 +1,15 @@
+{
+  "name": "溯源之戒",
+  "icon": "goetyominous:ring_of_origin",
+  "category": "goety:ominous_crafts/garment",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "有时候你不想召唤变种的仆从。你制作了一个戒指，戴着这枚戒指时，召唤的仆从(绝大多数)将会被转换为基础形态，比如在雪地尝试召唤骷髅，将会召唤出普通骷髅而非流浪者。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:ring_of_origin"
+    }
+  ]
+}

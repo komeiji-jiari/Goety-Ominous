@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "t t",
+    "scs"
+  ],
+  "key": {
+    "t": {
+      "item": "goety:magic_emerald"
+    },
+    "s": {
+      "item": "alexscaves:smooth_bone"
+    },
+    "c": {
+      "tag": "goety:pedestals"
+    }
+  },
+  "result": {
+    "item": "goetyominous:dark_altar_smooth_bone",
+    "count": 1
+  }
+}

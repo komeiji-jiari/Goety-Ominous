@@ -1,5 +1,7 @@
 package com.qiuyue.goetyominous.common.items;
 
+import com.Polarice3.Goety.common.items.equipment.HammerItem;
+import com.Polarice3.Goety.common.items.equipment.PhilosophersMaceItem;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.qiuyue.goetyominous.common.init.ModSounds;
@@ -107,57 +109,63 @@ public class MaceItem extends Item implements Vanishable {
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         stack.hurtAndBreak(1, attacker, entity -> entity.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        trySmashEffects(stack, target, attacker);
+        return true;
+    }
 
-        if (attacker instanceof ServerPlayer player && canSmashAttack(player)) {
-            WindChargeImpulse impulse = (WindChargeImpulse) player;
-            impulse.onMaceSmashImpact();
+    public static boolean trySmashEffects(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+        if (!(attacker instanceof ServerPlayer player) || !canSmashAttack(player)) {
+            return false;
+        }
+        WindChargeImpulse impulse = (WindChargeImpulse) player;
+        impulse.onMaceSmashImpact();
 
-            player.setDeltaMovement(player.getDeltaMovement().with(Direction.Axis.Y, 0.01D));
-            player.connection.send(new ClientboundSetEntityMotionPacket(player));
+        player.setDeltaMovement(player.getDeltaMovement().with(Direction.Axis.Y, 0.01D));
+        player.connection.send(new ClientboundSetEntityMotionPacket(player));
 
-            if (target.onGround()) {
-                impulse.setSpawnExtraParticlesOnFall(true);
-                SoundEvent sound = player.fallDistance > SMASH_ATTACK_HEAVY_THRESHOLD
-                        ? ModSounds.MACE_SMASH_GROUND_HEAVY.get()
-                        : ModSounds.MACE_SMASH_GROUND.get();
-                player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), sound, player.getSoundSource(), 1.0F, 1.0F);
+        if (target.onGround()) {
+            impulse.setSpawnExtraParticlesOnFall(true);
+            SoundEvent sound = player.fallDistance > SMASH_ATTACK_HEAVY_THRESHOLD
+                    ? ModSounds.MACE_SMASH_GROUND_HEAVY.get()
+                    : ModSounds.MACE_SMASH_GROUND.get();
+            player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), sound, player.getSoundSource(), 1.0F, 1.0F);
+        } else {
+            player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.MACE_SMASH_AIR.get(), player.getSoundSource(), 1.0F, 1.0F);
+        }
+
+        smashAttack(player.serverLevel(), player, target);
+        player.resetFallDistance();
+
+        int windBurst = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.WIND_BURST.get(), stack);
+        if (windBurst > 0) {
+            float knockbackMultiplier;
+            if (windBurst == 1) {
+                knockbackMultiplier = 1.2F;
+            } else if (windBurst == 2) {
+                knockbackMultiplier = 1.75F;
+            } else if (windBurst == 3) {
+                knockbackMultiplier = 2.2F;
             } else {
-                player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.MACE_SMASH_AIR.get(), player.getSoundSource(), 1.0F, 1.0F);
+                knockbackMultiplier = 1.5F + 0.35F * (windBurst - 1);
             }
-
-            smashAttack(player.serverLevel(), player, target);
-            player.resetFallDistance();
-
-            int windBurst = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.WIND_BURST.get(), stack);
-            if (windBurst > 0) {
-                float knockbackMultiplier;
-                if (windBurst == 1) {
-                    knockbackMultiplier = 1.2F;
-                } else if (windBurst == 2) {
-                    knockbackMultiplier = 1.75F;
-                } else if (windBurst == 3) {
-                    knockbackMultiplier = 2.2F;
-                } else {
-                    knockbackMultiplier = 1.5F + 0.35F * (windBurst - 1);
-                }
-                WindChargeExplosion explosion = new WindChargeExplosion(
-                        player.serverLevel(), null, null,
-                        new SimpleExplosionDamageCalculator(true, false, Optional.of(knockbackMultiplier),
-                                BuiltInRegistries.BLOCK.getTag(ModTags.Blocks.BLOCKS_WIND_CHARGE_EXPLOSIONS)
-                                        .map(holders -> (HolderSet<Block>) holders)),
-                        player.getX(), player.getY(), player.getZ(), 3.5F,
-                        ModParticleTypes.GUST_EMITTER_SMALL.get(), ModParticleTypes.GUST_EMITTER_LARGE.get(),
-                        ModSounds.BREEZE_WIND_CHARGE_BURST.get()).setAllyOwner(player);
-                explosion.explode();
-                explosion.finalizeExplosion(true);
-                impulse.onMaceSmashImpact();
-            }
+            WindChargeExplosion explosion = new WindChargeExplosion(
+                    player.serverLevel(), null, null,
+                    new SimpleExplosionDamageCalculator(true, false, Optional.of(knockbackMultiplier),
+                            BuiltInRegistries.BLOCK.getTag(ModTags.Blocks.BLOCKS_WIND_CHARGE_EXPLOSIONS)
+                                    .map(holders -> (HolderSet<Block>) holders)),
+                    player.getX(), player.getY(), player.getZ(), 3.5F,
+                    ModParticleTypes.GUST_EMITTER_SMALL.get(), ModParticleTypes.GUST_EMITTER_LARGE.get(),
+                    ModSounds.BREEZE_WIND_CHARGE_BURST.get()).setAllyOwner(player);
+            explosion.explode();
+            explosion.finalizeExplosion(true);
+            impulse.onMaceSmashImpact();
         }
         return true;
     }
 
     public static float getAttackDamageBonus(Player attacker) {
-        if (!(attacker.getMainHandItem().getItem() instanceof MaceItem) || !canSmashAttack(attacker)) {
+        float scale = getSmashDamageScale(attacker.getMainHandItem());
+        if (scale <= 0.0F || !canSmashAttack(attacker)) {
             return 0.0F;
         }
         float fallDistance = attacker.fallDistance;
@@ -169,11 +177,29 @@ public class MaceItem extends Item implements Vanishable {
         } else {
             bonus = 22.0F + fallDistance - 8.0F;
         }
+        bonus *= scale;
         int density = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.DENSITY.get(), attacker.getMainHandItem());
         if (density > 0) {
             bonus += 0.5F * density * fallDistance;
         }
         return bonus;
+    }
+
+    private static float getSmashDamageScale(ItemStack stack) {
+        Item item = stack.getItem();
+        if (item instanceof MaceItem || item instanceof PhilosophersMaceItem) {
+            return 1.0F;
+        }
+        if (item instanceof HammerItem) {
+            return 0.85F;
+        }
+        return 0.0F;
+    }
+
+    public static boolean isMaceEnchantment(Enchantment enchantment) {
+        return enchantment == ModEnchantments.DENSITY.get()
+                || enchantment == ModEnchantments.BREACH.get()
+                || enchantment == ModEnchantments.WIND_BURST.get();
     }
 
     private static void smashAttack(ServerLevel level, Player player, Entity target) {

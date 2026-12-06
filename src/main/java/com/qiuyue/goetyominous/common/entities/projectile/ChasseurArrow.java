@@ -9,6 +9,7 @@ import com.Polarice3.Goety.utils.ColorUtil;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.Polarice3.Goety.utils.ServerParticleUtil;
 import com.Polarice3.Goety.utils.TrailEffect;
+import com.qiuyue.goetyominous.common.entities.hostile.illagers.ImperialChasseur;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import java.util.List;
 import net.minecraft.network.protocol.Packet;
@@ -23,6 +24,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.ProtectionEnchantment;
@@ -102,6 +104,9 @@ public class ChasseurArrow extends AbstractArrow {
         if (target == owner) {
             return false;
         }
+        if (isHostileRaiderAlly(owner, target)) {
+            return false;
+        }
         if (owner instanceof LivingEntity livingOwner && target instanceof LivingEntity livingTarget
                 && MobUtil.areAllies(livingOwner, livingTarget)) {
             return false;
@@ -146,6 +151,9 @@ public class ChasseurArrow extends AbstractArrow {
             List<Entity> entities = this.level().getEntities(this, bounds);
             for (Entity entity : entities) {
                 if (entity == this || entity == directTarget || entity == livingOwner || !entity.isAlive()) {
+                    continue;
+                }
+                if (isHostileRaiderAlly(livingOwner, entity)) {
                     continue;
                 }
                 if (livingOwner != null && entity instanceof LivingEntity living
@@ -219,6 +227,10 @@ public class ChasseurArrow extends AbstractArrow {
             ServerParticleUtil.circularParticles(serverLevel, cloud,
                     center.x, center.y + 0.25D, center.z, 0.0D, 0.14D, 0.0D, 1.0F);
         }
+    }
+
+    private static boolean isHostileRaiderAlly(Entity owner, Entity target) {
+        return owner instanceof ImperialChasseur && target instanceof Raider && target != owner;
     }
 
     private float ownerAttackDamage() {

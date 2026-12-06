@@ -1,0 +1,32 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:convert_tamed",
+  "activation_item": {
+    "item": "goety:savage_tooth"
+  },
+  "craftType": "frost",
+  "entity_to_convert": {
+    "tag": "goety:icy_spider_convert",
+    "display_name": "entity.goety.icy_spider"
+  },
+  "entity_to_convert_into": "goetyominous:brood_mother_icy_servant",
+  "soulCost": 5,
+  "duration": 10,
+  "ingredients": [
+    {
+      "tag": "forge:gems/lapis"
+    },
+    {
+      "item": "goety:venomous_fang"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "minecraft:blue_ice"
+    }
+  ],
+  "result": {
+    "item": "goety:jei_dummy/none"
+  }
+}

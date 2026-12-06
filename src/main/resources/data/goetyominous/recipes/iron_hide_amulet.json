@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern":
+  [
+    " P ",
+    "PFP",
+    " P "
+  ],
+  "key":
+  {
+    "P":
+    {
+      "item": "goety:pale_steel_ingot"
+    },
+    "F":
+    {
+      "item": "goety:iron_hide_focus"
+    }
+  },
+  "result":
+  {
+    "item": "goetyominous:iron_hide_amulet",
+    "count": 1
+  }
+}

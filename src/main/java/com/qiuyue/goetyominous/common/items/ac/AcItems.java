@@ -295,6 +295,40 @@ public class AcItems {
             AC_ITEMS.register("pedestal_galena",
                     () -> new BlockItem(AcBlockRegistry.PEDESTAL_GALENA.get(), new Item.Properties()));
 
+    public static final RegistryObject<BlockItem> DARK_ALTAR_CINDER =
+            AC_ITEMS.register("dark_altar_cinder",
+                    () -> new BlockItem(AcBlockRegistry.DARK_ALTAR_CINDER.get(), new Item.Properties()));
+
+    public static final RegistryObject<BlockItem> DARK_ALTAR_COPROLITH =
+            AC_ITEMS.register("dark_altar_coprolith",
+                    () -> new BlockItem(AcBlockRegistry.DARK_ALTAR_COPROLITH.get(), new Item.Properties()));
+
+    public static final RegistryObject<BlockItem> DARK_ALTAR_FROSTED_GINGERBREAD =
+            AC_ITEMS.register("dark_altar_frosted_gingerbread",
+                    () -> new BlockItem(AcBlockRegistry.DARK_ALTAR_FROSTED_GINGERBREAD.get(),
+                            new Item.Properties().food(ACFoods.GINGERBREAD)));
+
+    public static final RegistryObject<BlockItem> DARK_ALTAR_SMOOTH_BONE =
+            AC_ITEMS.register("dark_altar_smooth_bone",
+                    () -> new BlockItem(AcBlockRegistry.DARK_ALTAR_SMOOTH_BONE.get(), new Item.Properties()));
+
+    public static final RegistryObject<BlockItem> PEDESTAL_CINDER =
+            AC_ITEMS.register("pedestal_cinder",
+                    () -> new BlockItem(AcBlockRegistry.PEDESTAL_CINDER.get(), new Item.Properties()));
+
+    public static final RegistryObject<BlockItem> PEDESTAL_COPROLITH =
+            AC_ITEMS.register("pedestal_coprolith",
+                    () -> new BlockItem(AcBlockRegistry.PEDESTAL_COPROLITH.get(), new Item.Properties()));
+
+    public static final RegistryObject<BlockItem> PEDESTAL_FROSTED_GINGERBREAD =
+            AC_ITEMS.register("pedestal_frosted_gingerbread",
+                    () -> new BlockItem(AcBlockRegistry.PEDESTAL_FROSTED_GINGERBREAD.get(),
+                            new Item.Properties().food(ACFoods.GINGERBREAD)));
+
+    public static final RegistryObject<BlockItem> PEDESTAL_SMOOTH_BONE =
+            AC_ITEMS.register("pedestal_smooth_bone",
+                    () -> new BlockItem(AcBlockRegistry.PEDESTAL_SMOOTH_BONE.get(), new Item.Properties()));
+
     public static Item.Properties egg() {
         return new Item.Properties();
     }

@@ -1,0 +1,16 @@
+{
+  "name": "Fungus Thrower",
+  "icon": "goetyominous:fungus_pack",
+  "category": "goety:ominous_world/bestiary",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "These somewhat smarter Piglins hurl fungus from their packs, which upon landing produce a large pool of acid that damages creatures."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:fungus_thrower",
+      "text": "They drop a Fungus Pack when they die."
+    }
+  ]
+}

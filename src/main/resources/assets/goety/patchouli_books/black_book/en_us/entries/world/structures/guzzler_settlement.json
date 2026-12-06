@@ -1,0 +1,21 @@
+{
+  "name": "Guzzler Settlement",
+  "icon": "minecraft:cake",
+  "category": "goety:ominous_world",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "It is said that deep within the Nether, the Piglins revere a terrifying creature they regard as the embodiment of strength and power. This greedy beast will devour any creature that comes near its maw, even small Piglins are no exception..."
+    },
+    {
+      "type": "patchouli:image",
+      "images": ["goetyominous:textures/gui/entries/guzzler_settlement.png"],
+      "border": true
+    },
+    {
+      "type": "goety:ritual",
+      "advancement": "goety:goety/get_crystal_ball",
+      "recipe": "goetyominous:locate/guzzler_settlement"
+    }
+  ]
+}

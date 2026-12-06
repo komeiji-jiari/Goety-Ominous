@@ -1,0 +1,19 @@
+{
+  "name": "Iron Hide Amulet",
+  "icon": "goetyominous:iron_hide_amulet",
+  "category": "goety:ominous_crafts/garment",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Another common amulet mass-produced and widely used by the Illagers. these artifacts strengthen the user the same way casting the $(l:focuses/iron_hide_focus)Iron Hide Focus$(), making the user's skin tougher."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:iron_hide_amulet"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "You can also give an Iron Hide Amulet to an Illager servant, where they will now take and store half of the soul energy per kill into the trinket, once enough Soul Energy has been collected, the trinket activates when the Illager finds an enemy and does not already have the Iron Hide effect. The trinket's effect can be enhanced by enchantments."
+    }
+  ]
+}

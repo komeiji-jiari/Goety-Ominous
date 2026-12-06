@@ -1,0 +1,19 @@
+{
+  "name": "Soul Bomb Focus",
+  "icon": "goetyominous:soul_bomb_focus",
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This spell allows you to launch powerful soul bombs to bombard creatures in front of you. The bombs not only knock creatures away but also produce soul ripples and sear the victims' souls. The spell allows multiple shots; press the reload key (default: R) to reload before your shots are depleted."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:soulstar_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Casting with a Soul Staff increases your reload count by 2. A Necro Staff lets you fire green necrotic bombs, which upon landing create a necrotic pool that damages creatures and heals your undead servants."
+    }
+  ]
+}

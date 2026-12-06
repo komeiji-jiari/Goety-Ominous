@@ -7,6 +7,8 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.NeutralMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
@@ -21,6 +23,10 @@ public class ZGuzzlerBoss extends GuzzlerBoss implements NeutralMob {
 
     public ZGuzzlerBoss(EntityType<? extends GuzzlerBoss> type, Level level) {
         super(type, level);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return GuzzlerBoss.createAttributes().add(Attributes.ARMOR, 2.0D);
     }
 
     @Override
