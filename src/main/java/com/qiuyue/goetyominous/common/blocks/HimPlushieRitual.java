@@ -74,26 +74,27 @@ public final class HimPlushieRitual {
         BlockState old = level.getBlockState(pos);
         if (old.getBlock() instanceof PlushieBlock && old.getValue(PlushieBlock.SIZE) > 1) {
             int size = old.getValue(PlushieBlock.SIZE);
-            BlockPos master = PlushieBlock.masterPos(pos, old);
-            Direction away = old.getValue(PlushieBlock.FACING);
-            Direction left = away.getCounterClockWise();
-            int rotation = old.getValue(PlushieBlock.ROTATION);
-            for (int k = 0; k < size; k++) {
-                for (int i = 0; i < size; i++) {
-                    for (int j = 0; j < size; j++) {
-                        BlockPos p = master.offset(i * away.getStepX() + j * left.getStepX(), k,
-                                i * away.getStepZ() + j * left.getStepZ());
-                        BlockState other = level.getBlockState(p);
-                        if (!(other.getBlock() instanceof PlushieBlock)) {
-                            continue;
+            BlockPos master = PlushieBlock.findMaster(level, pos, old);
+            if (master != null) {
+                Direction away = old.getValue(PlushieBlock.FACING);
+                Direction left = away.getCounterClockWise();
+                int rotation = old.getValue(PlushieBlock.ROTATION);
+                for (int k = 0; k < size; k++) {
+                    for (int i = 0; i < size; i++) {
+                        for (int j = 0; j < size; j++) {
+                            BlockPos p = master.offset(i * away.getStepX() + j * left.getStepX(), k,
+                                    i * away.getStepZ() + j * left.getStepZ());
+                            BlockState other = level.getBlockState(p);
+                            if (!(other.getBlock() instanceof PlushieBlock)) {
+                                continue;
+                            }
+                            level.setBlockAndUpdate(p, ModBlocks.PLUSHIE_HIM.get().defaultBlockState()
+                                    .setValue(PlushieBlock.SIZE, size)
+                                    .setValue(PlushieBlock.MASTER, k == 0 && i == 0 && j == 0)
+                                    .setValue(PlushieBlock.FACING, away)
+                                    .setValue(PlushieBlock.ROTATION, rotation)
+                                    .setValue(PlushieBlock.WATERLOGGED, other.getValue(PlushieBlock.WATERLOGGED)));
                         }
-                        level.setBlockAndUpdate(p, ModBlocks.PLUSHIE_HIM.get().defaultBlockState()
-                                .setValue(PlushieBlock.SIZE, size)
-                                .setValue(PlushieBlock.PART, i + j * size)
-                                .setValue(PlushieBlock.LAYER, k)
-                                .setValue(PlushieBlock.FACING, away)
-                                .setValue(PlushieBlock.ROTATION, rotation)
-                                .setValue(PlushieBlock.WATERLOGGED, other.getValue(PlushieBlock.WATERLOGGED)));
                     }
                 }
             }

@@ -63,9 +63,10 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final IntegerProperty SIZE = IntegerProperty.create("size", 1, 3);
-    public static final IntegerProperty PART = IntegerProperty.create("part", 0, 8);
-    public static final IntegerProperty LAYER = IntegerProperty.create("layer", 0, 2);
+    public static final BooleanProperty MASTER = BooleanProperty.create("master");
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    private static final VoxelShape SHAPE = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 15.0D, 13.0D);
+    private static final VoxelShape CELL_SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 16.0D, 16.0D);
 
     public String name;
     public static final String EXPLOSION_PROOF_TEXTURE = "him";
@@ -104,9 +105,8 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
                 .setValue(ROTATION, 0)
                 .setValue(WATERLOGGED, Boolean.FALSE)
                 .setValue(SIZE, 1)
-                .setValue(PART, 0)
-                .setValue(LAYER, 0)
-                .setValue(FACING, Direction.NORTH));
+                .setValue(FACING, Direction.NORTH)
+                .setValue(MASTER, Boolean.TRUE));
     }
 
     public PlushieBlock() {
@@ -188,7 +188,8 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
-        if (level.getBlockEntity(masterPos(pos, state)) instanceof PlushieBlockEntity entity) {
+        BlockPos master = findMaster(level, pos, state);
+        if (master != null && level.getBlockEntity(master) instanceof PlushieBlockEntity entity) {
             PlushieBlockEntity.startAnimating(entity);
         }
         if (level.isClientSide) {
@@ -211,12 +212,12 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
                 .setValue(ROTATION, Mth.floor((double) (context.getRotation() * 16.0F / 360.0F) + 0.5D) & 15)
                 .setValue(WATERLOGGED, level.getFluidState(pos).getType() == Fluids.WATER)
                 .setValue(SIZE, size)
-                .setValue(PART, 0)
                 .setValue(FACING, away);
         if (size > 1) {
             CollisionContext collision = context.getPlayer() == null
                     ? CollisionContext.empty()
                     : CollisionContext.of(context.getPlayer());
+            BlockState part = base.setValue(MASTER, Boolean.FALSE);
             for (int i = 0; i < size; i++) {
                 for (int j = 0; j < size; j++) {
                     BlockPos column = pos.offset(i * away.getStepX() + j * left.getStepX(), 0,
@@ -226,11 +227,9 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
                         if (!level.isInWorldBounds(check) || !level.getBlockState(check).canBeReplaced()) {
                             return null;
                         }
-                    }
-                    BlockState part = base.setValue(PART, i + j * size)
-                            .setValue(WATERLOGGED, level.getFluidState(column).getType() == Fluids.WATER);
-                    if (!level.isUnobstructed(part, column, collision)) {
-                        return null;
+                        if (!level.isUnobstructed(part, check, collision)) {
+                            return null;
+                        }
                     }
                 }
             }
@@ -249,6 +248,7 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         }
         Direction away = state.getValue(FACING);
         Direction left = away.getCounterClockWise();
+        BlockState part = state.setValue(MASTER, Boolean.FALSE);
         for (int k = 0; k < size; k++) {
             for (int i = 0; i < size; i++) {
                 for (int j = 0; j < size; j++) {
@@ -257,9 +257,8 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
                     }
                     BlockPos p = pos.offset(i * away.getStepX() + j * left.getStepX(), k,
                             i * away.getStepZ() + j * left.getStepZ());
-                    level.setBlock(p, state.setValue(PART, i + j * size)
-                            .setValue(LAYER, k)
-                            .setValue(WATERLOGGED, level.getFluidState(p).getType() == Fluids.WATER), 3);
+                    level.setBlock(p, part.setValue(WATERLOGGED,
+                            level.getFluidState(p).getType() == Fluids.WATER), 3);
                 }
             }
         }
@@ -270,7 +269,7 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
                             i * away.getStepZ() + j * left.getStepZ());
                     BlockState placed = level.getBlockState(cell);
                     if (placed.is(this) && placed.getValue(SIZE) == size
-                            && placed.getValue(PART) == i + j * size && placed.getValue(LAYER) == k) {
+                            && placed.getValue(MASTER) == (k == 0 && i == 0 && j == 0)) {
                         continue;
                     }
                     for (int a = 0; a < size; a++) {
@@ -331,12 +330,18 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shapeFor(state);
+        if (state.getValue(SIZE) <= 1) {
+            return SHAPE;
+        }
+        return state.getValue(MASTER) ? shapeFor(state) : CELL_SHAPE;
     }
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(SIZE) > 1 ? footprintFor(state) : shapeFor(state);
+        if (state.getValue(SIZE) <= 1) {
+            return SHAPE;
+        }
+        return state.getValue(MASTER) ? footprintFor(state) : CELL_SHAPE;
     }
 
     @Override
@@ -354,21 +359,30 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         if (!level.isClientSide && state.is(this) && !(newState.getBlock() instanceof PlushieBlock)) {
             int size = state.getValue(SIZE);
             if (size > 1) {
-                BlockPos master = masterPos(pos, state);
-                Direction away = state.getValue(FACING);
-                Direction left = away.getCounterClockWise();
-                for (int k = 0; k < size; k++) {
-                    for (int i = 0; i < size; i++) {
-                        for (int j = 0; j < size; j++) {
-                            BlockPos p = master.offset(i * away.getStepX() + j * left.getStepX(), k,
-                                    i * away.getStepZ() + j * left.getStepZ());
-                            if (p.equals(pos)) {
-                                continue;
-                            }
-                            BlockState other = level.getBlockState(p);
-                            if (other.is(this) && other.getValue(SIZE) == size
-                                    && other.getValue(PART) == i + j * size && other.getValue(LAYER) == k) {
-                                level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
+                BlockState masterState;
+                BlockPos master;
+                if (state.getValue(MASTER)) {
+                    master = pos;
+                    masterState = state;
+                } else {
+                    master = findMaster(level, pos, state);
+                    masterState = master == null ? null : level.getBlockState(master);
+                }
+                if (master != null && masterState != null) {
+                    Direction away = masterState.getValue(FACING);
+                    Direction left = away.getCounterClockWise();
+                    for (int k = 0; k < size; k++) {
+                        for (int i = 0; i < size; i++) {
+                            for (int j = 0; j < size; j++) {
+                                BlockPos p = master.offset(i * away.getStepX() + j * left.getStepX(), k,
+                                        i * away.getStepZ() + j * left.getStepZ());
+                                if (p.equals(pos)) {
+                                    continue;
+                                }
+                                BlockState other = level.getBlockState(p);
+                                if (other.is(this) && other.getValue(SIZE) == size) {
+                                    level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
+                                }
                             }
                         }
                     }
@@ -395,61 +409,65 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ROTATION, WATERLOGGED, SIZE, PART, LAYER, FACING);
+        builder.add(ROTATION, WATERLOGGED, SIZE, FACING, MASTER);
     }
 
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return state.getValue(PART) == 0 && state.getValue(LAYER) == 0
-                ? new PlushieBlockEntity(pos, state) : null;
+        return state.getValue(MASTER) ? new PlushieBlockEntity(pos, state) : null;
     }
 
-    public static BlockPos masterPos(BlockPos pos, BlockState state) {
+    @Nullable
+    public static BlockPos findMaster(LevelAccessor level, BlockPos pos, BlockState state) {
+        if (state.getValue(MASTER)) {
+            return pos;
+        }
         int size = state.getValue(SIZE);
         if (size <= 1) {
             return pos;
         }
-        int part = state.getValue(PART);
-        int i = part % size;
-        int j = part / size;
-        Direction away = state.getValue(FACING);
-        Direction left = away.getCounterClockWise();
-        return pos.offset(-i * away.getStepX() - j * left.getStepX(), -state.getValue(LAYER),
-                -i * away.getStepZ() - j * left.getStepZ());
+        for (int dy = -(size - 1); dy <= 0; dy++) {
+            for (int dx = -(size - 1); dx <= size - 1; dx++) {
+                for (int dz = -(size - 1); dz <= size - 1; dz++) {
+                    BlockPos candidate = pos.offset(dx, dy, dz);
+                    BlockState candidateState = level.getBlockState(candidate);
+                    if (!candidateState.is(state.getBlock()) || !candidateState.getValue(MASTER)
+                            || candidateState.getValue(SIZE) != size) {
+                        continue;
+                    }
+                    Direction away = candidateState.getValue(FACING);
+                    Direction left = away.getCounterClockWise();
+                    int i = dx * away.getStepX() + dz * away.getStepZ();
+                    int j = dx * left.getStepX() + dz * left.getStepZ();
+                    if (i >= 0 && i < size && j >= 0 && j < size && -dy >= 0 && -dy < size) {
+                        return candidate;
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     private static VoxelShape shapeFor(BlockState state) {
         int size = state.getValue(SIZE);
-        int part = state.getValue(PART);
-        int layer = state.getValue(LAYER);
-        int i = part % size;
-        int j = part / size;
         Direction away = state.getValue(FACING);
         Direction left = away.getCounterClockWise();
         double half = 5.0D * (double) size / 16.0D;
-        double centerX = 0.5D + (size - 1) * 0.5D * (away.getStepX() + left.getStepX())
-                - (double) i * away.getStepX() - (double) j * left.getStepX();
-        double centerZ = 0.5D + (size - 1) * 0.5D * (away.getStepZ() + left.getStepZ())
-                - (double) i * away.getStepZ() - (double) j * left.getStepZ();
-        return Block.box((centerX - half) * 16.0D, -layer * 16.0D, (centerZ - half) * 16.0D,
-                (centerX + half) * 16.0D, 15.0D * size - layer * 16.0D, (centerZ + half) * 16.0D);
+        double centerX = 0.5D + (size - 1) * 0.5D * (away.getStepX() + left.getStepX());
+        double centerZ = 0.5D + (size - 1) * 0.5D * (away.getStepZ() + left.getStepZ());
+        return Block.box((centerX - half) * 16.0D, 0.0D, (centerZ - half) * 16.0D,
+                (centerX + half) * 16.0D, 15.0D * size, (centerZ + half) * 16.0D);
     }
 
     private static VoxelShape footprintFor(BlockState state) {
         int size = state.getValue(SIZE);
         Direction away = state.getValue(FACING);
         Direction left = away.getCounterClockWise();
-        int part = state.getValue(PART);
-        int layer = state.getValue(LAYER);
-        int i = part % size;
-        int j = part / size;
         int xMin = away.getStepX() < 0 ? -(size - 1) : (left.getStepX() < 0 ? -(size - 1) : 0);
         int zMin = away.getStepZ() < 0 ? -(size - 1) : (left.getStepZ() < 0 ? -(size - 1) : 0);
-        double x0 = xMin - i * away.getStepX() - j * left.getStepX();
-        double z0 = zMin - i * away.getStepZ() - j * left.getStepZ();
-        return Block.box(x0 * 16.0D, -layer * 16.0D, z0 * 16.0D,
-                (x0 + size) * 16.0D, 15.0D * size - layer * 16.0D, (z0 + size) * 16.0D);
+        return Block.box(xMin * 16.0D, 0.0D, zMin * 16.0D,
+                (xMin + size) * 16.0D, 15.0D * size, (zMin + size) * 16.0D);
     }
 
     public static int getItemSize(ItemStack stack) {
