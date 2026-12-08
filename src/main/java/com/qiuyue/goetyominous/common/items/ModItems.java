@@ -251,6 +251,9 @@ public class ModItems {
             () -> new RecordItem(15, ModSounds.MUSIC_DISC_GUZZLER.get(),
                     new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 2386));
 
+    public static final RegistryObject<MagicFocus> ABYSS_BREATH_FOCUS = ITEMS.register("abyss_breath_focus",
+            () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.AbyssBreathSpell()));
+
     public static final RegistryObject<Item> BREEZE_FOCUS = ITEMS.register("breeze_focus",
             () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.BreezeSpell()));
 
@@ -260,9 +263,11 @@ public class ModItems {
     public static final RegistryObject<Item> SOULSTAR_FOCUS = ITEMS.register("soulstar_focus",
             () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.SoulStarSpell()));
 
-    public static final RegistryObject<MagicFocus> SOUL_BOMB_FOCUS = ITEMS.register(
-            "soul_bomb_focus",
+    public static final RegistryObject<MagicFocus> SOUL_BOMB_FOCUS = ITEMS.register("soul_bomb_focus",
             () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.SoulBombSpell()));
+
+    public static final RegistryObject<MagicFocus> SHARP_SOUL_BOLT_FOCUS = ITEMS.register("sharp_soul_bolt_focus",
+            () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.SharpSoulBoltSpell()));
 
     public static final RegistryObject<Item> DREDEN_FOCUS = ITEMS.register("rigid_focus",
             () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.DredenSpell()));
@@ -676,6 +681,10 @@ public class ModItems {
     public static final RegistryObject<ServantSpawnEggItem> CERBERUS_SPAWN_EGG = ITEMS.register(
             "cerberus_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.CERBERUS, 0x2B1210, 0xC1440E, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> DARK_LLAMA_SERVANT_SPAWN_EGG = ITEMS.register(
+            "dark_llama_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.DARK_LLAMA_SERVANT, 0x1E1B24, 0x7A5FA0, egg()));
 
     public static Item.Properties egg() {
         return new Item.Properties();

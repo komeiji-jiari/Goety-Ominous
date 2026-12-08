@@ -230,6 +230,7 @@ public class Zealot extends AbstractGOCultist implements CrossbowAttackMob, Rang
             spider.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
             spider.finalizeSpawn(worldIn, difficultyIn, MobSpawnType.JOCKEY, null, null);
             spider.setOwnerId(this.getUUID());
+            spider.setHostile(true);
             this.startRiding(spider);
             worldIn.addFreshEntity(spider);
         }

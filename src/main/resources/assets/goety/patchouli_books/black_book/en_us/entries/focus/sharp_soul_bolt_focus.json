@@ -1,0 +1,27 @@
+{
+  "name": "Soul Snipe Focus",
+  "icon": "goetyominous:sharp_soul_bolt_focus",
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "You have learned to compress souls into highly dense arrows, and from that inspiration you designed a spell equipped with a scope. This spell allows multiple shots, press the reload key (default: R) to reload before your shots are depleted."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:sharp_soul_bolt_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "This spell works a little differently, it can only be fired in aiming mode. Hold right-click to enter aiming mode, then left-click while aiming to fire a soul bolt. Aim and fire while holding Shift to launch explosive souls, these deal slightly less damage but can damage creatures within the explosion radius."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Casting with a Soulgather Staff increases your reload count by 5."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "If you enchant the spell with Magnety, the soul bolts gain some self-aiming capability. Be aware that this changes the feel of shooting."
+    }
+  ]
+}

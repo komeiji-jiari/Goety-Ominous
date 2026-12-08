@@ -62,6 +62,14 @@ public class SpellConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> SoulBombDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> SoulBombUses;
     public static final ForgeConfigSpec.ConfigValue<Integer> SoulBombCooldown;
+    public static final ForgeConfigSpec.ConfigValue<Integer> SharpSoulBoltSoulCost;
+    public static final ForgeConfigSpec.ConfigValue<Double> SharpSoulBoltDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> SharpSoulBoltUses;
+    public static final ForgeConfigSpec.ConfigValue<Integer> SharpSoulBoltCooldown;
+    public static final ForgeConfigSpec.ConfigValue<Integer> AbyssBreathSoulCost;
+    public static final ForgeConfigSpec.ConfigValue<Integer> AbyssBreathCooldown;
+    public static final ForgeConfigSpec.ConfigValue<Double> AbyssBreathDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> AbyssBreathDuration;
 
     static {
         BUILDER.push("Spells");
@@ -186,8 +194,8 @@ public class SpellConfig {
                 .defineInRange("soulStarSoulGain", 1, 0, 1000);
         BUILDER.pop();
         BUILDER.push("Soul Bomb Spell");
-        SoulBombSoulCost = BUILDER.comment("Soul cost of Soul Bomb spell (Default: 16)")
-                .defineInRange("soulBombSoulCost", 16, 1, 100);
+        SoulBombSoulCost = BUILDER.comment("Soul cost of Soul Bomb spell (Default: 10)")
+                .defineInRange("soulBombSoulCost", 10, 1, 100);
         SoulBombDamage = BUILDER.comment("Base damage of Soul Bomb (Default: 12.0)")
                 .defineInRange("soulBombDamage", 12.0D, 0.0D, 1000.0D);
         SoulBombUses = BUILDER.comment("Number of casts before cooldown (Default: 3)")
@@ -195,6 +203,25 @@ public class SpellConfig {
         SoulBombCooldown = BUILDER.comment("Cooldown after all casts are used, in ticks (Default: 200)")
                 .defineInRange("soulBombCooldown", 200, 0, 5000);
         BUILDER.pop();
+        BUILDER.push("Sharp Soul Bolt Spell");
+        SharpSoulBoltSoulCost = BUILDER.comment("Soul cost of Sharp Soul Bolt spell (Default: 8)")
+                .defineInRange("sharpSoulBoltSoulCost", 8, 1, 100);
+        SharpSoulBoltDamage = BUILDER.comment("Base damage of Sharp Soul Bolt (Default: 18.0)")
+                .defineInRange("sharpSoulBoltDamage", 18.0D, 0.0D, 1000.0D);
+        SharpSoulBoltUses = BUILDER.comment("Number of casts before cooldown (Default: 5)")
+                .defineInRange("sharpSoulBoltUses", 5, 1, 100);
+        SharpSoulBoltCooldown = BUILDER.comment("Cooldown after all casts are used, in ticks (Default: 100)")
+                .defineInRange("sharpSoulBoltCooldown", 100, 0, 5000);
+        BUILDER.pop();
+        BUILDER.push("Abyss Breath Spell");
+        AbyssBreathSoulCost = BUILDER.comment("Soul cost of Abyss Breath per second (Default: 2)")
+                .defineInRange("abyssBreathSoulCost", 2, 1, 100);
+        AbyssBreathCooldown = BUILDER.comment("Cooldown of Abyss Breath in ticks (Default: 100)")
+                .defineInRange("abyssBreathCooldown", 100, 0, 5000);
+        AbyssBreathDamage = BUILDER.comment("Damage per Abyss Breath hit (Default: 1.0)")
+                .defineInRange("abyssBreathDamage", 1.0, 0.0, Double.MAX_VALUE);
+        AbyssBreathDuration = BUILDER.comment("Breath duration of Abyss Breath (Default: 100)")
+                .defineInRange("abyssBreathDuration", 100, 0, 1000);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

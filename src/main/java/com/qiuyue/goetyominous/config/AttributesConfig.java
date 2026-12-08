@@ -13,6 +13,9 @@ public class AttributesConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> BreezeHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> BreezeArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> BreezeRangeDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> DarkLlamaServantDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> DarkLlamaServantMinHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> DarkLlamaServantMaxHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> HurricaneHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> HurricaneArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> HurricanePunchDamage;
@@ -456,6 +459,14 @@ public class AttributesConfig {
                 .defineInRange("piglinShamanDamage", 6.0D, 1.0D, Double.MAX_VALUE);
         PiglinShamanFollowRange = BUILDER.comment("How far Piglin Shamans target enemies (Default: 32.0)")
                 .defineInRange("piglinShamanFollowRange", 32.0D, 0.0D, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Dark Llama Servant");
+        DarkLlamaServantMinHealth = BUILDER.comment("Minimum Max Health a Dark Llama Servant spawns with (Default: 15.0)")
+                .defineInRange("darkLlamaServantMinHealth", 15.0D, 1.0D, Double.MAX_VALUE);
+        DarkLlamaServantMaxHealth = BUILDER.comment("Maximum Max Health a Dark Llama Servant spawns with (Default: 30.0)")
+                .defineInRange("darkLlamaServantMaxHealth", 30.0D, 1.0D, Double.MAX_VALUE);
+        DarkLlamaServantDamage = BUILDER.comment("How much damage a Dark Llama Servant's spit deals (Default: 2.0)")
+                .defineInRange("darkLlamaServantDamage", 2.0D, 0.0D, Double.MAX_VALUE);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

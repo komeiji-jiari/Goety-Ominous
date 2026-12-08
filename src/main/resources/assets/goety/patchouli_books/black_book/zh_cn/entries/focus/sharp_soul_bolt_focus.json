@@ -1,0 +1,27 @@
+{
+  "name": "灵魂狙击聚晶",
+  "icon": "goetyominous:sharp_soul_bolt_focus",
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "你已经学会了将灵魂压缩成高度密集的箭头，由此你灵光一闪设计出一个带有瞄准镜的法术。法术允许多段发射，按下重新装填键(默认R)即可再未耗尽发射次数的情况下重新装填。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:sharp_soul_bolt_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "这个法术的使用方式稍有不同，法术只有在瞄准模式下才能发射。按住右键即可进入瞄准模式，瞄准时左键即可发射灵魂束。按住shift时瞄准射击，你可以发射带有爆炸性的灵魂，虽然造成的伤害稍低一些但获得了伤害爆炸范围内的生物的能力。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "使用聚魂魔杖施法，可以额外增加5次装填次数。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "如果你给法术附魔了磁吸，那么灵魂束将会带有一些自行瞄准的能力。需要知道的是这会给射击手感带来一些变化。"
+    }
+  ]
+}

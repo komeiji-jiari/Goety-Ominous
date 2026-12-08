@@ -1,0 +1,19 @@
+{
+  "name": "潮呼聚晶",
+  "icon": "goetyominous:abyss_breath_focus",
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "如同传说中的深海巨蛇一样，你向前喷吐潮汐之力，将路径上的一切生物冲走并溺死。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:abyss_breath_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "使用$(l:crafts/staff/abyss_staff)深渊法杖$()施放时，不仅会提升伤害，还会让生物陷入衰弱。"
+    }
+  ]
+}

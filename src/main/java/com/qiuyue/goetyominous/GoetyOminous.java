@@ -322,6 +322,7 @@ public class GoetyOminous {
         event.put(ModEntityTypes.PYROLOGER.get(), Pyrologer.createAttributes().build());
         event.put(ModEntityTypes.BOUND_PYROLOGER.get(), BoundPyrologer.setCustomAttributes().build());
         event.put(ModEntityTypes.BREEZE_SERVANT.get(), BreezeServant.setCustomAttributes().build());
+        event.put(ModEntityTypes.DARK_LLAMA_SERVANT.get(), DarkLlamaServant.setCustomAttributes().build());
         event.put(ModEntityTypes.BREEZE.get(), BreezeEntity.setCustomAttributes().build());
         event.put(ModEntityTypes.HURRICANE.get(), AbstractHurricane.setCustomAttributes().build());
         event.put(ModEntityTypes.HURRICANE_SERVANT.get(), AbstractHurricane.setCustomAttributes().build());
@@ -503,6 +504,9 @@ public class GoetyOminous {
         net.minecraft.client.gui.screens.MenuScreens.register(
                 com.qiuyue.goetyominous.common.init.ModContainerTypes.NETHER_ETERNAL_CAULDRON.get(),
                 com.qiuyue.goetyominous.client.gui.screen.inventory.NetherEternalCauldronScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(
+                com.qiuyue.goetyominous.common.init.ModContainerTypes.DARK_LLAMA.get(),
+                com.qiuyue.goetyominous.client.gui.screen.inventory.DarkLlamaScreen::new);
 
 }
 

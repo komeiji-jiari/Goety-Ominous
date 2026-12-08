@@ -1,0 +1,19 @@
+{
+  "name": "Abyss Breath Focus",
+  "icon": "goetyominous:abyss_breath_focus",
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Like the legendary deep sea serpent, you breath the power of the tides in front of you, sweeping away and drowning every creature in its path."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:abyss_breath_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "When cast with an $(l:crafts/staff/abyss_staff)Abyss Staff$(), it not only increases damage but also inflicts Sapped on creatures."
+    }
+  ]
+}

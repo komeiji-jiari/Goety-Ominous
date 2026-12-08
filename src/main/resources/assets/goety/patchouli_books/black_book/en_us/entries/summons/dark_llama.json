@@ -1,0 +1,27 @@
+{
+  "name": "Twilight Llama",
+  "icon": "minecraft:wheat",
+  "category": "goety:ominous_summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "These llamas belonging to dark magicians are loyal and more aggressive. They can serve not only as combat aids but also as pack animals, much like their gentler wild cousins."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:summon_dark_llama_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "You can ride a Twilight Llama, but you cannot control its movement. Additionally, your servants can also ride Twilight Llamas. Right-clicking them with a Chest equips them with a chest, while Carpets can be used to decorate their appearance. When you leash your llama, other llamas will follow the leashed llama as it moves. They will not fight back against creatures while transporting goods."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:dark_llama_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "You can breed more Twilight Llamas using Wheat. To heal them, feed them Wheat or Hay Bales, or have their owner wear Wild Robe."
+    }
+  ]
+}

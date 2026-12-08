@@ -1,6 +1,7 @@
 package com.qiuyue.goetyominous.common.init;
 
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.common.inventory.container.DarkLlamaMenu;
 import com.qiuyue.goetyominous.common.inventory.container.FungusPackContainer;
 import com.qiuyue.goetyominous.common.inventory.container.NetherEternalCauldronContainer;
 import net.minecraft.world.inventory.MenuType;
@@ -21,6 +22,10 @@ public class ModContainerTypes {
     public static final RegistryObject<MenuType<NetherEternalCauldronContainer>> NETHER_ETERNAL_CAULDRON =
             CONTAINER_TYPES.register("nether_eternal_cauldron",
                     () -> IForgeMenuType.create(NetherEternalCauldronContainer::createContainerClientSide));
+
+    public static final RegistryObject<MenuType<DarkLlamaMenu>> DARK_LLAMA =
+            CONTAINER_TYPES.register("dark_llama",
+                    () -> IForgeMenuType.create(DarkLlamaMenu::new));
 
     public static void register(IEventBus modEventBus) {
         CONTAINER_TYPES.register(modEventBus);

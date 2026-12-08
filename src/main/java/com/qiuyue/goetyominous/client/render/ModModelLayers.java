@@ -75,6 +75,16 @@ public class ModModelLayers {
                     new net.minecraft.resources.ResourceLocation(
                             com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "brood_mother_icy"), "main");
 
+    public static final net.minecraft.client.model.geom.ModelLayerLocation DARK_LLAMA_SERVANT =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "dark_llama_servant"), "main");
+
+    public static final net.minecraft.client.model.geom.ModelLayerLocation DARK_LLAMA_DECOR =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "dark_llama_servant"), "decor");
+
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ModEntityLayers.CONQUILLAGER_SERVANT_LAYER,
@@ -268,6 +278,14 @@ public class ModModelLayers {
 
         event.registerLayerDefinition(NamelessOnePlushieModel.LAYER_LOCATION,
                 NamelessOnePlushieModel::createBodyLayer);
+
+        event.registerLayerDefinition(DARK_LLAMA_SERVANT,
+                () -> com.qiuyue.goetyominous.client.render.model.DarkLlamaServantModel
+                        .createBodyLayer(CubeDeformation.NONE));
+
+        event.registerLayerDefinition(DARK_LLAMA_DECOR,
+                () -> com.qiuyue.goetyominous.client.render.model.DarkLlamaServantModel
+                        .createBodyLayer(new CubeDeformation(0.5F)));
     }
 
     @SubscribeEvent
@@ -554,6 +572,9 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.SOUL_BOMB_PROJECTILE.get(),
                 com.qiuyue.goetyominous.client.render.projectile.SoulBombProjectileRenderer::new);
 
+        event.registerEntityRenderer(ModEntityTypes.SHARP_SOUL_BOLT.get(),
+                net.minecraft.client.renderer.entity.NoopRenderer::new);
+
         event.registerEntityRenderer(ModEntityTypes.FIRE_WALL.get(), FireWallRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.PYROLOGER_SERVANT.get(), PyrologerRenderer::new);
@@ -561,6 +582,12 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.BOUND_PYROLOGER.get(), BoundPyrologerRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.LAVA_CHICKEN.get(), LavaChickenRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.DARK_LLAMA_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.DarkLlamaServantRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.DARK_LLAMA_SPIT.get(),
+                com.qiuyue.goetyominous.client.render.DarkLlamaSpitRenderer::new);
     }
 
     @SubscribeEvent

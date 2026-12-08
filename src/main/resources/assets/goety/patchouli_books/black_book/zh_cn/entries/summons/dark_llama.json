@@ -1,0 +1,27 @@
+{
+  "name": "暮光羊驼",
+  "icon": "minecraft:wheat",
+  "category": "goety:ominous_summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这些属于黑暗巫师的羊驼忠诚而更加好斗，不仅可以作为战斗的帮手，还可以用于驮运货物，和野外的那些更温顺的亲戚们一样。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:summon_dark_llama_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "你可以骑乘暮光羊驼，但你不能控制他们的移动。此外你的仆从也可以骑乘暮光羊驼。用箱子右键他们可以为他们装备箱子，地毯则可以装饰外观。当你用栓绳拴住你的羊驼时，其他羊驼会跟随拴住的羊驼一同移动。他们在运输物资时不会还击生物。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:dark_llama_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "用小麦可以繁殖更多的暮光羊驼。要治疗他们，需要喂食小麦或者干草块，又或者他们的主人穿着荒野长袍。"
+    }
+  ]
+}

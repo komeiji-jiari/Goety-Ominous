@@ -164,6 +164,7 @@ public class Beldam extends AbstractGOCultist implements RangedAttackMob, ICulti
             }
             spider.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
             spider.setOwnerId(this.getUUID());
+            spider.setHostile(true);
             spider.finalizeSpawn(worldIn, difficultyIn, MobSpawnType.JOCKEY, null, null);
             this.startRiding(spider);
             worldIn.addFreshEntity(spider);

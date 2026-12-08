@@ -214,6 +214,7 @@ public class Fanatic extends AbstractGOCultist implements RangedAttackMob, ICult
             spider.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
             spider.finalizeSpawn(worldIn, difficultyIn, MobSpawnType.JOCKEY, null, null);
             spider.setOwnerId(this.getUUID());
+            spider.setHostile(true);
             this.startRiding(spider);
             worldIn.addFreshEntity(spider);
         }

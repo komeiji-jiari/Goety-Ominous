@@ -688,6 +688,14 @@ public class ModEntityTypes {
                     .updateInterval(1)
                     .build(MOD_ID + ":soul_bomb_projectile"));
 
+    public static final RegistryObject<EntityType<SharpSoulBolt>> SHARP_SOUL_BOLT = ENTITY_TYPES.register(
+            "sharp_soul_bolt",
+            () -> EntityType.Builder.<SharpSoulBolt>of(SharpSoulBolt::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(10)
+                    .updateInterval(1)
+                    .build(MOD_ID + ":sharp_soul_bolt"));
+
     public static final RegistryObject<EntityType<FireWallEntity>> FIRE_WALL = ENTITY_TYPES.register(
             "fire_wall",
             () -> EntityType.Builder.<FireWallEntity>of(FireWallEntity::new, MobCategory.MISC)
@@ -808,6 +816,21 @@ public class ModEntityTypes {
                     .sized(0.4F, 0.7F)
                     .clientTrackingRange(10)
                     .build(MOD_ID + ":lava_chicken"));
+
+    public static final RegistryObject<EntityType<DarkLlamaServant>> DARK_LLAMA_SERVANT = ENTITY_TYPES.register(
+            "dark_llama_servant",
+            () -> EntityType.Builder.<DarkLlamaServant>of(DarkLlamaServant::new, MobCategory.CREATURE)
+                    .sized(0.9F, 1.87F)
+                    .clientTrackingRange(10)
+                    .build(MOD_ID + ":dark_llama_servant"));
+
+    public static final RegistryObject<EntityType<DarkLlamaSpit>> DARK_LLAMA_SPIT = ENTITY_TYPES.register(
+            "dark_llama_spit",
+            () -> EntityType.Builder.<DarkLlamaSpit>of(DarkLlamaSpit::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build(MOD_ID + ":dark_llama_spit"));
 
     public static void register(IEventBus modEventBus) {
         ENTITY_TYPES.register(modEventBus);

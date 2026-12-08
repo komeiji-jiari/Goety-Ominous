@@ -16,6 +16,7 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> HurricaneServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Boolean> HurricaneServantCore;
     public static final ForgeConfigSpec.ConfigValue<Integer> CerberusLimit;
+    public static final ForgeConfigSpec.ConfigValue<Integer> DarkLlamaServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> UrbhadhachServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> HeresiarchServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Boolean> LeapkelpMoistness;
@@ -59,6 +60,8 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Boolean> GrimMonarchBossBar;
     public static final ForgeConfigSpec.ConfigValue<Boolean> GrimMonarchAntiHeal;
     public static final ForgeConfigSpec.ConfigValue<Double> GrimMonarchAntiHealThreshold;
+    public static final ForgeConfigSpec.ConfigValue<Double> MaverickDarkLlamaLeashChance;
+    public static final ForgeConfigSpec.ConfigValue<Double> MaverickDarkLlamaRideChance;
     public static final ForgeConfigSpec.ConfigValue<Boolean> LavaChickenJoinWorld;
 
     static {
@@ -84,6 +87,9 @@ public class MobsConfig {
         HeresiarchServantLimit = BUILDER
                 .comment("Maximum number of Heresiarch Servants that can be summoned (Default: 3)")
                 .defineInRange("heresiarchServantLimit", 3, 1, 100);
+        DarkLlamaServantLimit = BUILDER
+                .comment("Maximum number of Dark Llama Servants that an individual player can have in total (Default: 16)")
+                .defineInRange("darkLlamaServantLimit", 16, 1, 100);
         BUILDER.pop();
         BUILDER.push("Servants");
         HeresiarchHysteriaEnabled = BUILDER
@@ -213,6 +219,14 @@ public class MobsConfig {
         GrimMonarchAntiHealThreshold = BUILDER
                 .comment("Anti-heal only applies to mobs whose max health is above this value (Default: 600)")
                 .defineInRange("grimMonarchAntiHealThreshold", 600.0D, 0.0D, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Maverick Dark Llamas");
+        MaverickDarkLlamaLeashChance = BUILDER
+                .comment("Chance for a naturally spawned surface Maverick to be leashed to 1-3 Dark Llamas (Default: 0.15)")
+                .defineInRange("maverickDarkLlamaLeashChance", 0.15D, 0.0D, 1.0D);
+        MaverickDarkLlamaRideChance = BUILDER
+                .comment("Chance for a naturally spawned surface Maverick to ride one Dark Llama; only checked when the leash variant does not trigger (Default: 0.10)")
+                .defineInRange("maverickDarkLlamaRideChance", 0.10D, 0.0D, 1.0D);
         BUILDER.pop();
         BUILDER.push("Easter Eggs");
         LavaChickenJoinWorld = BUILDER
