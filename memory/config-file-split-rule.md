@@ -1,14 +1,14 @@
 ---
 name: config-file-split-rule
-description: 配置该进 AttributesConfig 还是 MobsConfig —— 照 Goety / goety_cataclysm 的硬规矩：数字进 Attributes，布尔开关进 Mobs
+description: 配置该进 AttributesConfig 还是 MobsConfig —— 照 Goety 的硬规矩：数字进 Attributes，布尔开关进 Mobs
 metadata: 
   node_type: memory
   type: reference
   originSessionId: 6a57ba39-21f0-4b79-99c1-e80b3d1212e3
-  modified: 2026-09-26T16:43:13.685Z
+  modified: 2026-11-08T10:35:03.204Z
 ---
 
-`goetyominous.config` 下的 `AttributesConfig` / `MobsConfig` / `SpellConfig` 是照 Goety 自己的 `com.Polarice3.Goety.config.{AttributesConfig,MobsConfig,SpellConfig}` 建的（名字直接抄的），所以**分工也该照上游**。2026-09-26 用户「参考一下 goety cataclysm 是怎么做的」后核实的规矩：
+`goetyominous.config` 下的 `AttributesConfig` / `MobsConfig` / `SpellConfig` 是照 Goety 自己的 `com.Polarice3.Goety.config.{AttributesConfig,MobsConfig,SpellConfig}` 建的（名字直接抄的），所以**分工也该照上游**。照 Goety 上游核实的规矩：
 
 ## 规矩
 
@@ -16,13 +16,12 @@ metadata:
 |---|---|---|
 | 内容 | **只有数字**：Health / Armor / ArmorToughness / Damage / MovementSpeed / FollowRange / KnockbackResistance / AttackKnockback / **DamageCap** | **所有布尔开关** + 召唤上限 + 生成权重 |
 | Goety | 布尔键数量 = **0**。`VizierDamageCap` / `ApostleDamageCap` / `EnderKeeperDamageCap` / `RedstoneMonstrosityDamageCap` 都在这 | `ServantsMasterImmune` / `HellfireFireImmune` / `BossInvulnerabilityTime` |
-| goety_cataclysm | `GCAttributesConfig` 只有 Health/Armor/Damage，同样零布尔 | `GCMobsConfig` = `NetheriteMonstrosityGriefing` / `AncientRemnantGriefing` / `SymbioctoBreath` / `NetheriteMonstrositySpawnLava` / `DeeplingMoistness` + spawn 权重 |
 
 判据一句话：**`ConfigValue<Boolean>` 就别放 `AttributesConfig`。**
 
 ## 仓库现状
 
-2026-09-26 已把最后 4 条漂移清干净，**`AttributesConfig` 布尔键 = 0**。挪过的：`PossessedPaladinInvulnerabilityTime`、`MineGuardianServantExplosionGriefing`、`HullbreakerServantBlockBreakGriefing`、`LeapkelpMoistness`（全进 `MobsConfig`，`LeapkelpMoistness` 直接对应 goety_cataclysm 的 `DeeplingMoistness`）。LM 那批见 [[lm-servant-damage-config]]。
+2026-09-26 已把最后 4 条漂移清干净，**`AttributesConfig` 布尔键 = 0**。挪过的：`PossessedPaladinInvulnerabilityTime`、`MineGuardianServantExplosionGriefing`、`HullbreakerServantBlockBreakGriefing`、`LeapkelpMoistness`（全进 `MobsConfig`）。LM 那批见 [[lm-servant-damage-config]]。
 
 ## 挪键的两个坑
 

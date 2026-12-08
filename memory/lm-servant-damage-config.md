@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 6a57ba39-21f0-4b79-99c1-e80b3d1212e3
-  modified: 2026-09-29T21:58:51.066Z
+  modified: 2026-11-08T10:35:09.239Z
 ---
 
 ## 问题
@@ -16,19 +16,6 @@ LM 的每个 boss 招式伤害是**字面量**，唯一的全局旋钮是 `ModCo
 
 1. 同一个键 LM 的 boss 也在读。
 2. **投射物类读错键**：`AnnihilationBombEntity` 读 `StratlingDamageMultiplier`、`SmallAnnihilationBombEntity` 读 `FlameDrifterDamageMutliplier`。仓库的 `projectile/AnnihilationBomb` / `SmallAnnihilationBomb` 忠实照抄，而这两个投射物**被 4 个仆从共用**（Pursuer / FlameDrifter / Obliterator / AnnihilationExplosion）→ 给 FlameDrifter 调伤害会同时改掉另外三家的炸弹。改造后这个副作用自然消失（改成按发射者缩放）。
-
-## 别的 mod 怎么做的（远古遗魂 = Cataclysm Ancient Remnant）
-
-goety_cataclysm 的 `AncientRemnantServant`（`extends IABossSummon`）：
-
-```
-伤害 = getAttributeValue(ATTACK_DAMAGE) * <硬编码倍率> + min(同左, 目标最大生命 * hpdamage)
-```
-
-- 基数 = **攻击力属性**（addon 自己的 `GCAttributesConfig.AncientRemnantDamage`）；倍率**仍然硬编码**（`1.35f` / `0.9f` / 冲锋 `2.0f`）。
-- 只有「目标最大生命百分比」进配置：`CMCommonConfig.AncientRemnant.{HpDamage=0.05, StompHpDamage=0.03, ChargeHpDamage=0.1}` —— 用的是 **Cataclysm 原版**的配置类。
-
-**结论：它没消灭硬编码**，只是把"绝对伤害值"换成"属性 × 比例"。照办会被别的 mod 的属性修饰符放大，且与 [[ac-servant-parity-keep-original]] 的"别把数值换成属性值"冲突。
 
 ## 仓库的做法（2026-09-26 全部完成，`compileJava` 过）
 
@@ -62,10 +49,10 @@ goety_cataclysm 的 `AncientRemnantServant`（`extends IABossSummon`）：
 
 ### 放哪个文件有硬规矩（2026-09-26 查上游定的）
 
-用户让我"参考 goety cataclysm 怎么做"后核实的：
+照 Goety 上游核实的：
 
-- **Goety 自己的 `AttributesConfig` 里布尔键数量 = 0**，纯数字（Health/Armor/Damage/FollowRange/**DamageCap**）。`VizierDamageCap` / `ApostleDamageCap` / `EnderKeeperDamageCap` / `RedstoneMonstrosityDamageCap` 全在这里。goety_cataclysm 的 `GCAttributesConfig` 只有 Health/Armor/Damage，一条布尔都没有。
-- **开关一律 `MobsConfig`**：Goety 的 `ServantsMasterImmune` / `HellfireFireImmune` / `BossInvulnerabilityTime`；goety_cataclysm 的 `GCMobsConfig` = `NetheriteMonstrosityGriefing` / `AncientRemnantGriefing` / `SymbioctoBreath` / `NetheriteMonstrositySpawnLava` + spawn 权重。仓库的 `<X>ServantBreakBlocks` / `LuxtructosaurusServantFire` 正是照这个来的。
+- **Goety 自己的 `AttributesConfig` 里布尔键数量 = 0**，纯数字（Health/Armor/Damage/FollowRange/**DamageCap**）。`VizierDamageCap` / `ApostleDamageCap` / `EnderKeeperDamageCap` / `RedstoneMonstrosityDamageCap` 全在这里。
+- **开关一律 `MobsConfig`**：Goety 的 `ServantsMasterImmune` / `HellfireFireImmune` / `BossInvulnerabilityTime`。仓库的 `<X>ServantBreakBlocks` / `LuxtructosaurusServantFire` 正是照这个来的。
 
 ⇒ **受伤上限归 `AttributesConfig`**（和仓库已有的 `PossessedPaladinServantDamageCap` / `TheObliteratorServantDamageCap` / `TremorzillaServantDamageCap` 对齐），**开关归 `MobsConfig`**。所以 `PossessedPaladinInvulnerabilityTime` 从 `AttributesConfig` **搬到了** `MobsConfig`（改名 `<X>ServantInvulnerabilityTime`），并把 `MobsConfig` 里两条 Cap 挪进了 `AttributesConfig`（`MiniBossServantDamageCap` 单独一组 `"Legendary Monsters Mini-Boss Servants (Optional - LM)"`，在 LM 各组之前）。
 

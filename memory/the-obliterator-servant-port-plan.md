@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 6a57ba39-21f0-4b79-99c1-e80b3d1212e3
-  modified: 2026-09-26T16:40:36.806Z
+  modified: 2026-11-08T10:35:12.660Z
 ---
 
 2026-09-26 用户决定把 LM 的 boss **The Obliterator** 移植成 goetyominous 的仆从。
@@ -70,6 +70,6 @@ metadata:
   - 验收：`_animcheck.mjs` 五项全「无」（62 字段 / 63 分支 / 63 模型键），`_statemachine.mjs` 与 LM 的差异**只剩这 4 个状态**（E/H 两栏 56–59），没有连带漂移。LM 的 `TheObliteratorAnimations14.parryPre2/parryFrame2/parryFail/parrySuccess4` 在 LM jar 里，删不掉也不该删，只是不再被 animate。
 - **第五轮：同一改造推广到全部 10 个 LM 仆从**（2026-09-26，用户「lm其他的也改」，`compileJava` 过）。挂钩点改成公共祖先 `IAnimatedMonsterServant.damageMultiplier()`（默认 1.0），事件类改名 `common/events/LmServantDamageEvents`（按 `instanceof IAnimatedMonsterServant` 门控）。`MobsConfig` 新增 9 条 `<x>ServantDamageMultiplier` + `theObliteratorCloneBurstHpDamage`（默认 7）；清掉 LM 键读取点共 27 处（含 3 个共用投射物和分身那处 HP 伤害）。默认值下伤害与 LM 逐位相同。**未动**的是 `MiniBossDamageCap`/`CloudGolemDamageCap`（受伤上限，防御侧）与那批行为开关，已列在 [[lm-servant-damage-config]] 里等拍板。
 
-- **第七轮：非"倍率"类 LM 键也迁走**（2026-09-26，用户「单独定默认值语义 一并迁到 MobsConfig」，`compileJava` 过）。10 条键（2 个受伤上限 + 8 个行为开关）改成仓库自有配置，默认值逐条对齐 LM。落点按上游规矩：**Cap 进 `AttributesConfig`、开关进 `MobsConfig`**（用户让我参考 goety_cataclysm 后核实）。**全仓库至此零 `ModConfig.MOB_CONFIG` 引用**。清单、默认值来源与"哪个键该进哪个文件"的判据见 [[lm-servant-damage-config]]。
+- **第七轮：非"倍率"类 LM 键也迁走**（2026-09-26，用户「单独定默认值语义 一并迁到 MobsConfig」，`compileJava` 过）。10 条键（2 个受伤上限 + 8 个行为开关）改成仓库自有配置，默认值逐条对齐 LM。落点按上游规矩：**Cap 进 `AttributesConfig`、开关进 `MobsConfig`**。**全仓库至此零 `ModConfig.MOB_CONFIG` 引用**。清单、默认值来源与"哪个键该进哪个文件"的判据见 [[lm-servant-damage-config]]。
 
 交付面按 [[no-unrequested-recipes-patchouli]]：只做 注册/属性/模型/lang/config，配方与帕秋莉手册不碰。

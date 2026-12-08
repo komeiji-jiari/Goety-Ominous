@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: f008ca66-33d8-49c7-9c29-f63e6f9d251a
-  modified: 2026-10-15T22:33:29.267Z
+  modified: 2026-11-14T01:14:50.437Z
 ---
 
 突变疣猪兽仆从(MutantHoglinServant)动画播放 bug 已定位并修复。移植版与原版 Mutant More 逐字节一致,属继承性 bug。
@@ -26,5 +26,7 @@ metadata:
   - 第六轮(跟随玩家不平缓):`ApproachTargetGoal` 跟随速度倍率 `following_movement_speed_multiplier` 默认 **1.3**(javap 从 mutantmore jar 反汇编确认),跟随玩家速度 0.28×1.3≈0.364 → limbSwingAmount≈0.132>0.12 疾驰阈值 → **跟随走却在播冲锋攻击的暴力前倾动画**。修复:新增 `mutantHoglinTrotAnimation`(平滑快步走:腿 42/28,身体前倾 -28,弹跳 2.0,头自然 -12,节拍 2.0),冲锋动画只留给真正的 `entity.charging`;阈值用迟滞字段 `trotting`(进入 >0.12,退出 <0.06)防寻路速度波动在 trot↔walk 间闪烁。三个状态:walk(慢走,节拍1.2)/ trot(高速移动,节拍2.0)/ charge(冲锋攻击,节拍3.2)。
 - `MutantHoglinServant`: 给 `charging` 加 SynchedEntityData key(CHARGING),`setCharging()` 统一写入 + `onSyncedDataUpdated` 回填字段;`prepareChargeAnimationLength` 26→24;`travel()` 拆两分支——`charging` 时 1.25× 前冲,`prepareChargeAnimationTick>0` 时 `super.travel(Vec3.ZERO)` 原地不动。
 - `MutantHoglinChargeAttackGoal`: 计数器 26→24,`mob.charging=X` 改 `mob.setCharging(X)`。
+
+**2026-11-14 回归修复(用户报"骑乘停下了秒回站立不平滑")**: `MutantHoglinServantModel` 里曾有 `if (!physicallyMoving && shouldPlayIdleAnimation) { walkAnimationAmount = 0; idleAnimationAmount = 1; }` 这个强制归零分支,停下当帧就把走姿硬切成立正 → 删掉,恢复 walk/idle 两个 `tickAmountMultiplierChange(…, deltaTicks * 0.12F)` 互补平滑(≈8 tick 过渡)。别再加回硬切:[[mm-zombie-sinewave-walk-jitter-fix]] 里二值硬切就是"走站没衔接"的根因。`physicallyMoving`(位置差判定)保留,只给 `movingOnLand` 用。
 
 相关: [[forge-compile-setup]] [[ac-compat-porting-notes]]

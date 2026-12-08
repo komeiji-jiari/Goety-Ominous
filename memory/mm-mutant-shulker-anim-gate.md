@@ -1,19 +1,24 @@
 ---
 name: mm-mutant-shulker-anim-gate
-description: 潜影贝仆从模型做两件门的活：priorityActive 必须逐条镜像实体 updateAnimations 的动画链（漏一条会被走路分支的 resetAll 抹掉）；走路混合的状态更新必须放在 priorityActive 之外，否则门内期间权重被冻结、出帧那一下满权重贴走路
+description: 潜影贝仆从模型 2026-11-07 起是「基础层 + 动作层」双段混合：基础层恒算（idle/走路 或 壳内 idle），动作层只在动作状态 started 时算并快照，用实体上的 actionAmount 在两者间淡入淡出；实体动画链里的每条动作都必须在模型的 actionActive 列表里出现
 metadata: 
   node_type: memory
   type: project
   originSessionId: 51f63f6c-bee0-455c-b643-9f301c3041ff
-  modified: 2026-10-16T01:59:54.385Z
+  modified: 2026-11-08T10:59:42.729Z
 ---
 
-**坑一（2026-10-16 修复）：`priorityActive` 是实体动画链的手抄镜像。** `MutantShulkerServantModel.setupAnim` 里 `priorityActive == false` 时才跑走/站分支，而那个分支开头就是 `this.resetAll()`，会把链里已贴上去的姿态整帧抹掉。所以**链里每有一条 `animateWhen` 条件成立的动画，模型侧列表就必须有对应的 `isStarted()`**（判据：动 `MutantShulkerServant` 的链时同步核 `priorityActive`）。当初用户报的"飞行动画有时候用的是行走"就是 `spinningAnimation`（飞行恒播）漏在列表外——飞行时 `walkAnimation.speed()` 过 0.075 就切走路。上游不会出这问题是因为它的实体链里 `shulkerWalkAnimation.animateWhen(… && !somethingAnimating)` 排在 spinning **之后**，前序压制天然成立；移植版把走路挪到模型侧程序化混合，那份压制只能靠 priorityActive 手工表达。同理可推 [[mm-jungle-zombie-servant-port-decisions]] 里那几个"模型侧写死"的分支。
+**新结构（2026-11-07 修「走路↔开火/撕咬硬切」「咆哮被门控漏掉」后）**：`MutantShulkerServantModel.setupAnim` 不再用 `if (!priorityActive)` 布尔门，改成两段姿态 + 权重混合：
 
-**坑二（2026-10-16 二次修复）：走路的混合权重状态原本也在 `if (!priorityActive)` 里面。** 后果：**门成立期间 `walkAmount`/`wasWalking` 被冻结在进门前的值**（通常是走路走过去、walkAmount≈1），一旦门失效，模型下一帧就以满权重贴走路姿态。当时的触发源是飞行（起飞时 walkAmount 还是 1），但这是**门本身的普遍问题**，换成任何长动画都一样。
+1. **基础层（每帧都算，不再门控）**：在壳内 → `IDLE_IN_SHELL`；否则 idle（`applyIdleBase`，只含 IDLE）与 WALK 按 `walkAmount` 混合。`walkScale`/`walkPhaseSeconds` 也挪出槽位、每帧推进。
+2. **动作层**：`actionActive`（death/idleRare/anvil/壳内三件/out-of-box 三件）为真时，reset 后单独贴动作姿态，并 `capturePose` 进实体字段 `actionPoseSnapshot`。**淡出时状态已被 stop，不能再喂，必须用上一帧快照**，否则会跳到 rest 再回来。
+3. **权重**：`pEntity.actionAmount` 用 `tickAmountMultiplierChange(value, actionActive, deltaTicks * 0.25F)`（约 4 tick）线性淡入淡出，最终 `lerpTo(basePose, 快照, actionAmount)`。
+4. **相位连续**：实体链里 `idleAnimation`/`idleInShellAnimation` 改成只按 `isInBox()` 开关、不再被 `somethingAnimating` 停（它们排在链尾，不影响前面的优先级），所以动作期间 idle 相位不归零、淡出时基础层可用。
 
-**修法**：把状态更新搬到 `if (!priorityActive)` **外面**（每帧都跑）。落地后从 0 重新爬升（`tickAmountMultiplierChange(value, shouldPlay, transitionSpeed)` 是线性逼近，`shouldPlay=false` 就往 0 走）。
+**仍然成立的老坑**：`actionActive` 是实体 `updateAnimations` 动作链的手抄镜像——链里新加一条 `animateWhen(...)` 动作，就必须同步加进模型的 actionActive 和动作层 `mathAnimateState`，否则该动画根本不显示；`walkAmount/wasWalking`、`walkScale/walkPhaseSeconds`、`actionAmount` 这些状态**必须更新在层选择之外**。
 
-**现状**：飞行已整块删除（[[mm-shulker-flight-removed]]），`walking` 的条件现在只剩 `pEntity.onGround()`。
+**已知未修**：进出壳仍是一帧切换（无过渡动画）。intro 那条里 IDLE_RARE 仍叠在 IDLE 之上（上游也是如此，`everything` 的 +9 会叠加）。
 
-相关：[[mm-sine-walk-phase-footstep-lock]]、[[goety-model-reuse-private-fields]]
+**2026-11-08 用户令删「空闲时爪子抓壳/悬空」动画**：这是**概率触发的 out-of-box `IDLE_RARE`**（1/400 空闲无目标，45 tick，`everything` 与 `IDLE` 各 +9 导致整只悬空 9 单位，同时掀上壳、四条腿扭上去抓壳）。已删：随机触发里的 else 分支（ROAR + `specialAnimationTick = 45` + 事件 4）、`specialAnimationTick` 字段及其在 `animationsUseable`/事件 4/递减里的引用、`updateAnimations` 尾部的 `!isInBox && specialAnimationTick > 0` 那行。**保留**：intro 那条（`introAnimationTick` → `idleRareAnimation`，与 `onMutated` 绑定）以及壳内的 `IDLE_RARE_IN_SHELL`；敌对 MM 的 `MutantShulker` 不受影响。
+
+相关：[[mm-sine-walk-phase-footstep-lock]]、[[goety-model-reuse-private-fields]]、[[mm-shulker-flight-removed]]

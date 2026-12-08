@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 51f63f6c-bee0-455c-b643-9f301c3041ff
-  modified: 2026-10-16T09:48:18.617Z
+  modified: 2026-11-08T13:41:53.487Z
 ---
 
 **2026-10-16：突变霜冻僵尸 / 突变尸壳两个仆从换成自家贴图**，是 [[emu-servant-port]]（鸸鹋不再直引 alexsmobs 贴图）的同类操作，MM 仆从也在逐步走这条路。
@@ -20,6 +20,8 @@ metadata:
 **尸壳的贴图命名带沙型后缀**：`mutant_husk_servant.png`（普通沙）/ `mutant_husk_servant_red_sand.png`，渲染器里是 `"textures/entity/mutant_husk_servant" + entity.getSandType() + ".png"`。`getSandType()` 的取值**只有 `""` 和 `"_red_sand"` 两种**（`MiscUtils.sandStringForPos`，从 MM jar 常量池里只捞出 `_red_sand` 一个后缀字面量；MM 上游也只发这两张贴图）——加沙型必须同时补贴图，否则就是紫黑块。
 
 **贴图是 2:1 左右的宽图，别按 64x64 想**：`mutant_frozen_zombie.png` 是 288x128，两张 husk 是 256x128。**只有左半边（x < 128）是实体本体**，右半边是模型另外用的附属件（沙块/仙人掌类植物/沙粒粒子贴图）。用户改图时通常只动左半边——2026-10-16 那三张就是：两张 husk 只改了 x<128 且**轮廓 alpha 完全没动**（纯换色），霜冻那张是整张重画（86% 像素不同，仅 10 个 alpha 像素变），都保留了透明通道。
+
+**2026-11-08 用户改口：冰刺颜色不要自建，全用原版。** `IcicleSpikeServantRenderer` 与 `ThrownIcicleServantRenderer` 的贴图改回 `mutantmore:textures/entities/mutant_frozen_zombie.png`（投掷冰锥、地面冰锥尖、聚晶与仆从的都算）；雪球 `GiantSnowballServantRenderer` 和霜冻僵尸本体 `MutantFrozenZombieServantRenderer` 仍用自家皮。曾试过按 `spellOwned` 分流并加 `IEntityAdditionalSpawnData` 同步（客户端拿不到服务端字段），用户否掉，已还原实体类。
 
 **验证手法**（`.scratch/_png.mjs` 的 `readPng` 返回 `{w,h,rgba}`，纯 Node 无依赖）：跑像素 diff 既能确认「用户这张对应 MM 的哪一张」（比 md5 强——文件名的 md5 是内容哈希，恰好能当参照），也能查 alpha 覆盖率有没有被重新保存时压平（透明区变不透明 = 实体带白底）。比肉眼看缩略图可靠，缩略图里的白是透明底色。
 

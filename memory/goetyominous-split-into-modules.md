@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: d32db0f4-b36c-414f-bc45-874cd71b4a4c
-  modified: 2026-10-26T00:11:18.300Z
+  modified: 2026-11-14T23:07:13.795Z
 ---
 
 2026-10-07 评估并决定：goetyominous（1318 文件，其中 711 是第三方派生，约 54%）把联动内容切成独立 jar。
@@ -157,6 +157,22 @@ metadata:
   4. Jade 三件 `MutantServantJadePlugin/LifeProvider/LifeComponent` → `compat/mm/jade/`（package 同步改）。
   5. Curios 的 RAYCAT_AMULET 改成扩展点：核心 `CuriosIntegration.registerCompatCurio(Supplier<? extends Item>)` + 静态列表，AC manager 注册；核心不再 import `AcItems`。
   - 仍保留：`GoetyOminous` 对 9 个 manager 的 FQN 入口（唯一有意接缝）+ `MixinOssuaryBlockEntity` 的 sar 半边（`Class.forName` 反射，零编译依赖，真拆时再随 uasr 劈）。两者都不是编译阻塞。
+
+**2026-11-04：`ias` 桶解散（用户："搬家"）。**
+- 6 个文件 git mv 到中性桶：`common/entities/ally/ias/{Conquillager,Inquillager}Servant` → `common/entities/ally/illager/`；`client/render/ias/*Renderer` → `client/render/`；`client/render/model/ias/*Model` → `client/render/model/`。空的 ias 目录已删。
+- 改 package + 引用：`ModModelLayers` 删两条 ias 通配 import（渲染器变同包，模型已被已有的 `client.render.model.*` 覆盖）；`ModEntityTypes`/`GoetyOminous` 的 `ally.ias.*` 通配换成两个单类 import。行为零变化。
+- `.scratch/_groups.mjs` 的 `MODS`/`GROUP`/`ALL` 去掉 `ias`（现在 `ALL == JARS`，5 个 jar）；`_verify2`/`_prepcheck`/`_extcore` 里的 `ias`/`illageandspillage` 映射未动，已无匹配、惰性无害。
+- `compileJava` 通过；`_verify` 单 jar 残留 0、`_extcore` A=0/B=0。
+- 事实补充：这两个"ias"仆从**零 import 第三方**——Goety 本体自带敌对版 Conquillager/Inquillager（renderer/model/textures/sounds 都在 `com.Polarice3.Goety...`），仆从数值读的是 Goety 自己的 `AttributesConfig.{Conquillager,Inquillager}*`（默认 24 血/0 甲/5 伤）。所以 ias 从来不是可选联动，只是命名标签，拆出来也只能是"永远开启"的空壳 jar。
+
+**2026-11-14 复核 + pp 接入（用户「你来做好准备」，compileJava 通过，`_verify` 枢纽回到 1）：**
+- 重跑全绿：`_extcore` A=0/B=0；`_verify` 单 jar 残留 0、枢纽 1（只剩 `GoetyOminous`）；`_modedge` 的 `SUB` 补上 `events|compat|config` 后仍然只有 2 条文件级边：`主mod→uasr` 的 `MixinOssuaryBlockEntity` 和 `GoetyOminous→6 jar`（有意接缝），模块之间零边；`_inbucket` 仍是 2 条同名假阳性（`NuclearGuardianServant` 的私有内部类 `LaserGoal`、`MutantWitherSkeletonServant` 的 `SoulShield` 字段，两边都无 lm import）。
+- **修掉回归**：`common/events/ClientEvents.java` 里 13 行 ac/lm 粒子死 import（另加 1 行未用的 `EmptyRenderer`）已删 —— 这些类早就在 `client/events/{ac,lm}/*ClientEvents` 注册，import 是搬运残渣。删后 `_verify`/`_modedge` 的假枢纽与假边消失。
+- **pp 升为第 6 个 jar**：`_groups.mjs` 的 `MODS/GROUP/JARS` 加 `pp`（`GROUP.pp='pp'`，jar 数 5 → 6）；`_extcore` ROOTS 加 `tallestred.piglinproliferation→pp`；`_verify2`/`_prepcheck` 的 `NS` 加 `pp: 'piglinproliferation'`（含 `PiglinProliferationCompat` 的 compat 正则特判）；`_moddep2`/`_moddep` 的 MODS 表加 pp。pp 实测 28 文件、4 个碰上游、3 个 import 上游包、零跨模块 import；core 只有 `GoetyOminous:142/179` 两行接缝。这是本次唯一口径改动（推翻 10-11「7 合成 5」的 jar 数）。
+- **iss 留 core**：`compat/iss` 仅 2 类 + core mixin `LivingEntityTrialOmenMixin` 直接调 `IronsSpellbooksCompat.trialOmen()`；无配置、无资源包、零硬 import（纯反射门控），不单独拆。
+- **`OminousIconRotation` 重新定性**：`_verify2` 把它算成 4-jar 枢纽是启发式假阳性 —— 它只引用 `compat/mod/*Compat` 这些 **core** 门控类 + 固定字符串，模块桶里一个类都不 import。模块 jar 都含 core，所以它**不是拆分阻塞**；真拆时想各 jar 自登记再改，现在别动（会引入静态初始化顺序依赖）。
+- 其余结构性待办不变：Gradle 多项目、per-jar mixins（主配置 16 + client 配置 2 条模块条目，`defaultRequire=0`）、per-jar mods.toml（缺 `opposing_force`/`piglinproliferation`/`jade`/`irons_spellbooks` 声明）、资源按注册名隔离（3381 个仅 347 可按类名归因，`lm` 仍无资源包）、`ModEntityLayers` 113 个层常量、`MixinOssuaryBlockEntity` 的 sar 半边。
+- 模块规模（路径分段计数）：ac 295 / am 105 / lm 232 / mm 168 / of 101 / pp 28 / sar 36 / ua 23。硬上游：ac=alexscaves+alexsmobs+RevelationFix(2 处)、am=alexsmobs、lm=legendary_monsters、mm=mutantmore+jade、of=opposing_force、pp=piglinproliferation、sar=savage_and_ravage+blueprint(4)、ua=upgrade_aquatic+blueprint(13)。
 
 **Why:** 用户先问"拆了该做什么"→ 澄清为"切出第三方内容、每个来源 mod 一个 jar"→ 又确认要单仓库多 jar。2026-10-07 版把 sar/ias 一起划为留守；2026-10-08 用户先提"会拆分有仆从的联动项"（8 个 modid 全有仆从），复核后定案"只会拆 ua sar of am ac mm lm" → **sar 改拆，只有 ias 留守**；同日又定"先不拆，只做提前准备"。2026-10-11 晚用户再把 7 个收成 5 个 jar（配对捆绑可选前置）。
 

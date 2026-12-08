@@ -5,14 +5,14 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 0672aaf0-77b6-46d7-81bf-27f28135f10d
-  modified: 2026-10-28T18:17:56.391Z
+  modified: 2026-11-08T10:35:14.161Z
 ---
 
 潮涌之叶(`Leapkelp`)在水里的泳姿 / 划水 / 近战,2026-10-03 从 **珊瑚巨像 Coralssus** 改成了 **珊瑚傀儡 Coral Golem**(两只不同的怪,见 [[cataclysm-coral-golem-vs-coralssus]])。范围**仅限水里**,陆地砸地 `LeapkelpSmashGoal` 不动。
 
 ## 两种上游动画机制(决定了实现形状)
 
-cataclysm/Goety-Cataclysm 用 LionfishAPI,和原版 `KeyframeAnimations` 是**两套**东西:
+cataclysm 用 LionfishAPI,和原版 `KeyframeAnimations` 是**两套**东西:
 
 - **程序化正弦**(`AdvancedModelBox`):`calculateRotation(speed, degree, invert, offset, weight, f, f1) = cos(f*speed + offset) * degree * f1 + weight * f1`(`movementScale` 默认 1.0,`invert` 取负)。`walk` 加 `rotateAngleX`、`flap` 加 `rotateAngleZ`、`swing` 加 `rotateAngleY`、`bob` 加 `rotationPointY`。
   **珊瑚傀儡的泳姿+划水就是这一套** —— 不是关键帧,用原版关键帧只能采样逼近。做法:在 `LeapkelpModel.setupAnim` 里按同一公式直接写 `ModelPart`(逐行同构 = 精确复刻),`SWIM_POSE`/`SWIM` 两个 AnimationDefinition 因此成了死账,**已删**。
@@ -20,7 +20,7 @@ cataclysm/Goety-Cataclysm 用 LionfishAPI,和原版 `KeyframeAnimations` 是**�
 
 **关键:两边都是加法,所以数据可以「原样搬增量」。** 原版 `AnimationChannel.Targets.ROTATION = ModelPart::offsetRotation`(加法)、`POSITION = offsetPos`(加法),配合每帧开头 `resetPose()` 恢复烘焙角 —— 这和 `ModelAnimator` 的 `+=` 语义**完全一致**。于是 `ModelAnimator` 的增量直接就是原版关键帧值,**不用**把烘焙角/泳姿偏置折进去。
 
-## 珊瑚傀儡的水中数据(反编译自 `CoralGolemServantModel`,goety_cataclysm)
+## 珊瑚傀儡的水中数据(反编译自 `CoralGolemServantModel`)
 
 - **泳姿偏置**(`progressRotationPrev(m, swim, rx, ry, rz, 1.0)` → `+= swim * toRadians(r)`):`root` Z **−10**、`lower_body` X **+17.5**、`head` X −22.5、`right_arm` X **+35** / Z **+50**、`left_arm` X +35 / Z **−50**、`right_leg` X **+90**、`left_leg` X **+117.5**。
   ⚠ 那条 `head` 的偏置写在**空骨**上(见下),视觉上等于没有 → **我们的 head 不加泳姿偏置**。
