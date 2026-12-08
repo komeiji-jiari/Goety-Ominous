@@ -338,7 +338,7 @@ public class ModItems {
 
     public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_SKULL_LORD_SPAWN_EGG = ITEMS.register(
             "ominous_skull_lord_spawn_egg",
-            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_SKULL_LORD, 0xD3D3D3, 0x74F1F5, egg()));
+            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_SKULL_LORD, 0xCBB981, 0x6FDDFF, egg()));
 
     public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_BROOD_MOTHER_SPAWN_EGG = ITEMS.register(
             "ominous_brood_mother_spawn_egg",
@@ -350,11 +350,11 @@ public class ModItems {
 
     public static final RegistryObject<ServantSpawnEggItem> BROOD_MOTHER_CAVE_SERVANT_SPAWN_EGG = ITEMS.register(
             "brood_mother_cave_servant_spawn_egg",
-            () -> new ServantSpawnEggItem(ModEntityTypes.BROOD_MOTHER_CAVE_SERVANT, 0xB02E26, 0x1E4B4A, egg()));
+            () -> new ServantSpawnEggItem(ModEntityTypes.BROOD_MOTHER_CAVE_SERVANT, 0x1E4B4A, 0xB02E26, egg()));
 
     public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_BROOD_MOTHER_CAVE_SPAWN_EGG = ITEMS.register(
             "ominous_brood_mother_cave_spawn_egg",
-            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER_CAVE, 0x1E4B4A, 0x8FA0F0, egg()));
+            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER_CAVE, 0x1E4B4A, 0xB02E26, egg()));
 
     public static final RegistryObject<ForgeSpawnEggItem> BROOD_MOTHER_ICY_SPAWN_EGG = ITEMS.register(
             "brood_mother_icy_spawn_egg",
@@ -366,7 +366,7 @@ public class ModItems {
 
     public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_BROOD_MOTHER_ICY_SPAWN_EGG = ITEMS.register(
             "ominous_brood_mother_icy_spawn_egg",
-            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER_ICY, 0xAEC6CC, 0x8FA0F0, egg()));
+            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER_ICY, 0xAEC6CC, 0x13A5FF, egg()));
 
     public static final RegistryObject<ServantSpawnEggItem> MIRED_SERVANT_SPAWN_EGG = ITEMS.register(
             "mired_servant_spawn_egg",

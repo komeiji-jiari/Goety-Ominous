@@ -72,29 +72,29 @@ public class ModCreativeTab {
                     .displayItems((parameters, output) ->
                             Buckets.collect().blocks.forEach(output::accept)).build());
 
-    public static final RegistryObject<CreativeModeTab> SERVANT_TAB = CREATIVE_MODE_TABS
-            .register("goetyominous_servants", () -> CreativeModeTab.builder()
-                    .icon(() -> ModItems.STORM_SOUL_JAR.get().getDefaultInstance())
-                    .title(Component.translatable("itemGroup.goetyominous.servants"))
-                    .withTabsBefore(BLOCKS_TAB.getKey())
-                    .withSearchBar()
-                    .displayItems((parameters, output) ->
-                            Buckets.collect().servantEggs.forEach(output::accept)).build());
-
     public static final RegistryObject<CreativeModeTab> FOCUS_TAB = CREATIVE_MODE_TABS
             .register("goetyominous_focuses", () -> CreativeModeTab.builder()
                     .icon(() -> ModItems.SPIDER_FOCUS.get().getDefaultInstance())
                     .title(Component.translatable("itemGroup.goetyominous.focuses"))
-                    .withTabsBefore(SERVANT_TAB.getKey())
+                    .withTabsBefore(BLOCKS_TAB.getKey())
                     .withSearchBar()
                     .displayItems((parameters, output) ->
                             Buckets.collect().foci.forEach(output::accept)).build());
+
+    public static final RegistryObject<CreativeModeTab> SERVANT_TAB = CREATIVE_MODE_TABS
+            .register("goetyominous_servants", () -> CreativeModeTab.builder()
+                    .icon(() -> ModItems.STORM_SOUL_JAR.get().getDefaultInstance())
+                    .title(Component.translatable("itemGroup.goetyominous.servants"))
+                    .withTabsBefore(FOCUS_TAB.getKey())
+                    .withSearchBar()
+                    .displayItems((parameters, output) ->
+                            Buckets.collect().servantEggs.forEach(output::accept)).build());
 
     public static final RegistryObject<CreativeModeTab> PLUSHIE_TAB = CREATIVE_MODE_TABS
             .register("goetyominous_plushies", () -> CreativeModeTab.builder()
                     .icon(() -> ModBlocks.PLUSHIE_HIM.get().asItem().getDefaultInstance())
                     .title(Component.translatable("itemGroup.goetyominous.plushies"))
-                    .withTabsBefore(FOCUS_TAB.getKey())
+                    .withTabsBefore(SERVANT_TAB.getKey())
                     .displayItems((parameters, output) -> {
                         ModBlocks.PLUSHIES.forEach(block -> output.accept(block.get()));
                     }).build());
