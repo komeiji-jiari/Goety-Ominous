@@ -349,6 +349,18 @@ public class ModItems {
             "ominous_brood_mother_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER, 0x4A3020, 0x8FA0F0, egg()));
 
+    public static final RegistryObject<ForgeSpawnEggItem> BROOD_MOTHER_WEB_SPAWN_EGG = ITEMS.register(
+            "brood_mother_web_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.BROOD_MOTHER_WEB, 0xE9E6E9, 0x3B4A34, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> BROOD_MOTHER_WEB_SERVANT_SPAWN_EGG = ITEMS.register(
+            "brood_mother_web_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.BROOD_MOTHER_WEB_SERVANT, 0x3B4A34, 0xE9E6E9, egg()));
+
+    public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_BROOD_MOTHER_WEB_SPAWN_EGG = ITEMS.register(
+            "ominous_brood_mother_web_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER_WEB, 0xE9E6E9, 0x3B4A34, egg()));
+
     public static final RegistryObject<ForgeSpawnEggItem> BROOD_MOTHER_CAVE_SPAWN_EGG = ITEMS.register(
             "brood_mother_cave_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.BROOD_MOTHER_CAVE, 0x1E4B4A, 0xB02E26, egg()));

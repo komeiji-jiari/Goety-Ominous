@@ -1,6 +1,7 @@
 package com.qiuyue.goetyominous.common.mixin;
 
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractCaveBroodMother;
+import com.qiuyue.goetyominous.common.entities.hostile.OminousWebBroodMother;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,6 +15,8 @@ public abstract class PlayerCaveBroodMotherDismountMixin {
     private void goetyominous$blockGrabDismount(CallbackInfoReturnable<Boolean> cir) {
         Player player = (Player) (Object) this;
         if (player.getVehicle() instanceof AbstractCaveBroodMother cave && cave.isGrabbingPassenger(player)) {
+            cir.setReturnValue(false);
+        } else if (player.getVehicle() instanceof OminousWebBroodMother web && web.isGrabbingPassenger(player)) {
             cir.setReturnValue(false);
         }
     }

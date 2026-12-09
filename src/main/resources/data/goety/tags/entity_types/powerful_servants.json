@@ -8,6 +8,7 @@
     "goetyominous:ally_shaman",
     "goetyominous:brood_mother_cave_servant",
     "goetyominous:brood_mother_icy_servant",
+    "goetyominous:brood_mother_web_servant",
     {
       "id": "goetyominous:atlatitan_servant",
       "required": false

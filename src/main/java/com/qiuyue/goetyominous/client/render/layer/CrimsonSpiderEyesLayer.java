@@ -14,7 +14,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 public class CrimsonSpiderEyesLayer<T extends Entity, M extends SpiderModel<T>> extends EyesLayer<T, M> {
 
     private static final RenderType SPIDER_EYES = RenderType.eyes(
-            new ResourceLocation(GoetyOminous.MOD_ID, "textures/entity/cultist/crimson_spider_eyes.png"));
+            new ResourceLocation(GoetyOminous.MOD_ID, "textures/entity/spider/crimson_spider_glow.png"));
 
     public CrimsonSpiderEyesLayer(RenderLayerParent<T, M> renderer) {
         super(renderer);

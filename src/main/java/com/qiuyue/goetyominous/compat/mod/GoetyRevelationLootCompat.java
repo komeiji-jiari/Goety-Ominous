@@ -24,6 +24,8 @@ public class GoetyRevelationLootCompat {
     private static final ResourceLocation OMINOUS_ICY_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/ominous_brood_mother_icy");
     private static final ResourceLocation CAVE_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/brood_mother_cave");
     private static final ResourceLocation ICY_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/brood_mother_icy");
+    private static final ResourceLocation WEB_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/brood_mother_web");
+    private static final ResourceLocation OMINOUS_WEB_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/ominous_brood_mother_web");
     private static final ResourceLocation SPIDER_FANG = new ResourceLocation("goety_revelation", "spider_fang");
 
     @SubscribeEvent
@@ -31,7 +33,7 @@ public class GoetyRevelationLootCompat {
         if (!GoetyRevelationCompat.isLoaded()) {
             return;
         }
-        if (!event.getName().equals(OMINOUS_TABLE) && !event.getName().equals(OMINOUS_ICY_TABLE) && !event.getName().equals(CAVE_TABLE) && !event.getName().equals(ICY_TABLE)) {
+        if (!event.getName().equals(OMINOUS_TABLE) && !event.getName().equals(OMINOUS_CAVE_TABLE) && !event.getName().equals(OMINOUS_ICY_TABLE) && !event.getName().equals(OMINOUS_WEB_TABLE) && !event.getName().equals(CAVE_TABLE) && !event.getName().equals(ICY_TABLE) && !event.getName().equals(WEB_TABLE)) {
             return;
         }
         Item item = ForgeRegistries.ITEMS.getValue(SPIDER_FANG);
@@ -41,11 +43,13 @@ public class GoetyRevelationLootCompat {
         if (!event.getName().equals(OMINOUS_TABLE)
                 && !event.getName().equals(OMINOUS_CAVE_TABLE)
                 && !event.getName().equals(OMINOUS_ICY_TABLE)
+                && !event.getName().equals(OMINOUS_WEB_TABLE)
                 && !event.getName().equals(CAVE_TABLE)
-                && !event.getName().equals(ICY_TABLE)) {
+                && !event.getName().equals(ICY_TABLE)
+                && !event.getName().equals(WEB_TABLE)) {
             return;
         }
-        if (event.getName().equals(CAVE_TABLE) || event.getName().equals(ICY_TABLE)) {
+        if (event.getName().equals(CAVE_TABLE) || event.getName().equals(ICY_TABLE) || event.getName().equals(WEB_TABLE)) {
             event.getTable().addPool(fangPool(item));
             event.getTable().addPool(fangPool(item));
             return;

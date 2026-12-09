@@ -15,8 +15,11 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 @OnlyIn(Dist.CLIENT)
 public class CrimsonSpiderServantRenderer extends MobRenderer<CrimsonSpiderServant, SpiderModel<CrimsonSpiderServant>> {
 
-    private static final ResourceLocation TEXTURE =
-            new ResourceLocation(GoetyOminous.MOD_ID, "textures/entity/cultist/crimson_spider.png");
+    private static final ResourceLocation HOSTILE_TEXTURE =
+            new ResourceLocation(GoetyOminous.MOD_ID, "textures/entity/spider/crimson_spider.png");
+
+    private static final ResourceLocation SERVANT_TEXTURE =
+            new ResourceLocation(GoetyOminous.MOD_ID, "textures/entity/spider/crimson_spider_servant.png");
 
     public CrimsonSpiderServantRenderer(EntityRendererProvider.Context context) {
         super(context, new SpiderModel<>(context.bakeLayer(ModelLayers.SPIDER)), 0.8F);
@@ -25,7 +28,7 @@ public class CrimsonSpiderServantRenderer extends MobRenderer<CrimsonSpiderServa
 
     @Override
     public ResourceLocation getTextureLocation(CrimsonSpiderServant entity) {
-        return TEXTURE;
+        return entity.isHostile() ? HOSTILE_TEXTURE : SERVANT_TEXTURE;
     }
 
     @Override

@@ -34,6 +34,19 @@
       "text": "These frigid Brood Mother variants excel at tormenting creatures with bitter cold. They can exhale frost breath, fire ice spikes instead of weaving webs, and unleash a terrifying chilling roar that damages nearby creatures."
     },
     {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:convert_web_spider_to_web_brood_mother"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:brood_mother_web_servant",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A Brood Mother more adept at weaving webs, it fires more webs at victims and can also spit silk threads to entangle them, dragging them toward itself."
+    },
+    {
       "type": "patchouli:text",
       "text": "All these arachnids can be healed by feeding it meat much like other spider servants, and can passively heal if their owner dons a Wild Robe."
     }

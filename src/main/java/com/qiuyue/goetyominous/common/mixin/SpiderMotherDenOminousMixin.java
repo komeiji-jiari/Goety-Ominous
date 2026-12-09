@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.qiuyue.goetyominous.common.entities.hostile.OminousCaveBroodMother;
 import com.qiuyue.goetyominous.common.entities.hostile.OminousIcyBroodMother;
+import com.qiuyue.goetyominous.common.entities.hostile.OminousWebBroodMother;
 import com.qiuyue.goetyominous.common.init.ModEffects;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import net.minecraft.core.BlockPos;
@@ -45,7 +46,7 @@ public abstract class SpiderMotherDenOminousMixin {
                                                           @Local(argsOnly = true) Level level,
                                                           @Local(argsOnly = true) BlockPos pos) {
         if (player.hasEffect(MobEffects.BAD_OMEN) || player.hasEffect(ModEffects.TRIAL_OMEN.get())) {
-            int choice = player.getRandom().nextInt(3);
+            int choice = player.getRandom().nextInt(4);
             if (choice == 1) {
                 OminousCaveBroodMother cave = ModEntityTypes.OMINOUS_BROOD_MOTHER_CAVE.get().create(level);
                 if (cave != null) {
@@ -71,6 +72,19 @@ public abstract class SpiderMotherDenOminousMixin {
                     }
                     icy.setPersistenceRequired();
                     return icy;
+                }
+            } else if (choice == 3) {
+                OminousWebBroodMother web = ModEntityTypes.OMINOUS_BROOD_MOTHER_WEB.get().create(level);
+                if (web != null) {
+                    web.setPos(Vec3.atBottomCenterOf(pos));
+                    if (level instanceof ServerLevel serverLevel) {
+                        web.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(pos), MobSpawnType.TRIGGERED, null, null);
+                    }
+                    if (MobUtil.validEntity(player)) {
+                        web.setTarget(player);
+                    }
+                    web.setPersistenceRequired();
+                    return web;
                 }
             }
         }

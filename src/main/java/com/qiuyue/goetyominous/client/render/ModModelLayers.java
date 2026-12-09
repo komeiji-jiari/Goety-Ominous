@@ -75,6 +75,11 @@ public class ModModelLayers {
                     new net.minecraft.resources.ResourceLocation(
                             com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "brood_mother_icy"), "main");
 
+    public static final net.minecraft.client.model.geom.ModelLayerLocation BROOD_MOTHER_WEB =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "brood_mother_web"), "main");
+
     public static final net.minecraft.client.model.geom.ModelLayerLocation DARK_LLAMA_SERVANT =
             new net.minecraft.client.model.geom.ModelLayerLocation(
                     new net.minecraft.resources.ResourceLocation(
@@ -175,6 +180,9 @@ public class ModModelLayers {
 
         event.registerLayerDefinition(BROOD_MOTHER_ICY,
                 IcyBroodMotherModel::createBodyLayer);
+
+        event.registerLayerDefinition(BROOD_MOTHER_WEB,
+                WebBroodMotherModel::createBodyLayer);
 
         event.registerLayerDefinition(ModEntityLayers.FUNGUS_PACK_LAYER, FungusPackModel::createBodyLayer);
 
@@ -410,6 +418,8 @@ public class ModModelLayers {
 
         event.registerEntityRenderer(ModEntityTypes.PITCHFORK.get(), PitchforkRenderer::new);
 
+        event.registerEntityRenderer(ModEntityTypes.WEB_NET.get(), WebNetRenderer::new);
+
         event.registerEntityRenderer(ModEntityTypes.WIND_CHARGE.get(),
                 com.qiuyue.goetyominous.client.render.projectile.ServantWindChargeRenderer::new);
 
@@ -454,6 +464,15 @@ public class ModModelLayers {
 
         event.registerEntityRenderer(ModEntityTypes.OMINOUS_BROOD_MOTHER_ICY.get(),
                 com.qiuyue.goetyominous.client.render.OminousIcyBroodMotherRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.BROOD_MOTHER_WEB.get(),
+                WebBroodMotherRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.BROOD_MOTHER_WEB_SERVANT.get(),
+                WebBroodMotherRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.OMINOUS_BROOD_MOTHER_WEB.get(),
+                OminousWebBroodMotherRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.GRIM_MONARCH.get(),
                 com.qiuyue.goetyominous.client.render.GrimMonarchRenderer::new);

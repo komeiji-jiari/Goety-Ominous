@@ -40,12 +40,14 @@ public class DarkLlamaServantModel<T extends DarkLlamaServant> extends EntityMod
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("head", CubeListBuilder.create()
                 .texOffs(0, 0).addBox(-2.0F, -14.0F, -10.0F, 4.0F, 4.0F, 9.0F, deformation)
+                .texOffs(68, -4).addBox(0.0F, -10.0F, -10.0F, 0.0F, 5.0F, 4.0F, deformation)
                 .texOffs(0, 14).addBox("neck", -4.0F, -16.0F, -6.0F, 8.0F, 18.0F, 6.0F, deformation)
                 .texOffs(17, 0).addBox("ear", -4.0F, -19.0F, -4.0F, 3.0F, 3.0F, 2.0F, deformation)
                 .texOffs(17, 0).addBox("ear", 1.0F, -19.0F, -4.0F, 3.0F, 3.0F, 2.0F, deformation),
                 PartPose.offset(0.0F, 7.0F, -6.0F));
         root.addOrReplaceChild("body", CubeListBuilder.create()
-                .texOffs(29, 0).addBox(-6.0F, -10.0F, -7.0F, 12.0F, 18.0F, 10.0F, deformation),
+                .texOffs(29, 0).addBox(-6.0F, -10.0F, -7.0F, 12.0F, 18.0F, 10.0F, deformation)
+                .texOffs(73, 6).addBox(-6.0F, -10.0F, -11.0F, 12.0F, 9.0F, 4.0F, deformation),
                 PartPose.offsetAndRotation(0.0F, 5.0F, 2.0F, 1.5707964F, 0.0F, 0.0F));
         root.addOrReplaceChild("right_chest", CubeListBuilder.create()
                 .texOffs(45, 28).addBox(-3.0F, 0.0F, 0.0F, 8.0F, 8.0F, 3.0F, deformation),
@@ -53,12 +55,14 @@ public class DarkLlamaServantModel<T extends DarkLlamaServant> extends EntityMod
         root.addOrReplaceChild("left_chest", CubeListBuilder.create()
                 .texOffs(45, 41).addBox(-3.0F, 0.0F, 0.0F, 8.0F, 8.0F, 3.0F, deformation),
                 PartPose.offsetAndRotation(5.5F, 3.0F, 3.0F, 0.0F, 1.5707964F, 0.0F));
-        CubeListBuilder leg = CubeListBuilder.create()
+        CubeListBuilder hindLeg = CubeListBuilder.create()
+                .texOffs(0, 46).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 14.0F, 4.0F, deformation);
+        CubeListBuilder frontLeg = CubeListBuilder.create()
                 .texOffs(29, 29).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 14.0F, 4.0F, deformation);
-        root.addOrReplaceChild("right_hind_leg", leg, PartPose.offset(-3.5F, 10.0F, 6.0F));
-        root.addOrReplaceChild("left_hind_leg", leg, PartPose.offset(3.5F, 10.0F, 6.0F));
-        root.addOrReplaceChild("right_front_leg", leg, PartPose.offset(-3.5F, 10.0F, -5.0F));
-        root.addOrReplaceChild("left_front_leg", leg, PartPose.offset(3.5F, 10.0F, -5.0F));
+        root.addOrReplaceChild("right_hind_leg", hindLeg, PartPose.offset(-3.5F, 10.0F, 6.0F));
+        root.addOrReplaceChild("left_hind_leg", hindLeg, PartPose.offset(3.5F, 10.0F, 6.0F));
+        root.addOrReplaceChild("right_front_leg", frontLeg, PartPose.offset(-3.5F, 10.0F, -5.0F));
+        root.addOrReplaceChild("left_front_leg", frontLeg, PartPose.offset(3.5F, 10.0F, -5.0F));
         return LayerDefinition.create(mesh, 128, 64);
     }
 

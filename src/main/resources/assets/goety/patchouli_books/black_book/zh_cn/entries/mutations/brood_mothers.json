@@ -34,6 +34,19 @@
       "text": "这些冰冷的育母蜘蛛变体擅长以极寒折磨生物，它们能够喷吐出霜冻之息，并不织网而是发射出冰刺，还会发出可怕的寒冷咆哮伤害周围的生物。"
     },
     {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:convert_web_spider_to_web_brood_mother"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:brood_mother_web_servant",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "更擅长织网的育母蜘蛛，会朝着受害者发射更多的蛛网，还能够吐出丝线缠绕它们，将他们朝着自己的方向拖拽。"
+    },
+    {
       "type": "patchouli:text",
       "text": "所有育母蜘蛛可以像其他蜘蛛仆从一样通过喂食肉类来恢复生命值，并且如果它的主人穿上荒野长袍，它还能被动恢复生命值。"
     }

@@ -176,6 +176,14 @@ public class ModEntityTypes {
                     .updateInterval(1)
                     .build(MOD_ID + ":quad_star"));
 
+    public static final RegistryObject<EntityType<WebNetEntity>> WEB_NET = ENTITY_TYPES.register(
+            "web_net",
+            () -> EntityType.Builder.<WebNetEntity>of(WebNetEntity::new, MobCategory.MISC)
+                    .sized(0.3F, 0.3F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build(MOD_ID + ":web_net"));
+
     public static final RegistryObject<EntityType<SunkenNecromancerServant>> SUNKEN_NECROMANCER_SERVANT = ENTITY_TYPES.register(
             "sunken_necromancer_servant",
             () -> EntityType.Builder.of(SunkenNecromancerServant::new, MobCategory.MISC)
@@ -766,6 +774,27 @@ public class ModEntityTypes {
                     .sized(3.2F, 1.8F)
                     .clientTrackingRange(8)
                     .build(MOD_ID + ":ominous_brood_mother"));
+
+    public static final RegistryObject<EntityType<WebBroodMother>> BROOD_MOTHER_WEB = ENTITY_TYPES.register(
+            "brood_mother_web",
+            () -> EntityType.Builder.of(WebBroodMother::new, MobCategory.MONSTER)
+                    .sized(3.2F, 1.8F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":brood_mother_web"));
+
+    public static final RegistryObject<EntityType<WebBroodMotherServant>> BROOD_MOTHER_WEB_SERVANT = ENTITY_TYPES.register(
+            "brood_mother_web_servant",
+            () -> EntityType.Builder.of(WebBroodMotherServant::new, MobCategory.MISC)
+                    .sized(3.2F, 1.8F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":brood_mother_web_servant"));
+
+    public static final RegistryObject<EntityType<OminousWebBroodMother>> OMINOUS_BROOD_MOTHER_WEB = ENTITY_TYPES.register(
+            "ominous_brood_mother_web",
+            () -> EntityType.Builder.of(OminousWebBroodMother::new, MobCategory.MONSTER)
+                    .sized(3.2F, 1.8F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":ominous_brood_mother_web"));
 
     public static final RegistryObject<EntityType<CaveBroodMother>> BROOD_MOTHER_CAVE = ENTITY_TYPES.register(
             "brood_mother_cave",

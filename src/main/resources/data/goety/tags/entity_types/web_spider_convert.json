@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "goety:web_spider",
+    "goety:web_spider_servant"
+  ]
+}

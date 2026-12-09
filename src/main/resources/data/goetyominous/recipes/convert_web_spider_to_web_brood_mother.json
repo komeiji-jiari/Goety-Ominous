@@ -1,0 +1,32 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:convert_tamed",
+  "activation_item": {
+    "item": "goety:savage_tooth"
+  },
+  "craftType": "overgrown",
+  "entity_to_convert": {
+    "tag": "goety:web_spider_convert",
+    "display_name": "entity.goety.web_spider"
+  },
+  "entity_to_convert_into": "goetyominous:brood_mother_web_servant",
+  "soulCost": 5,
+  "duration": 10,
+  "ingredients": [
+    {
+      "tag": "forge:gems/lapis"
+    },
+    {
+      "item": "goety:venomous_fang"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "minecraft:cobweb"
+    }
+  ],
+  "result": {
+    "item": "goety:jei_dummy/none"
+  }
+}
