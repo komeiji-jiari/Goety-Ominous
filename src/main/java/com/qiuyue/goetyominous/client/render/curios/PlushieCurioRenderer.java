@@ -48,7 +48,7 @@ public class PlushieCurioRenderer implements ICurioRenderer {
         poseStack.scale(size, -size, -size);
         poseStack.translate(-0.5D, 0.255D, -0.5D);
         PlushieBlockEntityRenderer.renderItemPlushie(stack, block.defaultBlockState(),
-                180.0F, PlushieBlock.getItemSize(stack), poseStack, buffer, light);
+                180.0F, 1, poseStack, buffer, light);
         poseStack.popPose();
     }
 

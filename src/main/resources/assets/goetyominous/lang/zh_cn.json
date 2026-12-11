@@ -408,7 +408,6 @@
   "entity.goetyominous.imperial_chasseur_servant": "帝国猎兵仆从",
   "entity.goetyominous.rogue_chasseur_servant": "不死猎兵仆从",
   "entity.goetyominous.imperial_chasseur": "帝国猎兵",
-  "entity.goetyominous.axolotl_servant": "美西螈仆从",
   "entity.goetyominous.urbhadhach_servant": "霜猎兽仆从",
   "entity.goetyominous.mired": "泥尸",
   "entity.goetyominous.mired_servant": "泥尸仆从",
@@ -588,7 +587,6 @@
 
   "item.goetyominous.storm_necromancer_spawn_egg": "风暴死灵法师刷怪蛋",
   "item.goetyominous.storm_necromancer_servant_spawn_egg": "风暴死灵法师仆从刷怪蛋",
-  "item.goetyominous.axolotl_servant_spawn_egg": "美西螈仆从刷怪蛋",
   "item.goetyominous.dark_llama_servant_spawn_egg": "暮光羊驼刷怪蛋",
   "item.goetyominous.warg_spawn_egg": "座狼刷怪蛋",
   "item.goetyominous.swamp_wolf_spawn_egg": "疫犬刷怪蛋",
@@ -741,6 +739,7 @@
   "screen.goetyominous.expedition.fail.noView": "远征界面已经关闭。",
   "screen.goetyominous.expedition.fail.pendingLoot": "有选中的旅行家尚有未交付的远征物品。",
   "screen.goetyominous.expedition.fail.zombification": "没有僵尸化免疫的旅行家仆从不能被派遣到下界以外的目的地。",
+  "structure.goetyominous.gale_sanctum": "烈风圣地",
   "message.goetyominous.expedition.started": "已派出 %s 名旅行家，预计 %s 后归来。",
   "message.goetyominous.expedition.claimed": "领取成功：%s 名旅行家归来，损失 %s 名，%s 件战利品由他们带回。",
   "message.goetyominous.expedition.lootHanded": "旅行家交出了 %s 件战利品。",

@@ -18,7 +18,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goetyominous:wolf_totem"
+          "name": "goetyominous:wolf_totem",
+          "functions": [
+            {
+              "function": "goetyominous:wolf_totem_servants"
+            }
+          ]
         }
       ],
       "rolls": 1.0

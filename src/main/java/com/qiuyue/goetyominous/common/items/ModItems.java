@@ -401,10 +401,6 @@ public class ModItems {
             "bogged_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.BOGGED, 0x8FB85A, 0x1D3B06, egg()));
 
-    public static final RegistryObject<ServantSpawnEggItem> AXOLOTL_SERVANT_SPAWN_EGG = ITEMS.register(
-            "axolotl_servant_spawn_egg",
-            () -> new ServantSpawnEggItem(ModEntityTypes.AXOLOTL_SERVANT, 0xFBC1E3, 0xA62D74, egg()));
-
     public static final RegistryObject<ServantSpawnEggItem> CONQUILLAGER_SERVANT_SPAWN_EGG = ITEMS.register(
             "conquillager_servant_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.CONQUILLAGER_SERVANT, 0x161616, 0x8B0000, egg()));

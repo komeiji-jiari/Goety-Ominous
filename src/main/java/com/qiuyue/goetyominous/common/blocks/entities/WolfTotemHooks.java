@@ -82,8 +82,6 @@ public class WolfTotemHooks {
             return InteractionResult.PASS;
         }
         if (!totem.hasSpace()) {
-            totem.getServants().size();
-            com.Polarice3.Goety.config.MainConfig.OminousIdolLimit.get();
             return InteractionResult.PASS;
         }
         boolean isWarg = entity instanceof Warg;
@@ -393,7 +391,6 @@ public class WolfTotemHooks {
             if (reviveLevel != null && level.dimension() == reviveLevel) {
                 BlockEntity blockEntity = level.getBlockEntity(revivePos);
                 if (blockEntity instanceof WolfTotemBlockEntity totem) {
-                    boolean ownerOk = totem.getTrueOwner() == owned.getTrueOwner();
                     return totem;
                 }
             }

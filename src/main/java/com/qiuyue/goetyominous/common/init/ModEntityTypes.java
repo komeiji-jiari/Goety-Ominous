@@ -307,13 +307,6 @@ public class ModEntityTypes {
                     .clientTrackingRange(8)
                     .build(MOD_ID + ":zpiglin_drummer"));
 
-    public static final RegistryObject<EntityType<AxolotlServant>> AXOLOTL_SERVANT = ENTITY_TYPES.register(
-            "axolotl_servant",
-            () -> EntityType.Builder.of(AxolotlServant::new, MobCategory.UNDERGROUND_WATER_CREATURE)
-                    .sized(0.75F, 0.42F)
-                    .clientTrackingRange(8)
-                    .build(MOD_ID + ":axolotl_servant"));
-
     public static final RegistryObject<EntityType<HeresiarchServant>> HERESIARCH_SERVANT = ENTITY_TYPES.register(
             "heresiarch_servant",
             () -> EntityType.Builder.of(HeresiarchServant::new, MobCategory.MISC)

@@ -39,6 +39,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEventListener;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -75,6 +76,21 @@ public class WolfTotemBlock extends BaseEntityBlock implements SimpleWaterlogged
         return state.getValue(HALF) == DoubleBlockHalf.LOWER ? LOWER_SHAPE : UPPER_SHAPE;
     }
 
+    @Override
+    public PushReaction getPistonPushReaction(BlockState state) {
+        return PushReaction.BLOCK;
+    }
+
+    @Override
+    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
+        ItemStack stack = new ItemStack(this);
+        BlockPos basePos = state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
+        if (level.getBlockEntity(basePos) instanceof WolfTotemBlockEntity totem) {
+            totem.storeServants(stack);
+        }
+        return stack;
+    }
+
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
@@ -92,9 +108,15 @@ public class WolfTotemBlock extends BaseEntityBlock implements SimpleWaterlogged
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         level.setBlock(pos.above(), state.setValue(HALF, DoubleBlockHalf.UPPER).setValue(WATERLOGGED, level.getFluidState(pos.above()).getType() == Fluids.WATER), 3);
-        if (placer instanceof Player && level.getBlockEntity(pos) instanceof TrainingBlockEntity blockEntity) {
-            blockEntity.setOwner(placer);
-            blockEntity.setVariant(stack, level, pos);
+        if (level.getBlockEntity(pos) instanceof WolfTotemBlockEntity totem) {
+            if (placer instanceof Player player) {
+                if (totem.getTrueOwner() == null) {
+                    totem.setOwner(player);
+                }
+                totem.setVariant(stack, level, pos);
+            }
+            totem.restoreServants(stack);
+            totem.markUpdated();
         }
     }
 
@@ -188,7 +210,7 @@ public class WolfTotemBlock extends BaseEntityBlock implements SimpleWaterlogged
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return createTickerHelper(type, ModBlockEntities.WOLF_TOTEM.get(),
-                level.isClientSide ? WolfTotemBlockEntity::clientTick : WolfTotemBlockEntity::serverTick);
+        return level.isClientSide ? null : createTickerHelper(type, ModBlockEntities.WOLF_TOTEM.get(),
+                WolfTotemBlockEntity::serverTick);
     }
 }

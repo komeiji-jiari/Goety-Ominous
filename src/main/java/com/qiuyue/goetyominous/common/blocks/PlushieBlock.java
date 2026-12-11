@@ -21,7 +21,6 @@ import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -330,18 +329,12 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if (state.getValue(SIZE) <= 1) {
-            return SHAPE;
-        }
-        return state.getValue(MASTER) ? shapeFor(state) : CELL_SHAPE;
+        return this.getCollisionShape(state, level, pos, context);
     }
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if (state.getValue(SIZE) <= 1) {
-            return SHAPE;
-        }
-        return state.getValue(MASTER) ? footprintFor(state) : CELL_SHAPE;
+        return state.getValue(SIZE) <= 1 ? SHAPE : CELL_SHAPE;
     }
 
     @Override
@@ -381,7 +374,7 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
                                 }
                                 BlockState other = level.getBlockState(p);
                                 if (other.is(this) && other.getValue(SIZE) == size) {
-                                    level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
+                                    level.setBlock(p, other.getFluidState().createLegacyBlock(), 3);
                                 }
                             }
                         }
@@ -390,11 +383,6 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
             }
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
-    }
-
-    @Override
-    public boolean dropFromExplosion(Explosion explosion) {
-        return false;
     }
 
     @Override
@@ -438,8 +426,8 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
                     }
                     Direction away = candidateState.getValue(FACING);
                     Direction left = away.getCounterClockWise();
-                    int i = dx * away.getStepX() + dz * away.getStepZ();
-                    int j = dx * left.getStepX() + dz * left.getStepZ();
+                    int i = -(dx * away.getStepX() + dz * away.getStepZ());
+                    int j = -(dx * left.getStepX() + dz * left.getStepZ());
                     if (i >= 0 && i < size && j >= 0 && j < size && -dy >= 0 && -dy < size) {
                         return candidate;
                     }
@@ -447,27 +435,6 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
             }
         }
         return null;
-    }
-
-    private static VoxelShape shapeFor(BlockState state) {
-        int size = state.getValue(SIZE);
-        Direction away = state.getValue(FACING);
-        Direction left = away.getCounterClockWise();
-        double half = 5.0D * (double) size / 16.0D;
-        double centerX = 0.5D + (size - 1) * 0.5D * (away.getStepX() + left.getStepX());
-        double centerZ = 0.5D + (size - 1) * 0.5D * (away.getStepZ() + left.getStepZ());
-        return Block.box((centerX - half) * 16.0D, 0.0D, (centerZ - half) * 16.0D,
-                (centerX + half) * 16.0D, 15.0D * size, (centerZ + half) * 16.0D);
-    }
-
-    private static VoxelShape footprintFor(BlockState state) {
-        int size = state.getValue(SIZE);
-        Direction away = state.getValue(FACING);
-        Direction left = away.getCounterClockWise();
-        int xMin = away.getStepX() < 0 ? -(size - 1) : (left.getStepX() < 0 ? -(size - 1) : 0);
-        int zMin = away.getStepZ() < 0 ? -(size - 1) : (left.getStepZ() < 0 ? -(size - 1) : 0);
-        return Block.box(xMin * 16.0D, 0.0D, zMin * 16.0D,
-                (xMin + size) * 16.0D, 15.0D * size, (zMin + size) * 16.0D);
     }
 
     public static int getItemSize(ItemStack stack) {

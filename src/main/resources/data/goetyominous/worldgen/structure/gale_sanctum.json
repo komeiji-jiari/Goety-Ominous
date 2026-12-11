@@ -1,0 +1,17 @@
+{
+  "type": "goetyominous:gale_sanctum",
+  "biomes": "#goetyominous:has_structure/gale_sanctum",
+  "step": "surface_structures",
+  "spawn_overrides": {
+  },
+  "terrain_adaptation": "none",
+  "start_pool": "goetyominous:wind_shrine/start_pool",
+  "size": 10,
+  "max_distance_from_center": 128,
+  "summit_y": 222,
+  "sample_radius": 40,
+  "min_surface": 55,
+  "max_lift": 170,
+  "max_cut": 48,
+  "slope_radius": 192
+}

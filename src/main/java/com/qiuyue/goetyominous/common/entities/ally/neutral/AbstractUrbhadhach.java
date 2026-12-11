@@ -1062,8 +1062,11 @@ public abstract class AbstractUrbhadhach extends Summoned {
         private static final int RESULT_MISS = 0;
         private static final int RESULT_HIT = 1;
         private static final int RESULT_BLOCKED = 2;
-        private static final int PHASE_WINDUP = 0;
-        private static final int PHASE_CHARGE = 1;
+        private static final int PHASE_AIM = 0;
+        private static final int PHASE_WINDUP = 1;
+        private static final int PHASE_CHARGE = 2;
+        private static final int AIM_TICKS = 8;
+        private static final float AIM_TURN_SPEED = 30.0F;
         private final AbstractUrbhadhach mob;
         @Nullable
         private LivingEntity target;
@@ -1107,13 +1110,12 @@ public abstract class AbstractUrbhadhach extends Summoned {
         @Override
         public void start() {
             this.target = this.mob.getTarget();
-            this.phase = PHASE_WINDUP;
+            this.phase = PHASE_AIM;
             this.timer = 0;
             this.mob.getNavigation().stop();
             this.mob.setZza(0.0F);
             this.mob.setXxa(0.0F);
             this.mob.setStanding(false);
-            this.mob.startAnimation(ANIM_DASH_START, DASH_START_DURATION);
         }
 
         @Override
@@ -1126,6 +1128,15 @@ public abstract class AbstractUrbhadhach extends Summoned {
             this.mob.getLookControl().setLookAt(this.target,
                     this.phase == PHASE_CHARGE ? CHARGE_TURN_SPEED : 30.0F, 30.0F);
             switch (this.phase) {
+                case PHASE_AIM -> {
+                    this.mob.getNavigation().stop();
+                    this.mob.setZza(0.0F);
+                    this.mob.setXxa(0.0F);
+                    this.aimAtTarget();
+                    if (this.timer >= AIM_TICKS || this.facingTarget()) {
+                        this.beginWindup();
+                    }
+                }
                 case PHASE_WINDUP -> {
                     this.mob.getNavigation().stop();
                     this.updateDirection();
@@ -1157,6 +1168,30 @@ public abstract class AbstractUrbhadhach extends Summoned {
                     }
                 }
             }
+        }
+
+        private void beginWindup() {
+            this.phase = PHASE_WINDUP;
+            this.timer = 0;
+            this.updateDirection();
+            this.mob.startAnimation(ANIM_DASH_START, DASH_START_DURATION);
+        }
+
+        private void aimAtTarget() {
+            if (this.target == null) {
+                return;
+            }
+            float wanted = this.mob.yawTo(this.target);
+            float delta = Mth.clamp(Mth.wrapDegrees(wanted - this.mob.getYRot()), -AIM_TURN_SPEED, AIM_TURN_SPEED);
+            float yaw = Mth.wrapDegrees(this.mob.getYRot() + delta);
+            this.mob.setYRot(yaw);
+            this.mob.yBodyRot = yaw;
+            this.mob.yHeadRot = yaw;
+        }
+
+        private boolean facingTarget() {
+            return this.target != null
+                    && Math.abs(Mth.wrapDegrees(this.mob.yawTo(this.target) - this.mob.getYRot())) <= 3.0F;
         }
 
         private void beginCharge() {

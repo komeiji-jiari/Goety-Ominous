@@ -147,9 +147,9 @@ public class GoetyOminous {
         TrialJigsaw.STRUCTURE_TYPES.register(modEventBus);
         CryptStructures.STRUCTURE_TYPES.register(modEventBus);
         CryptStructures.PLACEMENT_TYPES.register(modEventBus);
-        com.qiuyue.goetyominous.common.worldgen.windshrine.WindShrineStructures.STRUCTURE_TYPES.register(modEventBus);
-        com.qiuyue.goetyominous.common.worldgen.windshrine.WindShrineStructures.PLACEMENT_TYPES.register(modEventBus);
-        com.qiuyue.goetyominous.common.worldgen.windshrine.WindShrineStructures.PROCESSOR_TYPES.register(modEventBus);
+        com.qiuyue.goetyominous.common.worldgen.galesanctum.GaleSanctumStructures.STRUCTURE_TYPES.register(modEventBus);
+        com.qiuyue.goetyominous.common.worldgen.galesanctum.GaleSanctumStructures.PLACEMENT_TYPES.register(modEventBus);
+        com.qiuyue.goetyominous.common.worldgen.galesanctum.GaleSanctumStructures.PROCESSOR_TYPES.register(modEventBus);
         ModBlockEntities.register(modEventBus);
         ModRituals.register(modEventBus);
         ModCreativeTab.registerMainTabItems(com.goety_soul_witch.registry.ModItems.ITEMS);
@@ -340,7 +340,6 @@ public class GoetyOminous {
         event.put(ModEntityTypes.SWAMP_WOLF.get(), BlackWolf.setCustomAttributes().build());
         event.put(ModEntityTypes.SUNKEN_NECROMANCER_SERVANT.get(), SunkenNecromancerServant.setCustomAttributes().build());
         event.put(ModEntityTypes.SUNKEN_NECROMANCER.get(), SunkenNecromancer.setCustomAttributes().build());
-        event.put(ModEntityTypes.AXOLOTL_SERVANT.get(), AxolotlServant.setCustomAttributes().build());
         event.put(ModEntityTypes.LEAPKELP.get(), Leapkelp.setCustomAttributes().build());
         event.put(ModEntityTypes.WARG.get(), Warg.setCustomAttributes().build());
         event.put(ModEntityTypes.CERBERUS.get(), Cerberus.setCustomAttributes().build());

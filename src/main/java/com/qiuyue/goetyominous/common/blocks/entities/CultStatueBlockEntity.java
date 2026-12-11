@@ -13,6 +13,7 @@ import com.qiuyue.goetyominous.common.init.ModBlockEntities;
 import com.qiuyue.goetyominous.common.init.ModBlocks;
 import com.qiuyue.goetyominous.config.MobsConfig;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -44,6 +45,7 @@ public class CultStatueBlockEntity extends OwnedBlockEntity {
     public List<Integer> ids = new ArrayList<>();
     public int clientCount;
     private int buffTickCount;
+    private int servantRefreshCooldown;
     private CursedCageBlockEntity cursedCage;
     private boolean isEmpty;
 
@@ -100,34 +102,36 @@ public class CultStatueBlockEntity extends OwnedBlockEntity {
             this.servants.clear();
         } else {
             this.chunkLoadBlock();
-            this.uuids.removeIf(uuid -> {
-                Entity entity = EntityFinder.getLivingEntityByUuiD(uuid);
-                if (!(entity instanceof AbstractPiglinServant servant)) {
-                    this.markUpdated();
-                    return true;
-                }
-                if (!servant.isRemoved() && servant.isAlive()
-                        && (servant.getShrine() == null || servant.getShrine() == this)) {
-                    return false;
-                }
-                this.markUpdated();
-                return true;
-            });
-            this.servants.clear();
-            for (UUID uuid : this.uuids) {
-                Entity entity = EntityFinder.getLivingEntityByUuiD(uuid);
-                if (entity instanceof AbstractPiglinServant servant) {
+            if (this.servantRefreshCooldown > 0) {
+                --this.servantRefreshCooldown;
+            } else {
+                this.servantRefreshCooldown = 10;
+                this.servants.clear();
+                boolean changed = false;
+                Iterator<UUID> iterator = this.uuids.iterator();
+                while (iterator.hasNext()) {
+                    Entity entity = EntityFinder.getLivingEntityByUuiD(iterator.next());
+                    if (!(entity instanceof AbstractPiglinServant servant)
+                            || servant.isRemoved() || !servant.isAlive()
+                            || (servant.getShrine() != null && servant.getShrine() != this)) {
+                        changed = true;
+                        iterator.remove();
+                        continue;
+                    }
                     this.servants.add(servant);
                     if (!pos.equals(servant.getRevivePos())) {
                         servant.setRevivePos(pos);
                         servant.setReviveDim(level.dimension());
                     }
                 }
-            }
-            for (AbstractPiglinServant servant : this.servants) {
-                if (servant.isAlive() && servant.getShrine() == this && !this.ids.contains(servant.getId())) {
-                    this.ids.add(servant.getId());
+                if (changed) {
                     this.markUpdated();
+                }
+                for (AbstractPiglinServant servant : this.servants) {
+                    if (servant.isAlive() && servant.getShrine() == this && !this.ids.contains(servant.getId())) {
+                        this.ids.add(servant.getId());
+                        this.markUpdated();
+                    }
                 }
             }
         }

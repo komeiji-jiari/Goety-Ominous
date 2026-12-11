@@ -1,5 +1,6 @@
 package com.qiuyue.goetyominous.common.blocks.entities;
 
+import com.Polarice3.Goety.api.entities.IOwned;
 import com.Polarice3.Goety.common.blocks.ModBlocks;
 import com.Polarice3.Goety.common.blocks.entities.CursedCageBlockEntity;
 import com.Polarice3.Goety.common.blocks.entities.TrainingBlockEntity;
@@ -40,7 +41,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.Tags;
 
@@ -56,6 +56,9 @@ public class WolfTotemBlockEntity extends TrainingBlockEntity {
     private int bones;
     private final List<LivingEntity> servants = new ArrayList<>();
     private final List<UUID> uuids = new ArrayList<>();
+    private Set<UUID> nearbySummoned = new HashSet<>();
+    private int summonScanCooldown;
+    private int reviveCheckCooldown;
     private CursedCageBlockEntity cursedCageTile;
     private UUID createdWarg;
     private UUID createdCerberus;
@@ -68,29 +71,34 @@ public class WolfTotemBlockEntity extends TrainingBlockEntity {
     @Override
     public void tick(Level level, BlockPos blockPos, BlockState blockState, TrainingBlockEntity blockEntity) {
         ServerLevel serverLevel = level instanceof ServerLevel sl ? sl : null;
-        Set<UUID> before = serverLevel != null ? this.collectNearbySummoned(serverLevel) : null;
         super.tick(level, blockPos, blockState, blockEntity);
         if (serverLevel != null) {
-            this.applyBonusToFreshSummons(serverLevel, before);
+            if (this.summonScanCooldown > 0) {
+                --this.summonScanCooldown;
+            } else {
+                this.summonScanCooldown = 5;
+                this.applyBonusToFreshSummons(serverLevel);
+            }
             this.updateReviveServants();
         }
     }
 
-    private Set<UUID> collectNearbySummoned(ServerLevel serverLevel) {
-        Set<UUID> uuids = new HashSet<>();
-        for (Summoned summoned : serverLevel.getEntitiesOfClass(Summoned.class, new AABB(this.getBlockPos()).inflate(8.0D))) {
-            uuids.add(summoned.getUUID());
-        }
-        return uuids;
+    @Override
+    public boolean isTraining() {
+        return super.isTraining() || this.canOfferRevive();
     }
 
-    private void applyBonusToFreshSummons(ServerLevel serverLevel, Set<UUID> before) {
-        if (this.getTrueOwner() == null) {
-            return;
-        }
+    private void applyBonusToFreshSummons(ServerLevel serverLevel) {
+        LivingEntity owner = this.getTrueOwner();
+        Set<UUID> now = new HashSet<>();
         for (Summoned summoned : serverLevel.getEntitiesOfClass(Summoned.class, new AABB(this.getBlockPos()).inflate(8.0D))) {
-            boolean fresh = !before.contains(summoned.getUUID());
-            boolean ownerMatch = summoned.getTrueOwner() == this.getTrueOwner();
+            UUID uuid = summoned.getUUID();
+            now.add(uuid);
+            if (owner == null) {
+                continue;
+            }
+            boolean fresh = !this.nearbySummoned.contains(uuid);
+            boolean ownerMatch = summoned.getTrueOwner() == owner;
             boolean noBonus = !summoned.getPersistentData().getBoolean(HEALTH_BONUS);
             if (fresh && ownerMatch && noBonus) {
                 applyWolfTotemBonus(summoned);
@@ -98,6 +106,7 @@ public class WolfTotemBlockEntity extends TrainingBlockEntity {
                 this.moveToGround(serverLevel, summoned);
             }
         }
+        this.nearbySummoned = now;
     }
 
     private void moveToGround(ServerLevel serverLevel, LivingEntity entity) {
@@ -192,19 +201,6 @@ public class WolfTotemBlockEntity extends TrainingBlockEntity {
     }
 
     @Override
-    public void markUpdated() {
-        super.markUpdated();
-        if (this.level != null && this.getBlockState().hasProperty(BlockStateProperties.POWERED)) {
-            boolean powered = this.isTraining() || this.canOfferRevive();
-            this.level.setBlock(this.getBlockPos(), this.getBlockState().setValue(BlockStateProperties.POWERED, powered), 3);
-            BlockState upper = this.level.getBlockState(this.getBlockPos().above());
-            if (upper.is(this.getBlockState().getBlock()) && upper.hasProperty(BlockStateProperties.POWERED)) {
-                this.level.setBlock(this.getBlockPos().above(), upper.setValue(BlockStateProperties.POWERED, powered), 3);
-            }
-        }
-    }
-
-    @Override
     public int maxTrainAmount() {
         return 10;
     }
@@ -249,8 +245,37 @@ public class WolfTotemBlockEntity extends TrainingBlockEntity {
     }
 
     public void addServant(LivingEntity servant) {
-        if (!this.uuids.contains(servant.getUUID())) {
-            this.uuids.add(servant.getUUID());
+        this.addServantUUID(servant.getUUID());
+    }
+
+    private void addServantUUID(UUID uuid) {
+        if (!this.uuids.contains(uuid)) {
+            this.uuids.add(uuid);
+        }
+    }
+
+    public void storeServants(ItemStack stack) {
+        if (this.uuids.isEmpty()) {
+            return;
+        }
+        ListTag list = new ListTag();
+        for (UUID uuid : this.uuids) {
+            list.add(StringTag.valueOf(uuid.toString()));
+        }
+        stack.getOrCreateTag().put(SERVANT_LIST, list);
+    }
+
+    public void restoreServants(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        if (tag == null || !tag.contains(SERVANT_LIST, Tag.TAG_LIST)) {
+            return;
+        }
+        ListTag list = tag.getList(SERVANT_LIST, Tag.TAG_STRING);
+        for (int i = 0; i < list.size(); ++i) {
+            try {
+                this.addServantUUID(UUID.fromString(list.getString(i)));
+            } catch (IllegalArgumentException ignored) {
+            }
         }
     }
 
@@ -378,6 +403,11 @@ public class WolfTotemBlockEntity extends TrainingBlockEntity {
     private void updateReviveServants() {
         if (!this.uuids.isEmpty()) {
             this.chunkLoadBlock();
+            if (this.reviveCheckCooldown > 0) {
+                --this.reviveCheckCooldown;
+                return;
+            }
+            this.reviveCheckCooldown = 10;
             this.uuids.removeIf(uuid -> {
                 Entity entity = EntityFinder.getLivingEntityByUuiD(uuid);
                 if (!(entity instanceof LivingEntity living) || !WolfTotemHooks.canUseTotem(living) || living.isRemoved()) {
@@ -389,6 +419,16 @@ public class WolfTotemBlockEntity extends TrainingBlockEntity {
                     this.servants.remove(living);
                     this.markUpdated();
                     return true;
+                }
+                if (living instanceof IOwned owned) {
+                    BlockPos pos = this.getBlockPos();
+                    if (!pos.equals(WolfTotemHooks.getStoredRevivePos(owned))
+                            || this.level.dimension() != WolfTotemHooks.getStoredReviveLevel(owned)) {
+                        owned.setRevivePos(pos);
+                        owned.setReviveDim(this.level.dimension());
+                        living.getPersistentData().putLong(WolfTotemHooks.REVIVE_POS_TAG, pos.asLong());
+                        living.getPersistentData().putString(WolfTotemHooks.REVIVE_DIM_TAG, this.level.dimension().location().toString());
+                    }
                 }
                 if (!this.servants.contains(living)) {
                     this.servants.add(living);

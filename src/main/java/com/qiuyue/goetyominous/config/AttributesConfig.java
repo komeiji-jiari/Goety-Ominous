@@ -80,8 +80,6 @@ public class AttributesConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> FungusThrowerServantDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> CrimsonSpiderServantHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> CrimsonSpiderServantDamage;
-    public static final ForgeConfigSpec.ConfigValue<Double> AxolotlServantHealth;
-    public static final ForgeConfigSpec.ConfigValue<Double> AxolotlServantDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> DiscipleHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> DiscipleArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> DiscipleDamage;
@@ -331,12 +329,6 @@ public class AttributesConfig {
         CrimsonSpiderServantDamage = BUILDER
                 .comment("How much damage Crimson Spider Servants deal, Default: 5.0")
                 .defineInRange("crimsonSpiderServantDamage", 5.0, 1.0, Double.MAX_VALUE);
-        BUILDER.pop();
-        BUILDER.push("Axolotl Servant");
-        AxolotlServantHealth = BUILDER.comment("How much Max Health Axolotl Servants have, Default: 14.0")
-                .defineInRange("axolotlServantHealth", 14.0, 1.0, Double.MAX_VALUE);
-        AxolotlServantDamage = BUILDER.comment("How much damage Axolotl Servants deals, Default: 2.0")
-                .defineInRange("axolotlServantDamage", 2.0, 0.0, Double.MAX_VALUE);
         BUILDER.pop();
         BUILDER.push("Disciple Servant");
         DiscipleHealth = BUILDER.comment("How much Max Health Disciples have, Default: 50.0")

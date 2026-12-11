@@ -1,6 +1,7 @@
 package com.qiuyue.goetyominous.common.mixin.crypt;
 
 import com.qiuyue.goetyominous.common.worldgen.crypt.CryptMound;
+import com.qiuyue.goetyominous.common.worldgen.galesanctum.GaleSanctumPlans;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Beardifier;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -16,6 +17,9 @@ public abstract class CryptBeardifierMixin {
                     target = "Lnet/minecraft/world/level/levelgen/structure/StructurePiece;isCloseToChunk(Lnet/minecraft/world/level/ChunkPos;I)Z"))
     private static boolean goetyominous$skipCryptSurfacePiece(StructurePiece piece, ChunkPos chunkPos, int distance) {
         if (CryptMound.isSurfacePiece(piece)) {
+            return false;
+        }
+        if (GaleSanctumPlans.isShrinePiece(piece)) {
             return false;
         }
         return piece.isCloseToChunk(chunkPos, distance);

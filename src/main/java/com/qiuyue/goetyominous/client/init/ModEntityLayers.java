@@ -34,8 +34,6 @@ public class ModEntityLayers {
     public static final ModelLayerLocation SUNKEN_NECROMANCER_LAYER = new ModelLayerLocation(
             new ResourceLocation(GoetyOminous.MOD_ID, "sunken_necromancer"), "main");
 
-    public static final ModelLayerLocation AXOLOTL_SERVANT_LAYER = ModelLayers.AXOLOTL;
-
     public static final ModelLayerLocation HERESIARCH_SERVANT_LAYER = new ModelLayerLocation(
             new ResourceLocation(GoetyOminous.MOD_ID, "heresiarch_servant"), "main");
 

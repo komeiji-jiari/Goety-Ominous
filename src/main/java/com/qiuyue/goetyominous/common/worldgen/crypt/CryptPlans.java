@@ -17,6 +17,7 @@ import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -104,12 +105,47 @@ public final class CryptPlans {
 
     private static final int REACH_BLOCKS = 320;
 
+    private static final ThreadLocal<ReserveMemo> RESERVE = ThreadLocal.withInitial(ReserveMemo::new);
+
+    private static final class ReserveMemo {
+        private WeakReference<ChunkGenerator> generator;
+        private long seed;
+        private long chunk;
+        private boolean valid;
+        private boolean value;
+
+        boolean matches(ChunkGenerator generator, long seed, long chunk) {
+            return this.valid && this.generator.get() == generator && this.seed == seed && this.chunk == chunk;
+        }
+
+        void set(ChunkGenerator generator, long seed, long chunk, boolean value) {
+            this.generator = new WeakReference<>(generator);
+            this.seed = seed;
+            this.chunk = chunk;
+            this.valid = true;
+            this.value = value;
+        }
+    }
+
     public static boolean reserves(Structure candidate, RegistryAccess registryAccess, net.minecraft.world.level.chunk.ChunkGenerator generator,
                                    net.minecraft.world.level.levelgen.RandomState randomState, net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates,
                                    long seed, net.minecraft.world.level.LevelHeightAccessor heightAccessor, ChunkPos chunkPos) {
         if (candidate instanceof CryptStructure || candidate instanceof CryptWingStructure || CryptGeneration.classic()) {
             return false;
         }
+        ReserveMemo memo = RESERVE.get();
+        long chunk = chunkPos.toLong();
+        if (memo.matches(generator, seed, chunk)) {
+            return memo.value;
+        }
+        boolean reserved = computeReserves(registryAccess, generator, randomState, templates, seed, heightAccessor, chunkPos);
+        memo.set(generator, seed, chunk, reserved);
+        return reserved;
+    }
+
+    private static boolean computeReserves(RegistryAccess registryAccess, net.minecraft.world.level.chunk.ChunkGenerator generator,
+                                           net.minecraft.world.level.levelgen.RandomState randomState, net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates,
+                                           long seed, net.minecraft.world.level.LevelHeightAccessor heightAccessor, ChunkPos chunkPos) {
         int reachChunks = Math.floorDiv(REACH_BLOCKS + KEEP_AWAY, 16) + 1;
         List<ChunkPos> candidates = candidates(registryAccess, seed, chunkPos, reachChunks);
         if (candidates.isEmpty()) {
