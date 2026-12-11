@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public final class GaleSanctumHiddenStructures {
-    private static final List<String> HIDDEN_PREFIXES = List.of("goetyominous:gale_sanctum", "goetyominous:wind_shrine", "goetyominous:crypt_wing", "goetyominous:crypt_boss", "goetyominous:crypt_vault");
+    private static final List<String> HIDDEN_PREFIXES = List.of("goetyominous:gale_sanctum_expansion", "goetyominous:wind_shrine", "goetyominous:crypt_wing", "goetyominous:crypt_boss", "goetyominous:crypt_vault");
 
     private GaleSanctumHiddenStructures() {
     }
