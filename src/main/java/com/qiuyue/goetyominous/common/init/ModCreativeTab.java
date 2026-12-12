@@ -12,18 +12,16 @@ import com.qiuyue.goetyominous.common.items.PlushieBlockItem;
 import com.qiuyue.goetyominous.common.items.WargSpawnEggItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
 import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class ModCreativeTab {
@@ -53,13 +51,18 @@ public class ModCreativeTab {
                     .withSearchBar()
                     .displayItems((parameters, output) -> {
                         Buckets buckets = Buckets.collect();
-                        buckets.staves.forEach(output::accept);
-                        buckets.weapons.forEach(output::accept);
+                        buckets.totems.forEach(output::accept);
+                        buckets.materials.forEach(output::accept);
+                        buckets.consumables.forEach(output::accept);
+                        buckets.other.forEach(output::accept);
+                        buckets.revive.forEach(output::accept);
+                        buckets.keys.forEach(output::accept);
                         buckets.curios.forEach(output::accept);
                         buckets.armor.forEach(output::accept);
-                        buckets.revive.forEach(output::accept);
-                        buckets.materials.forEach(output::accept);
-                        buckets.other.forEach(output::accept);
+                        buckets.staves.forEach(output::accept);
+                        buckets.weapons.forEach(output::accept);
+                        buckets.discs.forEach(output::accept);
+                        buckets.mobArmor.forEach(output::accept);
                         buckets.spawnEggs.forEach(output::accept);
                     }).build());
 
@@ -95,6 +98,7 @@ public class ModCreativeTab {
                     .icon(() -> ModBlocks.PLUSHIE_HIM.get().asItem().getDefaultInstance())
                     .title(Component.translatable("itemGroup.goetyominous.plushies"))
                     .withTabsBefore(SERVANT_TAB.getKey())
+                    .withSearchBar()
                     .displayItems((parameters, output) -> {
                         ModBlocks.PLUSHIES.forEach(block -> output.accept(block.get()));
                     }).build());
@@ -126,26 +130,25 @@ public class ModCreativeTab {
         final List<Item> weapons = new ArrayList<>();
         final List<Item> curios = new ArrayList<>();
         final List<Item> armor = new ArrayList<>();
+        final List<Item> mobArmor = new ArrayList<>();
         final List<Item> materials = new ArrayList<>();
+        final List<Item> totems = new ArrayList<>();
+        final List<Item> keys = new ArrayList<>();
+        final List<Item> consumables = new ArrayList<>();
         final List<Item> revive = new ArrayList<>();
         final List<Item> other = new ArrayList<>();
+        final List<Item> discs = new ArrayList<>();
         final List<Item> blocks = new ArrayList<>();
 
         static Buckets collect() {
             Buckets buckets = new Buckets();
             collectFrom(ModItems.ITEMS, buckets);
             MAIN_TAB_ITEM_SOURCES.forEach(source -> collectFrom(source.registry(), buckets));
-            Item croneHat = ForgeRegistries.ITEMS.getValue(new ResourceLocation("goety", "crone_hat"));
-            if (croneHat != null) {
-                int robeIndex = buckets.curios.indexOf(com.goety_soul_witch.registry.GoetyOminousItems.CRONE_ROBE.get());
-                buckets.curios.add(robeIndex < 0 ? buckets.curios.size() : robeIndex, croneHat);
-            }
-            int shamanTotemIndex = buckets.revive.indexOf(ModItems.SHAMAN_TOTEM.get());
-            if (shamanTotemIndex >= 0 && buckets.other.remove(ModItems.BROKEN_SHAMAN_TOTEM.get())) {
-                buckets.revive.add(shamanTotemIndex + 1, ModItems.BROKEN_SHAMAN_TOTEM.get());
-            }
-            sortMaterials(buckets.materials);
-            sortCurios(buckets.curios);
+            sortByOrder(buckets.totems, TotemOrder.INDEX, TotemOrder.LIST.size());
+            sortByOrder(buckets.materials, MaterialOrder.INDEX, MaterialOrder.LIST.size());
+            sortByOrder(buckets.keys, KeyOrder.INDEX, KeyOrder.LIST.size());
+            sortByOrder(buckets.consumables, ConsumableOrder.INDEX, ConsumableOrder.LIST.size());
+            sortByOrder(buckets.curios, CurioOrder.INDEX, CurioOrder.LIST.size());
             return buckets;
         }
     }
@@ -212,7 +215,15 @@ public class ModCreativeTab {
                         || item instanceof OminousIconItem) {
                     return;
                 }
-                if (item instanceof SpawnEggItem) {
+                if (TotemOrder.SET.contains(item)) {
+                    buckets.totems.add(item);
+                } else if (KeyOrder.SET.contains(item)) {
+                    buckets.keys.add(item);
+                } else if (MaterialOrder.SET.contains(item)) {
+                    buckets.materials.add(item);
+                } else if (ConsumableOrder.SET.contains(item)) {
+                    buckets.consumables.add(item);
+                } else if (item instanceof SpawnEggItem) {
                     if (isServantEgg(item)) {
                         buckets.servantEggs.add(item);
                     } else {
@@ -227,15 +238,15 @@ public class ModCreativeTab {
                 } else if (isWeapon(item)) {
                     buckets.weapons.add(item);
                 } else if (isMobArmor(item)) {
+                    buckets.mobArmor.add(item);
+                } else if (isArmor(item)) {
                     buckets.armor.add(item);
-                } else if (isBlockLike(item)) {
-                    buckets.blocks.add(item);
                 } else if (item instanceof ReviveServantItem) {
                     buckets.revive.add(item);
-                } else if (isMaterial(item)) {
-                    buckets.materials.add(item);
                 } else if (item instanceof BlockItem) {
                     buckets.blocks.add(item);
+                } else if (item instanceof RecordItem) {
+                    buckets.discs.add(item);
                 } else {
                     buckets.other.add(item);
                 }
@@ -243,81 +254,80 @@ public class ModCreativeTab {
         });
     }
 
-    private static void sortMaterials(List<Item> items) {
-        List<Item> order = new ArrayList<>();
-        order.add(com.goety_soul_witch.registry.GoetyOminousItems.FEL_CORE.get());
-        order.add(com.goety_soul_witch.registry.GoetyOminousItems.HARMONIOUS_DIAMOND.get());
-        order.add(com.goety_soul_witch.registry.GoetyOminousItems.WOLF_TONGUE.get());
-        order.add(com.goety_soul_witch.registry.GoetyOminousItems.BAT_WING.get());
-        order.add(com.goety_soul_witch.registry.GoetyOminousItems.WORMY_APPLE.get());
-        order.add(ModItems.COLD_HEART.get());
-        order.add(ModItems.URBHADHACH_LEATHER.get());
-        order.add(ModItems.NETHER_WART_POTION.get());
-        order.add(ModItems.BROKEN_STORM_CROWN.get());
-        order.add(ModItems.SHATTERED_MANUSCRIPT.get());
-
-        items.sort(Comparator.comparingInt(item -> {
-            int index = order.indexOf(item);
-            return index < 0 ? order.size() : index;
-        }));
+    private static void sortByOrder(List<Item> items, Map<Item, Integer> order, int tail) {
+        items.sort((a, b) -> Integer.compare(order.getOrDefault(a, tail), order.getOrDefault(b, tail)));
     }
 
-    private static final List<TagKey<Item>> CURIO_SLOT_TAGS = List.of(
-            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "head")),
-            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "necklace")),
-            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "back")),
-            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "body")),
-            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "bracelet")),
-            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "hands")),
-            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "ring")),
-            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "belt")),
-            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "charm")),
-            TagKey.create(Registries.ITEM, new ResourceLocation("curios", "curio"))
-    );
-
-    private static void sortCurios(List<Item> items) {
-        items.sort(Comparator.comparingInt(ModCreativeTab::curioSlotPriority));
-    }
-
-    private static int curioSlotPriority(Item item) {
-        ItemStack stack = item.getDefaultInstance();
-        for (int i = 0; i < CURIO_SLOT_TAGS.size(); i++) {
-            if (stack.is(CURIO_SLOT_TAGS.get(i))) {
-                return i;
-            }
+    private static Map<Item, Integer> index(List<Item> list) {
+        Map<Item, Integer> map = new HashMap<>();
+        for (int i = 0; i < list.size(); i++) {
+            map.put(list.get(i), i);
         }
-        return CURIO_SLOT_TAGS.size();
+        return map;
     }
 
-    private static Set<Item> blockLikeItems;
-
-    private static boolean isBlockLike(Item item) {
-        if (blockLikeItems == null) {
-            Set<Item> items = new HashSet<>();
-            items.add(ModItems.HURRICANE_CORE.get());
-            blockLikeItems = items;
-        }
-        return blockLikeItems.contains(item);
+    private static final class TotemOrder {
+        static final List<Item> LIST = List.of(
+                ModItems.SHAMAN_TOTEM.get(),
+                ModItems.BROKEN_SHAMAN_TOTEM.get());
+        static final Set<Item> SET = Set.copyOf(LIST);
+        static final Map<Item, Integer> INDEX = index(LIST);
     }
 
-    private static Set<Item> materialItems;
+    private static final class MaterialOrder {
+        static final List<Item> LIST = List.of(
+                com.goety_soul_witch.registry.GoetyOminousItems.FEL_CORE.get(),
+                com.goety_soul_witch.registry.GoetyOminousItems.HARMONIOUS_DIAMOND.get(),
+                com.goety_soul_witch.registry.GoetyOminousItems.WOLF_TONGUE.get(),
+                ModItems.COLD_HEART.get(),
+                ModItems.URBHADHACH_LEATHER.get(),
+                ModItems.BROKEN_STORM_CROWN.get(),
+                ModItems.SHATTERED_MANUSCRIPT.get());
+        static final Set<Item> SET = Set.copyOf(LIST);
+        static final Map<Item, Integer> INDEX = index(LIST);
+    }
 
-    private static boolean isMaterial(Item item) {
-        if (materialItems == null) {
-            Set<Item> items = new HashSet<>();
-            items.add(com.goety_soul_witch.registry.GoetyOminousItems.FEL_CORE.get());
-            items.add(com.goety_soul_witch.registry.GoetyOminousItems.HARMONIOUS_DIAMOND.get());
-            items.add(com.goety_soul_witch.registry.GoetyOminousItems.WOLF_TONGUE.get());
-            items.add(com.goety_soul_witch.registry.GoetyOminousItems.BAT_WING.get());
-            items.add(com.goety_soul_witch.registry.GoetyOminousItems.WORMY_APPLE.get());
-            items.add(ModItems.COLD_HEART.get());
-            items.add(ModItems.URBHADHACH_LEATHER.get());
-            items.add(ModItems.NETHER_WART_POTION.get());
-            items.add(ModItems.BROKEN_STORM_CROWN.get());
-            items.add(ModItems.SHATTERED_MANUSCRIPT.get());
-            materialItems = items;
-        }
-        return materialItems.contains(item);
+    private static final class KeyOrder {
+        static final List<Item> LIST = List.of(
+                ModItems.RESET_KEY.get(),
+                ModItems.OMINOUS_RESET_KEY.get(),
+                ModItems.GALE_KEY.get(),
+                ModItems.OMINOUS_GALE_KEY.get(),
+                ModItems.CRYPT_KEY.get(),
+                ModItems.OMINOUS_CRYPT_KEY.get());
+        static final Set<Item> SET = Set.copyOf(LIST);
+        static final Map<Item, Integer> INDEX = index(LIST);
+    }
+
+    private static final class ConsumableOrder {
+        static final List<Item> LIST = List.of(
+                com.goety_soul_witch.registry.GoetyOminousItems.BAT_WING.get(),
+                com.goety_soul_witch.registry.GoetyOminousItems.WORMY_APPLE.get(),
+                ModItems.ACID_FUNGUS.get(),
+                ModItems.NETHER_WART_POTION.get(),
+                ModItems.BURNING_POTION.get(),
+                ModItems.WITCH_BOMB.get(),
+                ModItems.ANCIENT_HORN.get(),
+                ModItems.THUNDER_HORN.get(),
+                ModItems.BASTION_SCROLL.get());
+        static final Set<Item> SET = Set.copyOf(LIST);
+        static final Map<Item, Integer> INDEX = index(LIST);
+    }
+
+    private static final class CurioOrder {
+        static final List<Item> LIST = List.of(
+                ModItems.FUNGUS_PACK.get(),
+                ModItems.RAGGED_FUNGUS_PACK.get(),
+                ModItems.RING_OF_ORIGIN.get(),
+                com.goety_soul_witch.registry.ModItems.SOULGATHER_HAT.get(),
+                com.goety_soul_witch.registry.GoetyOminousItems.CRONE_ROBE.get(),
+                com.goety_soul_witch.registry.GoetyOminousItems.CRONE_ROBE_ALT.get(),
+                com.goety_soul_witch.registry.ModItems.SOULGATHER_ROBE.get(),
+                ModItems.NETHER_ETERNAL_CAULDRON.get(),
+                ModItems.IRON_HIDE_AMULET.get(),
+                ModItems.DARK_ANKH.get(),
+                ModItems.SCREAMING_SKULL_JAR.get());
+        static final Map<Item, Integer> INDEX = index(LIST);
     }
 
     private static boolean isWeapon(Item item) {
@@ -335,8 +345,14 @@ public class ModCreativeTab {
         return false;
     }
 
-    private static boolean isMobArmor(Item item) {
+    private static boolean isArmor(Item item) {
         return item instanceof ArmorItem;
+    }
+
+    private static boolean isMobArmor(Item item) {
+        return item instanceof com.qiuyue.goetyominous.common.items.CursedMetalWolfArmorItem
+                || item instanceof com.qiuyue.goetyominous.common.items.CursedWargArmorItem
+                || item instanceof com.qiuyue.goetyominous.common.items.CursedBlackBeastArmorItem;
     }
 
     private static boolean isServantEgg(Item item) {
