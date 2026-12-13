@@ -17,10 +17,14 @@
 - [多 jar 拆分](goetyominous-split-into-modules.md)、[不改 modid](modid-rename-rejected.md)
 - [远征系统方案](expedition-system-plan.md)
 - [烈风神庙移植底稿](wind-shrine-port-plan.md) — 见 `D:\ark\java\.scratch\wind_shrine_port_plan.md`
-- [神庙外围地形偏离](wind-shrine-apron-deviations.md) — 按 2026-11-19「除 bug 外 1:1」；2026-11-22 外围回归原版地形的试点同日已撤销；enclosed/rebiomeRaised/profiled 撤销勿加回
+- [神庙外围地形偏离](wind-shrine-apron-deviations.md) — 按 2026-11-19「除 bug 外 1:1」；2026-11-22 外围回归原版地形的试点同日已撤销；enclosed/rebiomeRaised/profiled 撤销勿加回；2026-12-08 凹陷成因已查清（8 格容差削平）；「只填不挖」和「不雕」两次试验均回滚——不雕会连山体和 wind 群系一起消失；等高线根因=涂色 16 格截断，已放开到 FOOT_BLEND_MAX（第 18 条）；等高线：第 18–20 条（涂色扩 188/距离噪声/阈值噪声）均被用户否定，已按令整体回退到 22:25「有些不错 有些还是很明显」之前——只剩 A2 域扭曲 + 山包修复；阈值噪声无效，别再折腾，要动只能动距离截断本身（第 21 条）；第 22 条海侧峭壁实验（foot 缩短+陡坡+崖噪声）已于 2026-12-09 按用户令整体回滚（第 39 条），勿再加回；2026-12-09 第 40 条全雪外观、第 45 条恢复红苔带：雪线以下约 131–192 涂 windswept_peaks、其下山脚涂 snowy_slopes、红苔地表/岩面恢复（6% 雪地红苔的雪线限制已按用户令删除）；第 46 条树恢复雪线上下都种、rebiome 4×4 孤岛加邻域补涂（第 47 条该补涂已按用户令删除）；第 47 条（2026-12-10）雪/红苔改逐方块计划 SNOW_PLANS、暖 windswept 格补雪，已部署 md5 6b1772…，用户满意但仍有方块群系边缘；第 48 条（2026-12-10）任意 active 列即涂群系、清理非 goety 松/风袭树及浮空雪；山脚群系恢复原生（该冷就冷该温就温），地表随群系（冷群系积雪、暖群系不积雪，过渡带仍裸），已部署 13bcf3e…（地表随群系 + 清理顶格修复）；第 49 条（2026-12-10）rebiome 过渡带改按 4×4 格表面高度判定（同格表面不再半原生半圣地）、保留山脚原生群系、树只在圣地群系地面内清除非 goety 树，Java 包/类/mixin 改名 GaleSanctum（`goety:wind_shrine`、`wind_shrine_foundation`、`windShrineTiming` 等数据 id 不变），已部署 md5 e7766848…；第 50 条（2026-12-10）绿边=补丁自身差一：:1300 的 heightOf(...)-1 改回 heightOf(...)（1.20.1 getHeight 已返顶层方块 y），红苔不再换进地表下一层后被 RedMossBlock 生存规则回退；clean build 部署 md5 eb1cb1fa…；第 51 条 :736 去 -1 根治已部署 md5 496215c9…；第 52 条 4×4 涂色边毛化（截断蜿蜒 paintMeander ±15 + 外缘红苔羽化 featherHere 0–9 格），已部署 md5 dfeba3d6…；第 53 条（2026-12-10）红苔误入相邻群系：删 :1116 的 column.paint 放行、换材只认表面群系，compileJava 通过未部署；第 54 条（2026-12-10）去等高线分层：rebiome 改按离 footprint 距离涂（footStart 为界）、peaksShare 距离制、山脚留原生，已 clean build 部署 md5 da818237…；第 55 条（2026-12-10）删红苔羽化 featherHere 只留圣地群系、FootField 加 biome 连通遮罩去边缘断岛（边界形状不变、内部低洼保留），已 clean build 部署 md5 efccd2a8…；第 56 条（2026-12-10）用户选方案 1：群系/圣地材质全部收进台地 footprint、台地外保留原生群系与原生表面（地形高度轮廓不改），compileJava 通过未部署；旧区块不重跑；第 57 条（2026-12-10）红边改多倍频噪声外缘：biomeRaw=center||nearest<biomeFringe（base20+22/12/6/3 @0.0035/0.008/0.018/0.045），已 clean build 部署 md5 c1ac13bb…；第 58 条（2026-12-10）zone=footprint 把红带缩成 65×65，用户报「非常非常小」，已改回 d≤footStart+噪声（居中 footStart），已 clean build 部署 md5 d174878e…；第 59 条（2026-12-10）信标处直线切边=4×4 群系格量化 + fringe 局部平坦，biomeFringe 加 0.09/5.0 短波八度打散，已 clean build 部署 md5 96f9fbbb…；第 60 条（2026-12-10）用户问「信标位置边缘能不能再平滑点」：材质/雪 plan/红苔门控改逐方块（biomeNear 3×3 膨胀 + biomeExact 连续谓词），撤掉第 59 条的 0.09/5 八度（1 格分辨率下成锯齿），已 clean build 部署 md5 1e693acb…；用户反馈「边缘圆过头」→ FINE 6→10、DETAIL 3→6、加回 0.09×2 细纹，已 clean build 部署 md5 950a50ef…；用户问「轮廓像原版山地吗 / 能不能人工轮廓相似」→ 拓扑是环带非气候 Voronoi，只能性格相似：BROAD 32/MID 20/RIDGE 26@0.006/FINE 12/BAY 35，biomeNear 邻域 2 格，已 clean build 部署 md5 ee9ef4d5…；第 61 条（2026-12-10）低地红斑用户评「扎眼」：圣地群系/材质加高度门控（core 或整形 target ≥ peaksFoot−16=121，`BIOME_FLOOR_SLACK=16`），改 rebiome painted、主写入与断崖切除的 shrine，compileJava 通过未部署，旧区块不重跑；第 62 条（2026-12-10）地图直角：`biomeFringe` 加 `biomeCellDither`（每 4×4 格 hash ±5 + 32 格晶格值噪声 ±3），离线扫描证明平滑 8/24 ±5 无效、必须逐格扰动；直角 18→4、最长直段 32→28，已 clean build 部署 md5 ea8de2ea…（含第 61 条高度门控）
 - [神庙落点128群系检查已删除](wind-shrine-footprint-biome-check.md) — 2026-11-18 用户令删除，勿加回
 - [神庙门控已否决/打点来自上游](wind-shrine-biome-gate-rejected.md) — 均匀打点是上游自带，别归因移植
+- [神殿生成性能](wind-shrine-generation-perf.md) — 无 tick 开销；2.5–4.4s 卡顿是指南针搜结构；2026-12-11 已实施共享拼装缓存/cleanup 合一/Crypt memo/外缘削柱（编译通过未部署）
+- [神庙更名 gale_sanctum/寒带门控](wind-shrine-gale-sanctum-cold-gate.md) — 中文名烈风圣地；圣地自有 structure_set（指南针可搜）
+- [圣地改三寒带山地替代原版](wind-shrine-snowy-plains-only.md) — 2026-12-09 晚：雪原试点被否；圣地只在 frozen_peaks/jagged_peaks/snowy_slopes 生成，新建 Jigsaw mixin 在这三寒带压掉原版 wind_shrine（isColdSite 对称门控），其余山地/丘陵原版照常；`BiomeWindShrineMixin` 红带抑制已恢复；未打 jar/未部署；2026-12-10 用户令已删除 stony_peaks，回到三寒带门控（见 cold-gate 条目）
 - [结构NBT全量扫描/FCL卡死](structure-loot-cache-fcl-oom.md)
+- [玩偶状态空间≈1.5G堆/2s卡顿](goetyominous-plushie-states-gc-stutter.md) — JFR 实证是 GC；700–800ms 与 67s 启动空档同源；修复已打包进屎；旧世界自愈已按用户令删除
 - [ModMobType](modmobtype-name-collision.md)、[AnnihilationBomb](annihilation-bomb-ac-lm-name-collision.md)
 - [GSW 当 GO 前置库](gsw-as-go-library.md) — mcmodsrepo + fg.deobf，改库要 bump
 - [问 TenkenAmainu plugin 键](gsw-mixin-plugin-key-question.md) — GSWMixinPlugin 没挂 "plugin"，不改，日志里问
@@ -35,7 +39,7 @@
 - [MM 聚晶对齐敌对版](mm-focus-values-match-hostile.md) — 冰刺=3.0/24/160
 - [疣猪冲刺外壳](hog-charge-focus-client-effects.md)
 - [噬魂凶刃格挡渲染参照](ominous-candle-block-renderer-reference.md) — 第三人称链出自 Nostalgic-Tweaks，改前逐行 diff
-- 移植准则：[表现原版/实现 Goety](ac-servant-parity-keep-original.md)、[飓风分叉有意](hurricane-breeze-intentional-divergence.md)、[移植漏单行](ac-goety-port-probability-gates.md)
+- 移植准则：[表现原版/实现 Goety](ac-servant-parity-keep-original.md)、[飓风分叉有意](hurricane-breeze-intentional-divergence.md)、[飓风 GitHub 对照](hurricane-github-323-comparison.md) — 2026-12-13 最终按用户令还原为本项目 GitHub 版，勿再对齐 3.2.3、[移植漏单行](ac-goety-port-probability-gates.md)
 - [敌对僵尸投掷者不是亡灵](z-hostile-fungus-thrower-not-undead.md) — 缺 getMobType=UNDEAD，先记不改
 - [僵尸/骷髅命名必须验亡灵](zombie-skeleton-name-check-undead.md) — 名字带僵尸/骷髅的查 getMobType 是否 UNDEAD
 - [僵尸灾厄村民仆从机制清单](zombie-illager-servant-required-mechanics.md) — 继承 ZombieServant/SkeletonPillager；阳光、举手、治愈、繁殖坑
@@ -45,7 +49,8 @@
 - [错题本同步到仓库](memory-notebook-sync-to-repo.md)
 - [Goety Awaken 经典版重写](goety-awaken-classic-rewrite.md) — `D:\ark\Goety-Awaken-Classic`，modid `goety_awaken_classic`
 - [Goety Awaken 审计修复 2026-12](goety-awaken-audit-fixes-2026-12.md) — A 组 1–10、B 组全部、方块标签补齐，编译通过未提交
-- [敌对刷怪审计 2026-12-08](goety-awaken-hostile-spawn-audit-2026-12.md) — 两轮审计结论+实施顺序；仅分析未改代码；含 SpawnPlacements/结构刷怪/join 时机核实
+- [敌对刷怪审计 2026-12-08](goety-awaken-hostile-spawn-audit-2026-12.md) — 三轮审计结论+实施顺序；仅分析未改代码；含 loadedFromDisk 重载重掷、Apostle/SpecialServant 泄漏附加证据、结构覆盖核实
+- [全模组审计 2026-12-08](goety-awaken-whole-mod-audit-2026-12.md) — 709 文件全扫；P0/P1/P2 当日全部落地修复，compileJava 通过未提交；AncientGong 友军过滤未改待定
 - [跨版本类路径漂移](goety-class-path-version-mismatch.md) — 编译 2.5.56 / 运行 2.5.61.1，FireBreathSpell 挪进 spells.nether；类懒解析，首次实例化才炸
 
 ## Goety 仆从骨架
@@ -101,12 +106,13 @@
 - tick/导航：[baseTick 绕过](forge-bypass-intermediate-tick-baseTick.md)、[MoveControl 晚于 goal](forge-movecontrol-runs-after-goals.md)、[goalSelector 位置](forge-goalselector-in-aistep-ordering.md)、[LookControl 回正](vanilla-lookcontrol-head-forward.md)、[followThePath ULP](forge-followthepath-bbwidth-ulp-freeze.md)、[别喂导航](mc-moveto-every-tick-yaw-whipsaw.md)、[Citadel moveTo](citadel-advancedpathnavigate-moveto-always-true.md)、[限转向绕圈](mob-turn-cap-min-radius-orbit.md)
 - 事件/注册：[RightClickBlock](forge-rightclickblock-getlevel-pattern.md)、[re-add JoinLevel](forge-entityjoinlevelevent-on-readd.md)、[DeferredRegister 惰性](forge-deferredregister-clinit-lazy-trap.md)、[页签插入](forge-creative-tab-insert-position.md)、[dungeonsdelight 并发](dungeonsdelight-fastutil-dispenser-race.md)、[爆炸 null source](goety-1.21-explosion-null-damagesource.md)、[MobEffect 无死亡钩](forge-1.20.1-mobeffect-no-death-hook.md)
 - [结构刷怪禁用 level().random](structure-entity-finalize-spawn-level-random-crash.md)
+- [预言城堡 ArmoredRavager 多线程崩溃](goety-ominous-castle-armored-ravager-thread-crash.md) — GoetyNeoAwaken ominous_castle 模板带 armored_ravager，Goety 该实体 finalizeSpawn 读 ServerLevel.random；非本模组
 - 寻路/同步：[NodeEvaluator 钩子](forge-nodeevaluator-per-cell-hooks.md)、[裸 Entity 位置包](forge-bare-entity-update-interval-smoothness.md)、[插值同步顺序](mc-1201-client-interp-sync-order.md)、[getDeltaMovement](mc-client-deltamovement-motion-packets.md)
 - 死亡/掉落：[捕获窗口](forge-death-loot-capturedrops-window.md)、[deathTime 遮蔽](forge-deathtime-shadow-suppresses-death-roll.md)、[双格掉落](double-block-early-removal-eats-drop.md)
 - 方块/标签：[blockstate 重叠键](forge-blockstate-overlapping-keys.md)、[hot_floor](forge-hot-floor-fireimmune.md)、[氧化逐档](mc-weathering-block-per-tier-props.md)、[requiresCorrectTool](forge-requirescorrecttool-needs-mineable-tag.md)、[自定义墙 tag](forge-wall-block-needs-walls-tag.md)、[biomes tag 缺失](forge-1.20.1-missing-biome-tag-no-structure.md)
 - [PalettedContainer.recreate 不是拷贝](palettedcontainer-recreate-not-copy.md) — 改群系要原地 set
 - [附魔改名炸战利品表](mc-121-1201-enchant-rename-breaks-loot-table.md)
-- 渲染/粒子：[spriteSet](forge-particle-unbound-spriteset.md)、[remove NPE](forge-particledynamictexture-lifetime-remove.md)、[动态纹理重载](forge-renderer-dynamictexture-reload.md)、[sendParticles 速度](forge-sendparticles-velocity-semantics.md)、[局部→世界](forge-model-space-to-world.md)、[Oculus 顶点格式](oculus-extends-vanilla-vertexformat-singletons.md)
+- 渲染/粒子：[spriteSet](forge-particle-unbound-spriteset.md)、[remove NPE](forge-particledynamictexture-lifetime-remove.md)、[动态纹理重载](forge-renderer-dynamictexture-reload.md)、[sendParticles 速度](forge-sendparticles-velocity-semantics.md)、[局部→世界](forge-model-space-to-world.md)、[Oculus 顶点格式](oculus-extends-vanilla-vertexformat-singletons.md)、[本地玩家镜头不插值](local-player-first-person-camera-raw-rotation.md) — tick 改视角=20Hz 顿挫
 - 外观/材质：[模型改贴图](mc-hardcoded-entitymodel-retexture.md)、[换皮复用](variant-servant-renderer-reuse.md)、[秘仪材质包](pokeball-tesseract-pack.md)、[材质包回退](mc-resourcepack-texture-revert.md)、[atlas 合并](mc-atlas-merge-and-item-texture-source.md)
 - 动画/姿势：[姿势过渡](forge-pose-transition-from-pose.md)、[混合权重](forge-pose-blend-weight-invariants.md)、[Warg/Cerberus 定标](warg-anim-rotation-calibration.md)、[PoseBlend 权重](goety-anim-port-keep-poseblend.md)、[三头犬躯干](cerberus-torso-rigid-deviation.md)、[突变疣猪兽](mutant-hoglin-anim-fix.md)、[巨型仆从震荡](ac-servant-walk-shake-camerashake.md)、[吐息音效](tremorzilla-breath-sound-ownership.md)、[红石巨兽撞树](goety-monstrosity-foliage-smash.md)、[animateWalk looping](mc-animatewalk-requires-looping.md)
 - 喂食：[HEART 粒子](goetyominous-feed-particle-heart.md)、[头顶坐标](forge-heal-particle-above-bbox.md)
