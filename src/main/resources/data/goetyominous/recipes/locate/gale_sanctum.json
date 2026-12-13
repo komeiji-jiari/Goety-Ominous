@@ -1,0 +1,31 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:locate",
+  "activation_item": {
+    "item": "minecraft:map"
+  },
+  "craftType": "divination",
+  "structure_to_locate": {
+    "tag": "goetyominous:explorer_maps/gale_sanctum",
+    "display_name": "filled_map.goetyominous.gale_sanctum"
+  },
+  "soulCost": 1,
+  "duration": 10,
+  "ingredients": [
+    {
+      "item": "goety:marble"
+    },
+    {
+      "item": "goety:indented_gold"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "goety:jade"
+    }
+  ],
+  "result": {
+    "item": "goety:jei_dummy/none"
+  }
+}

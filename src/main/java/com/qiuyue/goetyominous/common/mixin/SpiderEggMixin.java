@@ -6,6 +6,7 @@ import com.Polarice3.Goety.common.entities.neutral.AbstractBroodMother;
 import com.Polarice3.Goety.common.entities.neutral.SpiderEgg;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractBoneBroodMother;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractIcyBroodMother;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractWebBroodMother;
 import net.minecraft.world.entity.EntityType;
@@ -49,6 +50,9 @@ public class SpiderEggMixin {
         }
         if (egg.getTrueOwner() instanceof AbstractWebBroodMother) {
             return ModEntityType.WEB_SPIDER_SERVANT.get();
+        }
+        if (egg.getTrueOwner() instanceof AbstractBoneBroodMother) {
+            return ModEntityType.BONE_SPIDER_SERVANT.get();
         }
         return original;
     }

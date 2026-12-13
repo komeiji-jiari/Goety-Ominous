@@ -47,6 +47,22 @@
       "text": "A Brood Mother more adept at weaving webs, it fires more webs at victims and can also spit silk threads to entangle them, dragging them toward itself."
     },
     {
+      "type": "goety:ritual",
+      "advancement": "goety:goety/read_haunting_scroll",
+      "recipe": "goetyominous:convert_bone_spider_to_bone_brood_mother"
+    },
+    {
+      "type": "patchouli:entity",
+      "advancement": "goety:goety/read_haunting_scroll",
+      "entity": "goetyominous:brood_mother_bone_servant",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "advancement": "goety:goety/read_haunting_scroll",
+      "text": "The bone variant sprays more bone shards at creatures, but rather than aggressively pursuing enemies, it prefers to circle and harass them."
+    },
+    {
       "type": "patchouli:text",
       "text": "All these arachnids can be healed by feeding it meat much like other spider servants, and can passively heal if their owner dons a Wild Robe."
     }

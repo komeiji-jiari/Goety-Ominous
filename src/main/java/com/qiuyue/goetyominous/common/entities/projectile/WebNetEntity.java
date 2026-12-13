@@ -181,7 +181,7 @@ public class WebNetEntity extends Projectile {
 
     private void pull(LivingEntity victim) {
         if (!this.level().isClientSide && this.tickCount % 10 == 0) {
-            this.playSound(ModSounds.SPIDER_WEB.get(), 1.0F, 0.8F + this.random.nextFloat() * 0.4F);
+            this.playSound(ModSounds.SPIDER_SPIT.get(), 1.0F, 0.8F + this.random.nextFloat() * 0.4F);
         }
         this.pullPower += 2;
         Vec3 attach = this.getAttachPoint();

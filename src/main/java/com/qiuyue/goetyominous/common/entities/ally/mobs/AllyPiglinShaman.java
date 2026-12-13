@@ -861,6 +861,16 @@ public class AllyPiglinShaman extends AbstractPiglinServant {
     }
 
     @Override
+    public void followGoal() {
+        this.goalSelector.addGoal(5, new com.Polarice3.Goety.common.entities.ally.Summoned.FollowOwnerGoal<>(this, this.getFollowSpeed(), 10.0F, 2.0F) {
+            @Override
+            protected boolean canTeleport() {
+                return true;
+            }
+        });
+    }
+
+    @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
         return 1.6875F;
     }
@@ -1640,8 +1650,10 @@ public class AllyPiglinShaman extends AbstractPiglinServant {
             List<LivingEntity> allies = AllyPiglinShaman.this.level().getEntitiesOfClass(LivingEntity.class,
                     AllyPiglinShaman.this.getBoundingBox().inflate(64.0D),
                     entity -> entity != AllyPiglinShaman.this
-                            && entity instanceof IOwned
+                            && entity instanceof IOwned owned
                             && entity.isAlive()
+                            && !(owned.hasLifespan() && owned.getLifespan() <= 20
+                            && entity.getHealth() < entity.getMaxHealth())
                             && ServantAllyUtil.areAllied(AllyPiglinShaman.this, entity)
                             && entity.getType() != ModEntityType.VEX_SERVANT.get()
                             && entity.getType() != ModEntityType.IRK_SERVANT.get());

@@ -1,0 +1,22 @@
+{
+  "name": "烈风圣殿",
+  "icon": "goety:windswept_lamp",
+  "category": "goety:ominous_world",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "据说在一些高过云层的山巅上伫立着古代先民建造的宏伟圣殿，如今灾厄村民已经占领了这里作为研究风的秘密场所。据说神殿之下还保存着古代高山居民最可怕的作品..."
+    },
+    {
+      "type": "patchouli:image",
+      "images": ["goetyominous:textures/gui/entries/gale_sanctum.png"],
+      "border": true,
+      "text": "连峰去天不盈尺"
+    },
+    {
+      "type": "goety:ritual",
+      "advancement": "goety:goety/get_crystal_ball",
+      "recipe": "goetyominous:locate/gale_sanctum"
+    }
+  ]
+}

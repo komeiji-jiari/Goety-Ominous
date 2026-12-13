@@ -10,7 +10,9 @@ import com.Polarice3.Goety.common.magic.SpellStat;
 import com.Polarice3.Goety.common.magic.SummonSpell;
 import com.Polarice3.Goety.config.SpellConfig;
 import com.Polarice3.Goety.init.ModSounds;
+import com.Polarice3.Goety.init.ModTags.Structures;
 import com.Polarice3.Goety.utils.*;
+import com.qiuyue.goetyominous.common.entities.ally.mobs.BoneBroodMotherServant;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.CaveBroodMotherServant;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.IcyBroodMotherServant;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.WebBroodMotherServant;
@@ -72,7 +74,7 @@ public class BroodSpell extends SummonSpell {
 
     public Predicate<LivingEntity> summonPredicate() {
         return (livingEntity) -> {
-            return livingEntity instanceof BroodMotherServant || livingEntity instanceof CaveBroodMotherServant || livingEntity instanceof IcyBroodMotherServant || livingEntity instanceof WebBroodMotherServant;
+            return livingEntity instanceof BroodMotherServant || livingEntity instanceof CaveBroodMotherServant || livingEntity instanceof IcyBroodMotherServant || livingEntity instanceof WebBroodMotherServant || livingEntity instanceof BoneBroodMotherServant;
         };
     }
 
@@ -93,6 +95,7 @@ public class BroodSpell extends SummonSpell {
             boolean frostStaff = this.typeStaff(staff, SpellType.FROST);
             boolean geoStaff = staff.getItem() instanceof IWand wand && wand.getSpellTypes().contains(SpellType.GEOMANCY);
             boolean wildStaff = this.typeStaff(staff, SpellType.WILD) && CuriosFinder.hasWildSet(caster);
+            boolean necroStaff = this.typeStaff(staff, SpellType.NECROMANCY);
             int i = 1;
             if (this.rightStaff(staff)) {
                 i += caster.getRandom().nextBoolean() ? 1 : 0;
@@ -105,14 +108,18 @@ public class BroodSpell extends SummonSpell {
                                 ? new IcyBroodMotherServant(ModEntityTypes.BROOD_MOTHER_ICY_SERVANT.get(), worldIn)
                                 : geoStaff
                                         ? new CaveBroodMotherServant(ModEntityTypes.BROOD_MOTHER_CAVE_SERVANT.get(), worldIn)
-                                        : new BroodMotherServant((EntityType)ModEntityType.BROOD_MOTHER_SERVANT.get(), worldIn);
+                                        : necroStaff
+                                                ? new BoneBroodMotherServant(ModEntityTypes.BROOD_MOTHER_BONE_SERVANT.get(), worldIn)
+                                                : new BroodMotherServant((EntityType)ModEntityType.BROOD_MOTHER_SERVANT.get(), worldIn);
                 BlockPos blockPos = BlockFinder.SummonRadius(caster.blockPosition(), summonedentity, worldIn);
-                if (!frostStaff && !geoStaff && !wildStaff && worldIn.getBiome(blockPos).is(net.minecraftforge.common.Tags.Biomes.IS_SNOWY)) {
+                if (!frostStaff && !geoStaff && !wildStaff && !necroStaff && worldIn.getBiome(blockPos).is(net.minecraftforge.common.Tags.Biomes.IS_SNOWY)) {
                     summonedentity = new IcyBroodMotherServant(ModEntityTypes.BROOD_MOTHER_ICY_SERVANT.get(), worldIn);
-                } else if (!frostStaff && !geoStaff && !wildStaff && worldIn.getBiome(blockPos).is(net.minecraft.tags.BiomeTags.IS_JUNGLE)) {
+                } else if (!frostStaff && !geoStaff && !wildStaff && !necroStaff && worldIn.getBiome(blockPos).is(net.minecraft.tags.BiomeTags.IS_JUNGLE)) {
                     summonedentity = new WebBroodMotherServant(ModEntityTypes.BROOD_MOTHER_WEB_SERVANT.get(), worldIn);
-                } else if (!frostStaff && !geoStaff && !wildStaff && BlockFinder.findStructure(worldIn, blockPos, StructureTags.MINESHAFT)) {
+                } else if (!frostStaff && !geoStaff && !wildStaff && !necroStaff && BlockFinder.findStructure(worldIn, blockPos, StructureTags.MINESHAFT)) {
                     summonedentity = new CaveBroodMotherServant(ModEntityTypes.BROOD_MOTHER_CAVE_SERVANT.get(), worldIn);
+                } else if (!frostStaff && !geoStaff && !wildStaff && !necroStaff && BlockFinder.findStructure(worldIn, blockPos, Structures.CRYPT)) {
+                    summonedentity = new BoneBroodMotherServant(ModEntityTypes.BROOD_MOTHER_BONE_SERVANT.get(), worldIn);
                 }
                 summonedentity.setTrueOwner(caster);
                 summonedentity.moveTo(blockPos, 0.0F, 0.0F);

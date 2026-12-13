@@ -44,7 +44,23 @@
     },
     {
       "type": "patchouli:text",
-      "text": "更擅长织网的育母蜘蛛，会朝着受害者发射更多的蛛网，还能够吐出丝线缠绕它们，将他们朝着自己的方向拖拽。"
+      "text": "更擅长织网的育母蜘蛛，会朝着受害者发射更多的蛛网，还能够吐出丝线缠绕他们，将他们朝着自己的方向拖拽。"
+    },
+    {
+      "type": "goety:ritual",
+      "advancement": "goety:goety/read_haunting_scroll",
+      "recipe": "goetyominous:convert_bone_spider_to_bone_brood_mother"
+    },
+    {
+      "type": "patchouli:entity",
+      "advancement": "goety:goety/read_haunting_scroll",
+      "entity": "goetyominous:brood_mother_bone_servant",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "advancement": "goety:goety/read_haunting_scroll",
+      "text": "骸骨变体会朝着生物喷出更多的骨片，但它们较少追击敌人，而是更积极地进行周旋。"
     },
     {
       "type": "patchouli:text",

@@ -17,6 +17,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
@@ -139,6 +140,26 @@ public abstract class AbstractIcyBroodMother extends AbstractBroodMother {
             return;
         }
         super.attackAI();
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return ModSounds.ICY_SPIDER_AMBIENT.get();
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return ModSounds.ICY_SPIDER_HURT.get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return ModSounds.ICY_SPIDER_DEATH.get();
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return 0.75F;
     }
 
     @Override

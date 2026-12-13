@@ -768,6 +768,27 @@ public class ModEntityTypes {
                     .clientTrackingRange(8)
                     .build(MOD_ID + ":ominous_brood_mother"));
 
+    public static final RegistryObject<EntityType<BoneBroodMother>> BROOD_MOTHER_BONE = ENTITY_TYPES.register(
+            "brood_mother_bone",
+            () -> EntityType.Builder.of(BoneBroodMother::new, MobCategory.MONSTER)
+                    .sized(3.2F, 1.8F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":brood_mother_bone"));
+
+    public static final RegistryObject<EntityType<BoneBroodMotherServant>> BROOD_MOTHER_BONE_SERVANT = ENTITY_TYPES.register(
+            "brood_mother_bone_servant",
+            () -> EntityType.Builder.of(BoneBroodMotherServant::new, MobCategory.MISC)
+                    .sized(3.2F, 1.8F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":brood_mother_bone_servant"));
+
+    public static final RegistryObject<EntityType<OminousBoneBroodMother>> OMINOUS_BROOD_MOTHER_BONE = ENTITY_TYPES.register(
+            "ominous_brood_mother_bone",
+            () -> EntityType.Builder.of(OminousBoneBroodMother::new, MobCategory.MONSTER)
+                    .sized(3.2F, 1.8F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":ominous_brood_mother_bone"));
+
     public static final RegistryObject<EntityType<WebBroodMother>> BROOD_MOTHER_WEB = ENTITY_TYPES.register(
             "brood_mother_web",
             () -> EntityType.Builder.of(WebBroodMother::new, MobCategory.MONSTER)

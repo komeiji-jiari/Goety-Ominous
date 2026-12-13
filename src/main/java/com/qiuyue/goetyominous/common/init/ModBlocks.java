@@ -128,11 +128,11 @@ public class ModBlocks {
     public static final RegistryObject<PlushieBlock> PLUSHIE_XUEYUEFENG = plushie("plushie_xueyuefeng", "xueyuefeng");
     public static final RegistryObject<PlushieBlock> PLUSHIE_ZHOU2540 = plushie("plushie_zhou2540", "zhou2540");
     public static final RegistryObject<PlushieBlock> PLUSHIE_APOSTLE = apostlePlushie("plushie_apostle", "apostle", "apostle_glow");
-    public static final RegistryObject<PlushieBlock> PLUSHIE_APOSTLE2 = apostlePlushie("plushie_apostle2", "apostle2", "apostle2_light", false);
+    public static final RegistryObject<PlushieBlock> PLUSHIE_APOSTLE_SECOND = apostlePlushie("plushie_apostle_second", "apostle_second", "apostle_second_light", false);
     public static final RegistryObject<PlushieBlock> PLUSHIE_APOLLYON = apostlePlushie("plushie_apollyon", "apollyon", "apollyon_glow");
-    public static final RegistryObject<PlushieBlock> PLUSHIE_APOLLYON2 = apostlePlushie("plushie_apollyon2", "apollyon2", "apollyon2_light", false);
+    public static final RegistryObject<PlushieBlock> PLUSHIE_APOLLYON_SECOND = apostlePlushie("plushie_apollyon_second", "apollyon_second", "apollyon_second_light", false);
     public static final RegistryObject<PlushieBlock> PLUSHIE_NETHER_APOLLYON = apostlePlushie("plushie_nether_apollyon", "nether_apollyon", "nether_apollyon_glow");
-    public static final RegistryObject<PlushieBlock> PLUSHIE_NETHER_APOLLYON2 = apostlePlushie("plushie_nether_apollyon2", "nether_apollyon2", "nether_apollyon2_light", false);
+    public static final RegistryObject<PlushieBlock> PLUSHIE_NETHER_APOLLYON_SECOND = apostlePlushie("plushie_nether_apollyon_second", "nether_apollyon_second", "nether_apollyon_second_light", false);
     public static final RegistryObject<PlushieBlock> PLUSHIE_URTSAR_APOSTLE = apostlePlushie("plushie_urtsar_apostle", "urtsar_apostle", "urtsar_apostle_glow");
     public static final RegistryObject<PlushieBlock> PLUSHIE_URTSAR_APOSTLE_SECOND = apostlePlushie("plushie_urtsar_apostle_second", "urtsar_apostle_second", "urtsar_apostle_second_glow");
     public static final RegistryObject<PlushieBlock> PLUSHIE_GREEN_SMITH = modeledPlushie("plushie_green_smith", "green_smith", "green_smith_glow", ModeledPlushieBlock.Kind.GREEN_SMITH);

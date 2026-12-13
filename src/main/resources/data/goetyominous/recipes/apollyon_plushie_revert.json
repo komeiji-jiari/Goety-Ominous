@@ -1,7 +1,7 @@
 {
   "type": "goety:cursed_infuser_recipes",
   "ingredient": {
-    "item": "goetyominous:plushie_apollyon2"
+    "item": "goetyominous:plushie_apollyon_second"
   },
   "result": "goetyominous:plushie_apollyon",
   "cookingTime": 60

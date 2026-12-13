@@ -1,0 +1,22 @@
+{
+  "name": "Gale Sanctum",
+  "icon": "goety:windswept_lamp",
+  "category": "goety:ominous_world",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "It is said that atop certain peaks higher than the clouds stand grand sanctums built by the ancient forebears. The Illagers have now claimed these places as secret sites for studying the wind. It is also said that beneath the sanctum lies preserved the most terrifying creation of the ancient mountain dwellers..."
+    },
+    {
+      "type": "patchouli:image",
+      "images": ["goetyominous:textures/gui/entries/gale_sanctum.png"],
+      "border": true,
+      "text": "Touch the Sky"
+    },
+    {
+      "type": "goety:ritual",
+      "advancement": "goety:goety/get_crystal_ball",
+      "recipe": "goetyominous:locate/gale_sanctum"
+    }
+  ]
+}

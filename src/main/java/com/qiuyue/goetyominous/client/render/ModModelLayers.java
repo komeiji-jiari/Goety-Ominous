@@ -447,6 +447,15 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.OMINOUS_BROOD_MOTHER.get(),
                 com.qiuyue.goetyominous.client.render.OminousBroodMotherRenderer::new);
 
+        event.registerEntityRenderer(ModEntityTypes.BROOD_MOTHER_BONE.get(),
+                com.qiuyue.goetyominous.client.render.BoneBroodMotherRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.BROOD_MOTHER_BONE_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.BoneBroodMotherRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.OMINOUS_BROOD_MOTHER_BONE.get(),
+                com.qiuyue.goetyominous.client.render.OminousBoneBroodMotherRenderer::new);
+
         event.registerEntityRenderer(ModEntityTypes.BROOD_MOTHER_CAVE.get(),
                 com.qiuyue.goetyominous.client.render.CaveBroodMotherRenderer::new);
 

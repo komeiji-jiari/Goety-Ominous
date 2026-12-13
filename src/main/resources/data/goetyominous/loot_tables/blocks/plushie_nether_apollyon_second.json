@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goetyominous:plushie_nether_apollyon2",
+          "name": "goetyominous:plushie_nether_apollyon_second",
           "functions": [
             {
               "function": "goetyominous:plushie_size"
@@ -22,5 +22,5 @@
       "rolls": 1.0
     }
   ],
-  "random_sequence": "goetyominous:blocks/plushie_nether_apollyon2"
+  "random_sequence": "goetyominous:blocks/plushie_nether_apollyon_second"
 }
