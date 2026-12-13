@@ -266,9 +266,6 @@ public class ModModelLayers {
         event.registerLayerDefinition(ModEntityLayers.OMINOUS_SKULL_LORD_LAYER,
                 OminousSkullLordModel::createBodyLayer);
 
-        event.registerLayerDefinition(ModEntityLayers.OMINOUS_BONE_LORD_LAYER,
-                OminousBoneLordModel::createBodyLayer);
-
         event.registerLayerDefinition(LavaChickenModel.LAYER_LOCATION,
                 LavaChickenModel::createBodyLayer);
 

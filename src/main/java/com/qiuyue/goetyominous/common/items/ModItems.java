@@ -343,7 +343,7 @@ public class ModItems {
 
     public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_SKULL_LORD_SPAWN_EGG = ITEMS.register(
             "ominous_skull_lord_spawn_egg",
-            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_SKULL_LORD, 0xCBB981, 0x6FDDFF, egg()));
+            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_SKULL_LORD, 0xD3D3D3, 0x74F1F5, egg()));
 
     public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_BROOD_MOTHER_SPAWN_EGG = ITEMS.register(
             "ominous_brood_mother_spawn_egg",

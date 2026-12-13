@@ -40,14 +40,14 @@ public class DredenModel<T extends LivingEntity> extends EntityModel<T> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition ghost = mesh.getRoot().addOrReplaceChild("ghost", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
 
-        ghost.addOrReplaceChild("head", CubeListBuilder.create()
+        PartDefinition head = ghost.addOrReplaceChild("head", CubeListBuilder.create()
                         .texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F)
                         .texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F)),
                 PartPose.offset(0.0F, -23.0F, -2.0F));
 
-        ghost.addOrReplaceChild("hat_tip", CubeListBuilder.create()
+        head.addOrReplaceChild("hat_tip", CubeListBuilder.create()
                         .texOffs(42, 60).addBox(-4.0F, -1.5F, 0.0F, 8.0F, 1.0F, 3.0F, new CubeDeformation(0.5F)),
-                PartPose.offsetAndRotation(0.0F, -29.5F, 2.0F, -0.4363F, 0.0F, 0.0F));
+                PartPose.offsetAndRotation(0.0F, -6.5F, 4.0F, -0.4363F, 0.0F, 0.0F));
 
         ghost.addOrReplaceChild("right_arm", CubeListBuilder.create()
                         .texOffs(12, 18).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F)

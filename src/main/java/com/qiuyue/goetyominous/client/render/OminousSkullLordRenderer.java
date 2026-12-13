@@ -2,9 +2,7 @@ package com.qiuyue.goetyominous.client.render;
 
 import com.Polarice3.Goety.client.render.SkullLordRenderer;
 import com.Polarice3.Goety.common.entities.hostile.BoneLord;
-import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.client.init.ModEntityLayers;
-import com.qiuyue.goetyominous.client.render.layer.OminousSkullLordGlowLayer;
 import com.qiuyue.goetyominous.client.render.model.OminousSkullLordModel;
 import com.qiuyue.goetyominous.common.entities.hostile.OminousSkullLord;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -21,16 +19,15 @@ import net.minecraft.world.phys.Vec3;
 
 public class OminousSkullLordRenderer extends MobRenderer<OminousSkullLord, OminousSkullLordModel<OminousSkullLord>> {
 
-    private static final ResourceLocation LOCATION = new ResourceLocation(GoetyOminous.MOD_ID,
-            "textures/entity/skull_lord/ominous_skull_lord.png");
-    private static final ResourceLocation VULNERABLE = new ResourceLocation(GoetyOminous.MOD_ID,
-            "textures/entity/skull_lord/ominous_skull_lord_vulnerable.png");
-    private static final ResourceLocation CHARGE = new ResourceLocation(GoetyOminous.MOD_ID,
-            "textures/entity/skull_lord/ominous_skull_lord_charging.png");
+    private static final ResourceLocation LOCATION = new ResourceLocation("goety",
+            "textures/entity/skull_lord/skull_lord.png");
+    private static final ResourceLocation VULNERABLE = new ResourceLocation("goety",
+            "textures/entity/skull_lord/skull_lord_vulnerable.png");
+    private static final ResourceLocation CHARGE = new ResourceLocation("goety",
+            "textures/entity/skull_lord/skull_lord_charging.png");
 
     public OminousSkullLordRenderer(EntityRendererProvider.Context context) {
         super(context, new OminousSkullLordModel<>(context.bakeLayer(ModEntityLayers.OMINOUS_SKULL_LORD_LAYER)), 0.5F);
-        this.addLayer(new OminousSkullLordGlowLayer(this));
     }
 
     @Override
