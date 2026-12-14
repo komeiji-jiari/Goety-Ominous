@@ -6,6 +6,7 @@ import com.Polarice3.Goety.utils.MobUtil;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.qiuyue.goetyominous.common.entities.hostile.OminousBoneBroodMother;
+import com.qiuyue.goetyominous.common.entities.hostile.OminousBroodMotherFire;
 import com.qiuyue.goetyominous.common.entities.hostile.OminousCaveBroodMother;
 import com.qiuyue.goetyominous.common.entities.hostile.OminousIcyBroodMother;
 import com.qiuyue.goetyominous.common.entities.hostile.OminousWebBroodMother;
@@ -47,7 +48,7 @@ public abstract class SpiderMotherDenOminousMixin {
                                                           @Local(argsOnly = true) Level level,
                                                           @Local(argsOnly = true) BlockPos pos) {
         if (player.hasEffect(MobEffects.BAD_OMEN) || player.hasEffect(ModEffects.TRIAL_OMEN.get())) {
-            int choice = player.getRandom().nextInt(5);
+            int choice = player.getRandom().nextInt(6);
             if (choice == 1) {
                 OminousCaveBroodMother cave = ModEntityTypes.OMINOUS_BROOD_MOTHER_CAVE.get().create(level);
                 if (cave != null) {
@@ -99,6 +100,19 @@ public abstract class SpiderMotherDenOminousMixin {
                     }
                     bone.setPersistenceRequired();
                     return bone;
+                }
+            } else if (choice == 5) {
+                OminousBroodMotherFire fire = ModEntityTypes.OMINOUS_BROOD_MOTHER_FIRE.get().create(level);
+                if (fire != null) {
+                    fire.setPos(Vec3.atBottomCenterOf(pos));
+                    if (level instanceof ServerLevel serverLevel) {
+                        fire.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(pos), MobSpawnType.TRIGGERED, null, null);
+                    }
+                    if (MobUtil.validEntity(player)) {
+                        fire.setTarget(player);
+                    }
+                    fire.setPersistenceRequired();
+                    return fire;
                 }
             }
         }

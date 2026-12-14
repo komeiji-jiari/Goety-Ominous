@@ -142,8 +142,8 @@ public class SpellConfig {
                 .defineInRange("scorchCoolDown", 100, 0, 5000);
         BUILDER.pop();
         BUILDER.push("Brood Spell");
-        BroodSoulCost = BUILDER.comment("Soul cost of Brood spell (Default: 48)")
-                .defineInRange("broodSoulCost", 48, 1, 100);
+        BroodSoulCost = BUILDER.comment("Soul cost of Brood spell (Default: 100)")
+                .defineInRange("broodSoulCost", 100, 1, 100);
         BroodSummonDown = BUILDER.comment("Summon down duration of Brood spell in ticks (Default: 300)")
                 .defineInRange("broodSummonDown", 300, 0, 5000);
         BroodCoolDown = BUILDER.comment("Cooldown of Brood spell in ticks (Default: 1000)")

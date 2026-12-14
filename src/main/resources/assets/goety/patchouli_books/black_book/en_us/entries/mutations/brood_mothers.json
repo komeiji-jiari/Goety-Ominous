@@ -63,6 +63,19 @@
       "text": "The bone variant sprays more bone shards at creatures, but rather than aggressively pursuing enemies, it prefers to circle and harass them."
     },
     {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:convert_crimson_spider_to_crimson_brood_mother"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:brood_mother_fire_servant",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "These more hot-tempered Brood Mothers fire magma bomb like eggs directly, spew fireballs from their mouths, or scorch creatures with searing flame breath."
+    },
+    {
       "type": "patchouli:text",
       "text": "All these arachnids can be healed by feeding it meat much like other spider servants, and can passively heal if their owner dons a Wild Robe."
     }

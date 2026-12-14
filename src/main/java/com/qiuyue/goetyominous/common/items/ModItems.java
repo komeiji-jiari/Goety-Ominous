@@ -397,6 +397,18 @@ public class ModItems {
             "ominous_brood_mother_icy_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER_ICY, 0xAEC6CC, 0x13A5FF, egg()));
 
+    public static final RegistryObject<ForgeSpawnEggItem> BROOD_MOTHER_FIRE_SPAWN_EGG = ITEMS.register(
+            "brood_mother_fire_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.BROOD_MOTHER_FIRE, 0x3A0A0A, 0xFF6A1A, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> BROOD_MOTHER_FIRE_SERVANT_SPAWN_EGG = ITEMS.register(
+            "brood_mother_fire_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.BROOD_MOTHER_FIRE_SERVANT, 0xFF6A1A, 0x3A0A0A, egg()));
+
+    public static final RegistryObject<ForgeSpawnEggItem> OMINOUS_BROOD_MOTHER_FIRE_SPAWN_EGG = ITEMS.register(
+            "ominous_brood_mother_fire_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.OMINOUS_BROOD_MOTHER_FIRE, 0x3A0A0A, 0xFF6A1A, egg()));
+
     public static final RegistryObject<ServantSpawnEggItem> MIRED_SERVANT_SPAWN_EGG = ITEMS.register(
             "mired_servant_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.MIRED_SERVANT, 0x3D2E21, 0xEEC5AD, egg()));

@@ -16,44 +16,41 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.Set;
+
 @Mod.EventBusSubscriber(modid = GoetyOminous.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class GoetyRevelationLootCompat {
 
     private static final ResourceLocation OMINOUS_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/ominous_brood_mother");
     private static final ResourceLocation OMINOUS_CAVE_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/ominous_brood_mother_cave");
     private static final ResourceLocation OMINOUS_ICY_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/ominous_brood_mother_icy");
+    private static final ResourceLocation OMINOUS_WEB_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/ominous_brood_mother_web");
+    private static final ResourceLocation OMINOUS_BONE_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/ominous_brood_mother_bone");
+    private static final ResourceLocation OMINOUS_FIRE_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/ominous_brood_mother_fire");
     private static final ResourceLocation CAVE_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/brood_mother_cave");
     private static final ResourceLocation ICY_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/brood_mother_icy");
     private static final ResourceLocation WEB_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/brood_mother_web");
     private static final ResourceLocation BONE_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/brood_mother_bone");
-    private static final ResourceLocation OMINOUS_WEB_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/ominous_brood_mother_web");
-    private static final ResourceLocation OMINOUS_BONE_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/ominous_brood_mother_bone");
+    private static final ResourceLocation FIRE_TABLE = new ResourceLocation(GoetyOminous.MOD_ID, "entities/brood_mother_fire");
     private static final ResourceLocation SPIDER_FANG = new ResourceLocation("goety_revelation", "spider_fang");
+    private static final Set<ResourceLocation> NORMAL_TABLES = Set.of(CAVE_TABLE, ICY_TABLE, WEB_TABLE, BONE_TABLE, FIRE_TABLE);
+    private static final Set<ResourceLocation> OMINOUS_TABLES = Set.of(OMINOUS_TABLE, OMINOUS_CAVE_TABLE, OMINOUS_ICY_TABLE, OMINOUS_WEB_TABLE, OMINOUS_BONE_TABLE, OMINOUS_FIRE_TABLE);
 
     @SubscribeEvent
     public static void onLootTableLoad(LootTableLoadEvent event) {
         if (!GoetyRevelationCompat.isLoaded()) {
             return;
         }
-        if (!event.getName().equals(OMINOUS_TABLE) && !event.getName().equals(OMINOUS_CAVE_TABLE) && !event.getName().equals(OMINOUS_ICY_TABLE) && !event.getName().equals(OMINOUS_WEB_TABLE) && !event.getName().equals(OMINOUS_BONE_TABLE) && !event.getName().equals(CAVE_TABLE) && !event.getName().equals(ICY_TABLE) && !event.getName().equals(WEB_TABLE) && !event.getName().equals(BONE_TABLE)) {
+        boolean normal = NORMAL_TABLES.contains(event.getName());
+        boolean ominous = OMINOUS_TABLES.contains(event.getName());
+        if (!normal && !ominous) {
             return;
         }
         Item item = ForgeRegistries.ITEMS.getValue(SPIDER_FANG);
         if (item == null) {
             return;
         }
-        if (!event.getName().equals(OMINOUS_TABLE)
-                && !event.getName().equals(OMINOUS_CAVE_TABLE)
-                && !event.getName().equals(OMINOUS_ICY_TABLE)
-                && !event.getName().equals(OMINOUS_WEB_TABLE)
-                && !event.getName().equals(OMINOUS_BONE_TABLE)
-                && !event.getName().equals(CAVE_TABLE)
-                && !event.getName().equals(ICY_TABLE)
-                && !event.getName().equals(WEB_TABLE)
-                && !event.getName().equals(BONE_TABLE)) {
-            return;
-        }
-        if (event.getName().equals(CAVE_TABLE) || event.getName().equals(ICY_TABLE) || event.getName().equals(WEB_TABLE) || event.getName().equals(BONE_TABLE)) {
+        if (normal) {
             event.getTable().addPool(fangPool(item));
             event.getTable().addPool(fangPool(item));
             return;
@@ -61,7 +58,7 @@ public class GoetyRevelationLootCompat {
         LootPool pool = LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1.0F))
                 .add(LootItem.lootTableItem(item)
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(4.0F, 8.0F)))
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(6.0F, 10.0F)))
                         .apply(LootingEnchantFunction.lootingMultiplier(UniformGenerator.between(0.0F, 1.0F))))
                 .when(LootItemKilledByPlayerCondition.killedByPlayer())
                 .build();

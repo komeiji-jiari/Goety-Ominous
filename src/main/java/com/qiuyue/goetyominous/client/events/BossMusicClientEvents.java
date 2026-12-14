@@ -3,6 +3,7 @@ package com.qiuyue.goetyominous.client.events;
 import com.Polarice3.Goety.client.events.ClientEvents;
 import com.Polarice3.Goety.utils.MiscCapHelper;
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractBroodMotherFire;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractBoneBroodMother;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractIcyBroodMother;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractWebBroodMother;
@@ -62,6 +63,11 @@ public final class BossMusicClientEvents {
                     com.Polarice3.Goety.init.ModSounds.BROOD_MOTHER_THEME.get(),
                     com.Polarice3.Goety.init.ModSounds.BROOD_MOTHER_THEME_POST.get(),
                     bone, 0.75F, 1.0F);
+        } else if (boss instanceof AbstractBroodMotherFire fire && fire.isHostile()) {
+            ClientEvents.playBossMusic(
+                    com.Polarice3.Goety.init.ModSounds.BROOD_MOTHER_THEME.get(),
+                    com.Polarice3.Goety.init.ModSounds.BROOD_MOTHER_THEME_POST.get(),
+                    fire, 0.75F, 1.0F);
         } else if (boss instanceof StormNecromancer storm) {
             ClientEvents.playBossMusic(
                     com.Polarice3.Goety.init.ModSounds.WITHER_NECROMANCER_THEME.get(),

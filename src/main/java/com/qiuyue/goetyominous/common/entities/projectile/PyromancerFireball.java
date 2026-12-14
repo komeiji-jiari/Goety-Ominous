@@ -6,13 +6,11 @@ import com.Polarice3.Goety.client.particles.DustCloudParticleOption;
 import com.Polarice3.Goety.client.particles.ModParticleTypes;
 import com.Polarice3.Goety.client.particles.ShockwaveParticleOption;
 import com.Polarice3.Goety.common.entities.projectiles.ModFireball;
-import com.Polarice3.Goety.config.SpellConfig;
 import com.Polarice3.Goety.utils.ModDamageSource;
 import com.Polarice3.Goety.utils.ServerParticleUtil;
 import com.Polarice3.Goety.utils.SpellExplosion;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.utils.ServantAllyUtil;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -29,14 +27,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.network.NetworkHooks;
 import org.joml.Vector3f;
 
@@ -50,7 +45,6 @@ public class PyromancerFireball extends ModFireball {
     private static final float AOE_DAMAGE_MULTIPLIER = 1.0F;
     private static final double FIREBALL_POWER = 0.1D;
     private static final float HOMING_TURN = 0.22F;
-    private static final float FIRE_RADIUS = 2.5F;
     private static final int MAX_HELD_TICKS = 40;
     private static final EntityDataAccessor<Boolean> DATA_HELD = SynchedEntityData.defineId(
             PyromancerFireball.class, EntityDataSerializers.BOOLEAN);
@@ -69,6 +63,7 @@ public class PyromancerFireball extends ModFireball {
     public PyromancerFireball(EntityType<? extends ModFireball> type, Level level) {
         super(type, level);
         this.setDamage(FALLBACK_DAMAGE);
+        this.setDangerous(false);
     }
 
     public PyromancerFireball(Level level, LivingEntity owner) {
@@ -290,49 +285,8 @@ public class PyromancerFireball extends ModFireball {
         if (!this.level().isClientSide) {
             ServerLevel serverLevel = (ServerLevel) this.level();
             this.impactBurst(serverLevel, pos);
-            this.createImpactFire(serverLevel, pos);
             this.applyAoe(serverLevel, pos);
         }
-    }
-
-    private void createImpactFire(ServerLevel level, Vec3 pos) {
-        if (!this.canIgnite(level)) {
-            return;
-        }
-        int radius = Mth.ceil(FIRE_RADIUS);
-        BlockPos center = BlockPos.containing(pos);
-        for (int dx = -radius; dx <= radius; dx++) {
-            for (int dy = -radius; dy <= radius; dy++) {
-                for (int dz = -radius; dz <= radius; dz++) {
-                    if (dx * dx + dy * dy + dz * dz > FIRE_RADIUS * FIRE_RADIUS) {
-                        continue;
-                    }
-                    BlockPos firePos = center.offset(dx, dy, dz);
-                    if (!level.getBlockState(firePos).isAir()) {
-                        continue;
-                    }
-                    BlockPos below = firePos.below();
-                    if (!level.getBlockState(below).isSolidRender(level, below)) {
-                        continue;
-                    }
-                    if (level.random.nextInt(3) != 0) {
-                        continue;
-                    }
-                    level.setBlockAndUpdate(firePos, BaseFireBlock.getState(level, firePos));
-                }
-            }
-        }
-    }
-
-    private boolean canIgnite(ServerLevel level) {
-        if (!this.isDangerous()) {
-            return false;
-        }
-        Entity owner = this.getOwner();
-        if (owner instanceof Player || (owner instanceof IOwned owned && owned.getMasterOwner() instanceof Player)) {
-            return SpellConfig.FireballGriefing.get();
-        }
-        return ForgeEventFactory.getMobGriefingEvent(level, owner);
     }
 
     private static boolean isHostileAlly(Entity owner, Entity target) {

@@ -417,6 +417,16 @@ public class ModModelLayers {
 
         event.registerEntityRenderer(ModEntityTypes.WEB_NET.get(), WebNetRenderer::new);
 
+        event.registerEntityRenderer(ModEntityTypes.CRIMSON_EGG_BOMB.get(), CrimsonEggBombRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.SMALL_MAGMA_BOMB.get(), SmallMagmaBombRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.BROOD_MOTHER_FIRE.get(), BroodMotherFireRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.BROOD_MOTHER_FIRE_SERVANT.get(), BroodMotherFireRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.OMINOUS_BROOD_MOTHER_FIRE.get(), OminousBroodMotherFireRenderer::new);
+
         event.registerEntityRenderer(ModEntityTypes.WIND_CHARGE.get(),
                 com.qiuyue.goetyominous.client.render.projectile.ServantWindChargeRenderer::new);
 

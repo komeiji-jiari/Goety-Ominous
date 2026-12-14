@@ -63,6 +63,19 @@
       "text": "骸骨变体会朝着生物喷出更多的骨片，但它们较少追击敌人，而是更积极地进行周旋。"
     },
     {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:convert_crimson_spider_to_crimson_brood_mother"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:brood_mother_fire_servant",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "这些脾气更暴烈的育母蜘蛛会直接把岩浆炸弹般的卵发射出去，从口中喷出火球或是滚烫的火焰吐息灼烧生物。"
+    },
+    {
       "type": "patchouli:text",
       "text": "所有育母蜘蛛可以像其他蜘蛛仆从一样通过喂食肉类来恢复生命值，并且如果它的主人穿上荒野长袍，它还能被动恢复生命值。"
     }

@@ -184,6 +184,46 @@ public class ModEntityTypes {
                     .updateInterval(1)
                     .build(MOD_ID + ":web_net"));
 
+    public static final RegistryObject<EntityType<CrimsonEggBomb>> CRIMSON_EGG_BOMB = ENTITY_TYPES.register(
+            "crimson_egg_bomb",
+            () -> EntityType.Builder.<CrimsonEggBomb>of(CrimsonEggBomb::new, MobCategory.MISC)
+                    .sized(1.5F, 1.5F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build(MOD_ID + ":crimson_egg_bomb"));
+
+    public static final RegistryObject<EntityType<SmallMagmaBomb>> SMALL_MAGMA_BOMB = ENTITY_TYPES.register(
+            "small_magma_bomb",
+            () -> EntityType.Builder.<SmallMagmaBomb>of(SmallMagmaBomb::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build(MOD_ID + ":small_magma_bomb"));
+
+    public static final RegistryObject<EntityType<BroodMotherFire>> BROOD_MOTHER_FIRE = ENTITY_TYPES.register(
+            "brood_mother_fire",
+            () -> EntityType.Builder.<BroodMotherFire>of(BroodMotherFire::new, MobCategory.MONSTER)
+                    .sized(3.2F, 1.8F)
+                    .fireImmune()
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":brood_mother_fire"));
+
+    public static final RegistryObject<EntityType<BroodMotherFireServant>> BROOD_MOTHER_FIRE_SERVANT = ENTITY_TYPES.register(
+            "brood_mother_fire_servant",
+            () -> EntityType.Builder.<BroodMotherFireServant>of(BroodMotherFireServant::new, MobCategory.MISC)
+                    .sized(3.2F, 1.8F)
+                    .fireImmune()
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":brood_mother_fire_servant"));
+
+    public static final RegistryObject<EntityType<OminousBroodMotherFire>> OMINOUS_BROOD_MOTHER_FIRE = ENTITY_TYPES.register(
+            "ominous_brood_mother_fire",
+            () -> EntityType.Builder.<OminousBroodMotherFire>of(OminousBroodMotherFire::new, MobCategory.MONSTER)
+                    .sized(3.2F, 1.8F)
+                    .fireImmune()
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":ominous_brood_mother_fire"));
+
     public static final RegistryObject<EntityType<SunkenNecromancerServant>> SUNKEN_NECROMANCER_SERVANT = ENTITY_TYPES.register(
             "sunken_necromancer_servant",
             () -> EntityType.Builder.of(SunkenNecromancerServant::new, MobCategory.MISC)

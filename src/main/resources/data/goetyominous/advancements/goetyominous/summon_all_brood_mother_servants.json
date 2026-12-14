@@ -1,0 +1,114 @@
+{
+  "parent": "goety:goety/kill_a_brood_mother",
+  "display": {
+    "icon": {
+      "item": "goety:spider_nest"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.summon_all_brood_mother_servants.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.summon_all_brood_mother_servants.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "brood_mother_servant": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goety:brood_mother_servant"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "cave_brood_mother_servant": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goetyominous:brood_mother_cave_servant"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "icy_brood_mother_servant": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goetyominous:brood_mother_icy_servant"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "web_brood_mother_servant": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goetyominous:brood_mother_web_servant"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "bone_brood_mother_servant": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goetyominous:brood_mother_bone_servant"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "fire_brood_mother_servant": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "goetyominous:brood_mother_fire_servant"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "brood_mother_servant",
+      "cave_brood_mother_servant",
+      "icy_brood_mother_servant",
+      "web_brood_mother_servant",
+      "bone_brood_mother_servant",
+      "fire_brood_mother_servant"
+    ]
+  ]
+}
