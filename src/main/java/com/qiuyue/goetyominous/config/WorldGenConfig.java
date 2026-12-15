@@ -10,13 +10,7 @@ public class WorldGenConfig {
     public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
 
-    public static final ForgeConfigSpec.BooleanValue ClassicCrypt;
-
     static {
-        BUILDER.push("World Generation");
-        ClassicCrypt = BUILDER.comment("Generate the original Goety crypt instead of the layered Goety 3 crypt, Default: true")
-                .define("classicCrypt", true);
-        BUILDER.pop();
         SPEC = BUILDER.build();
     }
 

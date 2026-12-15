@@ -2,7 +2,6 @@ package com.qiuyue.goetyominous.common.worldgen.crypt;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.qiuyue.goetyominous.config.WorldGenConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.ExtraCodecs;
@@ -33,9 +32,6 @@ public final class CryptWingPlacement extends StructurePlacement {
 
     @Override
     protected boolean isPlacementChunk(ChunkGeneratorStructureState state, int x, int z) {
-        if (WorldGenConfig.ClassicCrypt.get()) {
-            return false;
-        }
         for (Holder<StructureSet> set : state.possibleStructureSets()) {
             if (!set.is(CryptGeneration.MAIN_STRUCTURE_SET) || !(set.value().placement() instanceof RandomSpreadStructurePlacement spread)) {
                 continue;
@@ -56,6 +52,6 @@ public final class CryptWingPlacement extends StructurePlacement {
 
     @Override
     public StructurePlacementType<?> type() {
-        return CryptStructures.CRYPT_WING_PLACEMENT.get();
+        return CryptStructures.CATACOMBS_WING_PLACEMENT.get();
     }
 }

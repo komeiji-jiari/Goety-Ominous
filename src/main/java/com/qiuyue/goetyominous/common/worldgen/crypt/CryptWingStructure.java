@@ -52,7 +52,7 @@ public class CryptWingStructure extends Structure {
     }
 
     private static final ResourceKey<StructureTemplatePool> CORRIDOR_EXITS = ResourceKey.create(
-            Registries.TEMPLATE_POOL, new ResourceLocation("goetyominous", "crypt/corridor_exits"));
+            Registries.TEMPLATE_POOL, new ResourceLocation("goetyominous", "catacombs/corridor_exits"));
     private static final int TERMINAL_ATTEMPTS = 48;
 
     public static final Codec<CryptWingStructure> CODEC = RecordCodecBuilder.<CryptWingStructure>mapCodec(instance -> instance.group(
@@ -98,7 +98,7 @@ public class CryptWingStructure extends Structure {
 
     @Override
     public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-        if (CryptGeneration.classic() || this.kind == Kind.STAIRS || this.kind == Kind.DEEP) {
+        if (this.kind == Kind.STAIRS || this.kind == Kind.DEEP) {
             return Optional.empty();
         }
         CryptResolver resolver = CryptResolver.of(context);
@@ -209,6 +209,6 @@ public class CryptWingStructure extends Structure {
 
     @Override
     public StructureType<?> type() {
-        return CryptStructures.CRYPT_WING.get();
+        return CryptStructures.CATACOMBS_WING.get();
     }
 }

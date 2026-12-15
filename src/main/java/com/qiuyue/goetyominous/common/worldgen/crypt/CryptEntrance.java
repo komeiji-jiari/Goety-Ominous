@@ -19,9 +19,6 @@ public final class CryptEntrance {
     }
 
     public static BlockPos doorFor(ServerLevel level, BlockPos located) {
-        if (CryptGeneration.classic()) {
-            return located;
-        }
         Structure crypt = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(CryptPlans.ID);
         if (crypt == null) {
             return located;

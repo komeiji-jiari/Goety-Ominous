@@ -1,0 +1,34 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:locate",
+  "activation_item": {
+    "item": "minecraft:map"
+  },
+  "craftType": "divination",
+  "structure_to_locate": {
+    "tag": "goetyominous:explorer_maps/catacombs",
+    "display_name": "filled_map.goetyominous.catacombs"
+  },
+  "soulCost": 1,
+  "duration": 10,
+  "ingredients": [
+    {
+      "item": "goety:cryptic_eye"
+    },
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "tag": "goety:shade_stone"
+    },
+    {
+      "item": "goety:grave_dust"
+    },
+    {
+      "item": "goety:ectoplasm"
+    }
+  ],
+  "result": {
+    "item": "goety:jei_dummy/none"
+  }
+}

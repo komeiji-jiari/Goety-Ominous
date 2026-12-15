@@ -1,0 +1,21 @@
+{
+  "name": "大墓地",
+  "icon": "goety:cryptic_eye",
+  "category": "goety:ominous_world",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "你听说了一些流言，关于深藏在地下的某些比墓穴更为庞大的陵墓群。据说这些遗迹曾为某个古代王国所有，其中盘踞着强大的怪物...还有诱人的战利品。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": ["goetyominous:textures/gui/entries/catacombs.png"],
+      "border": true
+    },
+    {
+      "type": "goety:ritual",
+      "advancement": "goety:goety/get_crystal_ball",
+      "recipe": "goetyominous:locate/catacombs"
+    }
+  ]
+}

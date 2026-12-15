@@ -20,7 +20,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -225,7 +224,6 @@ public abstract class AbstractBoneBroodMother extends AbstractBroodMother {
                     && AbstractBoneBroodMother.this.boneSpitCooldown <= 0
                     && AbstractBoneBroodMother.this.meleeTicks <= 0
                     && !AbstractBoneBroodMother.this.isStaying()
-                    && !(AbstractBoneBroodMother.this.getControllingPassenger() instanceof Player)
                     && AbstractBoneBroodMother.this.distanceTo(target) >= 4.0F
                     && AbstractBoneBroodMother.this.hasLineOfSight(target);
         }
@@ -233,8 +231,7 @@ public abstract class AbstractBoneBroodMother extends AbstractBroodMother {
         @Override
         public boolean canContinueToUse() {
             return this.ticks <= END_TICK
-                    && AbstractBoneBroodMother.this.isAlive()
-                    && !(AbstractBoneBroodMother.this.getControllingPassenger() instanceof Player);
+                    && AbstractBoneBroodMother.this.isAlive();
         }
 
         @Override

@@ -1,6 +1,5 @@
 package com.qiuyue.goetyominous.common.worldgen.crypt;
 
-import com.Polarice3.Goety.common.world.structures.CryptStructure;
 import com.qiuyue.goetyominous.GoetyOminous;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -28,21 +27,21 @@ import java.util.Optional;
 import java.util.Set;
 
 public final class CryptPlans {
-    public static final ResourceLocation ID = new ResourceLocation("goety", "crypt");
+    public static final ResourceLocation ID = new ResourceLocation(GoetyOminous.MOD_ID, "catacombs");
     public static final int DOORS = 4;
     private static final List<ResourceLocation> WING_IDS = List.of(
-            new ResourceLocation(GoetyOminous.MOD_ID, "crypt_boss"),
-            new ResourceLocation(GoetyOminous.MOD_ID, "crypt_vault"),
-            new ResourceLocation(GoetyOminous.MOD_ID, "crypt_wing_a"),
-            new ResourceLocation(GoetyOminous.MOD_ID, "crypt_wing_b"),
-            new ResourceLocation(GoetyOminous.MOD_ID, "crypt_wing_c"),
-            new ResourceLocation(GoetyOminous.MOD_ID, "crypt_wing_d"),
-            new ResourceLocation(GoetyOminous.MOD_ID, "crypt_wing_e"),
-            new ResourceLocation(GoetyOminous.MOD_ID, "crypt_wing_f"));
+            new ResourceLocation(GoetyOminous.MOD_ID, "catacombs_boss"),
+            new ResourceLocation(GoetyOminous.MOD_ID, "catacombs_vault"),
+            new ResourceLocation(GoetyOminous.MOD_ID, "catacombs_wing_a"),
+            new ResourceLocation(GoetyOminous.MOD_ID, "catacombs_wing_b"),
+            new ResourceLocation(GoetyOminous.MOD_ID, "catacombs_wing_c"),
+            new ResourceLocation(GoetyOminous.MOD_ID, "catacombs_wing_d"),
+            new ResourceLocation(GoetyOminous.MOD_ID, "catacombs_wing_e"),
+            new ResourceLocation(GoetyOminous.MOD_ID, "catacombs_wing_f"));
 
     public static final List<ResourceLocation> LEVEL_ONE = List.of(
-            new ResourceLocation(GoetyOminous.MOD_ID, "crypt_boss"),
-            new ResourceLocation(GoetyOminous.MOD_ID, "crypt_vault"));
+            new ResourceLocation(GoetyOminous.MOD_ID, "catacombs_boss"),
+            new ResourceLocation(GoetyOminous.MOD_ID, "catacombs_vault"));
 
     public static boolean isPart(ResourceLocation id) {
         if (id.equals(ID)) {
@@ -130,7 +129,7 @@ public final class CryptPlans {
     public static boolean reserves(Structure candidate, RegistryAccess registryAccess, net.minecraft.world.level.chunk.ChunkGenerator generator,
                                    net.minecraft.world.level.levelgen.RandomState randomState, net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates,
                                    long seed, net.minecraft.world.level.LevelHeightAccessor heightAccessor, ChunkPos chunkPos) {
-        if (candidate instanceof CryptStructure || candidate instanceof CryptWingStructure || CryptGeneration.classic()) {
+        if (candidate instanceof CatacombsStructure || candidate instanceof CryptWingStructure) {
             return false;
         }
         ReserveMemo memo = RESERVE.get();
@@ -211,9 +210,9 @@ public final class CryptPlans {
         return set != null && set.placement() instanceof RandomSpreadStructurePlacement spread ? Optional.of(spread) : Optional.empty();
     }
 
-    private static Optional<CryptStructure> crypt(RegistryAccess registryAccess) {
+    private static Optional<CatacombsStructure> crypt(RegistryAccess registryAccess) {
         Structure structure = registryAccess.registryOrThrow(Registries.STRUCTURE).get(ID);
-        return structure instanceof CryptStructure crypt ? Optional.of(crypt) : Optional.empty();
+        return structure instanceof CatacombsStructure crypt ? Optional.of(crypt) : Optional.empty();
     }
 
     public static Optional<Plan> plan(CryptResolver resolver, ChunkPos candidate) {
@@ -229,7 +228,7 @@ public final class CryptPlans {
         }
         Optional<Plan> plan = Optional.empty();
         try {
-            Optional<CryptStructure> crypt = crypt(resolver.registryAccess());
+            Optional<CatacombsStructure> crypt = crypt(resolver.registryAccess());
             if (crypt.isPresent()) {
                 StructureStart start = resolver.generate(crypt.get(), candidate);
                 if (start.isValid() && !start.getPieces().isEmpty()) {

@@ -26,9 +26,6 @@ public final class CryptExclusion {
 
     public static void begin(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
         ACTIVE.remove();
-        if (CryptGeneration.classic()) {
-            return;
-        }
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         ChunkPos chunkPos = chunk.getPos();
 

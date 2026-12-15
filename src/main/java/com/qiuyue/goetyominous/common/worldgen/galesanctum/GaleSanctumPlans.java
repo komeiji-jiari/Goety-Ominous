@@ -1,7 +1,7 @@
 package com.qiuyue.goetyominous.common.worldgen.galesanctum;
 
-import com.Polarice3.Goety.common.world.structures.CryptStructure;
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.common.worldgen.crypt.CatacombsStructure;
 import com.qiuyue.goetyominous.common.worldgen.crypt.CryptTerrain;
 import com.qiuyue.goetyominous.common.worldgen.crypt.CryptWingStructure;
 import net.minecraft.core.BlockPos;
@@ -304,7 +304,7 @@ public final class GaleSanctumPlans {
     }
 
     public static boolean reservesSurface(Structure structure, RegistryAccess registryAccess, ChunkGenerator generator, RandomState randomState, StructureTemplateManager templates, long seed, LevelHeightAccessor heightAccessor, ChunkPos chunkPos) {
-        if (isMainShrine(structure, registryAccess) || structure instanceof GaleSanctumExpansionStructure || structure instanceof CryptStructure || structure instanceof CryptWingStructure || structure.step() != GenerationStep.Decoration.SURFACE_STRUCTURES) {
+        if (isMainShrine(structure, registryAccess) || structure instanceof GaleSanctumExpansionStructure || structure instanceof CatacombsStructure || structure instanceof CryptWingStructure || structure.step() != GenerationStep.Decoration.SURFACE_STRUCTURES) {
             return false;
         }
         ChunkGeneratorStructureState state = CryptTerrain.structureState();

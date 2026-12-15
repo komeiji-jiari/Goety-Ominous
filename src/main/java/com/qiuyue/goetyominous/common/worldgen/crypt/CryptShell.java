@@ -41,9 +41,6 @@ public final class CryptShell {
     }
 
     public static void apply(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
-        if (CryptGeneration.classic()) {
-            return;
-        }
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         ChunkPos chunkPos = chunk.getPos();
         Set<StructureStart> starts = startsAround(level, chunkPos, registry);
@@ -59,7 +56,7 @@ public final class CryptShell {
         for (StructureStart start : starts) {
             for (StructurePiece piece : start.getPieces()) {
                 BoundingBox box = piece.getBoundingBox();
-                boolean entrance = piece instanceof PoolElementStructurePiece pool && pool.getElement().toString().contains("crypt/entrance");
+                boolean entrance = piece instanceof PoolElementStructurePiece pool && pool.getElement().toString().contains("catacombs/entrance");
                 if (!entrance && box.getXSpan() > 1 && box.getZSpan() > 1 && box.intersects(coverReach)) {
                     covers.add(box);
                 }

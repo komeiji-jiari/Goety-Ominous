@@ -27,7 +27,7 @@ public abstract class SinglePoolElementLiquidMixin {
                                                  CallbackInfoReturnable<StructurePlaceSettings> cir) {
         boolean ignoreLiquids = this.template.left()
                 .map(id -> id.getNamespace().equals(GoetyOminous.MOD_ID)
-                        && (id.getPath().startsWith("trial_chambers/") || id.getPath().startsWith("crypt/")))
+                        && (id.getPath().startsWith("trial_chambers/") || id.getPath().startsWith("catacombs/")))
                 .orElse(false);
         if (ignoreLiquids) {
             cir.getReturnValue().setKeepLiquids(false);

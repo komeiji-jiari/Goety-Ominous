@@ -1,0 +1,21 @@
+{
+  "name": "Catacombs",
+  "icon": "goety:cryptic_eye",
+  "category": "goety:ominous_world",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "You have heard rumors of certain underground necropolises far larger than crypts, hidden deep beneath the earth. These ruins are said to have once belonged to an ancient kingdom, and to be prowled by powerful monsters... as well as enticing loot."
+    },
+    {
+      "type": "patchouli:image",
+      "images": ["goetyominous:textures/gui/entries/catacombs.png"],
+      "border": true
+    },
+    {
+      "type": "goety:ritual",
+      "advancement": "goety:goety/get_crystal_ball",
+      "recipe": "goetyominous:locate/catacombs"
+    }
+  ]
+}

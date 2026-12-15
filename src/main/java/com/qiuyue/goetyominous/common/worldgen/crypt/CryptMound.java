@@ -31,7 +31,7 @@ import java.util.Set;
 
 public final class CryptMound {
 
-    public static final String SURFACE_PIECE = "crypt/entrance_upper";
+    public static final String SURFACE_PIECE = "catacombs/entrance_upper";
 
     public static final int GROUND_OFFSET = 30;
 
@@ -100,9 +100,6 @@ public final class CryptMound {
     }
 
     public static void apply(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
-        if (CryptGeneration.classic()) {
-            return;
-        }
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         ChunkPos chunkPos = chunk.getPos();
         List<StructureStart> starts = structureManager.startsForStructure(chunkPos, structure -> {

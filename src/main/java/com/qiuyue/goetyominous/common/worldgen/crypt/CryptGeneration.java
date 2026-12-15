@@ -2,10 +2,8 @@ package com.qiuyue.goetyominous.common.worldgen.crypt;
 
 import com.Polarice3.Goety.common.blocks.ModBlocks;
 import com.qiuyue.goetyominous.GoetyOminous;
-import com.qiuyue.goetyominous.config.WorldGenConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -33,21 +31,9 @@ public final class CryptGeneration {
     private static final int MIN_SURFACE = 55;
     private static final int MAX_SURFACE = 80;
 
-    public static final ResourceLocation MAIN_STRUCTURE_SET = new ResourceLocation("goety", "crypt");
+    public static final ResourceLocation MAIN_STRUCTURE_SET = new ResourceLocation(GoetyOminous.MOD_ID, "catacombs");
     public static final ResourceKey<StructureTemplatePool> MAIN_POOL = ResourceKey.create(
-            Registries.TEMPLATE_POOL, new ResourceLocation(GoetyOminous.MOD_ID, "crypt/entrance"));
-
-    public static boolean classic() {
-        return WorldGenConfig.ClassicCrypt.get();
-    }
-
-    public static boolean replacesClassic(Structure.GenerationContext context) {
-        if (classic()) {
-            return false;
-        }
-        Registry<StructureTemplatePool> pools = context.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
-        return pools.getHolder(MAIN_POOL).isPresent();
-    }
+            Registries.TEMPLATE_POOL, new ResourceLocation(GoetyOminous.MOD_ID, "catacombs/entrance"));
 
     public static Optional<Structure.GenerationStub> findGenerationPoint(Structure.GenerationContext context) {
         Holder<StructureTemplatePool> pool = context.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL)

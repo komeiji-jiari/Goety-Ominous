@@ -591,7 +591,6 @@ public abstract class AbstractBroodMotherFire extends AbstractBroodMother {
                     && AbstractBroodMotherFire.this.lavaballCooldown <= 0
                     && AbstractBroodMotherFire.this.meleeTicks <= 0
                     && !AbstractBroodMotherFire.this.isStaying()
-                    && !(AbstractBroodMotherFire.this.getControllingPassenger() instanceof Player)
                     && AbstractBroodMotherFire.this.distanceTo(target) >= 4.0F
                     && AbstractBroodMotherFire.this.hasLineOfSight(target);
         }
@@ -599,8 +598,7 @@ public abstract class AbstractBroodMotherFire extends AbstractBroodMother {
         @Override
         public boolean canContinueToUse() {
             return this.ticks <= END_TICK
-                    && AbstractBroodMotherFire.this.isAlive()
-                    && !(AbstractBroodMotherFire.this.getControllingPassenger() instanceof Player);
+                    && AbstractBroodMotherFire.this.isAlive();
         }
 
         @Override

@@ -35,26 +35,26 @@ public final class CryptPlacementRules {
     private static final int MAX_MAIN_PIECES = 36;
     private static final int MAX_WING_PIECES = 27;
     private static final int LEVEL_TOLERANCE = 2;
-    private static final String CAP = "crypt/end_cap";
-    private static final String DEAD_END = "crypt/dead_end";
-    private static final String STRAIGHT = "crypt/corridor_straight";
-    private static final String CORNER = "crypt/corridor_corner";
-    private static final String LIBRARY = "crypt/library";
+    private static final String CAP = "catacombs/end_cap";
+    private static final String DEAD_END = "catacombs/dead_end";
+    private static final String STRAIGHT = "catacombs/corridor_straight";
+    private static final String CORNER = "catacombs/corridor_corner";
+    private static final String LIBRARY = "catacombs/library";
     private static final ThreadLocal<Session> SESSION = new ThreadLocal<>();
     private static final ThreadLocal<Rotation> FORCED_ROTATION = new ThreadLocal<>();
 
     private static final Map<String, Integer> ROOM_LIMITS = Map.ofEntries(
-            Map.entry("crypt/dead_end", 2),
-            Map.entry("crypt/sculk_graveyard", 1),
-            Map.entry("crypt/study_hall", 1),
-            Map.entry("crypt/catacomb", 3),
-            Map.entry("crypt/spider_hall", 3),
-            Map.entry("crypt/trap_hall", 3),
-            Map.entry("crypt/spider_nest", 3),
-            Map.entry("crypt/treasure_cross", 2),
-            Map.entry("crypt/stair_hall", 2),
-            Map.entry("crypt/spawner_shaft", 2),
-            Map.entry("crypt/wind_lift", 2));
+            Map.entry("catacombs/dead_end", 2),
+            Map.entry("catacombs/sculk_graveyard", 1),
+            Map.entry("catacombs/study_hall", 1),
+            Map.entry("catacombs/catacomb", 3),
+            Map.entry("catacombs/spider_hall", 3),
+            Map.entry("catacombs/trap_hall", 3),
+            Map.entry("catacombs/spider_nest", 3),
+            Map.entry("catacombs/treasure_cross", 2),
+            Map.entry("catacombs/stair_hall", 2),
+            Map.entry("catacombs/spawner_shaft", 2),
+            Map.entry("catacombs/wind_lift", 2));
 
     private static final int LEVEL_SPACING = 33;
 
@@ -68,7 +68,7 @@ public final class CryptPlacementRules {
 
     private static final Map<String, int[]> DOOR_HEIGHTS = new java.util.concurrent.ConcurrentHashMap<>();
 
-    private static final List<String> VERTICAL = List.of("crypt/stair_hall", "crypt/stairway", "crypt/spawner_shaft", "crypt/wind_lift");
+    private static final List<String> VERTICAL = List.of("catacombs/stair_hall", "catacombs/stairway", "catacombs/spawner_shaft", "catacombs/wind_lift");
 
     private static final int STAIR_GAP = 2;
 
@@ -445,7 +445,7 @@ public final class CryptPlacementRules {
                 return reject(Reason.FOREIGN);
             }
         }
-        if (name.contains("crypt/entrance")) {
+        if (name.contains("catacombs/entrance")) {
             session.placed++;
             return false;
         }

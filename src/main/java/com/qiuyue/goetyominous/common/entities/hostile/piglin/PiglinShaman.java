@@ -63,7 +63,6 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -206,7 +205,6 @@ public class PiglinShaman extends Monster {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new TradeGuardGoal());
-        this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(0, new MeleeGoal());
         this.goalSelector.addGoal(1, new DrinkGoal());
         this.goalSelector.addGoal(2, new SummonZPiglinGoal());

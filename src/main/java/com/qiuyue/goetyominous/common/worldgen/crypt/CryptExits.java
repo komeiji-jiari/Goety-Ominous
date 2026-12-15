@@ -24,11 +24,11 @@ import java.util.List;
 
 public final class CryptExits {
 
-    public static final String STAIR_BOTTOM = "goetyominous:crypt/stair_bottom";
-    public static final String CONNECTOR = "goetyominous:crypt/connector";
-    public static final String CAP = "crypt/end_cap";
-    public static final String SEGMENT_END = "crypt/segment_end";
-    private static final ResourceKey<StructureTemplatePool> CAPS_POOL = ResourceKey.create(Registries.TEMPLATE_POOL, new ResourceLocation(GoetyOminous.MOD_ID, "crypt/caps"));
+    public static final String STAIR_BOTTOM = "goetyominous:catacombs/stair_bottom";
+    public static final String CONNECTOR = "goetyominous:catacombs/connector";
+    public static final String CAP = "catacombs/end_cap";
+    public static final String SEGMENT_END = "catacombs/segment_end";
+    private static final ResourceKey<StructureTemplatePool> CAPS_POOL = ResourceKey.create(Registries.TEMPLATE_POOL, new ResourceLocation(GoetyOminous.MOD_ID, "catacombs/caps"));
 
     private static final int LANDING_WIDTH = 11;
     private static final int LANDING_HEIGHT = 9;

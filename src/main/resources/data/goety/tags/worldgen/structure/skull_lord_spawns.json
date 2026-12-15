@@ -1,6 +1,14 @@
 {
   "replace": false,
   "values": [
-    "goetyominous:crypt_boss"
+    "goetyominous:catacombs",
+    "goetyominous:catacombs_boss",
+    "goetyominous:catacombs_vault",
+    "goetyominous:catacombs_wing_a",
+    "goetyominous:catacombs_wing_b",
+    "goetyominous:catacombs_wing_c",
+    "goetyominous:catacombs_wing_d",
+    "goetyominous:catacombs_wing_e",
+    "goetyominous:catacombs_wing_f"
   ]
 }

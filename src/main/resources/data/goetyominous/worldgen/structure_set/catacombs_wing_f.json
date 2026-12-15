@@ -1,0 +1,13 @@
+{
+  "structures": [
+    {
+      "structure": "goetyominous:catacombs_wing_f",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "goetyominous:catacombs_wing",
+    "salt": 1876543466,
+    "search_chunks": 24
+  }
+}

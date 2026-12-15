@@ -33,9 +33,6 @@ public final class CryptCleanup {
     }
 
     public static void apply(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
-        if (CryptGeneration.classic()) {
-            return;
-        }
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         ChunkPos chunkPos = chunk.getPos();
         List<StructureStart> starts = structureManager.startsForStructure(chunkPos, structure -> {
@@ -50,7 +47,7 @@ public final class CryptCleanup {
         BlockState air = Blocks.AIR.defaultBlockState();
         for (StructureStart start : starts) {
             for (StructurePiece piece : start.getPieces()) {
-                if (piece instanceof PoolElementStructurePiece pool && pool.getElement().toString().contains("crypt/entrance")) {
+                if (piece instanceof PoolElementStructurePiece pool && pool.getElement().toString().contains("catacombs/entrance")) {
                     continue;
                 }
                 BoundingBox box = piece.getBoundingBox();

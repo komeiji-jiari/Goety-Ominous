@@ -89,7 +89,8 @@ public class CenteredGroundNavigation extends GroundPathNavigation {
         @Override
         public Vec3 getEntityPosAtNode(Entity entity, int index) {
             Node node = this.getNode(index);
-            return new Vec3((double) node.x + 0.5D, (double) node.y, (double) node.z + 0.5D);
+            double offset = (double) (int) (entity.getBbWidth() + 1.0F) * 0.5D;
+            return new Vec3((double) node.x + offset, (double) node.y, (double) node.z + offset);
         }
 
         private static List<Node> copyNodes(Path original) {
