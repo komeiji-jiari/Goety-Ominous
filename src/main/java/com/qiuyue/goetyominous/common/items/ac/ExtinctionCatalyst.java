@@ -12,7 +12,9 @@ import com.qiuyue.goetyominous.common.entities.ally.ac.AtlatitanServant;
 import com.qiuyue.goetyominous.common.entities.ally.ac.LuxtructosaurusServant;
 import com.qiuyue.goetyominous.common.init.ac.AcEntityRegistry;
 import com.qiuyue.goetyominous.common.init.ac.AcParticles;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -54,6 +56,9 @@ public class ExtinctionCatalyst extends ReviveServantItem {
         servant.yBodyRot = atlatitan.yBodyRot;
         if (!level.addFreshEntity(servant)) {
             return InteractionResult.FAIL;
+        }
+        if (player instanceof ServerPlayer serverPlayer) {
+            CriteriaTriggers.SUMMONED_ENTITY.trigger(serverPlayer, servant);
         }
         servant.playSound(SoundEvents.GENERIC_EXPLODE, 1.0F, 0.5F);
         servant.playSound(ACSoundRegistry.LUXTRUCTOSAURUS_ROAR.get(), 3.0F, 0.5F);

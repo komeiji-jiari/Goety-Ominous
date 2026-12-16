@@ -1,0 +1,46 @@
+{
+  "parent": "goetyominous:mm_compat/summon_mutant_wither_skeleton_servant",
+  "display": {
+    "icon": {
+      "item": "mutantmore:withered_scimitar"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.mm_compat.equip_mutant_wither_skeleton_servant.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.mm_compat.equip_mutant_wither_skeleton_servant.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "equip": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {},
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:mutant_wither_skeleton_servant",
+              "equipment": {
+                "head": { "count": { "min": 1 } },
+                "chest": { "count": { "min": 1 } },
+                "legs": { "count": { "min": 1 } },
+                "feet": { "count": { "min": 1 } },
+                "mainhand": { "count": { "min": 1 } },
+                "offhand": { "count": { "min": 1 } }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["equip"]
+  ]
+}

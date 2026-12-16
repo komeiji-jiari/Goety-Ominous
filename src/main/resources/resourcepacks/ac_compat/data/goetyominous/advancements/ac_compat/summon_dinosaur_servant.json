@@ -1,0 +1,99 @@
+{
+  "parent": "goetyominous:ac_compat/root",
+  "display": {
+    "icon": {
+      "item": "alexscaves:dinosaur_chop"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.ac_compat.summon_dinosaur_servant.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.ac_compat.summon_dinosaur_servant.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "atlatitan": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:atlatitan_servant"
+            }
+          }
+        ]
+      }
+    },
+    "grottoceratops": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:grottoceratops_servant"
+            }
+          }
+        ]
+      }
+    },
+    "vallumraptor": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:vallumraptor_servant"
+            }
+          }
+        ]
+      }
+    },
+    "tremorsaurus": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:tremorsaurus_servant"
+            }
+          }
+        ]
+      }
+    },
+    "relicheirus": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:relicheirus_servant"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "atlatitan",
+      "grottoceratops",
+      "vallumraptor",
+      "tremorsaurus",
+      "relicheirus"
+    ]
+  ]
+}

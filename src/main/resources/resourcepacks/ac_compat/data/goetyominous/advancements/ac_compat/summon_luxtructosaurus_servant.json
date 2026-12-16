@@ -1,0 +1,37 @@
+{
+  "parent": "goetyominous:ac_compat/root",
+  "display": {
+    "icon": {
+      "item": "alexscaves:tectonic_shard"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.ac_compat.summon_luxtructosaurus_servant.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.ac_compat.summon_luxtructosaurus_servant.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "summon": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:luxtructosaurus_servant"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["summon"]
+  ]
+}

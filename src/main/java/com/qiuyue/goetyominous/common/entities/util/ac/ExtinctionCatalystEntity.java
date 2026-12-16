@@ -6,8 +6,10 @@ import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
 import com.github.alexmodguy.alexscaves.server.misc.ACTagRegistry;
 import com.qiuyue.goetyominous.common.entities.ally.ac.LuxtructosaurusServant;
 import com.qiuyue.goetyominous.common.init.ac.AcEntityRegistry;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -128,6 +130,9 @@ public class ExtinctionCatalystEntity extends ItemEntity {
         servant.setAnimation(LuxtructosaurusServant.ANIMATION_SUMMON);
         if (!serverLevel.addFreshEntity(servant)) {
             return;
+        }
+        if (this.getOwner() instanceof ServerPlayer serverPlayer) {
+            CriteriaTriggers.SUMMONED_ENTITY.trigger(serverPlayer, servant);
         }
         stack.shrink(1);
     }

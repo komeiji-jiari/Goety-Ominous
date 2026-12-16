@@ -1,0 +1,35 @@
+{
+  "parent": "goetyominous:ac_compat/root",
+  "display": {
+    "icon": {
+      "item": "goetyominous:raycat_amulet"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.ac_compat.get_raycat_amulet.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.ac_compat.get_raycat_amulet.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "raycat_amulet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goetyominous:raycat_amulet"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["raycat_amulet"]
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "parent": "goetyominous:ac_compat/summon_deep_one_servant",
+  "display": {
+    "icon": {
+      "item": "alexscaves:gazing_pearl"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.ac_compat.summon_all_deep_one_servants.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.ac_compat.summon_all_deep_one_servants.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "deep_one": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:deep_one_servant"
+            }
+          }
+        ]
+      }
+    },
+    "deep_one_knight": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:deep_one_knight_servant"
+            }
+          }
+        ]
+      }
+    },
+    "deep_one_mage": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:deep_one_mage_servant"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["deep_one"],
+    ["deep_one_knight"],
+    ["deep_one_mage"]
+  ]
+}

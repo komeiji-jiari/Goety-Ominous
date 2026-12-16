@@ -1,0 +1,35 @@
+{
+  "parent": "goetyominous:mm_compat/root",
+  "display": {
+    "icon": {
+      "item": "goetyominous:wither_scythe"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.mm_compat.get_wither_scythe.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.mm_compat.get_wither_scythe.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wither_scythe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goetyominous:wither_scythe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["wither_scythe"]
+  ]
+}

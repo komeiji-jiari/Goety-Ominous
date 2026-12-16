@@ -1,0 +1,35 @@
+{
+  "parent": "goetyominous:ac_compat/root",
+  "display": {
+    "icon": {
+      "item": "goetyominous:atomic_bomb_focus"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.ac_compat.get_atomic_bomb_focus.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.ac_compat.get_atomic_bomb_focus.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "atomic_bomb_focus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goetyominous:atomic_bomb_focus"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["atomic_bomb_focus"]
+  ]
+}

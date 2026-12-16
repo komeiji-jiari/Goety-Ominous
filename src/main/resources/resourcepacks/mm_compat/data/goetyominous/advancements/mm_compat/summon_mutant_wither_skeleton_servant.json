@@ -1,0 +1,39 @@
+{
+  "parent": "goetyominous:mm_compat/root",
+  "display": {
+    "icon": {
+      "item": "mutantmore:mutant_wither_skeleton_skull"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.mm_compat.summon_mutant_wither_skeleton_servant.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.mm_compat.summon_mutant_wither_skeleton_servant.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "summon": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:mutant_wither_skeleton_servant"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "summon"
+    ]
+  ]
+}

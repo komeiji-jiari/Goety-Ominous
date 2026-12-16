@@ -1,0 +1,37 @@
+{
+  "parent": "goetyominous:ac_compat/root",
+  "display": {
+    "icon": {
+      "item": "goetyominous:mine_guardian_block"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.ac_compat.summon_mine_guardian_servant.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.ac_compat.summon_mine_guardian_servant.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "summon": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "goetyominous:mine_guardian_servant"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["summon"]
+  ]
+}

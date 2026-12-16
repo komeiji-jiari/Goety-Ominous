@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "alexscaves:cave_book"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.ac_compat.root.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.ac_compat.root.description"
+    },
+    "background": "alexscaves:textures/block/scrap_metal_plate.png",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

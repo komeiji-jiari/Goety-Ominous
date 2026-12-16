@@ -1,0 +1,35 @@
+{
+  "parent": "goetyominous:ac_compat/root",
+  "display": {
+    "icon": {
+      "item": "goetyominous:gammaroach_nest"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.ac_compat.get_gammaroach_nest.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.ac_compat.get_gammaroach_nest.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gammaroach_nest": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goetyominous:gammaroach_nest"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["gammaroach_nest"]
+  ]
+}

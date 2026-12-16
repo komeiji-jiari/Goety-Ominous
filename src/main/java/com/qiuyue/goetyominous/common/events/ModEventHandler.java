@@ -193,14 +193,15 @@ public class ModEventHandler {
                         apostle.getX(), apostle.getY(), apostle.getZ(),
                         new ItemStack(ModBlocks.PLUSHIE_APOLLYON.get().asItem())));
             }
-            if (ServantAllyUtil.isPlayerKill(sourceEntity)
-                    && killedEntity.getType() == net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(
-                    new net.minecraft.resources.ResourceLocation("goety_supreme", "green_smith"))
-                    && killedEntity.getRandom().nextFloat() < 0.25F) {
-                event.getDrops().add(new ItemEntity(killedEntity.level(),
-                        killedEntity.getX(), killedEntity.getY(), killedEntity.getZ(),
-                        new ItemStack(ModBlocks.PLUSHIE_GREEN_SMITH.get().asItem())));
-            }
+        }
+
+        if (ServantAllyUtil.isPlayerKill(sourceEntity)
+                && killedEntity.getType() == net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(
+                new net.minecraft.resources.ResourceLocation("goety_supreme", "green_smith"))
+                && killedEntity.getRandom().nextFloat() < 0.25F) {
+            event.getDrops().add(new ItemEntity(killedEntity.level(),
+                    killedEntity.getX(), killedEntity.getY(), killedEntity.getZ(),
+                    new ItemStack(ModBlocks.PLUSHIE_GREEN_SMITH.get().asItem())));
         }
 
         if (killedEntity instanceof HostileBlackWolf wolf) {

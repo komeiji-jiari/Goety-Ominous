@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "mutantmore:compound_z"
+    },
+    "title": {
+      "translate": "advancements.goetyominous.mm_compat.root.title"
+    },
+    "description": {
+      "translate": "advancements.goetyominous.mm_compat.root.description"
+    },
+    "background": "minecraft:textures/block/stone_bricks.png",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}
