@@ -1,0 +1,21 @@
+{
+  "name": "誓主之剑",
+  "icon": "goetyominous:lordsworns_sword",
+  "category": "goety:ominous_crafts/equipment",
+  "advancement": "goetyominous:goetyominous/get_lordsworns_sword",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "古代墓穴领主的杰作，其上带有他们一生都无法完成的奥术。这种武器能够从生物身上收割3倍的灵魂，使敌人的伤口更难痊愈，并且耐久耗尽后不会损坏，可以利用灵魂来自我修复或者使用诅咒金属锭在铁砧上修复。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "作为古代墓穴领主的刀剑，挥舞这把武器的人必须阅读过记载着不朽之名的禁忌卷轴。如果使用者的灵魂少于20000，这把剑会持续给予持有者灵魂饥饿效果。但如果他们已经超越了生命的层次，那么剑永远不会削弱他们。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "值得注意的是，这把武器还会随着消灭的敌人种类越多变得越强。最开始的时候它并不锋利，但在经历过战斗之后，其力量愈显。"
+    }
+  ]
+}

@@ -9,7 +9,6 @@ import com.qiuyue.goetyominous.client.render.projectile.QuadStarRenderer;
 import com.qiuyue.goetyominous.client.render.block.TrialSpawnerRenderer;
 import com.qiuyue.goetyominous.client.render.block.VaultRenderer;
 import com.qiuyue.goetyominous.client.gui.overlay.NetherEternalCauldronGui;
-import com.qiuyue.goetyominous.client.render.model.HandheldSeparateTransformsModel;
 import com.qiuyue.goetyominous.client.render.model.VaultVariantModel;
 import com.qiuyue.goetyominous.common.blocks.trial.TrialBlocks;
 import com.qiuyue.goetyominous.client.render.entity.OminousItemSpawnerRenderer;
@@ -63,11 +62,6 @@ public class ClientEvents {
                         (location, model) -> model instanceof VaultVariantModel ? model : new VaultVariantModel(model));
             }
         }
-    }
-
-    @SubscribeEvent
-    public static void registerGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
-        event.register("handheld_separate_transforms", HandheldSeparateTransformsModel.Loader.INSTANCE);
     }
 
     @SubscribeEvent

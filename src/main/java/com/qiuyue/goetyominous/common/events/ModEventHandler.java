@@ -21,7 +21,6 @@ import com.qiuyue.goetyominous.compat.mod.GoetyRevelationCompat;
 import com.qiuyue.goetyominous.config.MobsConfig;
 import com.qiuyue.goetyominous.config.SpellConfig;
 import com.qiuyue.goetyominous.utils.ServantAllyUtil;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -194,11 +193,6 @@ public class ModEventHandler {
                         apostle.getX(), apostle.getY(), apostle.getZ(),
                         new ItemStack(ModBlocks.PLUSHIE_APOLLYON.get().asItem())));
             }
-            if (isUrTsarGloriousApostle(apostle)) {
-                event.getDrops().add(new ItemEntity(apostle.level(),
-                        apostle.getX(), apostle.getY(), apostle.getZ(),
-                        new ItemStack(ModBlocks.PLUSHIE_URTSAR_APOSTLE.get().asItem())));
-            }
             if (ServantAllyUtil.isPlayerKill(sourceEntity)
                     && killedEntity.getType() == net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(
                     new net.minecraft.resources.ResourceLocation("goety_supreme", "green_smith"))
@@ -241,19 +235,6 @@ public class ModEventHandler {
             }
             drops.clear();
         }
-    }
-
-    private static boolean isUrTsarGloriousApostle(Apostle apostle) {
-        if (apostle.getTitleNumber() != 10) {
-            return false;
-        }
-        Component customName = apostle.getCustomName();
-        if (customName == null) {
-            return false;
-        }
-        String name = Component.translatable("name.goety.apostle.6").getString();
-        String title = Component.translatable("title.goety.10").getString();
-        return customName.getString().equals(name + title);
     }
 
     @SubscribeEvent

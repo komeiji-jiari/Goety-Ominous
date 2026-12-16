@@ -1,6 +1,6 @@
 {
   "name": "领主的宝藏",
-  "icon": "goetyominous:ominous_candle",
+  "icon": "goetyominous:lordsworns_sword",
   "category": "goety:ominous_rumors",
   "read_by_default": true,
   "pages": [
@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:quest",
-      "trigger": "goetyominous:goetyominous/get_ominous_candle",
+      "trigger": "goetyominous:goetyominous/get_lordsworns_sword",
       "text": "据说，当你携带着$(l)不祥之兆$()进入墓穴并唤醒这些领主时，他们会变得更加强大愤怒。打败这些$(l)愤怒的领主$()似乎是获取这种武器的唯一手段，尽管你还是怀疑这仍然是一个赝品。"
     }
   ]

@@ -1,8 +1,8 @@
 package com.qiuyue.goetyominous.client.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.qiuyue.goetyominous.client.render.item.OminousCandleBlockRenderer;
-import com.qiuyue.goetyominous.common.items.OminousCandleItem;
+import com.qiuyue.goetyominous.client.render.item.LordswornsSwordBlockRenderer;
+import com.qiuyue.goetyominous.common.items.LordswornsSwordItem;
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HeadedModel;
@@ -25,25 +25,25 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(PlayerItemInHandLayer.class)
-public abstract class OminousCandleThirdPersonBlockMixin<T extends Player,
+public abstract class LordswornsSwordThirdPersonBlockMixin<T extends Player,
         M extends EntityModel<T> & ArmedModel & HeadedModel> extends ItemInHandLayer<T, M> {
 
     @Shadow
     @Final
     private ItemInHandRenderer itemInHandRenderer;
 
-    protected OminousCandleThirdPersonBlockMixin(RenderLayerParent<T, M> parent,
+    protected LordswornsSwordThirdPersonBlockMixin(RenderLayerParent<T, M> parent,
                                                  ItemInHandRenderer itemInHandRenderer) {
         super(parent, itemInHandRenderer);
     }
 
     @Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
-    protected void goetyominous$ominousCandleThirdPerson(LivingEntity entity, ItemStack stack,
+    protected void goetyominous$lordswornsSwordThirdPerson(LivingEntity entity, ItemStack stack,
                                                           ItemDisplayContext transform, HumanoidArm arm,
                                                           PoseStack poseStack, MultiBufferSource multiBufferSource,
                                                           int packedLight, CallbackInfo ci) {
         if (!(entity instanceof Player player) || stack.isEmpty()
-                || !(stack.getItem() instanceof OminousCandleItem)) {
+                || !(stack.getItem() instanceof LordswornsSwordItem)) {
             return;
         }
         if (!player.isUsingItem() || !player.getUseItem().is(stack.getItem())) {
@@ -55,7 +55,7 @@ public abstract class OminousCandleThirdPersonBlockMixin<T extends Player,
         if (player.getUsedItemHand() != handForArm) {
             return;
         }
-        OminousCandleBlockRenderer.renderBlockingWithSword(this.itemInHandRenderer,
+        LordswornsSwordBlockRenderer.renderBlockingWithSword(this.itemInHandRenderer,
                 (ArmedModel) this.getParentModel(), entity, stack, transform, arm, poseStack,
                 multiBufferSource, packedLight);
         ci.cancel();

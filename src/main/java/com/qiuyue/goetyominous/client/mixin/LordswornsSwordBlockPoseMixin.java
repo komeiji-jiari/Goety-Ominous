@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(HumanoidModel.class)
-public abstract class OminousCandleBlockPoseMixin {
+public abstract class LordswornsSwordBlockPoseMixin {
 
     @Shadow
     public ModelPart rightArm;
@@ -25,13 +25,13 @@ public abstract class OminousCandleBlockPoseMixin {
     @Inject(method = "setupAnim", require = 1,
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/client/model/HumanoidModel;setupAttackAnimation(Lnet/minecraft/world/entity/LivingEntity;F)V"))
-    private void goetyominous$ominousCandleBlockPose(LivingEntity entity, float limbSwing, float limbSwingAmount,
+    private void goetyominous$lordswornsSwordBlockPose(LivingEntity entity, float limbSwing, float limbSwingAmount,
                                                      float ageInTicks, float netHeadYaw, float headPitch,
                                                      CallbackInfo ci) {
         if (!(entity instanceof Player player)) {
             return;
         }
-        if (!player.isUsingItem() || !player.getUseItem().is(ModItems.OMINOUS_CANDLE.get())) {
+        if (!player.isUsingItem() || !player.getUseItem().is(ModItems.LORDSWORNS_SWORD.get())) {
             return;
         }
         InteractionHand rightArmHand = player.getMainArm() == HumanoidArm.RIGHT

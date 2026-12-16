@@ -16,7 +16,7 @@ import com.Polarice3.Goety.utils.SEHelper;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.init.ModDamageTypes;
 import com.qiuyue.goetyominous.common.items.ModItems;
-import com.qiuyue.goetyominous.common.items.OminousCandleItem;
+import com.qiuyue.goetyominous.common.items.LordswornsSwordItem;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -38,7 +38,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
 @Mod.EventBusSubscriber(modid = GoetyOminous.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
-public class OminousCandleEvents {
+public class LordswornsSwordEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
@@ -50,7 +50,7 @@ public class OminousCandleEvents {
             return;
         }
         ItemStack stack = player.getMainHandItem();
-        if (!(stack.getItem() instanceof OminousCandleItem)) {
+        if (!(stack.getItem() instanceof LordswornsSwordItem)) {
             return;
         }
         if (LichdomHelper.isLich(player)) {
@@ -75,7 +75,7 @@ public class OminousCandleEvents {
             return;
         }
         ItemStack weapon = player.getMainHandItem();
-        if (!(weapon.getItem() instanceof OminousCandleItem)) {
+        if (!(weapon.getItem() instanceof LordswornsSwordItem)) {
             return;
         }
         event.getEntity().addEffect(new MobEffectInstance(GoetyEffects.CURSED.get(), 100, 1));
@@ -85,9 +85,9 @@ public class OminousCandleEvents {
         }
         if (SEHelper.getSoulAmountInt(player) >= 70000) {
             long now = player.level().getGameTime();
-            Long readyAt = OminousCandleItem.SHOCKWAVE_COOLDOWNS.get(player);
+            Long readyAt = LordswornsSwordItem.SHOCKWAVE_COOLDOWNS.get(player);
             if (readyAt == null || now >= readyAt) {
-                OminousCandleItem.SHOCKWAVE_COOLDOWNS.put(player, now + 60);
+                LordswornsSwordItem.SHOCKWAVE_COOLDOWNS.put(player, now + 60);
                 triggerShockwave(player);
             }
         }
@@ -102,7 +102,7 @@ public class OminousCandleEvents {
             return;
         }
         ItemStack weapon = player.getMainHandItem();
-        if (!(weapon.getItem() instanceof OminousCandleItem)) {
+        if (!(weapon.getItem() instanceof LordswornsSwordItem)) {
             return;
         }
         DamageSource source = event.getSource();
@@ -114,7 +114,7 @@ public class OminousCandleEvents {
         LivingEntity victim = event.getEntity();
         ResourceLocation type = ForgeRegistries.ENTITY_TYPES.getKey(victim.getType());
         if (type != null) {
-            OminousCandleItem.addUniqueKill(weapon, type);
+            LordswornsSwordItem.addUniqueKill(weapon, type);
         }
         if (direct) {
             int base = SEHelper.getSoulGiven(victim);
@@ -129,7 +129,7 @@ public class OminousCandleEvents {
         if (!(event.getEntity() instanceof Player player) || player.level().isClientSide) {
             return;
         }
-        if (!player.getUseItem().is(ModItems.OMINOUS_CANDLE.get())) {
+        if (!player.getUseItem().is(ModItems.LORDSWORNS_SWORD.get())) {
             return;
         }
         event.setShieldTakesDamage(false);

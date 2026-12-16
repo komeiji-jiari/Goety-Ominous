@@ -1,0 +1,21 @@
+{
+  "name": "Lordsworn's Sword",
+  "icon": "goetyominous:lordsworns_sword",
+  "category": "goety:ominous_crafts/equipment",
+  "advancement": "goetyominous:goetyominous/get_lordsworns_sword",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A masterpiece of the ancient crypt lords, bearing arcane arts they could never complete in life. This weapon harvests triple the souls from creatures, makes enemies' wounds harder to heal, and does not break when its durability runs out—it can repair itself using souls, or be repaired with Cursed Metal Ingots on an Anvil."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "As the blade of the undead lords, whoever wields this weapon must have read the forbidden scroll that records the Nameless. If the wielder has fewer than 20,000 souls, the sword will continuously inflict Soul Hunger upon its bearer. But if they have already transcended the boundaries of life, the sword will never weaken them."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Notably, this weapon also grows stronger the more kinds of enemies it has slain. At first it is not sharp, but after experiencing battle, its power becomes ever more apparent."
+    }
+  ]
+}

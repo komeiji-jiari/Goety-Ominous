@@ -2,7 +2,7 @@ package com.qiuyue.goetyominous.client.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.qiuyue.goetyominous.common.items.OminousCandleItem;
+import com.qiuyue.goetyominous.common.items.LordswornsSwordItem;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -16,15 +16,15 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ItemInHandRenderer.class)
-public abstract class OminousCandleFirstPersonMixin {
+public abstract class LordswornsSwordFirstPersonMixin {
 
     @Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
-    private void goetyominous$ominousCandleFirstPerson(AbstractClientPlayer player, float partialTicks, float pitch,
+    private void goetyominous$lordswornsSwordFirstPerson(AbstractClientPlayer player, float partialTicks, float pitch,
                                                        InteractionHand hand, float swingProgress, ItemStack stack,
                                                        float equipProgress, PoseStack poseStack,
                                                        MultiBufferSource multiBufferSource, int packedLight,
                                                        CallbackInfo ci) {
-        if (stack.isEmpty() || !(stack.getItem() instanceof OminousCandleItem)) {
+        if (stack.isEmpty() || !(stack.getItem() instanceof LordswornsSwordItem)) {
             return;
         }
         if (!player.isUsingItem() || !player.getUseItem().is(stack.getItem())

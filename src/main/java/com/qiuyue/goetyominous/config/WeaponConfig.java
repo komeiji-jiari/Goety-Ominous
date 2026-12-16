@@ -7,9 +7,9 @@ public class WeaponConfig {
     public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
 
-    public static final ForgeConfigSpec.ConfigValue<Double> OminousCandleBaseDamage;
-    public static final ForgeConfigSpec.ConfigValue<Double> OminousCandleDamagePerLevel;
-    public static final ForgeConfigSpec.ConfigValue<Integer> OminousCandleKillsPerLevel;
+    public static final ForgeConfigSpec.ConfigValue<Double> LordswornsSwordBaseDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> LordswornsSwordDamagePerLevel;
+    public static final ForgeConfigSpec.ConfigValue<Integer> LordswornsSwordKillsPerLevel;
     public static final ForgeConfigSpec.ConfigValue<Double> BoneCudgelDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> BoneCudgelAttackSpeed;
     public static final ForgeConfigSpec.ConfigValue<Double> FirebrandDamage;
@@ -26,16 +26,16 @@ public class WeaponConfig {
 
     static {
         BUILDER.push("Tools & Weapons");
-        BUILDER.push("Ominous Candle");
-        OminousCandleBaseDamage = BUILDER
-                .comment("Ominous Candle base attack damage, Default: 5.0")
-                .defineInRange("ominousCandleBaseDamage", 5.0, 1.0, Double.MAX_VALUE);
-        OminousCandleDamagePerLevel = BUILDER
+        BUILDER.push("Lordsworns Sword");
+        LordswornsSwordBaseDamage = BUILDER
+                .comment("Lordsworns Sword base attack damage, Default: 5.0")
+                .defineInRange("lordswornsSwordBaseDamage", 5.0, 1.0, Double.MAX_VALUE);
+        LordswornsSwordDamagePerLevel = BUILDER
                 .comment("Attack damage gained per growth level, Default: 0.5")
-                .defineInRange("ominousCandleDamagePerLevel", 0.5, 0.0, Double.MAX_VALUE);
-        OminousCandleKillsPerLevel = BUILDER
+                .defineInRange("lordswornsSwordDamagePerLevel", 0.5, 0.0, Double.MAX_VALUE);
+        LordswornsSwordKillsPerLevel = BUILDER
                 .comment("Unique mob types required per growth level, Default: 3")
-                .defineInRange("ominousCandleKillsPerLevel", 3, 1, Integer.MAX_VALUE);
+                .defineInRange("lordswornsSwordKillsPerLevel", 3, 1, Integer.MAX_VALUE);
         BUILDER.pop();
         BUILDER.push("Bone Cudgel");
         BoneCudgelDamage = BUILDER

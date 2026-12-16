@@ -27,9 +27,9 @@
     "SniperScopeFovMixin",
     "SniperScopeFovSpeedMixin",
     "CultStatueGlowMixin",
-    "OminousCandleBlockPoseMixin",
-    "OminousCandleFirstPersonMixin",
-    "OminousCandleThirdPersonBlockMixin"
+    "LordswornsSwordBlockPoseMixin",
+    "LordswornsSwordFirstPersonMixin",
+    "LordswornsSwordThirdPersonBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 0

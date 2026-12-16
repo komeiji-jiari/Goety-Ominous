@@ -102,13 +102,11 @@
     }
   },
   "requirements": [
-    [
-      "fanatic",
-      "zealot",
-      "thug",
-      "beldam",
-      "channeller",
-      "disciple"
-    ]
+    ["fanatic"],
+    ["zealot"],
+    ["thug"],
+    ["beldam"],
+    ["channeller"],
+    ["disciple"]
   ]
 }

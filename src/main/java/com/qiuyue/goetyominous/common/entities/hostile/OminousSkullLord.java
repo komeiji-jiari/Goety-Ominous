@@ -150,7 +150,7 @@ public class OminousSkullLord extends SkullLord {
     }
 
     private ItemStack createPithosReward(RandomSource random) {
-        ItemStack stack = new ItemStack(ModItems.OMINOUS_CANDLE.get());
+        ItemStack stack = new ItemStack(ModItems.LORDSWORNS_SWORD.get());
         int maxDamage = stack.getMaxDamage();
         stack.setDamageValue(Mth.nextInt(random, maxDamage / 10, maxDamage / 2));
         EnchantmentHelper.enchantItem(random, stack, 30, false);

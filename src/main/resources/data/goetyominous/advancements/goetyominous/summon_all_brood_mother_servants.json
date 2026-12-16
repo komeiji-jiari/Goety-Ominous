@@ -102,13 +102,11 @@
     }
   },
   "requirements": [
-    [
-      "brood_mother_servant",
-      "cave_brood_mother_servant",
-      "icy_brood_mother_servant",
-      "web_brood_mother_servant",
-      "bone_brood_mother_servant",
-      "fire_brood_mother_servant"
-    ]
+    ["brood_mother_servant"],
+    ["cave_brood_mother_servant"],
+    ["icy_brood_mother_servant"],
+    ["web_brood_mother_servant"],
+    ["bone_brood_mother_servant"],
+    ["fire_brood_mother_servant"]
   ]
 }

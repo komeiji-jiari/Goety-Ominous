@@ -1,6 +1,6 @@
 {
   "name": "The Lord's Treasure",
-  "icon": "goetyominous:ominous_candle",
+  "icon": "goetyominous:lordsworns_sword",
   "category": "goety:ominous_rumors",
   "read_by_default": true,
   "pages": [
@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:quest",
-      "trigger": "goetyominous:goetyominous/get_ominous_candle",
+      "trigger": "goetyominous:goetyominous/get_lordsworns_sword",
       "text": "It is said that when you enter the crypts bearing a $(l)Bad Omen$() and awaken these lords, they become far more powerful and wrathful. Defeating these $(l)wrathful lords$() seems to be the only way to obtain such a weapon, though you still suspect it may yet be a counterfeit."
     }
   ]

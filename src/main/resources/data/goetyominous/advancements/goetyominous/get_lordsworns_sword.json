@@ -1,13 +1,13 @@
 {
   "display": {
     "icon": {
-      "item": "goetyominous:ominous_candle"
+      "item": "goetyominous:lordsworns_sword"
     },
     "title": {
-      "translate": "advancements.goetyominous.get_ominous_candle.title"
+      "translate": "advancements.goetyominous.get_lordsworns_sword.title"
     },
     "description": {
-      "translate": "advancements.goetyominous.get_ominous_candle.description"
+      "translate": "advancements.goetyominous.get_lordsworns_sword.description"
     },
     "frame": "challenge",
     "show_toast": true,
@@ -16,12 +16,12 @@
   },
   "parent": "goetyominous:goetyominous/kill_ominous_skull_lord",
   "criteria": {
-    "ominous_candle": {
+    "lordsworns_sword": {
       "conditions": {
         "items": [
           {
             "items": [
-              "goetyominous:ominous_candle"
+              "goetyominous:lordsworns_sword"
             ]
           }
         ]
@@ -30,6 +30,6 @@
     }
   },
   "requirements": [
-    ["ominous_candle"]
+    ["lordsworns_sword"]
   ]
 }

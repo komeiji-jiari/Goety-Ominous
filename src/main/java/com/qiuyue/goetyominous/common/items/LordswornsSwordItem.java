@@ -36,7 +36,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
-public class OminousCandleItem extends SwordItem implements ISoulRepair, IPersist {
+public class LordswornsSwordItem extends SwordItem implements ISoulRepair, IPersist {
 
     public static final String UNIQUE_KILLS = "UniqueKills";
     public static final int DAMAGE_STEP_CAP = 10;
@@ -75,7 +75,7 @@ public class OminousCandleItem extends SwordItem implements ISoulRepair, IPersis
         }
     };
 
-    public OminousCandleItem() {
+    public LordswornsSwordItem() {
         super(TIER, 4, -3.0F, new Item.Properties().rarity(Rarity.EPIC));
     }
 
@@ -110,15 +110,15 @@ public class OminousCandleItem extends SwordItem implements ISoulRepair, IPersis
     }
 
     public static int getMaxUniqueKills() {
-        int perLevel = Math.max(1, WeaponConfig.OminousCandleKillsPerLevel.get());
+        int perLevel = Math.max(1, WeaponConfig.LordswornsSwordKillsPerLevel.get());
         return perLevel * Math.max(DAMAGE_STEP_CAP, SPEED_STEP_CAP);
     }
 
     private Multimap<Attribute, AttributeModifier> buildModifiers(ItemStack stack) {
-        int perLevel = Math.max(1, WeaponConfig.OminousCandleKillsPerLevel.get());
+        int perLevel = Math.max(1, WeaponConfig.LordswornsSwordKillsPerLevel.get());
         int steps = getUniqueKillCount(stack) / perLevel;
-        double baseDamage = WeaponConfig.OminousCandleBaseDamage.get();
-        double perLevelDamage = WeaponConfig.OminousCandleDamagePerLevel.get();
+        double baseDamage = WeaponConfig.LordswornsSwordBaseDamage.get();
+        double perLevelDamage = WeaponConfig.LordswornsSwordDamagePerLevel.get();
         double damage = (baseDamage - 1.0D) + perLevelDamage * Math.min(steps, DAMAGE_STEP_CAP);
         double speed = -3.0D + 0.1D * Math.min(steps, SPEED_STEP_CAP);
 
