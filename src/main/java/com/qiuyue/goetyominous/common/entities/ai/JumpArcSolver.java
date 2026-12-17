@@ -1,7 +1,5 @@
 package com.qiuyue.goetyominous.common.entities.ai;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Optional;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import javax.annotation.Nullable;
@@ -32,10 +30,6 @@ public final class JumpArcSolver {
 
     public static final class WorldCache {
         private final Long2ObjectOpenHashMap<FluidState> fluids = new Long2ObjectOpenHashMap<>();
-        private final Map<WaterKey, Boolean> water = new HashMap<>();
-    }
-
-    private record WaterKey(double x, double y, double z, double width, double height) {
     }
 
     private JumpArcSolver() {
@@ -80,7 +74,7 @@ public final class JumpArcSolver {
         boolean inWater = params.inWater();
         for (int tick = 0; tick < params.maxAirTicks(); tick++) {
             if (tick > 0) {
-                boolean nowInWater = touchesWater(level, params.dimensions(), px, py, pz, cursor, cache);
+                boolean nowInWater = scanWater(level, params.dimensions(), px, py, pz, cursor, cache);
                 if (nowInWater && !inWater && waterTick < 0) {
                     waterTick = tick;
                 }
@@ -188,7 +182,7 @@ public final class JumpArcSolver {
     }
 
     public static boolean touchesWater(Level level, EntityDimensions dimensions, Vec3 pos, @Nullable WorldCache cache) {
-        return touchesWater(level, dimensions, pos.x, pos.y, pos.z, new BlockPos.MutableBlockPos(), cache);
+        return scanWater(level, dimensions, pos.x, pos.y, pos.z, new BlockPos.MutableBlockPos(), cache);
     }
 
     private static FluidState fluidState(Level level, BlockPos.MutableBlockPos cursor, @Nullable WorldCache cache) {
@@ -203,22 +197,6 @@ public final class JumpArcSolver {
         FluidState fluid = level.getFluidState(cursor);
         cache.fluids.put(key, fluid);
         return fluid;
-    }
-
-    private static boolean touchesWater(Level level, EntityDimensions dimensions, double px, double py, double pz,
-                                        BlockPos.MutableBlockPos cursor, @Nullable WorldCache cache) {
-        WaterKey key = cache == null ? null : new WaterKey(px, py, pz, dimensions.width, dimensions.height);
-        if (key != null) {
-            Boolean cached = cache.water.get(key);
-            if (cached != null) {
-                return cached;
-            }
-        }
-        boolean result = scanWater(level, dimensions, px, py, pz, cursor, cache);
-        if (key != null) {
-            cache.water.put(key, result);
-        }
-        return result;
     }
 
     private static boolean scanWater(Level level, EntityDimensions dimensions, double px, double py, double pz,
@@ -285,7 +263,7 @@ public final class JumpArcSolver {
             return Optional.empty();
         }
         Vec3 ideal = idealOpt.get();
-        boolean targetInWater = touchesWater(level, params.dimensions(), target.x, target.y, target.z, cursor, cache);
+        boolean targetInWater = scanWater(level, params.dimensions(), target.x, target.y, target.z, cursor, cache);
         double dx = target.x - origin.x;
         double dz = target.z - origin.z;
         double aim = Math.max(0.5D, Math.sqrt(dx * dx + dz * dz));

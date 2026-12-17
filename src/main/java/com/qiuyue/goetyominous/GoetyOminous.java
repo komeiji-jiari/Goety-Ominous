@@ -333,6 +333,7 @@ public class GoetyOminous {
         event.put(ModEntityTypes.BOUND_PYROLOGER.get(), BoundPyrologer.setCustomAttributes().build());
         event.put(ModEntityTypes.BREEZE_SERVANT.get(), BreezeServant.setCustomAttributes().build());
         event.put(ModEntityTypes.DARK_LLAMA_SERVANT.get(), DarkLlamaServant.setCustomAttributes().build());
+        event.put(ModEntityTypes.CAERBANNOG_RABBIT_SERVANT.get(), CaerbannogRabbitServant.createAttributes().build());
         event.put(ModEntityTypes.BREEZE.get(), BreezeEntity.setCustomAttributes().build());
         event.put(ModEntityTypes.HURRICANE.get(), AbstractHurricane.setCustomAttributes().build());
         event.put(ModEntityTypes.HURRICANE_SERVANT.get(), AbstractHurricane.setServantAttributes().build());

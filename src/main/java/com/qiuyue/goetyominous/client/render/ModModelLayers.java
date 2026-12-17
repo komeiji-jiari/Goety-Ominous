@@ -91,6 +91,11 @@ public class ModModelLayers {
                     new net.minecraft.resources.ResourceLocation(
                             com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "dark_llama_servant"), "decor");
 
+    public static final net.minecraft.client.model.geom.ModelLayerLocation CAERBANNOG_RABBIT_SERVANT =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "caerbannog_rabbit_servant"), "main");
+
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ModEntityLayers.CONQUILLAGER_SERVANT_LAYER,
@@ -295,6 +300,9 @@ public class ModModelLayers {
         event.registerLayerDefinition(DARK_LLAMA_DECOR,
                 () -> com.qiuyue.goetyominous.client.render.model.DarkLlamaServantModel
                         .createBodyLayer(new CubeDeformation(0.5F)));
+
+        event.registerLayerDefinition(CAERBANNOG_RABBIT_SERVANT,
+                com.qiuyue.goetyominous.client.render.model.CaerbannogRabbitModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -625,6 +633,9 @@ public class ModModelLayers {
 
         event.registerEntityRenderer(ModEntityTypes.DARK_LLAMA_SPIT.get(),
                 com.qiuyue.goetyominous.client.render.DarkLlamaSpitRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.CAERBANNOG_RABBIT_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.CaerbannogRabbitServantRenderer::new);
     }
 
     @SubscribeEvent
