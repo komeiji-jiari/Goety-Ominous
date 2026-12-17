@@ -9,7 +9,6 @@ import com.Polarice3.Goety.utils.BlockFinder;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.Polarice3.Goety.utils.WandUtil;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.BreezeServant;
-import com.qiuyue.goetyominous.common.entities.ally.mobs.HurricaneServant;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.config.MobsConfig;
 import com.qiuyue.goetyominous.config.SpellConfig;
@@ -75,7 +74,7 @@ public class BreezeSpell extends SummonSpell {
         if (this.isShifting(caster)) {
             for (Entity entity : worldIn.getAllEntities()) {
                 if (entity instanceof LivingEntity living
-                        && (this.summonPredicate().test(living) || living instanceof HurricaneServant)) {
+                        && this.summonPredicate().test(living)) {
                     this.teleportServants(caster, entity);
                 }
             }

@@ -64,7 +64,7 @@ public class PiglinServant extends AbstractPiglinServant implements CrossbowAtta
 
     public PiglinServant(EntityType<? extends AbstractPiglinServant> p_34683_, Level p_34684_) {
         super(p_34683_, p_34684_);
-        this.xpReward = 0;
+        this.xpReward = 20;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

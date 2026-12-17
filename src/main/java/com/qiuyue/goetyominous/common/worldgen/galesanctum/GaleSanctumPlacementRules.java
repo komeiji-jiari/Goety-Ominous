@@ -14,10 +14,13 @@ import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 
 public final class GaleSanctumPlacementRules {
     private static final String STAIRS = "stairs";
@@ -52,6 +55,29 @@ public final class GaleSanctumPlacementRules {
         }
     }
 
+    private static final class FreeRegion {
+        final BoundingBox base;
+        final List<BoundingBox> holes = new ArrayList<>();
+
+        FreeRegion(BoundingBox base) {
+            this.base = base;
+        }
+
+        boolean contains(BoundingBox box) {
+            if (box.minX() < this.base.minX() || box.maxX() > this.base.maxX()
+                    || box.minY() < this.base.minY() || box.maxY() > this.base.maxY()
+                    || box.minZ() < this.base.minZ() || box.maxZ() > this.base.maxZ()) {
+                return false;
+            }
+            for (BoundingBox hole : this.holes) {
+                if (hole.intersects(box)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+
     private static final class Session {
         final boolean wing;
         final int summitY;
@@ -62,6 +88,8 @@ public final class GaleSanctumPlacementRules {
         final List<BoundingBox> foreign = new ArrayList<>();
         final List<StairBox> stairs = new ArrayList<>();
         AABB freeBounds;
+        VoxelShape rootFree;
+        final Map<VoxelShape, FreeRegion> freeRegions = new IdentityHashMap<>();
         BoundingBox reach;
         AABB candidateBounds;
         BoundingBox parentBox;
@@ -134,6 +162,53 @@ public final class GaleSanctumPlacementRules {
         return shape instanceof VoxelShape voxelShape && !voxelShape.isEmpty() ? voxelShape.bounds() : null;
     }
 
+    private static BoundingBox boxOf(AABB aabb) {
+        return new BoundingBox(Mth.floor(aabb.minX), Mth.floor(aabb.minY), Mth.floor(aabb.minZ), Mth.floor(aabb.maxX) - 1, Mth.floor(aabb.maxY) - 1, Mth.floor(aabb.maxZ) - 1);
+    }
+
+    private static FreeRegion regionOf(Session session, VoxelShape shape) {
+        FreeRegion region = session.freeRegions.get(shape);
+        if (region == null) {
+            region = new FreeRegion(boxOf(shape.bounds()));
+            session.freeRegions.put(shape, region);
+        }
+        return region;
+    }
+
+    public static Boolean fastCollides(VoxelShape free, VoxelShape candidate, BooleanOp op) {
+        Session session = SESSION.get();
+        if (session == null || op != BooleanOp.ONLY_SECOND) {
+            return null;
+        }
+        if (candidate.isEmpty()) {
+            return Boolean.FALSE;
+        }
+        if (free.isEmpty()) {
+            return Boolean.TRUE;
+        }
+        AABB aabb = session.candidateBounds;
+        if (aabb == null) {
+            return null;
+        }
+        BoundingBox box = new BoundingBox(Mth.floor(aabb.minX), Mth.floor(aabb.minY), Mth.floor(aabb.minZ), Mth.floor(aabb.maxX), Mth.floor(aabb.maxY), Mth.floor(aabb.maxZ));
+        return !regionOf(session, free).contains(box);
+    }
+
+    public static VoxelShape fastSubtract(VoxelShape free, VoxelShape box, BooleanOp op) {
+        Session session = SESSION.get();
+        if (session == null || op != BooleanOp.ONLY_FIRST) {
+            return null;
+        }
+        if (free.isEmpty()) {
+            return free;
+        }
+        FreeRegion region = regionOf(session, free);
+        if (!box.isEmpty()) {
+            region.holes.add(boxOf(box.bounds()));
+        }
+        return free;
+    }
+
     public static void candidateBounds(AABB bounds) {
         Session session = SESSION.get();
         if (session != null) {
@@ -147,6 +222,12 @@ public final class GaleSanctumPlacementRules {
             AABB free = boundsOf(freeShape);
             session.parentBox = parent.getBoundingBox();
             session.parentDepth = depth;
+            if (depth == 0 && session.rootFree == null && freeShape instanceof VoxelShape shape && !shape.isEmpty()) {
+                session.rootFree = shape;
+                FreeRegion region = new FreeRegion(boxOf(shape.bounds()));
+                region.holes.add(parent.getBoundingBox());
+                session.freeRegions.put(shape, region);
+            }
             remember(session, session.parentBox);
             if (depth == 0 && session.startName.isEmpty()) {
                 session.startName = parent.getElement().toString() + " " + parent.getBoundingBox();

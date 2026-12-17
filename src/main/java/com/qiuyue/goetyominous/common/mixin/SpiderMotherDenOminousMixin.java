@@ -14,7 +14,6 @@ import com.qiuyue.goetyominous.common.init.ModEffects;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
@@ -30,7 +29,7 @@ public abstract class SpiderMotherDenOminousMixin {
     @ModifyExpressionValue(method = "playerDestroy", require = 1,
             at = @At(value = "NEW", target = "com/Polarice3/Goety/common/entities/hostile/BroodMother"))
     private BroodMother goetyominous$ominousBroodMother(BroodMother original, @Local(argsOnly = true) Player player) {
-        if (player.hasEffect(MobEffects.BAD_OMEN) || player.hasEffect(ModEffects.TRIAL_OMEN.get())) {
+        if (ModEffects.triggerOminous(player)) {
             BroodMother ominous = (BroodMother) ModEntityTypes.OMINOUS_BROOD_MOTHER.get().create(original.level());
             if (ominous != null) {
                 return ominous;
@@ -47,7 +46,7 @@ public abstract class SpiderMotherDenOminousMixin {
                                                           @Local(argsOnly = true) Player player,
                                                           @Local(argsOnly = true) Level level,
                                                           @Local(argsOnly = true) BlockPos pos) {
-        if (player.hasEffect(MobEffects.BAD_OMEN) || player.hasEffect(ModEffects.TRIAL_OMEN.get())) {
+        if (ModEffects.triggerOminous(player)) {
             int choice = player.getRandom().nextInt(6);
             if (choice == 1) {
                 OminousCaveBroodMother cave = ModEntityTypes.OMINOUS_BROOD_MOTHER_CAVE.get().create(level);

@@ -32,8 +32,8 @@ public class HurricanePunchRenderer extends EntityRenderer<HurricanePunch> {
         poseStack.translate(0.0F, entity.getBbHeight() / 2.0F, 0.0F);
         float yRot = Mth.lerp(partialTicks, entity.yRotO, entity.getYRot());
         float xRot = Mth.lerp(partialTicks, entity.xRotO, entity.getXRot());
-        poseStack.mulPose(Axis.YP.rotationDegrees(yRot + 180.0F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(xRot));
+        poseStack.mulPose(Axis.YP.rotationDegrees(-yRot));
+        poseStack.mulPose(Axis.XP.rotationDegrees(-xRot));
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         float time = (float) entity.tickCount + partialTicks;
         this.model.setupAnim(entity, 0.0F, 0.0F, time, 0.0F, 0.0F);

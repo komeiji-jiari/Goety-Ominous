@@ -91,7 +91,7 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
 
     public PiglinTravelerServant(EntityType<? extends AbstractPiglinServant> type, Level level) {
         super(type, level);
-        this.xpReward = 0;
+        this.xpReward = 20;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

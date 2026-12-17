@@ -64,6 +64,7 @@ public class ImperialChasseurServant extends AbstractIllagerServant {
 
     public ImperialChasseurServant(EntityType<? extends ImperialChasseurServant> type, Level level) {
         super(type, level);
+        this.xpReward = 20;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

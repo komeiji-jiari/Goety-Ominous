@@ -11,6 +11,8 @@ import java.util.Optional;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -25,6 +27,7 @@ public class ServantWindCharge extends AbstractWindCharge {
     private float radius = 3.0F;
     private float damage = 1.0F;
     private float knockbackMultiplier = 1.0F;
+    private SoundEvent burstSound = ModSounds.BREEZE_WIND_CHARGE_BURST.get();
 
     public ServantWindCharge(EntityType<? extends AbstractWindCharge> type, Level level) {
         super(type, level);
@@ -61,6 +64,14 @@ public class ServantWindCharge extends AbstractWindCharge {
         this.radius = radius;
     }
 
+    public SoundEvent getBurstSound() {
+        return this.burstSound;
+    }
+
+    public void setBurstSound(SoundEvent burstSound) {
+        this.burstSound = burstSound;
+    }
+
     @Override
     protected boolean canHitEntity(Entity entity) {
         if (!super.canHitEntity(entity)) return false;
@@ -91,7 +102,7 @@ public class ServantWindCharge extends AbstractWindCharge {
             WindChargeExplosion explosion = new WindChargeExplosion(this.level(), this,
                     windChargeDamage(this.level(), this, this.getOwner()), calculator, pos.x, pos.y, pos.z, this.radius,
                     ModParticleTypes.GUST_EMITTER_SMALL.get(), ModParticleTypes.GUST_EMITTER_LARGE.get(),
-                    ModSounds.BREEZE_WIND_CHARGE_BURST.get());
+                    this.burstSound);
             explosion.explode();
             explosion.finalizeExplosion(true);
         }
@@ -103,6 +114,10 @@ public class ServantWindCharge extends AbstractWindCharge {
         tag.putFloat("Damage", this.damage);
         tag.putFloat("Knockback", this.knockbackMultiplier);
         tag.putFloat("Radius", this.radius);
+        ResourceLocation soundKey = BuiltInRegistries.SOUND_EVENT.getKey(this.burstSound);
+        if (soundKey != null) {
+            tag.putString("BurstSound", soundKey.toString());
+        }
     }
 
     @Override
@@ -111,5 +126,12 @@ public class ServantWindCharge extends AbstractWindCharge {
         if (tag.contains("Damage")) this.damage = tag.getFloat("Damage");
         if (tag.contains("Knockback")) this.knockbackMultiplier = tag.getFloat("Knockback");
         if (tag.contains("Radius")) this.radius = tag.getFloat("Radius");
+        if (tag.contains("BurstSound")) {
+            ResourceLocation soundKey = ResourceLocation.tryParse(tag.getString("BurstSound"));
+            SoundEvent sound = soundKey == null ? null : BuiltInRegistries.SOUND_EVENT.get(soundKey);
+            if (sound != null) {
+                this.burstSound = sound;
+            }
+        }
     }
 }

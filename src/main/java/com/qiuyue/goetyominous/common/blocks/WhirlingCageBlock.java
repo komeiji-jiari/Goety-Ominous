@@ -11,14 +11,11 @@ import javax.annotation.Nullable;
 import com.qiuyue.goetyominous.utils.HurricaneCoreSummon;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -34,8 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class WhirlingCageBlock extends Block {
     private static final double CORE_HEIGHT = 0.25D;
     private static final double BREAKER_RADIUS = 6.0D;
-    private static final UUID OMINOUS_HEALTH_ID = UUID.fromString("6f2b1c3a-9e4d-4a7b-8c1e-2d3f4a5b6c7d");
-    private static final Map<BlockPos, Player> PENDING_BREAKER = new ConcurrentHashMap<>();
+    private static final Map<ResourceKey<Level>, Map<BlockPos, UUID>> PENDING_BREAKER = new ConcurrentHashMap<>();
 
     public WhirlingCageBlock() {
         super(Properties.of()
@@ -52,45 +48,64 @@ public class WhirlingCageBlock extends Block {
 
     @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (player != null && level instanceof ServerLevel) {
-            PENDING_BREAKER.put(pos.immutable(), player);
+        if (player != null && level instanceof ServerLevel serverLevel) {
+            putBreaker(serverLevel, pos.immutable(), player);
         }
         super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!state.is(newState.getBlock()) && !isMoving && level instanceof ServerLevel serverLevel) {
-            Player breaker = PENDING_BREAKER.remove(pos);
-            if (breaker != null && breaker.level() != level) {
-                breaker = null;
-            }
-            if (breaker == null) {
-                breaker = serverLevel.getNearestPlayer(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, BREAKER_RADIUS, true);
-            }
-            if (breaker == null || !breaker.isCreative()) {
-                this.spawnHurricane(serverLevel, pos, breaker);
+        if (level instanceof ServerLevel serverLevel) {
+            Player breaker = takeBreaker(serverLevel, pos);
+            if (!state.is(newState.getBlock()) && !isMoving) {
+                if (breaker != null && breaker.level() != level) {
+                    breaker = null;
+                }
+                if (breaker == null) {
+                    breaker = serverLevel.getNearestPlayer(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, BREAKER_RADIUS, true);
+                }
+                if (breaker == null || !breaker.isCreative()) {
+                    this.spawnHurricane(serverLevel, pos, breaker);
+                }
             }
         }
         super.onRemove(state, level, pos, newState, isMoving);
     }
 
+    private static void putBreaker(ServerLevel level, BlockPos pos, Player player) {
+        PENDING_BREAKER.computeIfAbsent(level.dimension(), key -> new ConcurrentHashMap<>()).put(pos, player.getUUID());
+    }
+
+    @Nullable
+    private static Player takeBreaker(ServerLevel level, BlockPos pos) {
+        ResourceKey<Level> dimension = level.dimension();
+        Map<BlockPos, UUID> pending = PENDING_BREAKER.get(dimension);
+        if (pending == null) {
+            return null;
+        }
+        UUID uuid = pending.remove(pos);
+        if (pending.isEmpty()) {
+            PENDING_BREAKER.remove(dimension, pending);
+        }
+        return uuid == null ? null : level.getPlayerByUUID(uuid);
+    }
+
     private void spawnHurricane(ServerLevel level, BlockPos pos, @Nullable Player player) {
         Hurricane hurricane = new Hurricane(ModEntityTypes.HURRICANE.get(), level);
-        Vec3 ground = Vec3.atBottomCenterOf(pos);
+        BlockPos support = pos.below();
+        for (int i = 0; i < 8 && level.getBlockState(support).getCollisionShape(level, support).isEmpty(); i++) {
+            support = support.below();
+        }
+        Vec3 ground = new Vec3(pos.getX() + 0.5D, support.getY() + 1.0D, pos.getZ() + 0.5D);
         hurricane.setPos(ground);
         hurricane.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.MOB_SUMMONED, null, null);
         if (player != null && MobUtil.validEntity(player)) {
             hurricane.setTarget(player);
         }
         hurricane.setPersistenceRequired();
-        if (player != null && (player.hasEffect(MobEffects.BAD_OMEN) || player.hasEffect(ModEffects.TRIAL_OMEN.get()))) {
-            AttributeInstance maxHealth = hurricane.getAttribute(Attributes.MAX_HEALTH);
-            if (maxHealth != null && maxHealth.getModifier(OMINOUS_HEALTH_ID) == null) {
-                maxHealth.addPermanentModifier(new AttributeModifier(OMINOUS_HEALTH_ID, "goetyominous:ominous_health", 1.0D, AttributeModifier.Operation.MULTIPLY_BASE));
-                hurricane.setHealth(hurricane.getMaxHealth());
-            }
-            hurricane.setOminousBuffed(true);
+        if (player != null && ModEffects.triggerOminous(player)) {
+            Hurricane.applyOminousBoon(hurricane);
         }
         level.addFreshEntity(new HurricaneCoreSummon(level, ground.add(0.0D, CORE_HEIGHT, 0.0D), ground.y, hurricane));
     }

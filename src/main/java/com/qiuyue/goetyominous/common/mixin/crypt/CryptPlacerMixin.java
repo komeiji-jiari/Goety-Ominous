@@ -91,6 +91,17 @@ public abstract class CryptPlacerMixin {
                     target = "Lnet/minecraft/world/phys/shapes/Shapes;joinIsNotEmpty(Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/shapes/BooleanOp;)Z"))
     private boolean goetyominous$collisionTest(VoxelShape free, VoxelShape candidate, BooleanOp op,
                                                Operation<Boolean> original) {
-        return CryptPlacementRules.rejectOrCollides(GaleSanctumPlacementRules.rejectOrCollides(original.call(free, candidate, op)));
+        Boolean fast = GaleSanctumPlacementRules.fastCollides(free, candidate, op);
+        boolean collides = fast != null ? fast : original.call(free, candidate, op);
+        return CryptPlacementRules.rejectOrCollides(GaleSanctumPlacementRules.rejectOrCollides(collides));
+    }
+
+    @WrapOperation(method = "tryPlacingChildren", require = 1,
+            at = @At(value = "INVOKE",
+                    target = "Lnet/minecraft/world/phys/shapes/Shapes;joinUnoptimized(Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/phys/shapes/BooleanOp;)Lnet/minecraft/world/phys/shapes/VoxelShape;"))
+    private VoxelShape goetyominous$freeSubtract(VoxelShape free, VoxelShape subtract, BooleanOp op,
+                                                 Operation<VoxelShape> original) {
+        VoxelShape fast = GaleSanctumPlacementRules.fastSubtract(free, subtract, op);
+        return fast != null ? fast : original.call(free, subtract, op);
     }
 }

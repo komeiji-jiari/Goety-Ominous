@@ -51,6 +51,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
@@ -67,6 +68,7 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape SHAPE = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 15.0D, 13.0D);
     private static final VoxelShape CELL_SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 16.0D, 16.0D);
+    private static final VoxelShape[][][][] SHAPES = new VoxelShape[3][4][16][75];
 
     public String name;
     public static final String EXPLOSION_PROOF_TEXTURE = "him";
@@ -337,9 +339,88 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         return this.getCollisionShape(state, level, pos, context);
     }
 
+    protected float getModelHalfWidth() {
+        return 5.25F;
+    }
+
+    protected float getModelZMin() {
+        return -4.25F;
+    }
+
+    protected float getModelZMax() {
+        return 5.5F;
+    }
+
+    protected float getModelTop() {
+        return 15.5F;
+    }
+
+    protected VoxelShape[][][][] getShapeCache() {
+        return SHAPES;
+    }
+
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(SIZE) <= 1 ? SHAPE : CELL_SHAPE;
+        int size = state.getValue(SIZE);
+        if (size <= 1) {
+            return SHAPE;
+        }
+        BlockPos master = findMaster(level, pos, state);
+        if (master == null) {
+            return CELL_SHAPE;
+        }
+        int dx = pos.getX() - master.getX();
+        int dy = pos.getY() - master.getY();
+        int dz = pos.getZ() - master.getZ();
+        VoxelShape[] byCell = this.getShapeCache()[size - 1]
+                [state.getValue(FACING).get2DDataValue()][state.getValue(ROTATION)];
+        int key = ((dx + 2) * 5 + (dz + 2)) * 3 + dy;
+        VoxelShape shape = byCell[key];
+        if (shape == null) {
+            shape = this.buildMultiShape(state, dx, dy, dz);
+            byCell[key] = shape;
+        }
+        return shape;
+    }
+
+    private VoxelShape buildMultiShape(BlockState state, int dx, int dy, int dz) {
+        int size = state.getValue(SIZE);
+        Direction away = state.getValue(FACING);
+        Direction left = away.getCounterClockWise();
+        double angle = Math.toRadians(22.5D * state.getValue(ROTATION));
+        double cos = Math.cos(angle);
+        double sin = Math.sin(angle);
+        float halfWidth = this.getModelHalfWidth();
+        float zMin = this.getModelZMin();
+        float zMax = this.getModelZMax();
+        double scale = size / 16.0D;
+        double minX = Double.MAX_VALUE;
+        double maxX = -Double.MAX_VALUE;
+        double minZ = Double.MAX_VALUE;
+        double maxZ = -Double.MAX_VALUE;
+        for (float u : new float[]{-halfWidth, halfWidth}) {
+            for (float v : new float[]{zMin, zMax}) {
+                double x = (u * cos - v * sin) * scale;
+                double z = (u * sin + v * cos) * scale;
+                minX = Math.min(minX, x);
+                maxX = Math.max(maxX, x);
+                minZ = Math.min(minZ, z);
+                maxZ = Math.max(maxZ, z);
+            }
+        }
+        double centerX = 0.5D + (size - 1) * 0.5D * (away.getStepX() + left.getStepX());
+        double centerZ = 0.5D + (size - 1) * 0.5D * (away.getStepZ() + left.getStepZ());
+        double x0 = Math.max(0.0D, (centerX + minX - dx) * 16.0D);
+        double x1 = Math.min(16.0D, (centerX + maxX - dx) * 16.0D);
+        double z0 = Math.max(0.0D, (centerZ + minZ - dz) * 16.0D);
+        double z1 = Math.min(16.0D, (centerZ + maxZ - dz) * 16.0D);
+        double yTop = (this.getModelTop() * scale - dy) * 16.0D;
+        double y0 = 0.0D;
+        double y1 = dy == size - 1 && yTop > 16.0D ? yTop : Math.min(16.0D, yTop);
+        if (x0 >= x1 || y0 >= y1 || z0 >= z1) {
+            return Shapes.empty();
+        }
+        return Shapes.box(x0 / 16.0D, y0 / 16.0D, z0 / 16.0D, x1 / 16.0D, y1 / 16.0D, z1 / 16.0D);
     }
 
     @Override
@@ -412,7 +493,7 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
     }
 
     @Nullable
-    public static BlockPos findMaster(LevelAccessor level, BlockPos pos, BlockState state) {
+    public static BlockPos findMaster(BlockGetter level, BlockPos pos, BlockState state) {
         if (state.getValue(MASTER)) {
             return pos;
         }

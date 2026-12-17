@@ -17,6 +17,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,11 +29,6 @@ public class HurricaneServant extends AbstractHurricane {
 
     public HurricaneServant(EntityType<? extends Owned> type, Level level) {
         super(type, level);
-    }
-
-    @Override
-    public int xpReward() {
-        return 20;
     }
 
     @Override
@@ -56,11 +52,11 @@ public class HurricaneServant extends AbstractHurricane {
 
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (!this.level().isClientSide) {
-            ItemStack itemstack = player.getItemInHand(hand);
-            if (this.getTrueOwner() != null && player == this.getTrueOwner()) {
-                boolean rod = itemstack.is(ModTags.BREEZE_RODS);
-                if ((rod || itemstack.is(ModItems.WIND_CHARGE.get())) && this.getHealth() < this.getMaxHealth()) {
+        ItemStack itemstack = player.getItemInHand(hand);
+        if (this.getTrueOwner() != null && player == this.getTrueOwner()) {
+            boolean rod = itemstack.is(ModTags.BREEZE_RODS);
+            if ((rod || itemstack.is(ModItems.WIND_CHARGE.get())) && this.getHealth() < this.getMaxHealth()) {
+                if (!this.level().isClientSide) {
                     if (!player.getAbilities().instabuild) {
                         itemstack.shrink(1);
                     }
@@ -75,26 +71,26 @@ public class HurricaneServant extends AbstractHurricane {
                         }
                     }
                     player.swing(hand);
-                    return InteractionResult.SUCCESS;
                 }
+                return InteractionResult.SUCCESS;
             }
         }
         return super.mobInteract(player, hand);
     }
 
     @Override
-    protected void tickDeath() {
-        super.tickDeath();
-        if (this.deathTime == 40 && this.getTrueOwner() != null && MobsConfig.HurricaneServantCore.get()) {
+    public void die(DamageSource cause) {
+        if (!this.level().isClientSide && this.getTrueOwner() != null && MobsConfig.HurricaneServantCore.get()) {
             ItemStack core = new ItemStack(ModItems.HURRICANE_CORE.get());
             ReviveServantItem.setOwnerName(this.getTrueOwner(), core);
             ReviveServantItem.setSummon(this, core);
             FlyingItem flyingItem = new FlyingItem(ModEntityType.FLYING_ITEM.get(), this.level(), this.getX(), this.getY(), this.getZ());
             flyingItem.setOwner(this.getTrueOwner());
             flyingItem.setItem(core);
-            flyingItem.setParticle(ParticleTypes.POOF);
+            flyingItem.setParticle(ParticleTypes.CLOUD);
             flyingItem.setSecondsCool(ItemConfig.ReviveSecondsCool.get());
             this.level().addFreshEntity(flyingItem);
         }
+        super.die(cause);
     }
 }

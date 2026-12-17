@@ -101,7 +101,7 @@ public class BastionGuardServant extends AbstractPiglinServant implements IShiel
 
     public BastionGuardServant(EntityType<? extends AbstractPiglinServant> type, Level level) {
         super(type, level);
-        this.xpReward = 15;
+        this.xpReward = 20;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

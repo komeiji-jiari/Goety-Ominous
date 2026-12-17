@@ -47,9 +47,11 @@ public class HurricaneCoreSummon extends Entity {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
-        Entity loaded = EntityType.loadEntityRecursive(tag, this.level(), e -> e);
-        if (loaded != null) {
-            this.entity = loaded;
+        if (tag.contains("StoredEntity")) {
+            Entity loaded = EntityType.loadEntityRecursive(tag.getCompound("StoredEntity"), this.level(), e -> e);
+            if (loaded != null) {
+                this.entity = loaded;
+            }
         }
         if (tag.contains("CurrentLife")) {
             this.tickCount = tag.getInt("CurrentLife");
@@ -66,7 +68,9 @@ public class HurricaneCoreSummon extends Entity {
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         if (this.entity != null) {
-            this.entity.save(tag);
+            CompoundTag stored = new CompoundTag();
+            this.entity.save(stored);
+            tag.put("StoredEntity", stored);
         }
         tag.putInt("CurrentLife", this.tickCount);
         tag.putDouble("StartY", this.startY);
@@ -124,7 +128,7 @@ public class HurricaneCoreSummon extends Entity {
             if (this.tickCount % 20 == 0) {
                 this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.BREEZE_WHIRL.get(), SoundSource.HOSTILE, 1.5F, 0.5F);
             }
-            if (this.tickCount == LIFE_SPAN) {
+            if (this.tickCount >= LIFE_SPAN) {
                 serverLevel.sendParticles(ModParticleTypes.GUST_EMITTER_LARGE.get(), this.getX(), this.groundY, this.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
                 serverLevel.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY(), this.getZ(), 30, 0.5D, 0.5D, 0.5D, 0.1D);
                 this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.BREEZE_WIND_CHARGE_BURST.get(), SoundSource.HOSTILE, 2.0F, 0.6F);

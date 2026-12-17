@@ -64,6 +64,7 @@ public class ZPiglinDrummer extends ZPiglinServant {
 
     public ZPiglinDrummer(EntityType<? extends ZPiglinServant> type, Level level) {
         super(type, level);
+        this.xpReward = 5;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

@@ -96,7 +96,7 @@ public class ZBastionGuardServant extends ZPiglinServant implements IShielded {
 
     public ZBastionGuardServant(EntityType<? extends ZPiglinServant> type, Level level) {
         super(type, level);
-        this.xpReward = 15;
+        this.xpReward = 5;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

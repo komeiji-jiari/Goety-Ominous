@@ -58,7 +58,17 @@ public class HurricaneRenderer<T extends AbstractHurricane> extends MobRenderer<
     @Override
     protected RenderType getRenderType(T entity, boolean bodyVisible, boolean translucent, boolean glowing) {
         if (entity.deathTime > 0) {
-            return RenderType.entityTranslucent(this.getTextureLocation(entity));
+            ResourceLocation texture = this.getTextureLocation(entity);
+            if (translucent) {
+                return RenderType.entityTranslucentCull(texture);
+            }
+            if (bodyVisible) {
+                return RenderType.entityTranslucent(texture);
+            }
+            if (glowing) {
+                return RenderType.outline(texture);
+            }
+            return null;
         }
         return super.getRenderType(entity, bodyVisible, translucent, glowing);
     }
@@ -84,6 +94,9 @@ public class HurricaneRenderer<T extends AbstractHurricane> extends MobRenderer<
 
         @Override
         public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+            if (entity.isInvisible()) {
+                return;
+            }
             HurricaneModel<T> model = this.getParentModel();
             model.showHeavyCore();
             VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(isServant(entity) ? SERVANT_HEAVY_CORE_TEXTURE : HEAVY_CORE_TEXTURE));
@@ -100,6 +113,9 @@ public class HurricaneRenderer<T extends AbstractHurricane> extends MobRenderer<
 
         @Override
         public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+            if (entity.isInvisible()) {
+                return;
+            }
             HurricaneModel<T> model = this.getParentModel();
             model.showWind();
             VertexConsumer consumer = WindChargeRenderTypes.breezeWind(buffer, WIND_TEXTURE, windOffset(entity, partialTicks), 0.0F);
@@ -119,6 +135,9 @@ public class HurricaneRenderer<T extends AbstractHurricane> extends MobRenderer<
 
         @Override
         public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+            if (entity.isInvisible()) {
+                return;
+            }
             poseStack.pushPose();
             poseStack.translate(0.0F, 1.5F, 0.0F);
             poseStack.scale(TORNADO_SCALE, TORNADO_SCALE, TORNADO_SCALE);
@@ -139,7 +158,7 @@ public class HurricaneRenderer<T extends AbstractHurricane> extends MobRenderer<
         }
 
         public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (entity.isOminousBuffed()) {
+            if (entity.isInvisible() || entity.isOminousBuffed()) {
                 return;
             }
             HurricaneModel<T> model = this.getParentModel();
@@ -159,7 +178,7 @@ public class HurricaneRenderer<T extends AbstractHurricane> extends MobRenderer<
 
         @Override
         public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-            if (!entity.isOminousBuffed()) {
+            if (entity.isInvisible() || !entity.isOminousBuffed()) {
                 return;
             }
             HurricaneModel<T> model = this.getParentModel();

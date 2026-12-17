@@ -220,6 +220,11 @@ public class BreezeServant extends Summoned implements ProjectileDeflector, Bree
     }
 
     @Override
+    public double getFluidJumpThreshold() {
+        return this.getEyeHeight();
+    }
+
+    @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
         if (this.level().isClientSide() && (DATA_BREEZE_POSE.equals(accessor) || DATA_POSE.equals(accessor))) {
             this.resetAnimations();

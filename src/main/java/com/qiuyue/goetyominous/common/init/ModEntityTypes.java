@@ -597,6 +597,7 @@ public class ModEntityTypes {
             () -> EntityType.Builder.of(Hurricane::new, MobCategory.MONSTER)
                     .sized(1.6F, 3.4F)
                     .clientTrackingRange(10)
+                    .updateInterval(1)
                     .build(MOD_ID + ":hurricane"));
 
     public static final RegistryObject<EntityType<GrimMonarchEntity>> GRIM_MONARCH = ENTITY_TYPES.register("grim_monarch",
@@ -615,11 +616,12 @@ public class ModEntityTypes {
             () -> EntityType.Builder.of(HurricaneServant::new, MobCategory.MISC)
                     .sized(1.6F, 3.4F)
                     .clientTrackingRange(10)
+                    .updateInterval(1)
                     .build(MOD_ID + ":hurricane_servant"));
 
     public static final RegistryObject<EntityType<HurricanePunch>> HURRICANE_PUNCH = ENTITY_TYPES.register("hurricane_punch",
             () -> EntityType.Builder.<HurricanePunch>of(HurricanePunch::new, MobCategory.MISC)
-                    .sized(1.0F, 1.0F)
+                    .sized(0.6875F, 0.6875F)
                     .clientTrackingRange(6)
                     .updateInterval(2)
                     .build(MOD_ID + ":hurricane_punch"));

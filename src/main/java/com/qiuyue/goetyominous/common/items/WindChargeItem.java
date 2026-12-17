@@ -24,6 +24,7 @@ public class WindChargeItem extends Item {
             charge.setRadius(1.2F);
             charge.setKnockbackMultiplier(1.22F);
             charge.setGrantsFallDamageImmunity(true);
+            charge.setBurstSound(ModSounds.WIND_CHARGE_BURST.get());
             charge.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.5F, 1.0F);
             level.addFreshEntity(charge);
         }
@@ -32,7 +33,9 @@ public class WindChargeItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         player.getCooldowns().addCooldown(this, 10);
         player.awardStat(Stats.ITEM_USED.get(this));
-        stack.shrink(1);
+        if (!player.getAbilities().instabuild) {
+            stack.shrink(1);
+        }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 }

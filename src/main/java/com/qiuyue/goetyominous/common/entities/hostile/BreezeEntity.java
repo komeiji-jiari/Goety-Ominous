@@ -146,6 +146,11 @@ public class BreezeEntity extends Monster implements ICustomAttributes, Projecti
     }
 
     @Override
+    public double getFluidJumpThreshold() {
+        return this.getEyeHeight();
+    }
+
+    @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(DATA_BREEZE_POSE, POSE_STANDING);

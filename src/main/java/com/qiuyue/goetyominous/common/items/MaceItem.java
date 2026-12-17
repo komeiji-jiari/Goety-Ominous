@@ -103,7 +103,7 @@ public class MaceItem extends Item implements Vanishable {
 
     @Override
     public boolean isValidRepairItem(ItemStack stack, ItemStack repairMaterial) {
-        return repairMaterial.is(ModItems.BREEZE_ROD.get());
+        return repairMaterial.is(ModTags.BREEZE_RODS);
     }
 
     @Override
@@ -155,7 +155,7 @@ public class MaceItem extends Item implements Vanishable {
                                     .map(holders -> (HolderSet<Block>) holders)),
                     player.getX(), player.getY(), player.getZ(), 3.5F,
                     ModParticleTypes.GUST_EMITTER_SMALL.get(), ModParticleTypes.GUST_EMITTER_LARGE.get(),
-                    ModSounds.BREEZE_WIND_CHARGE_BURST.get()).setAllyOwner(player);
+                    ModSounds.WIND_CHARGE_BURST.get()).setAllyOwner(player);
             explosion.explode();
             explosion.finalizeExplosion(true);
             impulse.onMaceSmashImpact();

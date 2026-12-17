@@ -30,7 +30,7 @@ import net.minecraftforge.network.NetworkHooks;
 
 public class HurricanePunch extends Projectile {
     public static final double SPEED = 1.3D;
-    private static final double MAX_DISTANCE = 12.0D;
+    public static final double MAX_DISTANCE = 12.0D;
     private static final int MAX_LIFE = 40;
     private static final double KNOCKBACK = 2.2D;
     private static final double KNOCKBACK_LIFT = 0.35D;
@@ -59,14 +59,6 @@ public class HurricanePunch extends Projectile {
         return NetworkHooks.getEntitySpawningPacket(this);
     }
 
-    public float getDamage() {
-        return this.damage;
-    }
-
-    public void setDamage(float damage) {
-        this.damage = damage;
-    }
-
     @Override
     protected float getEyeHeight(Pose pose, EntityDimensions dimensions) {
         return 0.5F;
@@ -79,11 +71,12 @@ public class HurricanePunch extends Projectile {
         Vec3 from = this.position();
         Vec3 to = from.add(delta);
         ProjectileUtil.rotateTowardsMovement(this, 1.0F);
+        double center = this.getBbHeight() * 0.5D;
         if (!this.level().isClientSide) {
-            HitResult blockHit = this.level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+            HitResult blockHit = this.level().clip(new ClipContext(from.add(0.0D, center, 0.0D), to.add(0.0D, center, 0.0D), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
             boolean hitBlock = blockHit.getType() == HitResult.Type.BLOCK;
             if (hitBlock) {
-                to = blockHit.getLocation();
+                to = blockHit.getLocation().subtract(0.0D, center, 0.0D);
             }
             AABB sweep = this.getBoundingBox().expandTowards(to.subtract(from)).inflate(0.25D);
             for (Entity entity : this.level().getEntities(this, sweep, this::canHitEntity)) {
@@ -93,7 +86,7 @@ public class HurricanePunch extends Projectile {
             }
             this.traveled += from.distanceTo(to);
             if (this.level() instanceof ServerLevel serverLevel) {
-                serverLevel.sendParticles(ParticleTypes.CLOUD, to.x, to.y, to.z, 2, 0.2D, 0.2D, 0.2D, 0.0D);
+                serverLevel.sendParticles(ParticleTypes.CLOUD, to.x, to.y + center, to.z, 2, 0.2D, 0.2D, 0.2D, 0.0D);
             }
             if (hitBlock || this.traveled >= MAX_DISTANCE || this.tickCount > MAX_LIFE) {
                 this.setPos(to);
@@ -161,20 +154,37 @@ public class HurricanePunch extends Projectile {
     }
 
     private void burst() {
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.BREEZE_WIND_CHARGE_BURST.get(), SoundSource.HOSTILE, 1.0F, 0.7F);
+        double y = this.getY() + this.getBbHeight() * 0.5D;
+        this.level().playSound(null, this.getX(), y, this.getZ(), ModSounds.BREEZE_WIND_CHARGE_BURST.get(), SoundSource.HOSTILE, 1.0F, 0.7F);
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ModParticleTypes.GUST_EMITTER_SMALL.get(), this.getX(), this.getY(), this.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            serverLevel.sendParticles(ModParticleTypes.GUST_EMITTER_SMALL.get(), this.getX(), y, this.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
         }
     }
 
     @Override
     public boolean isPickable() {
-        return false;
+        return true;
+    }
+
+    @Override
+    public float getPickRadius() {
+        return 1.0F;
     }
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        return false;
+        if (this.isInvulnerableTo(source)) {
+            return false;
+        }
+        if (source.getEntity() == null && source.getDirectEntity() == null) {
+            return false;
+        }
+        if (!this.level().isClientSide) {
+            this.markHurt();
+            this.burst();
+            this.discard();
+        }
+        return true;
     }
 
     @Override
@@ -182,6 +192,12 @@ public class HurricanePunch extends Projectile {
         super.addAdditionalSaveData(tag);
         tag.putFloat("Damage", this.damage);
         tag.putDouble("Traveled", this.traveled);
+        int[] hits = new int[this.hitEntities.size()];
+        int index = 0;
+        for (int id : this.hitEntities) {
+            hits[index++] = id;
+        }
+        tag.putIntArray("HitEntities", hits);
     }
 
     @Override
@@ -192,6 +208,9 @@ public class HurricanePunch extends Projectile {
         }
         if (tag.contains("Traveled")) {
             this.traveled = tag.getDouble("Traveled");
+        }
+        for (int id : tag.getIntArray("HitEntities")) {
+            this.hitEntities.add(id);
         }
     }
 }

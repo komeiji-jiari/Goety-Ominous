@@ -64,6 +64,7 @@ public class InquillagerServant extends SpellcasterIllagerServant {
 
     public InquillagerServant(EntityType<? extends InquillagerServant> p_i48556_1_, Level p_i48556_2_) {
         super(p_i48556_1_, p_i48556_2_);
+        this.xpReward = 20;
         this.coolDown = 0;
         this.healTimes = 0;
     }

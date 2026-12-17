@@ -3,9 +3,11 @@ package com.qiuyue.goetyominous.utils;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.common.mixin.ExplosionAccessor;
 import com.qiuyue.goetyominous.common.network.WindChargeImpulsePacket;
+import com.google.common.collect.Sets;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
@@ -18,7 +20,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.ProtectionEnchantment;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
@@ -29,7 +30,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.apache.commons.lang3.tuple.Pair;
 
 public class WindChargeExplosion extends Explosion {
     private final Level goetyominous$level;
@@ -72,7 +72,7 @@ public class WindChargeExplosion extends Explosion {
         ExplosionDamageCalculator calculator = accessor.getDamageCalculator();
         level.gameEvent(accessor.getSource(), GameEvent.EXPLODE, new Vec3(centerX, centerY, centerZ));
 
-        ObjectArrayList<BlockPos> toBlow = new ObjectArrayList<>();
+        Set<BlockPos> toBlow = Sets.newHashSet();
         rayLoop:
         for (int i = 0; i < 16; ++i) {
             for (int j = 0; j < 16; ++j) {
@@ -206,21 +206,5 @@ public class WindChargeExplosion extends Explosion {
     @Override
     public boolean interactsWithBlocks() {
         return true;
-    }
-
-    private static void goetyominous$unused(List<Pair<ItemStack, BlockPos>> drops, ItemStack stack, BlockPos pos) {
-        if (stack.isEmpty()) return;
-        for (int i = 0; i < drops.size(); ++i) {
-            ItemStack existing = drops.get(i).getLeft();
-            if (ItemStack.isSameItemSameTags(existing, stack)) {
-                int move = Math.min(stack.getCount(), 16 - existing.getCount());
-                if (move > 0) {
-                    existing.grow(move);
-                    stack.shrink(move);
-                    if (stack.isEmpty()) return;
-                }
-            }
-        }
-        drops.add(Pair.of(stack, pos));
     }
 }

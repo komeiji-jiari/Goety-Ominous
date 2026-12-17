@@ -41,7 +41,7 @@ public class PiglinBruteServant extends AbstractPiglinServant {
 
     public PiglinBruteServant(EntityType<? extends Owned> p_35048_, Level p_35049_) {
         super(p_35048_, p_35049_);
-        this.xpReward = 0;
+        this.xpReward = 20;
     }
 
     protected void registerGoals() {

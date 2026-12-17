@@ -137,7 +137,7 @@ public class HeresiarchServant extends CultistServant {
 
     public HeresiarchServant(EntityType<? extends Owned> type, Level worldIn) {
         super(type, worldIn);
-        this.xpReward = 0;
+        this.xpReward = 40;
     }
 
     @Override

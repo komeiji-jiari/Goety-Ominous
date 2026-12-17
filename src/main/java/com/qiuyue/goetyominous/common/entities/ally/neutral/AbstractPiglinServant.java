@@ -102,6 +102,7 @@ public abstract class AbstractPiglinServant extends Summoned implements ILooter 
 
     public AbstractPiglinServant(EntityType<? extends Owned> p_34652_, Level p_34653_) {
         super(p_34652_, p_34653_);
+        this.xpReward = 20;
         this.setCanPickUpLoot(true);
         this.applyOpenDoorsAbility();
         this.setPathfindingMalus(BlockPathTypes.DANGER_FIRE, 16.0F);

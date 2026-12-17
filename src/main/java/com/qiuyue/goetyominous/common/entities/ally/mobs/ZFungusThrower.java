@@ -46,6 +46,7 @@ public class ZFungusThrower extends ZPiglinServant {
 
     public ZFungusThrower(EntityType<? extends ZPiglinServant> type, Level level) {
         super(type, level);
+        this.xpReward = 5;
     }
 
     @Override

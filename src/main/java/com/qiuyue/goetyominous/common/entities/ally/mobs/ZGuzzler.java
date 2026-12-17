@@ -106,7 +106,7 @@ public class ZGuzzler extends ZPiglinServant {
 
     public ZGuzzler(EntityType<? extends Summoned> type, Level level) {
         super(type, level);
-        this.xpReward = 0;
+        this.xpReward = 5;
         this.moveControl = new MobUtil.SlowRotMoveControl(this);
     }
 

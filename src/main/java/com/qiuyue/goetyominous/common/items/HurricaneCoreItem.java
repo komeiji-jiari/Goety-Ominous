@@ -98,6 +98,9 @@ public class HurricaneCoreItem extends ReviveServantItem {
         if (!ownServant && !(target instanceof BreezeEntity)) {
             return InteractionResult.PASS;
         }
+        if (SEHelper.isOnCooldown(player, stack)) {
+            return InteractionResult.FAIL;
+        }
         LivingEntity breeze = target;
         Level level = player.level();
         if (level.isClientSide) {

@@ -60,6 +60,7 @@ public class ImperialChasseur extends HuntingIllagerEntity {
 
     public ImperialChasseur(EntityType<? extends ImperialChasseur> type, Level level) {
         super(type, level);
+        this.xpReward = 20;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

@@ -81,6 +81,7 @@ public class ZInquillagerServant extends ZombieServant {
 
     public ZInquillagerServant(EntityType<? extends ZombieServant> type, Level level) {
         super(type, level);
+        this.xpReward = 20;
         this.coolDown = 0;
         this.healTimes = 0;
     }

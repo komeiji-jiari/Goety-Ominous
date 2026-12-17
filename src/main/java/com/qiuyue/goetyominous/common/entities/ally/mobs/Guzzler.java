@@ -127,7 +127,7 @@ public class Guzzler extends AbstractPiglinServant {
 
     public Guzzler(EntityType<? extends Owned> type, Level level) {
         super(type, level);
-        this.xpReward = 0;
+        this.xpReward = 20;
         this.moveControl = new MobUtil.SlowRotMoveControl(this);
     }
 

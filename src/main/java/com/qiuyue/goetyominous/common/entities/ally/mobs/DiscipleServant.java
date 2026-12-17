@@ -83,6 +83,7 @@ public class DiscipleServant extends CultistServant {
 
     public DiscipleServant(EntityType<? extends CultistServant> type, Level worldIn) {
         super(type, worldIn);
+        this.xpReward = 40;
     }
 
     protected void registerGoals() {

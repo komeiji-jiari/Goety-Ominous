@@ -57,6 +57,17 @@ public class ModEffects {
         }
     }
 
+    public static boolean triggerOminous(Player player) {
+        if (player.hasEffect(TRIAL_OMEN.get())) {
+            return true;
+        }
+        if (!player.hasEffect(MobEffects.BAD_OMEN)) {
+            return false;
+        }
+        transformBadOmenIntoTrialOmen(player);
+        return true;
+    }
+
     public static void transformBadOmenIntoTrialOmen(Player player) {
         MobEffectInstance badOmen = player.getEffect(MobEffects.BAD_OMEN);
         if (badOmen != null) {

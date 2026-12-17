@@ -44,6 +44,7 @@ public class ZPiglinAlchemistServant extends ZPiglinServant implements Alchemist
 
     public ZPiglinAlchemistServant(EntityType<? extends Summoned> type, Level level) {
         super(type, level);
+        this.xpReward = 5;
     }
 
     @SuppressWarnings("unchecked")

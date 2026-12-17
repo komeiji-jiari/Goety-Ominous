@@ -28,6 +28,7 @@ public class ZPiglinHunterServant extends ZPiglinServant implements CrossbowAtta
 
     public ZPiglinHunterServant(EntityType<? extends ZPiglinServant> type, Level level) {
         super(type, level);
+        this.xpReward = 5;
     }
 
     @Override

@@ -73,7 +73,7 @@ public class PiglinAlchemistServant extends AbstractPiglinServant implements Alc
 
     public PiglinAlchemistServant(EntityType<? extends AbstractPiglinServant> type, Level level) {
         super(type, level);
-        this.xpReward = 0;
+        this.xpReward = 20;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

@@ -54,6 +54,7 @@ public class ZPiglinTravelerServant extends ZPiglinServant implements CrossbowAt
 
     public ZPiglinTravelerServant(EntityType<? extends Summoned> type, Level level) {
         super(type, level);
+        this.xpReward = 5;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
