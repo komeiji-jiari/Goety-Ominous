@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.client.render.model.block.ApostlePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.GreenSmithPlushieModel;
+import com.qiuyue.goetyominous.client.render.model.block.HeavySiltMarblePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.ModeledPlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.NamelessOnePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.OldAZhaiPlushieModel;
@@ -54,6 +55,8 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
                     .bakeLayer(GreenSmithPlushieModel.LAYER_LOCATION));
             case NAMELESS_ONE -> new NamelessOnePlushieModel(Minecraft.getInstance().getEntityModels()
                     .bakeLayer(NamelessOnePlushieModel.LAYER_LOCATION));
+            case HEAVY_SILT_MARBLE -> new HeavySiltMarblePlushieModel(Minecraft.getInstance().getEntityModels()
+                    .bakeLayer(HeavySiltMarblePlushieModel.LAYER_LOCATION));
         };
     }
 

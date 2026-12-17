@@ -7,6 +7,7 @@ import com.qiuyue.goetyominous.client.render.layer.CursedWolfArmorLayer;
 import com.qiuyue.goetyominous.client.render.model.*;
 import com.qiuyue.goetyominous.client.render.model.block.ApostlePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.GreenSmithPlushieModel;
+import com.qiuyue.goetyominous.client.render.model.block.HeavySiltMarblePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.NamelessOnePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.OldAZhaiPlushieModel;
 import com.qiuyue.goetyominous.client.render.model.equipment.BoneCudgelModel;
@@ -283,6 +284,9 @@ public class ModModelLayers {
 
         event.registerLayerDefinition(NamelessOnePlushieModel.LAYER_LOCATION,
                 NamelessOnePlushieModel::createBodyLayer);
+
+        event.registerLayerDefinition(HeavySiltMarblePlushieModel.LAYER_LOCATION,
+                HeavySiltMarblePlushieModel::createBodyLayer);
 
         event.registerLayerDefinition(DARK_LLAMA_SERVANT,
                 () -> com.qiuyue.goetyominous.client.render.model.DarkLlamaServantModel

@@ -135,6 +135,7 @@ public class ModBlocks {
     public static final RegistryObject<PlushieBlock> PLUSHIE_NETHER_APOLLYON_SECOND = apostlePlushie("plushie_nether_apollyon_second", "nether_apollyon_second", "nether_apollyon_second_light", false);
     public static final RegistryObject<PlushieBlock> PLUSHIE_GREEN_SMITH = modeledPlushie("plushie_green_smith", "green_smith", "green_smith_glow", ModeledPlushieBlock.Kind.GREEN_SMITH);
     public static final RegistryObject<PlushieBlock> PLUSHIE_NAMELESS_ONE = modeledPlushie("plushie_nameless_one", "nameless_one", "nameless_one_glow", ModeledPlushieBlock.Kind.NAMELESS_ONE);
+    public static final RegistryObject<PlushieBlock> PLUSHIE_HEAVY_SILT_MARBLE = heavySiltMarblePlushie("plushie_heavy_silt_marble", "heavy_silt_marble");
 
     private static RegistryObject<PlushieBlock> plushie(String name, String texture) {
         RegistryObject<PlushieBlock> block = BLOCKS.register(name, () -> new PlushieBlock(texture));
@@ -171,6 +172,13 @@ public class ModBlocks {
 
     private static RegistryObject<PlushieBlock> modeledPlushie(String name, String texture, String glowTexture, ModeledPlushieBlock.Kind kind) {
         RegistryObject<PlushieBlock> block = BLOCKS.register(name, () -> new ModeledPlushieBlock(texture, kind, glowTexture));
+        ModItems.ITEMS.register(name, () -> new PlushieBlockItem(block.get()));
+        PLUSHIES.add(block);
+        return block;
+    }
+
+    private static RegistryObject<PlushieBlock> heavySiltMarblePlushie(String name, String texture) {
+        RegistryObject<PlushieBlock> block = BLOCKS.register(name, () -> new HeavySiltMarblePlushieBlock(texture));
         ModItems.ITEMS.register(name, () -> new PlushieBlockItem(block.get()));
         PLUSHIES.add(block);
         return block;

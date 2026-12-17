@@ -195,15 +195,6 @@ public class ModEventHandler {
             }
         }
 
-        if (ServantAllyUtil.isPlayerKill(sourceEntity)
-                && killedEntity.getType() == net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(
-                new net.minecraft.resources.ResourceLocation("goety_supreme", "green_smith"))
-                && killedEntity.getRandom().nextFloat() < 0.25F) {
-            event.getDrops().add(new ItemEntity(killedEntity.level(),
-                    killedEntity.getX(), killedEntity.getY(), killedEntity.getZ(),
-                    new ItemStack(ModBlocks.PLUSHIE_GREEN_SMITH.get().asItem())));
-        }
-
         if (killedEntity instanceof HostileBlackWolf wolf) {
             Entity killer = event.getSource().getDirectEntity();
             if (killer instanceof Player player) {

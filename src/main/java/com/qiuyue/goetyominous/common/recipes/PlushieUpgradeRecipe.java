@@ -35,7 +35,7 @@ public class PlushieUpgradeRecipe extends CustomRecipe {
             if (i == 4) {
                 continue;
             }
-            if (!container.getItem(i).is(Items.WHITE_WOOL)) {
+            if (!plushie.isUpgradeMaterial(container.getItem(i))) {
                 return false;
             }
         }

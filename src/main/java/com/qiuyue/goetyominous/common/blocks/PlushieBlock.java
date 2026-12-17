@@ -19,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -125,6 +126,10 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         return true;
     }
 
+    public boolean isUpgradeMaterial(ItemStack stack) {
+        return stack.is(Items.WHITE_WOOL);
+    }
+
     public boolean isIndestructible() {
         return EXPLOSION_PROOF_TEXTURE.equals(this.name);
     }
@@ -147,7 +152,7 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         if ("skillupper".equals(this.name)) {
             return level.random.nextBoolean() ? SoundEvents.AXOLOTL_HURT : SoundEvents.AXOLOTL_DEATH;
         }
-        if ("wu1wu2".equals(this.name)) {
+        if ("wu1wu2".equals(this.name) || "heavy_silt_marble".equals(this.name)) {
             return SoundEvents.GENERIC_SPLASH;
         }
         if (this instanceof ApostlePlushieBlock) {

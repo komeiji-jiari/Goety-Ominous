@@ -10,7 +10,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class ModeledPlushieBlock extends PlushieBlock {
     public enum Kind {
         GREEN_SMITH,
-        NAMELESS_ONE
+        NAMELESS_ONE,
+        HEAVY_SILT_MARBLE
     }
 
     public static final float MODEL_SCALE = 0.85F;
