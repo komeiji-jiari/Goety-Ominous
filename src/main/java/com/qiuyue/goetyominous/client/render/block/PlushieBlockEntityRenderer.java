@@ -75,14 +75,9 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
 
     public static void renderPlushie(PlushieBlockEntity blockEntity, float partialTicks, float rotateY,
                                      BlockState blockstate, PoseStack poseStack, MultiBufferSource buffer, int light) {
-        int size = blockstate.getValue(PlushieBlock.SIZE);
-        net.minecraft.core.Direction away = blockstate.getValue(PlushieBlock.FACING);
-        net.minecraft.core.Direction left = away.getCounterClockWise();
-        double centerX = 0.5D + (size - 1) * 0.5D * (away.getStepX() + left.getStepX());
-        double centerZ = 0.5D + (size - 1) * 0.5D * (away.getStepZ() + left.getStepZ());
         poseStack.pushPose();
-        poseStack.translate(centerX, 0.0D, centerZ);
-        poseStack.scale(-(float) size, -(float) size, (float) size);
+        poseStack.translate(0.5D, 0.0D, 0.5D);
+        poseStack.scale(-1.0F, -1.0F, 1.0F);
         float f = blockEntity.getAnimation(partialTicks);
         VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(getTexture(blockEntity.getBlockState())));
         if (blockstate.getBlock() instanceof ModeledPlushieBlock modeled) {
@@ -133,13 +128,12 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
         poseStack.popPose();
     }
 
-    public static void renderItemPlushie(ItemStack stack, BlockState blockState, float rotateY, int size,
+    public static void renderItemPlushie(ItemStack stack, BlockState blockState, float rotateY,
                                          PoseStack poseStack, MultiBufferSource buffer, int light) {
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.0D, 0.5D);
         poseStack.scale(-1.0F, -1.0F, 1.0F);
-        float scale = 0.5F * size;
-        poseStack.scale(scale, scale, scale);
+        poseStack.scale(0.5F, 0.5F, 0.5F);
         VertexConsumer consumer = ItemRenderer.getFoilBufferDirect(buffer,
                 RenderType.entityTranslucent(getTexture(blockState)), true, stack.hasFoil());
         if (blockState.getBlock() instanceof ModeledPlushieBlock modeled) {

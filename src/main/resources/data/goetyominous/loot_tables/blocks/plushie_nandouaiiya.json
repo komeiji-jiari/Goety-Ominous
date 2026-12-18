@@ -11,12 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goetyominous:plushie_nandouaiiya",
-          "functions": [
-            {
-              "function": "goetyominous:plushie_size"
-            }
-          ]
+          "name": "goetyominous:plushie_nandouaiiya"
         }
       ],
       "rolls": 1.0

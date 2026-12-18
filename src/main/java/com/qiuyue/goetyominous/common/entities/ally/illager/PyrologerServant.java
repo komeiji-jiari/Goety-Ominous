@@ -167,7 +167,7 @@ public class PyrologerServant extends SpellcasterIllagerServant {
                 && this.animResetTicks > 0) {
             return;
         }
-        if (state != ANIM_FIRE_BREATH_LOOP && state != ANIM_FIRE_BREATH_END) {
+        if (state != ANIM_FIRE_BREATH_END) {
             this.setFireBreathLock(false, 0.0F, 0.0F);
         }
         this.entityData.set(ANIM_STATE, state);
@@ -527,9 +527,6 @@ public class PyrologerServant extends SpellcasterIllagerServant {
 
         @Override
         public void tick() {
-            if (PyrologerServant.this.entityData.get(DATA_BREATH_LOCK)) {
-                return;
-            }
             LivingEntity target = PyrologerServant.this.getTarget();
             if (target != null) {
                 MobUtil.instaLook(PyrologerServant.this, target);
@@ -933,13 +930,12 @@ public class PyrologerServant extends SpellcasterIllagerServant {
                 --this.chargeTicks;
                 if (this.chargeTicks == 0) {
                     PyrologerServant.this.setAnimationState(ANIM_FIRE_BREATH_LOOP);
-                    LivingEntity target = PyrologerServant.this.getTarget();
-                    if (target != null) {
-                        MobUtil.instaLook(PyrologerServant.this, target);
-                    }
-                    PyrologerServant.this.setFireBreathLock(true,
-                            PyrologerServant.this.getYRot(), PyrologerServant.this.getXRot());
                 }
+            }
+            LivingEntity target = PyrologerServant.this.getTarget();
+            if (target != null && (this.chargeTicks > 0 || this.sprayTicks < this.sprayDuration)) {
+                MobUtil.instaLook(PyrologerServant.this, target);
+                PyrologerServant.this.getLookControl().setLookAt(target, 180.0F, 180.0F);
             }
             if (this.chargeTicks <= 0 && this.sprayTicks < this.sprayDuration) {
                 SpellStat stats = WandUtil.getStats(PyrologerServant.this, this.spell);
@@ -959,6 +955,7 @@ public class PyrologerServant extends SpellcasterIllagerServant {
         public void stop() {
             PyrologerServant.this.fireBreathCasting = false;
             PyrologerServant.this.setAnimationState(ANIM_FIRE_BREATH_END);
+            PyrologerServant.this.setFireBreathLock(true, PyrologerServant.this.getYRot(), PyrologerServant.this.getXRot());
             PyrologerServant.this.spellCastingTickCount = 0;
             PyrologerServant.this.setIsCastingSpell(IllagerServantSpell.NONE);
             PyrologerServant.this.spellCool = 40;

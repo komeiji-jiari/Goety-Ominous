@@ -11,12 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goetyominous:plushie_guzhengxing",
-          "functions": [
-            {
-              "function": "goetyominous:plushie_size"
-            }
-          ]
+          "name": "goetyominous:plushie_guzhengxing"
         }
       ],
       "rolls": 1.0

@@ -11,12 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goetyominous:plushie_alasj_xiaoniao",
-          "functions": [
-            {
-              "function": "goetyominous:plushie_size"
-            }
-          ]
+          "name": "goetyominous:plushie_alasj_xiaoniao"
         }
       ],
       "rolls": 1.0

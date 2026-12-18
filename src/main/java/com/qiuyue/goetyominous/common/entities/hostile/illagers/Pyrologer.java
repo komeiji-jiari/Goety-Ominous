@@ -249,7 +249,7 @@ public class Pyrologer extends HuntingIllagerEntity {
                 && this.animResetTicks > 0) {
             return;
         }
-        if (state != ANIM_FIRE_BREATH_LOOP && state != ANIM_FIRE_BREATH_END) {
+        if (state != ANIM_FIRE_BREATH_END) {
             this.setFireBreathLock(false, 0.0F, 0.0F);
         }
         this.entityData.set(ANIM_STATE, state);
@@ -526,9 +526,6 @@ public class Pyrologer extends HuntingIllagerEntity {
 
         @Override
         public void tick() {
-            if (Pyrologer.this.entityData.get(DATA_BREATH_LOCK)) {
-                return;
-            }
             LivingEntity target = Pyrologer.this.getTarget();
             if (target != null) {
                 MobUtil.instaLook(Pyrologer.this, target);
@@ -755,13 +752,12 @@ public class Pyrologer extends HuntingIllagerEntity {
                 --this.chargeTicks;
                 if (this.chargeTicks == 0) {
                     Pyrologer.this.setAnimationState(ANIM_FIRE_BREATH_LOOP);
-                    LivingEntity target = Pyrologer.this.getTarget();
-                    if (target != null) {
-                        MobUtil.instaLook(Pyrologer.this, target);
-                    }
-                    Pyrologer.this.setFireBreathLock(true,
-                            Pyrologer.this.getYRot(), Pyrologer.this.getXRot());
                 }
+            }
+            LivingEntity target = Pyrologer.this.getTarget();
+            if (target != null && (this.chargeTicks > 0 || this.sprayTicks < this.sprayDuration)) {
+                MobUtil.instaLook(Pyrologer.this, target);
+                Pyrologer.this.getLookControl().setLookAt(target, 180.0F, 180.0F);
             }
             if (this.chargeTicks <= 0 && this.sprayTicks < this.sprayDuration) {
                 SpellStat stats = WandUtil.getStats(Pyrologer.this, this.spell);
@@ -781,6 +777,7 @@ public class Pyrologer extends HuntingIllagerEntity {
         public void stop() {
             Pyrologer.this.fireBreathCasting = false;
             Pyrologer.this.setAnimationState(ANIM_FIRE_BREATH_END);
+            Pyrologer.this.setFireBreathLock(true, Pyrologer.this.getYRot(), Pyrologer.this.getXRot());
             Pyrologer.this.spellCastingTickCount = 0;
             Pyrologer.this.setIsCastingSpell(SpellcasterIllager.IllagerSpell.NONE);
             Pyrologer.this.spellCool = 40;

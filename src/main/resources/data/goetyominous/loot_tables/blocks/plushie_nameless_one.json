@@ -11,12 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "goetyominous:plushie_nameless_one",
-          "functions": [
-            {
-              "function": "goetyominous:plushie_size"
-            }
-          ]
+          "name": "goetyominous:plushie_nameless_one"
         }
       ],
       "rolls": 1.0

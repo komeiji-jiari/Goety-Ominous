@@ -18,7 +18,6 @@ public class ModeledPlushieBlock extends PlushieBlock {
     private static final VoxelShape MODEL_SHAPE = Block.box(
             8.0D - 6.262D * MODEL_SCALE, 0.0D, 8.0D - 6.262D * MODEL_SCALE,
             8.0D + 6.262D * MODEL_SCALE, 20.0D * MODEL_SCALE, 8.0D + 6.262D * MODEL_SCALE);
-    private static final VoxelShape[][][][] MODELED_SHAPES = new VoxelShape[3][4][16][75];
 
     private final Kind kind;
     private final String glowTexture;
@@ -42,47 +41,17 @@ public class ModeledPlushieBlock extends PlushieBlock {
     }
 
     @Override
-    public boolean canUpgrade() {
-        return false;
-    }
-
-    @Override
     public boolean isIndestructible() {
         return true;
     }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(SIZE) == 1 ? MODEL_SHAPE : super.getShape(state, level, pos, context);
+        return MODEL_SHAPE;
     }
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(SIZE) == 1 ? MODEL_SHAPE : super.getCollisionShape(state, level, pos, context);
-    }
-
-    @Override
-    protected float getModelHalfWidth() {
-        return 6.262F * MODEL_SCALE;
-    }
-
-    @Override
-    protected float getModelZMin() {
-        return -6.262F * MODEL_SCALE;
-    }
-
-    @Override
-    protected float getModelZMax() {
-        return 6.262F * MODEL_SCALE;
-    }
-
-    @Override
-    protected float getModelTop() {
-        return 20.0F * MODEL_SCALE;
-    }
-
-    @Override
-    protected VoxelShape[][][][] getShapeCache() {
-        return MODELED_SHAPES;
+        return MODEL_SHAPE;
     }
 }

@@ -1,7 +1,6 @@
 package com.qiuyue.goetyominous.common.blocks;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -16,27 +15,17 @@ public class HeavySiltMarblePlushieBlock extends ModeledPlushieBlock {
     }
 
     @Override
-    public boolean canUpgrade() {
-        return true;
-    }
-
-    @Override
     public boolean isIndestructible() {
         return false;
     }
 
     @Override
-    public boolean isUpgradeMaterial(ItemStack stack) {
-        return stack.is(com.Polarice3.Goety.common.blocks.ModBlocks.SILT_MARBLE_HEAVY_BLOCK.get().asItem());
-    }
-
-    @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(SIZE) == 1 ? CUBE_SHAPE : super.getShape(state, level, pos, context);
+        return CUBE_SHAPE;
     }
 
     @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(SIZE) == 1 ? CUBE_SHAPE : super.getCollisionShape(state, level, pos, context);
+        return CUBE_SHAPE;
     }
 }

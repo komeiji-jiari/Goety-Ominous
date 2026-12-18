@@ -3,9 +3,9 @@ package com.qiuyue.goetyominous.common.entities.ally.illager;
 import com.Polarice3.Goety.client.particles.ModParticleTypes;
 import com.Polarice3.Goety.common.effects.GoetyEffects;
 import com.Polarice3.Goety.common.entities.ally.illager.SpellcasterIllagerServant;
-import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.config.AttributesConfig;
 import com.Polarice3.Goety.init.ModSounds;
+import com.Polarice3.Goety.utils.MathHelper;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
@@ -33,6 +33,8 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.CrossbowAttackMob;
 import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -67,6 +69,7 @@ public class ConquillagerServant extends SpellcasterIllagerServant implements Cr
 
     protected void registerGoals() {
         super.registerGoals();
+        this.goalSelector.addGoal(1, new CommandIllagueGoal(this));
         this.goalSelector.addGoal(3, new IllagerCrossbowGoal<>(this, 1.0D, 16.0F));
     }
 
@@ -92,19 +95,6 @@ public class ConquillagerServant extends SpellcasterIllagerServant implements Cr
 
     public void tick() {
         super.tick();
-
-        for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class,
-                this.getBoundingBox().inflate(8.0D), EntitySelector.NO_CREATIVE_OR_SPECTATOR)) {
-            if (entity.isAlive() && !MobUtil.areAllies(this, entity)
-                    && entity.getMobType() != MobType.UNDEAD
-                    && !(entity instanceof Player)
-                    && !(entity instanceof Owned)
-                    && !(entity instanceof com.Polarice3.Goety.common.entities.ally.Summoned)) {
-                if (this.tickCount % 100 == 0 && this.getRandom().nextInt(20) == 0) {
-                    entity.addEffect(new MobEffectInstance(GoetyEffects.ILLAGUE.get(), 2000, 0, false, false));
-                }
-            }
-        }
 
         if (this.level().isClientSide) {
             if (this.tickCount % 20 == 0) {
@@ -273,6 +263,83 @@ public class ConquillagerServant extends SpellcasterIllagerServant implements Cr
 
     public SoundEvent getCelebrateSound() {
         return ModSounds.CONQUILLAGER_CELEBRATE.get();
+    }
+
+    static class CommandIllagueGoal extends Goal {
+        private final ConquillagerServant conquillager;
+        private LivingEntity victim;
+        private int castTick;
+        private int coolDown;
+
+        public CommandIllagueGoal(ConquillagerServant conquillager) {
+            this.conquillager = conquillager;
+            this.setFlags(EnumSet.of(Flag.LOOK, Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.coolDown > 0) {
+                --this.coolDown;
+                return false;
+            }
+            LivingEntity commandEntity = this.conquillager.getCommandPosEntity();
+            if (commandEntity != null && commandEntity.isAlive()) {
+                this.victim = commandEntity;
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.victim != null && this.victim.isAlive() && this.castTick > 0
+                    && this.conquillager.hurtTime <= 0
+                    && this.conquillager.getTarget() == null;
+        }
+
+        @Override
+        public void start() {
+            this.castTick = 30;
+        }
+
+        @Override
+        public void tick() {
+            if (this.victim == null || !this.victim.isAlive()) {
+                return;
+            }
+            this.conquillager.getLookControl().setLookAt(this.victim, 100.0F, 100.0F);
+            this.conquillager.lookAt(this.victim, 100.0F, 100.0F);
+            if (this.conquillager.distanceTo(this.victim) > 8.0D) {
+                this.conquillager.getNavigation().moveTo(this.victim, 1.0D);
+                return;
+            }
+            this.conquillager.getNavigation().stop();
+            this.conquillager.getMoveControl().strafe(0.0F, 0.0F);
+            --this.castTick;
+            if (this.castTick <= 0) {
+                int duration = this.victim instanceof Villager
+                        || this.victim instanceof WanderingTrader
+                        || this.victim instanceof Player
+                        ? MathHelper.secondsToTicks(300)
+                        : MathHelper.secondsToTicks(100);
+                this.victim.addEffect(new MobEffectInstance(GoetyEffects.ILLAGUE.get(), duration, 0, false, false));
+            }
+        }
+
+        @Override
+        public void stop() {
+            super.stop();
+            this.castTick = 0;
+            this.victim = null;
+            this.conquillager.setCommandPosEntity(null);
+            this.conquillager.setCommandPos(null);
+            this.coolDown = MathHelper.secondsToTicks(3);
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
     }
 
     public static class IllagerCrossbowGoal<T extends PathfinderMob & RangedAttackMob & CrossbowAttackMob>

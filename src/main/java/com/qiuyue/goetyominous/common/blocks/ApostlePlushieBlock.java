@@ -27,11 +27,6 @@ public class ApostlePlushieBlock extends PlushieBlock {
     }
 
     @Override
-    public boolean canUpgrade() {
-        return false;
-    }
-
-    @Override
     public boolean isIndestructible() {
         return true;
     }

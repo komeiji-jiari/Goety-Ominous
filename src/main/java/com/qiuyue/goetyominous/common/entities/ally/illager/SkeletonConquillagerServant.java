@@ -1,24 +1,16 @@
 package com.qiuyue.goetyominous.common.entities.ally.illager;
 
-import com.Polarice3.Goety.client.particles.ModParticleTypes;
-import com.Polarice3.Goety.common.effects.GoetyEffects;
-import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.entities.ally.illager.AbstractIllagerServant;
 import com.Polarice3.Goety.common.entities.ally.undead.skeleton.AbstractSkeletonServant;
 import com.Polarice3.Goety.common.entities.ally.undead.skeleton.SkeletonPillagerServant;
-import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.config.AttributesConfig;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -90,30 +82,4 @@ public class SkeletonConquillagerServant extends SkeletonPillagerServant {
         return MobUtil.createFirework(difficulty * 2, DyeColor.values());
     }
 
-    @Override
-    public void tick() {
-        super.tick();
-
-        for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class,
-                this.getBoundingBox().inflate(8.0D), EntitySelector.NO_CREATIVE_OR_SPECTATOR)) {
-            if (entity.isAlive() && !MobUtil.areAllies(this, entity)
-                    && entity.getMobType() != MobType.UNDEAD
-                    && !(entity instanceof Player)
-                    && !(entity instanceof Owned)
-                    && !(entity instanceof Summoned)) {
-                if (this.tickCount % 100 == 0 && this.getRandom().nextInt(20) == 0) {
-                    entity.addEffect(new MobEffectInstance(GoetyEffects.ILLAGUE.get(), 2000, 0, false, false));
-                }
-            }
-        }
-
-        if (this.level().isClientSide) {
-            if (this.tickCount % 20 == 0) {
-                for (int i = 0; i < 8; ++i) {
-                    this.level().addParticle(ModParticleTypes.PLAGUE_EFFECT.get(), this.getRandomX(0.5D),
-                            this.getRandomY(), this.getRandomZ(0.5D), 0.0D, 0.5D, 0.0D);
-                }
-            }
-        }
-    }
 }

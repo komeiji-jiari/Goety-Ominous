@@ -183,7 +183,7 @@ public class BoundPyrologer extends AbstractBoundIllager {
                 && this.animResetTicks > 0) {
             return;
         }
-        if (state != ANIM_FIRE_BREATH_LOOP && state != ANIM_FIRE_BREATH_END) {
+        if (state != ANIM_FIRE_BREATH_END) {
             this.setFireBreathLock(false, 0.0F, 0.0F);
         }
         this.entityData.set(ANIM_STATE, state);
@@ -544,9 +544,6 @@ public class BoundPyrologer extends AbstractBoundIllager {
 
         @Override
         public void tick() {
-            if (BoundPyrologer.this.entityData.get(DATA_BREATH_LOCK)) {
-                return;
-            }
             LivingEntity target = BoundPyrologer.this.getTarget();
             if (target != null) {
                 MobUtil.instaLook(BoundPyrologer.this, target);
@@ -950,13 +947,12 @@ public class BoundPyrologer extends AbstractBoundIllager {
                 --this.chargeTicks;
                 if (this.chargeTicks == 0) {
                     BoundPyrologer.this.setAnimationState(ANIM_FIRE_BREATH_LOOP);
-                    LivingEntity target = BoundPyrologer.this.getTarget();
-                    if (target != null) {
-                        MobUtil.instaLook(BoundPyrologer.this, target);
-                    }
-                    BoundPyrologer.this.setFireBreathLock(true,
-                            BoundPyrologer.this.getYRot(), BoundPyrologer.this.getXRot());
                 }
+            }
+            LivingEntity target = BoundPyrologer.this.getTarget();
+            if (target != null && (this.chargeTicks > 0 || this.sprayTicks < this.sprayDuration)) {
+                MobUtil.instaLook(BoundPyrologer.this, target);
+                BoundPyrologer.this.getLookControl().setLookAt(target, 180.0F, 180.0F);
             }
             if (this.chargeTicks <= 0 && this.sprayTicks < this.sprayDuration) {
                 SpellStat stats = WandUtil.getStats(BoundPyrologer.this, this.spell);
@@ -976,6 +972,7 @@ public class BoundPyrologer extends AbstractBoundIllager {
         public void stop() {
             BoundPyrologer.this.fireBreathCasting = false;
             BoundPyrologer.this.setAnimationState(ANIM_FIRE_BREATH_END);
+            BoundPyrologer.this.setFireBreathLock(true, BoundPyrologer.this.getYRot(), BoundPyrologer.this.getXRot());
             BoundPyrologer.this.spellCastingTickCount = 0;
             BoundPyrologer.this.setIsCastingSpell(BoundSpell.NONE);
             BoundPyrologer.this.spellCool = 40;
