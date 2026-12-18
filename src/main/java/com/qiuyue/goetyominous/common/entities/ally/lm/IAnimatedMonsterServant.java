@@ -39,6 +39,7 @@ public class IAnimatedMonsterServant extends Summoned implements LmServantDamage
     public int attackDelayTicks;
     public int attackCooldown;
     public int followTeleportCooldown;
+    public boolean followTeleporting;
     public int customDeathTime;
 
     public int attackDelayTicksValue() {

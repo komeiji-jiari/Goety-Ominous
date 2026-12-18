@@ -1036,21 +1036,23 @@ public class CloudGolemServant extends IAnimatedBossServant {
         ItemStack itemstack = pPlayer.getItemInHand(pHand);
         boolean isOwner = this.getTrueOwner() != null && pPlayer == this.getTrueOwner();
         if (isOwner && this.isAngry() && itemstack.is(ModItems.AIR_RUNE.get())) {
-            if (!pPlayer.getAbilities().instabuild) {
-                itemstack.shrink(1);
-            }
-            this.setTextureVariant(0);
-            this.attackLock = 0;
-            this.setHealth(this.getMaxHealth());
-            this.playSound(SoundEvents.BEACON_DEACTIVATE, 2.0F, 0.8F);
-            if (this.level() instanceof ServerLevel serverLevel) {
-                for (int i = 0; i < 7; ++i) {
-                    double d0 = this.random.nextGaussian() * 0.02D;
-                    double d1 = this.random.nextGaussian() * 0.02D;
-                    double d2 = this.random.nextGaussian() * 0.02D;
-                    serverLevel.sendParticles(ParticleTypes.HEART,
-                            this.getRandomX(1.0D), this.getY() + this.getBbHeight() + 0.3F, this.getRandomZ(1.0D),
-                            0, d0, d1, d2, 0.5F);
+            if (!this.level().isClientSide) {
+                if (!pPlayer.getAbilities().instabuild) {
+                    itemstack.shrink(1);
+                }
+                this.setTextureVariant(0);
+                this.attackLock = 0;
+                this.setHealth(this.getMaxHealth());
+                this.playSound(SoundEvents.BEACON_DEACTIVATE, 2.0F, 0.8F);
+                if (this.level() instanceof ServerLevel serverLevel) {
+                    for (int i = 0; i < 7; ++i) {
+                        double d0 = this.random.nextGaussian() * 0.02D;
+                        double d1 = this.random.nextGaussian() * 0.02D;
+                        double d2 = this.random.nextGaussian() * 0.02D;
+                        serverLevel.sendParticles(ParticleTypes.HEART,
+                                this.getRandomX(1.0D), this.getY() + this.getBbHeight() + 0.3F, this.getRandomZ(1.0D),
+                                0, d0, d1, d2, 0.5F);
+                    }
                 }
             }
             return InteractionResult.SUCCESS;
@@ -1079,7 +1081,7 @@ public class CloudGolemServant extends IAnimatedBossServant {
             pPlayer.swing(pHand);
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
-        if (isOwner && itemstack.isEmpty() && !this.isSleep() && this.weatherCooldown <= 0) {
+        if (isOwner && itemstack.isEmpty() && !this.isSleep() && !this.isWeatherOnCooldown()) {
             if (this.level() instanceof ServerLevel serverLevel) {
                 if (this.getAttackState() == 0) {
                     this.getNavigation().stop();

@@ -289,7 +289,7 @@ public class FracturedApostleServant extends IAnimatedMobServant {
                 continue;
             }
             boolean flag = entityHit.hurt(this.damageSources().mobAttack(this),
-                    (float) (damage * this.damageMultiplier()));
+                    damage);
             if (flag) {
                 this.playSound(soundEvent, 1.0F, pitch);
             }

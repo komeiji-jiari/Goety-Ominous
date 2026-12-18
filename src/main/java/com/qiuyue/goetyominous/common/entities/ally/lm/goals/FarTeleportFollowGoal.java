@@ -80,6 +80,7 @@ public abstract class FarTeleportFollowGoal<T extends IAnimatedMonsterServant> e
             this.teleportTicks = this.teleportDuration();
             this.summonedEntity.followTeleportCooldown = TELEPORT_COOLDOWN;
             this.saveTeleportPosition(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+            this.summonedEntity.followTeleporting = true;
             this.summonedEntity.setAttackState(this.teleportState());
             return;
         }
@@ -87,6 +88,7 @@ public abstract class FarTeleportFollowGoal<T extends IAnimatedMonsterServant> e
     }
 
     private void endTeleport() {
+        this.summonedEntity.followTeleporting = false;
         if (this.summonedEntity.getAttackState() == this.teleportState()) {
             this.summonedEntity.setAttackState(0);
         }

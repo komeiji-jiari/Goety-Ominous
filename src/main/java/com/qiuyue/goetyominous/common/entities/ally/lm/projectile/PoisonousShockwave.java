@@ -13,6 +13,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -27,6 +28,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
+import java.util.UUID;
 
 public class
 PoisonousShockwave extends Entity implements ISpellEntity {
@@ -35,6 +37,7 @@ PoisonousShockwave extends Entity implements ISpellEntity {
     private int lifeTicks = 3;
     private boolean clientSideAttackStarted;
     private LivingEntity caster;
+    private UUID casterUuid;
 
     private static final EntityDataAccessor<Float> DAMAGE = SynchedEntityData.defineId(PoisonousShockwave.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(PoisonousShockwave.class, EntityDataSerializers.FLOAT);
@@ -114,19 +117,32 @@ PoisonousShockwave extends Entity implements ISpellEntity {
 
     public void setCaster(@Nullable LivingEntity casterIn) {
         this.caster = casterIn;
+        this.casterUuid = casterIn == null ? null : casterIn.getUUID();
     }
 
     @Nullable
     public LivingEntity getCaster() {
+        if (this.caster == null && this.casterUuid != null && this.level() instanceof ServerLevel serverLevel) {
+            Entity entity = serverLevel.getEntity(this.casterUuid);
+            if (entity instanceof LivingEntity livingEntity) {
+                this.caster = livingEntity;
+            }
+        }
         return this.caster;
     }
 
     protected void readAdditionalSaveData(CompoundTag compound) {
         this.warmupDelayTicks = compound.getInt("Warmup");
+        if (compound.hasUUID("Owner")) {
+            this.casterUuid = compound.getUUID("Owner");
+        }
     }
 
     protected void addAdditionalSaveData(CompoundTag compound) {
         compound.putInt("Warmup", this.warmupDelayTicks);
+        if (this.casterUuid != null) {
+            compound.putUUID("Owner", this.casterUuid);
+        }
     }
 
     public int getColor(){

@@ -96,6 +96,14 @@ public class HauntedKnightServant extends IAnimatedMonsterServant {
     }
 
     @Override
+    public void aiStep() {
+        super.aiStep();
+        if (this.horizontalCollision && this.isInWall()) {
+            this.setDeltaMovement(this.getDeltaMovement().add(0.1D, 0.0D, 0.1D));
+        }
+    }
+
+    @Override
     public double getFollowSpeed() {
         return 1.0D;
     }
@@ -355,7 +363,7 @@ public class HauntedKnightServant extends IAnimatedMonsterServant {
             if (entityHit == this.getTarget()) {
                 this.playAttackSound();
                 boolean hurt = entityHit.hurt(this.damageSources().mobAttack(this),
-                        (float) (damage * this.damageMultiplier()));
+                        damage);
                 if (hurt && this.getAttackState() == 8) {
                     entityHit.addEffect(new MobEffectInstance(ModEffects.STUN.get(), 15, 0));
                 }
@@ -366,7 +374,7 @@ public class HauntedKnightServant extends IAnimatedMonsterServant {
             }
             this.playAttackSound();
             boolean hurt = entityHit.hurt(this.damageSources().mobAttack(this),
-                    (float) (damage * this.damageMultiplier()));
+                    damage);
             ++extraMobs;
             if (hurt && this.getAttackState() == 8) {
                 entityHit.addEffect(new MobEffectInstance(ModEffects.STUN.get(), 15, 0));

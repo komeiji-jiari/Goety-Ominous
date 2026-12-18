@@ -69,10 +69,10 @@ public class AncientGuardianServant extends IAnimatedMiniBossServant {
             {20, 23, 1}, {23, 26, 2}, {26, 33, 3}, {33, 36, 2}, {36, 39, 1},
             {42, 46, -1}, {46, 49, 1}, {52, 55, 2}, {55, 61, 3}, {61, 64, 2}, {64, 66, 1}, {66, 69, -1}
     };
-    private static final int[][] GRAB_MOB_RANGES = {
-            {3, 6, 1, 0}, {6, 9, 0, 1}, {9, 12, 0, 2}, {12, 13, 0, 1}, {13, 14, 1, 0}, {14, 20, 2, -1},
-            {20, 23, 1, 0}, {23, 26, 0, 1}, {26, 33, 0, 2}, {33, 36, 0, 1}, {36, 39, 1, 0},
-            {42, 46, 2, -1}, {46, 49, 1, 0}, {52, 55, 0, 1}, {55, 61, 0, 2}, {61, 64, 0, 1}, {64, 66, 1, 0}, {66, 69, 2, -1}
+    private static final float[][] GRAB_MOB_RANGES = {
+            {3, 6, 1.0F, 1}, {6, 9, 0.5F, 2}, {9, 12, 0.0F, 3}, {12, 13, 0.5F, 2}, {13, 14, 1.0F, 1}, {14, 20, 2.0F, 0},
+            {20, 23, 1.0F, 1}, {23, 26, 0.5F, 2}, {26, 33, 0.0F, 3}, {33, 36, 0.5F, 2}, {36, 39, 1.0F, 1},
+            {42, 46, 2.0F, 0}, {46, 49, 1.0F, 1}, {52, 55, 0.5F, 2}, {55, 61, 0.0F, 3}, {61, 64, 0.5F, 2}, {64, 66, 1.0F, 1}, {66, 69, 2.0F, 0}
     };
 
     private int stunCooldown;
@@ -608,6 +608,7 @@ public class AncientGuardianServant extends IAnimatedMiniBossServant {
                 boolean hurt = entityHit.hurt(this.damageSources().mobAttack(this), damage);
 
                 if (this.getAttackState() == 4) {
+                    this.playSound(SoundEvents.ANVIL_PLACE, 1.0F, 0.5F);
                     if (hurt) {
                         this.launch(entityHit, true);
                     }
@@ -615,6 +616,9 @@ public class AncientGuardianServant extends IAnimatedMiniBossServant {
                         entityHit.addEffect(new MobEffectInstance(ModEffects.STUN.get(), 40, 0));
                     } else if (!(entityHit instanceof Player)) {
                         entityHit.addEffect(new MobEffectInstance(ModEffects.STUN.get(), 80, 0));
+                    }
+                    if (this.attackTicks == 20) {
+                        this.playSound(ModSounds.ANCHOR_HIT.get(), 1.0F, 1.0F);
                     }
                 }
                 if (this.getAttackState() == 17 && hurt) {
@@ -628,8 +632,14 @@ public class AncientGuardianServant extends IAnimatedMiniBossServant {
                         this.stopAllAnimationStates();
                     }
                 }
-                if (this.getAttackState() == 6 && this.attackTicks == 68 && hurt) {
-                    this.launch(entityHit, true);
+                if (this.getAttackState() == 6) {
+                    this.playSound(ModSounds.ANCHOR_HIT.get(), 1.0F, 1.0F);
+                    if (this.attackTicks == 41) {
+                        this.playSound(ModSounds.ANCHOR_HIT.get(), 1.0F, 1.0F);
+                    }
+                    if (this.attackTicks == 68 && hurt) {
+                        this.launch(entityHit, true);
+                    }
                 }
                 if (entityHit instanceof Player && entityHit.isBlocking() && shieldBreakTicks > 0) {
                     disableShield(entityHit, shieldBreakTicks);
@@ -700,7 +710,6 @@ public class AncientGuardianServant extends IAnimatedMiniBossServant {
             }
             if (this.attackTicks == 20) {
                 this.AreaAttack(6.5F, 4.0F, 100.0F, 16.0F, 40);
-                this.playSound(ModSounds.ANCHOR_HIT.get(), 1.0F, 1.0F);
             }
         }
 
@@ -777,20 +786,21 @@ public class AncientGuardianServant extends IAnimatedMiniBossServant {
             }
             return;
         }
-        for (int[] range : GRAB_MOB_RANGES) {
+        for (float[] range : GRAB_MOB_RANGES) {
             if (this.attackTicks < range[0] || this.attackTicks > range[1]) {
                 continue;
             }
+            this.yHeadRot = this.yBodyRot;
             Vec3 targetPosition = this.grabPosition(range[2], range[3], angle);
-            target.setDeltaMovement(targetPosition.subtract(target.position()).scale(0.2D));
+            target.setPos(targetPosition);
             break;
         }
     }
 
-    private Vec3 grabPosition(float radius, int heightOffset, float angle) {
-        double extraX = radius * Mth.sin((float) Math.PI + angle) + 0.5D;
+    private Vec3 grabPosition(float radius, float heightOffset, float angle) {
+        double extraX = radius * Mth.sin((float) (Math.PI + (double) angle)) + 0.5D;
         double extraZ = radius * Mth.cos(angle) - 0.5D * Mth.sin(angle);
-        return new Vec3(this.getX() + extraX, this.getY() + heightOffset, this.getZ() + extraZ);
+        return new Vec3(this.getX() + extraX, this.getY() + (double) heightOffset, this.getZ() + extraZ);
     }
 
     private void spawnShockwave(double x, double z, double minY, double maxY, float rotation, int delay) {

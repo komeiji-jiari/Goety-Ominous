@@ -1103,7 +1103,7 @@ public class BeheadedKnightServant extends IAnimatedMiniBossServant {
                     || this.isAlliedTo(entityHit) || entityHit instanceof BeheadedKnightServant || entityHit == this) {
                 continue;
             }
-            boolean flag = entityHit.hurt(this.damageSources().mobAttack(this), (float) (damage * this.damageMultiplier()));
+            boolean flag = entityHit.hurt(this.damageSources().mobAttack(this), damage);
             if (flag) {
                 EntityUtil.cancelBuffs(entityHit);
                 entityHit.invulnerableTime = 0;
@@ -1132,7 +1132,7 @@ public class BeheadedKnightServant extends IAnimatedMiniBossServant {
             if (this.isAlliedTo(entityHit) || entityHit == this) {
                 continue;
             }
-            boolean flag = entityHit.hurt(this.damageSources().mobAttack(this), (float) (damage * this.damageMultiplier()));
+            boolean flag = entityHit.hurt(this.damageSources().mobAttack(this), damage);
             if (flag && launch) {
                 EntityUtil.cancelBuffs(entityHit);
                 entityHit.invulnerableTime = 0;

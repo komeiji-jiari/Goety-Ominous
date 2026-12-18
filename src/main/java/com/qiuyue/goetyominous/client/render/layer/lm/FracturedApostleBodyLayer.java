@@ -29,7 +29,7 @@ public class FracturedApostleBodyLayer
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight,
                        FracturedApostleServant entity, float limbSwing, float limbSwingAmount,
                        float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (entity.getAttackState() == 8 && entity.getAttackTicks() < 60) {
+        if (entity.getAttackState() == 8 && entity.getAttackTicks() >= 60) {
             return;
         }
         float alpha = Math.max(1.0F - Math.min(entity.bodyFadeAway.getAnimationFraction(), 1.0F) - 0.5F, 0.0F);

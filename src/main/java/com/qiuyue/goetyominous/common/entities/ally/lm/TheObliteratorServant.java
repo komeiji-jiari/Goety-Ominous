@@ -2,6 +2,7 @@ package com.qiuyue.goetyominous.common.entities.ally.lm;
 
 import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.utils.MobUtil;
+import com.qiuyue.goetyominous.utils.ServantAllyUtil;
 import com.qiuyue.goetyominous.common.entities.ally.lm.goals.IMoveGoal;
 import com.qiuyue.goetyominous.common.entities.ally.lm.goals.obliterator.AmbushGoal;
 import com.qiuyue.goetyominous.common.entities.ally.lm.goals.obliterator.AmbushLongerGoal;
@@ -1077,7 +1078,7 @@ public class TheObliteratorServant extends IAnimatedBossServant {
 
     @Override
     public void tick() {
-        if (this.getAttackState() == 21 && this.attackTicks == 6) {
+        if (this.followTeleporting && this.getAttackState() == 21 && this.attackTicks == 6) {
             this.teleport(this.lastX, this.lastY, this.lastZ);
         }
         super.tick();
@@ -2413,7 +2414,7 @@ public class TheObliteratorServant extends IAnimatedBossServant {
             if (this.attackTicks > 20 && this.attackTicks < 30) {
                 List<LivingEntity> entities = this.getEntityLivingBaseNearby(10.0, 3.0, 10.0, 10.0);
                 for (LivingEntity entity : entities) {
-                    if (entity == this) continue;
+                    if (ServantAllyUtil.areAllied(this, entity)) continue;
                     double angle = (this.getAngleBetweenEntities(this, entity) + 90.0) * Math.PI / 180.0;
                     double distance = this.distanceTo(entity) - 2.0F;
                     entity.setDeltaMovement(entity.getDeltaMovement().add(Math.min(1.0 / (distance * distance), 1.0) * -1.0 * Math.cos(angle), 0.0D, Math.min(1.0 / (distance * distance), 1.0) * -1.0 * Math.sin(angle)));
@@ -3409,7 +3410,7 @@ public class TheObliteratorServant extends IAnimatedBossServant {
                         this.target().getZ() + (double) vec18 * vecZ + (double) (f125 * offset));
             }
         }
-        if (this.getAttackState() == 21) {
+        if (this.getAttackState() == 21 && !this.followTeleporting) {
             if (this.attackTicks == 11 && this.targetIsNotNull()) {
                 this.playSound(ModSounds.ANNIHILATION_LASER_CHARGE.get(), 3.0F, 1.5F);
             }
@@ -3637,7 +3638,7 @@ public class TheObliteratorServant extends IAnimatedBossServant {
             }
             if (this.attackTicks > 2 && this.attackTicks < 21) {
                 for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(7.0))) {
-                    if (!entity.onGround() || entity == this || entity instanceof Player player && player.getAbilities().invulnerable) continue;
+                    if (!entity.onGround() || ServantAllyUtil.areAllied(this, entity) || entity instanceof Player player && player.getAbilities().invulnerable) continue;
                     Vec3 diff = entity.position().subtract(this.position().add(0.0, 0.0, 0.0));
                     diff = diff.normalize().scale(0.015);
                     entity.setDeltaMovement(entity.getDeltaMovement().subtract(diff));
@@ -3652,7 +3653,7 @@ public class TheObliteratorServant extends IAnimatedBossServant {
                 this.createCircularLightningParticle(3.5F, 0.0F, 5, 2.5F);
                 this.playSound(ModSounds.ULTIMATE_FLAME_IMPACT.get(), 3.0F, 1.0F);
                 for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(25.0))) {
-                    if (!entity.onGround() || entity == this || entity instanceof Player player && player.getAbilities().invulnerable) continue;
+                    if (!entity.onGround() || ServantAllyUtil.areAllied(this, entity) || entity instanceof Player player && player.getAbilities().invulnerable) continue;
                     entity.setDeltaMovement(0.0, (double) 0.35F, 0.0);
                     EntityUtil.applyPlayerDeltaMovement(entity);
                 }

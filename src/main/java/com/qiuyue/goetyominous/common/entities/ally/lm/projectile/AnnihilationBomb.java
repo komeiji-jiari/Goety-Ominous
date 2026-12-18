@@ -1,6 +1,6 @@
 package com.qiuyue.goetyominous.common.entities.ally.lm.projectile;
 
-import com.Polarice3.Goety.utils.MobUtil;
+import com.qiuyue.goetyominous.utils.ServantAllyUtil;
 import net.miauczel.legendary_monsters.Particle.ModParticles;
 import net.miauczel.legendary_monsters.Particle.custom.AnnihilationBombTrail;
 import net.miauczel.legendary_monsters.damagetype.ModDamageTypes;
@@ -18,7 +18,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.TamableAnimal;
 import com.Polarice3.Goety.common.entities.projectiles.SpellThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
@@ -90,11 +89,8 @@ public class AnnihilationBomb extends SpellThrowableProjectile {
         if (owner == null || target == owner) {
             return;
         }
-        if (target instanceof TamableAnimal animal && animal.getOwner() == owner) {
-            return;
-        }
         if (target instanceof LivingEntity living && owner instanceof LivingEntity livingOwner) {
-            if (MobUtil.areAllies(livingOwner, living)) {
+            if (ServantAllyUtil.areAllied(livingOwner, living)) {
                 return;
             }
             living.hurt(ModDamageTypes.causeAnnihilationDamage(livingOwner, livingOwner),

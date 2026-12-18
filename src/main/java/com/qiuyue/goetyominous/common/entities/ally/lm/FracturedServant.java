@@ -170,7 +170,7 @@ public class FracturedServant extends IAnimatedMobServant {
                 continue;
             }
             boolean flag = entityHit.hurt(this.damageSources().mobAttack(this),
-                    (float) (damage * this.damageMultiplier()));
+                    damage);
             if (flag) {
                 EntityUtil.cancelBuffs(entityHit);
                 this.playSound(soundEvent, 1.0F, pitch);

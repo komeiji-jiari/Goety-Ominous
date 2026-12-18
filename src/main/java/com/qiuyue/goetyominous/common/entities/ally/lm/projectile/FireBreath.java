@@ -2,6 +2,7 @@ package com.qiuyue.goetyominous.common.entities.ally.lm.projectile;
 
 import com.qiuyue.goetyominous.utils.ServantAllyUtil;
 import net.miauczel.legendary_monsters.Particle.ModParticles;
+import net.miauczel.legendary_monsters.entity.AnimatedMonster.Mobs.Lava_eaterEntity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -110,7 +111,7 @@ public class FireBreath extends Entity {
             boolean inRange = entityHitDistance <= (float) (this.tickCount / 2) + 1.0F;
             boolean yawCheck = entityRelativeYaw <= 22.5F && entityRelativeYaw >= -22.5F || entityRelativeYaw >= 337.5F || entityRelativeYaw <= -337.5F;
             boolean pitchCheck = entityRelativePitch <= 22.5F && entityRelativePitch >= -22.5F || entityRelativePitch >= 337.5F || entityRelativePitch <= -337.5F;
-            boolean closeCheck = this.caster != null && entityHitDistance <= 2.0F;
+            boolean closeCheck = this.caster instanceof Lava_eaterEntity && entityHitDistance <= 2.0F;
             if ((!inRange || !yawCheck || !pitchCheck) && !closeCheck
                     || this.tickCount % 3 != 0
                     || this.isAlliedTo(entityHit)

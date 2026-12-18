@@ -2,6 +2,7 @@ package com.qiuyue.goetyominous.common.entities.ally.lm.projectile;
 
 import com.qiuyue.goetyominous.client.particle.lm.PhantomDaggerTrail;
 import net.miauczel.legendary_monsters.entity.client.ControlledAnim;
+import com.qiuyue.goetyominous.common.entities.ally.lm.FracturedApostleServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ServantMath;
 import com.qiuyue.goetyominous.common.init.lm.LmDamageTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -165,11 +166,11 @@ public class ThrownPhantomDagger extends ServantFlyingProjectile {
             return;
         }
 
-        float m = ServantMath.toPercent(livingTarget.getMaxHealth());
+        float m = livingOwner instanceof Player ? 0.0F : ServantMath.toPercent(livingTarget.getMaxHealth());
         boolean hurt = livingTarget.hurt(LmDamageTypes.ghostly(livingOwner),
                 this.getDamage() + m);
 
-        if (hurt) {
+        if (hurt && !(livingOwner instanceof Player) && !(livingOwner instanceof FracturedApostleServant)) {
             livingOwner.heal(3.0F);
         }
     }

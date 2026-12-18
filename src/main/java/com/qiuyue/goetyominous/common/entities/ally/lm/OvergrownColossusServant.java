@@ -66,6 +66,11 @@ public class OvergrownColossusServant extends IAnimatedMiniBossServant {
         return com.Polarice3.Goety.init.ModMobType.NATURAL;
     }
 
+    @Override
+    public double damageMultiplier() {
+        return LmConfig.OvergrownColossusServantDamageMultiplier.get();
+    }
+
     protected boolean shouldDespawnInPeaceful() {
         return false;
     }
@@ -432,19 +437,21 @@ public class OvergrownColossusServant extends IAnimatedMiniBossServant {
 
         if (isOwner && this.getHealth() < this.getMaxHealth()
                 && (item == Items.MOSS_BLOCK || item == Items.MOSS_CARPET)) {
-            if (!pPlayer.getAbilities().instabuild) {
-                itemstack.shrink(1);
-            }
-            this.playSound(SoundEvents.MOSS_PLACE, 1.0F, 1.0F);
-            this.heal(2.0F);
-            if (this.level() instanceof ServerLevel serverLevel) {
-                for (int i = 0; i < 7; ++i) {
-                    double d0 = this.random.nextGaussian() * 0.02D;
-                    double d1 = this.random.nextGaussian() * 0.02D;
-                    double d2 = this.random.nextGaussian() * 0.02D;
-                    serverLevel.sendParticles(ParticleTypes.HEART,
-                            this.getRandomX(1.0D), this.getY() + this.getBbHeight() + 0.3F, this.getRandomZ(1.0D),
-                            0, d0, d1, d2, 0.5F);
+            if (!this.level().isClientSide) {
+                if (!pPlayer.getAbilities().instabuild) {
+                    itemstack.shrink(1);
+                }
+                this.playSound(SoundEvents.MOSS_PLACE, 1.0F, 1.0F);
+                this.heal(2.0F);
+                if (this.level() instanceof ServerLevel serverLevel) {
+                    for (int i = 0; i < 7; ++i) {
+                        double d0 = this.random.nextGaussian() * 0.02D;
+                        double d1 = this.random.nextGaussian() * 0.02D;
+                        double d2 = this.random.nextGaussian() * 0.02D;
+                        serverLevel.sendParticles(ParticleTypes.HEART,
+                                this.getRandomX(1.0D), this.getY() + this.getBbHeight() + 0.3F, this.getRandomZ(1.0D),
+                                0, d0, d1, d2, 0.5F);
+                    }
                 }
             }
             return InteractionResult.SUCCESS;

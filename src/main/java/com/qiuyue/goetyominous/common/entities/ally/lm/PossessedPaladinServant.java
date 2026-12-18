@@ -3250,6 +3250,25 @@ public class PossessedPaladinServant extends IAnimatedBossServant {
         return this.getAttackState() == 20 || this.getAttackState() == 26;
     }
 
+    @Override
+    public boolean canBePushedByEntity(Entity entity) {
+        return this.getAttackState() != 20 && super.canBePushedByEntity(entity);
+    }
+
+    @Override
+    public void push(Entity entityIn) {
+        if (this.getAttackState() != 20) {
+            super.push(entityIn);
+        }
+    }
+
+    @Override
+    public void push(double pX, double pY, double pZ) {
+        if (this.getAttackState() != 20) {
+            super.push(pX, pY, pZ);
+        }
+    }
+
     public void SideAreaAttack(float range, float height, float arc, float boxOffset, float forwardOffset,
                                float damage, int brokenShieldTicks, SoundEvent soundEvent, float pitch,
                                boolean launch, float launchPower) {

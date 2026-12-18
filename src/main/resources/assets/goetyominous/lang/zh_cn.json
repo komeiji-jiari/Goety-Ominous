@@ -1282,6 +1282,8 @@
   "death.attack.goetyominous.fire_wall": "%1$s撞上了%2$s的火墙。",
   "death.attack.goetyominous.grim_monarch_combo": "%1$s的内脏变成了外脏，感谢%2$s带来的精彩演出。",
   "death.attack.goetyominous.ominous_shockwave": "%1$s的灵魂被%2$s彻底吞噬了。",
+  "death.attack.servant_ghost": "%1$s的灵魂被%2$s撕碎了。",
+  "death.attack.servant_laser": "%1$s被%2$s的激光轰碎了。",
 
   "message.goetyominous.plushie.1": "gsm！gsmgsmgsm！",
   "message.goetyominous.plushie.2": "我再理你我就是猫",

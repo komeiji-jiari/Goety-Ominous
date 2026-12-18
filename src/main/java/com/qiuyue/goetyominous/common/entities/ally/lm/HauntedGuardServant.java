@@ -411,7 +411,7 @@ public class HauntedGuardServant extends IAnimatedMonsterServant {
             if (entityHit == this.getTarget()) {
                 this.playSound(ModSounds.POSESSED_PALADIN_ATTACK3.get(), 1.0F, 1.0F);
                 boolean hurt = entityHit.hurt(this.damageSources().mobAttack(this),
-                        (float) (damage * this.damageMultiplier()));
+                        damage);
                 if (hurt) {
                     this.launch(entityHit, 0.25F, 0.2F);
                 }
@@ -422,7 +422,7 @@ public class HauntedGuardServant extends IAnimatedMonsterServant {
             }
             this.playSound(ModSounds.POSESSED_PALADIN_ATTACK3.get(), 1.0F, 1.0F);
             boolean hurt = entityHit.hurt(this.damageSources().mobAttack(this),
-                    (float) (damage * this.damageMultiplier()));
+                    damage);
             if (hurt) {
                 this.launch(entityHit, 0.25F, 0.2F);
             }
@@ -435,13 +435,13 @@ public class HauntedGuardServant extends IAnimatedMonsterServant {
         double rad = Math.toRadians(this.getYRot() + 90.0F);
         double xRange = (double) range * Math.cos(rad);
         double zRange = (double) range * Math.sin(rad);
-        AABB attackRange = this.getBoundingBox().inflate(boxWidth, yHeight, boxWidth).move(xRange, 0.0D, zRange);
+        AABB attackRange = this.getBoundingBox().inflate(boxWidth, yHeight, boxWidth).expandTowards(xRange, yHeight, zRange);
         for (LivingEntity entityHit : this.level().getEntitiesOfClass(LivingEntity.class, attackRange)) {
             if (this.isAlliedTo(entityHit) || ServantAllyUtil.areAllied(this, entityHit) || entityHit == this) {
                 continue;
             }
             boolean flag = entityHit.hurt(this.damageSources().mobAttack(this),
-                    (float) (damage * this.damageMultiplier()));
+                    damage);
             if (flag && launch) {
                 this.launch(entityHit, launchPower, 0.2F);
             }
@@ -476,7 +476,10 @@ public class HauntedGuardServant extends IAnimatedMonsterServant {
                 && source.getDirectEntity() instanceof AbstractArrow) {
             return false;
         }
-        if (source.is(DamageTypes.ON_FIRE) || source.is(DamageTypes.IN_FIRE)) {
+        if (source.is(DamageTypes.FALL)) {
+            return false;
+        }
+        if (source.is(DamageTypes.TRIDENT)) {
             return false;
         }
         return super.hurt(source, amount);

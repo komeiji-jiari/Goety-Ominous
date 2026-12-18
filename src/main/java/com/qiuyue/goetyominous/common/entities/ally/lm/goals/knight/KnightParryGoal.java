@@ -60,7 +60,7 @@ public class KnightParryGoal extends Goal {
             this.entity.getLookControl().setLookAt(target, 30.0F, 30.0F);
             this.entity.lookAt(target, 30.0F, 30.0F);
         } else {
-            this.entity.setYRot(this.entity.yBodyRot);
+            this.entity.setYRot(this.entity.yRotO);
         }
     }
 

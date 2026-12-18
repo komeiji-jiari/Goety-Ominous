@@ -19,6 +19,7 @@ public class LmConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> OvergrownColossusServantHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> OvergrownColossusServantArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> OvergrownColossusServantDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> OvergrownColossusServantDamageMultiplier;
     public static final ForgeConfigSpec.ConfigValue<Double> FrostbittenGolemServantHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> FrostbittenGolemServantArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> FrostbittenGolemServantDamage;
@@ -153,6 +154,9 @@ public class LmConfig {
                 .defineInRange("overgrownColossusServantArmor", 10.0, 0.0, Double.MAX_VALUE);
         OvergrownColossusServantDamage = BUILDER.comment("How much damage Overgrown Colossus Servants deal, Default: 14.0")
                 .defineInRange("overgrownColossusServantDamage", 14.0, 1.0, Double.MAX_VALUE);
+        OvergrownColossusServantDamageMultiplier = BUILDER
+                .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
+                .defineInRange("overgrownColossusServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
         BUILDER.pop();
         BUILDER.push("Frostbitten Golem Servant");
         FrostbittenGolemServantHealth = BUILDER.comment("How much Max Health Frostbitten Golem Servants have, Default: 220.0 (Legendary Monsters' value)")

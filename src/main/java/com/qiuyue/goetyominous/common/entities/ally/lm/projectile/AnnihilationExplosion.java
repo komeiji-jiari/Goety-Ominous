@@ -169,7 +169,7 @@ public class AnnihilationExplosion extends Entity implements ISpellEntity {
         if (livingentity != null && ServantAllyUtil.areAllied(livingentity, impactEntity)) {
             return;
         }
-        if (impactEntity instanceof TamableAnimal animal && animal.getOwner() != null) {
+        if (impactEntity instanceof TamableAnimal animal && animal.getOwner() == livingentity) {
             return;
         }
         DamageSource damageSource = new DamageSource(

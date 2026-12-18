@@ -1,6 +1,6 @@
 package com.qiuyue.goetyominous.common.entities.ally.lm.projectile;
 
-import com.Polarice3.Goety.utils.MobUtil;
+import com.qiuyue.goetyominous.utils.ServantAllyUtil;
 import com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry;
 import net.miauczel.legendary_monsters.Particle.ModParticles;
 import net.miauczel.legendary_monsters.Particle.custom.AnnihilationBombTrail;
@@ -79,7 +79,7 @@ public class SmallAnnihilationBomb extends SpellThrowableProjectile {
         if (owner == null || !(target instanceof LivingEntity living)) {
             return;
         }
-        if (target == owner || MobUtil.areAllies(owner, living)) {
+        if (target == owner || ServantAllyUtil.areAllied(owner, living)) {
             return;
         }
         living.hurt(ModDamageTypes.causeAnnihilationDamage(owner, owner),

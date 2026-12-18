@@ -173,10 +173,16 @@ public class ChoruslingServant extends IAnimatedMobServant {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (source.is(DamageTypes.ON_FIRE) || source.is(DamageTypes.IN_FIRE) || source.is(DamageTypes.LAVA)) {
+        if (source.is(DamageTypes.IN_FIRE)) {
             return false;
         }
         if (source.getDirectEntity() instanceof AbstractArrow) {
+            return false;
+        }
+        if (source.is(DamageTypes.FALL)) {
+            return false;
+        }
+        if (source.is(DamageTypes.TRIDENT)) {
             return false;
         }
         return super.hurt(source, amount);

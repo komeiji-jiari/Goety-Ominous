@@ -1282,6 +1282,8 @@
   "death.attack.goetyominous.fire_wall": "%1$s was burned by %2$s's fire wall.",
   "death.attack.goetyominous.grim_monarch_combo": "%1$s was torn apart by %2$s.",
   "death.attack.goetyominous.ominous_shockwave": "%1$s's soul was consumed by %2$s.",
+  "death.attack.servant_ghost": "%1$s's soul was torn apart by %2$s.",
+  "death.attack.servant_laser": "%1$s was blasted by %2$s's laser.",
 
   "message.goetyominous.plushie.1": "gsm！gsmgsmgsm！",
   "message.goetyominous.plushie.2": "我再理你我就是猫",

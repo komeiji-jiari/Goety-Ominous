@@ -661,7 +661,7 @@ public class AnnihilationPursuerServant extends IAnimatedMiniBossServant {
             }
         }
         if (this.getAttackState() == 18) {
-            if (this.attackTicks == 3 && this.targetIsNotNull()) {
+            if (this.attackTicks == 3 && this.targetIsNotNull() && !this.followTeleporting) {
                 Vec3 distance = new Vec3(this.target().position().x + this.position().x, this.target().getY(),
                         this.target().position().z + this.position().z).scale(0.5D);
                 this.saveTeleportPositions(distance.x, this.target().getY(), distance.z);

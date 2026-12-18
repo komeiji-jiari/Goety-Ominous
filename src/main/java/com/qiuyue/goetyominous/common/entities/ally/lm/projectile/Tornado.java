@@ -1,12 +1,13 @@
 package com.qiuyue.goetyominous.common.entities.ally.lm.projectile;
 
 import com.Polarice3.Goety.common.entities.projectiles.WaterHurtingProjectile;
-import com.Polarice3.Goety.utils.MobUtil;
 import com.qiuyue.goetyominous.utils.ServantAllyUtil;
 import com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry;
 import net.miauczel.legendary_monsters.Particle.ModParticles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -245,7 +246,7 @@ public class Tornado extends WaterHurtingProjectile {
         if (!this.level().isClientSide) {
             Entity entity = result.getEntity();
             LivingEntity owner = this.livingOwner();
-            if (owner != null && !MobUtil.areAllies(owner, entity)) {
+            if (owner != null && !ServantAllyUtil.areAllied(owner, entity)) {
                 entity.hurt(this.damageSources().mobAttack(owner), this.getDamage());
                 this.setDeltaMovement(0.0D, 0.0D, 0.0D);
                 this.hasHurt = true;
@@ -286,6 +287,25 @@ public class Tornado extends WaterHurtingProjectile {
     @Override
     protected float getInertia() {
         return 0.85F;
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag compound) {
+        super.addAdditionalSaveData(compound);
+        compound.put("power", this.newDoubleList(this.xPower, this.yPower, this.zPower));
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag compound) {
+        super.readAdditionalSaveData(compound);
+        if (compound.contains("power", 9)) {
+            ListTag listtag = compound.getList("power", 6);
+            if (listtag.size() == 3) {
+                this.xPower = listtag.getDouble(0);
+                this.yPower = listtag.getDouble(1);
+                this.zPower = listtag.getDouble(2);
+            }
+        }
     }
 
     private boolean checkLeftOwner() {

@@ -732,7 +732,7 @@ public class ResurrectedKnightServant extends IAnimatedMiniBossServant {
         double theta = this.yBodyRot * (Math.PI / 180) + 1.5707963267948966;
         double vecX = Math.cos(theta);
         double vecZ = Math.sin(theta);
-        float swordWidth = -1.0F;
+        float swordWidth = -0.5F;
         float slashRange = 5.0F;
         int sideStep = 3;
 
@@ -902,7 +902,7 @@ public class ResurrectedKnightServant extends IAnimatedMiniBossServant {
                     || this.isAlliedTo(entityHit) || entityHit instanceof BeheadedKnightServant || entityHit == this) {
                 continue;
             }
-            boolean flag = entityHit.hurt(this.damageSources().mobAttack(this), (float) (damage * this.damageMultiplier()));
+            boolean flag = entityHit.hurt(this.damageSources().mobAttack(this), damage);
             if (flag) {
                 EntityUtil.cancelBuffs(entityHit);
                 entityHit.invulnerableTime = 0;
@@ -931,7 +931,7 @@ public class ResurrectedKnightServant extends IAnimatedMiniBossServant {
             if (this.isAlliedTo(entityHit) || entityHit == this) {
                 continue;
             }
-            boolean flag = entityHit.hurt(this.damageSources().mobAttack(this), (float) (damage * this.damageMultiplier()));
+            boolean flag = entityHit.hurt(this.damageSources().mobAttack(this), damage);
             if (flag && launch) {
                 entityHit.invulnerableTime = 0;
                 this.launch(entityHit, Vxz, Vy);
@@ -952,7 +952,7 @@ public class ResurrectedKnightServant extends IAnimatedMiniBossServant {
             if (this.isAlliedTo(entityHit) || entityHit == this) {
                 continue;
             }
-            boolean flag = entityHit.hurt(this.damageSources().mobAttack(this), (float) (damage * this.damageMultiplier()));
+            boolean flag = entityHit.hurt(this.damageSources().mobAttack(this), damage);
             if (flag && launch) {
                 this.launch(entityHit, Vxz, Vy);
             }
