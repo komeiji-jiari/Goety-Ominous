@@ -102,6 +102,9 @@ public class EntityServentSandShot extends SpellThrowableProjectile {
 
     @Override
     protected void onHitEntity(EntityHitResult result) {
+        if (this.level().isClientSide) {
+            return;
+        }
         if (!(result.getEntity() instanceof LivingEntity livingHit)) {
             return;
         }

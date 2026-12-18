@@ -144,6 +144,9 @@ public class CaramelCubeServant extends Summoned {
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         this.setSlimeSize(compound.getInt("SlimeSize"), false);
+        if (compound.contains("Health", 99)) {
+            this.setHealth(compound.getFloat("Health"));
+        }
     }
 
     @Override

@@ -173,7 +173,7 @@ public class SkelewagServant extends Summoned implements IAnimatedEntity, ISemiA
             }
             if (this.getAnimation() == ANIMATION_SLASH && this.getAnimationTick() % 5 == 0 && this.getAnimationTick() > 0 && this.getAnimationTick() < 25 && this.hasLineOfSight(this.getTarget())) {
                 for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getTarget().getBoundingBox().inflate(2.0D))) {
-                    if (!entity.isPassengerOfSameVehicle(this) && entity != this && !entity.isAlliedTo(this)) {
+                    if (!entity.isPassengerOfSameVehicle(this) && entity != this && !this.isAlliedTo(entity)) {
                         entity.hurt(this.getServantAttack(), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5F);
                     }
                 }
@@ -304,7 +304,7 @@ public class SkelewagServant extends Summoned implements IAnimatedEntity, ISemiA
     public void positionRider(Entity passenger, Entity.MoveFunction moveFunc) {
         if (this.hasPassenger(passenger)) {
             passenger.setYBodyRot(this.yBodyRot);
-            Vec3 vec = new Vec3(0, this.getBbHeight() * 0.4F, 0).xRot(-this.getXRot() * Mth.DEG_TO_RAD).yRot(-this.getYRot() * Mth.DEG_TO_RAD);
+            Vec3 vec = new Vec3(0, this.getBbHeight() * 0.4F, this.getBbWidth() * -0.2F).xRot(-this.getXRot() * Mth.DEG_TO_RAD).yRot(-this.getYRot() * Mth.DEG_TO_RAD);
             passenger.setPos(this.getX() + vec.x, this.getY() + vec.y + passenger.getMyRidingOffset(), this.getZ() + vec.z);
         }
     }

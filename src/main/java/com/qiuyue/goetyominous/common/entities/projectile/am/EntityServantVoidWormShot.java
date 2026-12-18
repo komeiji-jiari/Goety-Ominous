@@ -21,7 +21,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -51,6 +50,7 @@ public class EntityServantVoidWormShot extends SpellThrowableProjectile {
 
     public EntityServantVoidWormShot(EntityType type, Level level) {
         super(type, level);
+        this.setNoGravity(true);
     }
 
     public EntityServantVoidWormShot(Level worldIn, EntityVoidWorm worm) {
@@ -151,24 +151,11 @@ public class EntityServantVoidWormShot extends SpellThrowableProjectile {
                 }
             }
         }
-        this.baseTick();
-        Vec3 vector3d = this.getDeltaMovement();
-        HitResult raytraceresult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
-        if (raytraceresult != null && raytraceresult.getType() != HitResult.Type.MISS) {
-            this.onImpact(raytraceresult);
-        }
-        double d0 = this.getX() + vector3d.x;
-        double d1 = this.getY() + vector3d.y;
-        double d2 = this.getZ() + vector3d.z;
-        this.setNoGravity(true);
-        this.updateRotation();
+        super.tick();
         if (this.level().getBlockStates(this.getBoundingBox()).noneMatch(BlockBehaviour.BlockStateBase::isAir)) {
             this.remove(RemovalReason.DISCARDED);
         } else if (this.isInWaterOrBubble()) {
             this.remove(RemovalReason.DISCARDED);
-        } else {
-            this.setDeltaMovement(vector3d.scale(0.99F));
-            this.setPos(d0, d1, d2);
         }
     }
 
@@ -210,6 +197,9 @@ public class EntityServantVoidWormShot extends SpellThrowableProjectile {
     }
 
     protected void onEntityHit(EntityHitResult result) {
+        if (this.level().isClientSide) {
+            return;
+        }
         LivingEntity shooter = this.getOwner();
         if (shooter != null && !(result.getEntity() instanceof EntityVoidWorm) && !(result.getEntity() instanceof EntityVoidWormPart)) {
             boolean b = this.wormAttack(result.getEntity(), this.damageSources().mobProjectile(this, shooter),
@@ -341,15 +331,13 @@ public class EntityServantVoidWormShot extends SpellThrowableProjectile {
         this.xRotO = this.getXRot();
     }
 
-    protected void onImpact(HitResult result) {
-        HitResult.Type type = result.getType();
-        if (type == HitResult.Type.ENTITY) {
-            this.onEntityHit((EntityHitResult) result);
-        } else if (type == HitResult.Type.BLOCK) {
-            this.onHitBlock((BlockHitResult) result);
+    @Override
+    protected void onHit(HitResult result) {
+        super.onHit(result);
+        if (!this.level().isClientSide) {
+            this.gameEvent(GameEvent.ENTITY_DIE);
+            this.playSound(SoundEvents.GLASS_BREAK, 1.0F, 0.5F);
         }
-        this.gameEvent(GameEvent.ENTITY_DIE);
-        this.playSound(SoundEvents.GLASS_BREAK, 1.0F, 0.5F);
     }
 
     @OnlyIn(Dist.CLIENT)

@@ -157,7 +157,7 @@ public class GumbeeperServant extends Summoned implements PowerableMob {
                 this.playSound(ACSoundRegistry.GUMBEEPER_EXPLODE.get());
             }
         }
-        if (this.isCharged() && this.isAlive() && this.tickCount % 150 == 0) {
+        if (this.isCharged() && this.isAlive() && this.tickCount % 150 == 0 && !this.level().isClientSide) {
             this.heal(1.0F);
         }
     }

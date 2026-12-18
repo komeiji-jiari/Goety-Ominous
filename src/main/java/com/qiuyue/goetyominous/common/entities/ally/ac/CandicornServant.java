@@ -392,7 +392,7 @@ public class CandicornServant extends AnimalSummon implements IAnimatedEntity, P
                 this.yHeadRotO = this.yHeadRot;
             }
         }
-        if (chargeParticleCooldown <= 0 && this.chargeProgress > 2.5F) {
+        if (chargeParticleCooldown <= 0 && this.chargeProgress > 2.5F && !this.level().isClientSide) {
             chargeParticleCooldown = 3;
             this.level().addAlwaysVisibleParticle((SimpleParticleType) AcParticles.CANDICORN_CHARGE.get(), true, this.getX(), this.getY() + 0.5F, this.getZ(), this.getId(), 0.0F, this.getChargeYaw());
         }

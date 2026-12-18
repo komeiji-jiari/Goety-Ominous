@@ -115,6 +115,7 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
                 .add(Attributes.MAX_HEALTH, AmConfig.DropBearServantHealth.get())
                 .add(Attributes.FOLLOW_RANGE, 20.0)
                 .add(Attributes.ATTACK_DAMAGE, AmConfig.DropBearServantDamage.get())
+                .add(Attributes.ARMOR, AmConfig.DropBearServantArmor.get())
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.7)
                 .add(Attributes.MOVEMENT_SPEED, 0.25D);
     }
@@ -126,6 +127,9 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
         }
         if (this.getAttribute(Attributes.ATTACK_DAMAGE) != null) {
             this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(AmConfig.DropBearServantDamage.get());
+        }
+        if (this.getAttribute(Attributes.ARMOR) != null) {
+            this.getAttribute(Attributes.ARMOR).setBaseValue(AmConfig.DropBearServantArmor.get());
         }
         if (this.getAttribute(Attributes.FOLLOW_RANGE) != null) {
             this.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(20.0);
@@ -183,7 +187,7 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
                 health.setBaseValue((Double) AmConfig.DropBearServantHealth.get());
                 armor.setBaseValue((Double) AmConfig.DropBearServantArmor.get());
                 attack.setBaseValue((Double) AmConfig.DropBearServantDamage.get());
-                knockback.setBaseValue(0.0);
+                knockback.setBaseValue(0.7);
             }
         }
 

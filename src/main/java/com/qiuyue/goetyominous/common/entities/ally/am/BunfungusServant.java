@@ -244,7 +244,7 @@ public class BunfungusServant extends Summoned implements IAnimatedEntity {
                             if ((entity == target || entity instanceof Monster) && !entity.getType().is(AMTagRegistry.BUNFUNGUS_IGNORE_AOE_ATTACKS)) {
                                 hit = true;
                                 this.launch(entity);
-                                entity.hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
+                                entity.hurt(this.getServantAttack(), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
                             }
                         }
                     }
@@ -253,7 +253,7 @@ public class BunfungusServant extends Summoned implements IAnimatedEntity {
                             if ((entity == target || entity instanceof Monster) && !entity.getType().is(AMTagRegistry.BUNFUNGUS_IGNORE_AOE_ATTACKS)) {
                                 hit = true;
                                 entity.knockback(0.2D, entity.getX() - this.getX(), entity.getZ() - this.getZ());
-                                entity.hurt(this.damageSources().mobAttack(this), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
+                                entity.hurt(this.getServantAttack(), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
                             }
                         }
                     }
@@ -475,7 +475,7 @@ public class BunfungusServant extends Summoned implements IAnimatedEntity {
                 if (this.hasJumped) {
                     if (!this.chungus.onGround()) {
 
-                        this.chungus.getTarget().hurt(this.chungus.damageSources().mobAttack(this.chungus), AmConfig.BunfungusServantContactDamage.get().floatValue());
+                        this.chungus.getTarget().hurt(this.chungus.getServantAttack(), AmConfig.BunfungusServantContactDamage.get().floatValue());
                     }
                     this.hasJumped = false;
                 } else {

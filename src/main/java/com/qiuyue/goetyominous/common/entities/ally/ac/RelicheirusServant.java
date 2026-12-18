@@ -193,7 +193,7 @@ public class RelicheirusServant extends AnimalSummon implements LaysEggs, IAnima
         if (!shouldRaiseArms() && raiseArmsAmount > 0F) {
             raiseArmsAmount--;
         }
-        if (this.tickCount % 100 == 0 && this.getHealth() < this.getMaxHealth()) {
+        if (this.tickCount % 100 == 0 && this.getHealth() < this.getMaxHealth() && !this.level().isClientSide) {
             this.heal(2);
         }
         if (!level().isClientSide) {

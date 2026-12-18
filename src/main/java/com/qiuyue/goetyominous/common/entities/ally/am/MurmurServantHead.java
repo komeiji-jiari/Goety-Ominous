@@ -88,6 +88,10 @@ public class MurmurServantHead extends Summoned implements FlyingAnimal {
         return 0;
     }
 
+    @Override
+    public void followGoal() {
+    }
+
     protected void registerGoals() {
         super.registerGoals();
         this.goalSelector.addGoal(1, new AttackGoal());
@@ -526,7 +530,7 @@ public class MurmurServantHead extends Summoned implements FlyingAnimal {
                     if (dist < 1.5 && MurmurServantHead.this.hasLineOfSight(target)) {
                         MurmurServantHead.this.playSound((SoundEvent)AMSoundRegistry.MURMUR_ATTACK.get(), MurmurServantHead.this.getSoundVolume(), MurmurServantHead.this.getVoicePitch());
                         this.biteCooldown = 5 + MurmurServantHead.this.getRandom().nextInt(15);
-                        target.hurt(MurmurServantHead.this.damageSources().mobAttack(MurmurServantHead.this), 5.0F);
+                        target.hurt(MurmurServantHead.this.getServantAttack(), (float) MurmurServantHead.this.getAttributeValue(Attributes.ATTACK_DAMAGE));
                     }
                 } else {
                     MurmurServantHead.this.setPulledIn(true);

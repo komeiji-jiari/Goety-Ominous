@@ -251,14 +251,16 @@ public class WaterBoltProjectile extends WaterHurtingProjectile {
     @Override
     protected void onHitEntity(EntityHitResult hitResult) {
         super.onHitEntity(hitResult);
-        if (!this.playedSplashSound) {
-            this.playedSplashSound = true;
-            this.playSound(ACSoundRegistry.SEA_STAFF_HIT.get());
-        }
-        if (!this.level().isClientSide && !this.ownedBy(hitResult.getEntity()) && this.tickCount > 2) {
-            this.damageMobs();
-            if (this.dieIn == -1) {
-                this.dieIn = 5;
+        if (!this.level().isClientSide) {
+            if (!this.playedSplashSound) {
+                this.playedSplashSound = true;
+                this.playSound(ACSoundRegistry.SEA_STAFF_HIT.get());
+            }
+            if (!this.ownedBy(hitResult.getEntity()) && this.tickCount > 2) {
+                this.damageMobs();
+                if (this.dieIn == -1) {
+                    this.dieIn = 5;
+                }
             }
         }
     }
@@ -342,11 +344,11 @@ public class WaterBoltProjectile extends WaterHurtingProjectile {
     @Override
     protected void onHitBlock(BlockHitResult hitResult) {
         super.onHitBlock(hitResult);
-        if (!this.playedSplashSound) {
-            this.playedSplashSound = true;
-            this.playSound(ACSoundRegistry.SEA_STAFF_HIT.get());
-        }
         if (!this.level().isClientSide) {
+            if (!this.playedSplashSound) {
+                this.playedSplashSound = true;
+                this.playSound(ACSoundRegistry.SEA_STAFF_HIT.get());
+            }
             this.damageMobs();
             if (this.dieIn == -1) {
                 this.dieIn = 5;

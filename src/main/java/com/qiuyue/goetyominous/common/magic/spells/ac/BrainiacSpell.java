@@ -62,9 +62,7 @@ public class BrainiacSpell extends SummonSpell {
     }
 
     public int summonLimit() {
-        return net.minecraftforge.fml.ModList.get().isLoaded("goetyominous")
-                ? AcConfig.BrainiacServantLimit.get()
-                : 8;
+        return AcConfig.BrainiacServantLimit.get();
     }
 
     public void SpellResult(ServerLevel worldIn, LivingEntity caster, ItemStack staff, SpellStat spellStat) {

@@ -224,14 +224,14 @@ public class TremorzillaBreathHandler {
             if (!living.hurt(source, beam.damage)) {
                 continue;
             }
-            knockbackTarget(caster, living, 1.0D, caster.getX() - living.getX(), caster.getZ() - living.getZ(),
+            knockbackTarget(living, 1.0D, caster.getX() - living.getX(), caster.getZ() - living.getZ(),
                     !(living instanceof KaijuMob));
             living.addEffect(new MobEffectInstance(ACEffectRegistry.IRRADIATED.get(), IRRADIATED_DURATION, IRRADIATED_AMPLIFIER));
         }
     }
 
-    private static void knockbackTarget(LivingEntity caster, Entity target, double strength, double x, double z, boolean ignoreResistance) {
-        LivingKnockBackEvent event = ForgeHooks.onLivingKnockBack(caster, (float) strength, x, z);
+    private static void knockbackTarget(LivingEntity target, double strength, double x, double z, boolean ignoreResistance) {
+        LivingKnockBackEvent event = ForgeHooks.onLivingKnockBack(target, (float) strength, x, z);
         if (event.isCanceled()) {
             return;
         }
@@ -239,14 +239,14 @@ public class TremorzillaBreathHandler {
         x = event.getRatioX();
         z = event.getRatioZ();
         if (!ignoreResistance) {
-            strength *= 1.0D - caster.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+            strength *= 1.0D - target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
         }
         if (!(strength <= 0.0D)) {
-            caster.hasImpulse = true;
-            Vec3 vec3 = caster.getDeltaMovement();
+            target.hasImpulse = true;
+            Vec3 vec3 = target.getDeltaMovement();
             Vec3 vec31 = new Vec3(x, 0.0D, z).normalize().scale(strength);
             target.setDeltaMovement(vec3.x / 2.0D - vec31.x,
-                    caster.onGround() ? Math.min(0.4D, vec3.y / 2.0D + strength) : vec3.y,
+                    target.onGround() ? Math.min(0.4D, vec3.y / 2.0D + strength) : vec3.y,
                     vec3.z / 2.0D - vec31.z);
         }
     }

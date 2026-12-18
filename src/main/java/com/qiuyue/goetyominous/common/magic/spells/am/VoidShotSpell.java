@@ -1,13 +1,11 @@
 package com.qiuyue.goetyominous.common.magic.spells.am;
 
-import com.Polarice3.Goety.api.items.magic.IWand;
 import com.Polarice3.Goety.api.magic.SpellType;
 import com.Polarice3.Goety.common.enchantments.ModEnchantments;
 import com.Polarice3.Goety.common.magic.EverChargeSpell;
 import com.Polarice3.Goety.common.magic.SpellStat;
 import com.Polarice3.Goety.init.ModSounds;
 import com.Polarice3.Goety.utils.EntityFinder;
-import com.Polarice3.Goety.utils.SEHelper;
 import com.Polarice3.Goety.utils.WandUtil;
 import com.qiuyue.goetyominous.common.entities.projectile.am.EntityServantVoidWormShot;
 import com.qiuyue.goetyominous.utils.ServantAllyUtil;
@@ -15,7 +13,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.phys.Vec3;
@@ -35,7 +32,7 @@ public class VoidShotSpell extends EverChargeSpell {
         return (Integer) AmConfig.VoidShotCastUp.get();
     }
 
-    public int Cooldown() {
+    public int shotsNumber() {
         return (Integer) AmConfig.VoidShotDuration.get();
     }
 
@@ -70,17 +67,6 @@ public class VoidShotSpell extends EverChargeSpell {
     public void useSpell(ServerLevel worldIn, LivingEntity caster, ItemStack staff, int useTicks, SpellStat spellStat) {
         int castUp = this.castUp(caster, staff);
         if (useTicks < castUp) {
-            return;
-        }
-        if (useTicks >= castUp + (Integer) AmConfig.VoidShotDuration.get()) {
-            caster.stopUsingItem();
-            if (caster instanceof Player player) {
-                ItemStack focus = IWand.getFocus(staff);
-                if (!focus.isEmpty()) {
-                    SEHelper.addCooldown(player, focus.getItem(), this.spellCooldown(player));
-                    SEHelper.sendSEUpdatePacket(player);
-                }
-            }
             return;
         }
         boolean voidStaff = this.typeStaff(staff, SpellType.VOID);

@@ -67,6 +67,10 @@ public class CrimsonSpell extends SummonSpell {
         };
     }
 
+    public int summonLimit() {
+        return (Integer) AmConfig.CrimsonMosquitoServantLimit.get();
+    }
+
     public void SpellResult(ServerLevel worldIn, LivingEntity caster, ItemStack staff, SpellStat spellStat) {
         this.commonResult(worldIn, caster);
         int potency = spellStat.getPotency();

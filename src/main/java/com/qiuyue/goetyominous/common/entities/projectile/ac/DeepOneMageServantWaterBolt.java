@@ -51,7 +51,6 @@ public class DeepOneMageServantWaterBolt extends WaterHurtingProjectile {
     private boolean spawnedSplash;
     private int wooshSoundTime;
     private int dieIn = -1;
-    private boolean ricochet;
     private float seekAmount = 0.3F;
     private boolean playedSplashSound;
     private boolean hasBeenShot;
@@ -198,11 +197,11 @@ public class DeepOneMageServantWaterBolt extends WaterHurtingProjectile {
     @Override
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
-        if (!this.playedSplashSound) {
-            this.playedSplashSound = true;
-            this.playSound(ACSoundRegistry.SEA_STAFF_HIT.get());
-        }
         if (!this.level().isClientSide) {
+            if (!this.playedSplashSound) {
+                this.playedSplashSound = true;
+                this.playSound(ACSoundRegistry.SEA_STAFF_HIT.get());
+            }
             if (this.ownedBy(hit.getEntity())) {
                 return;
             }
@@ -219,11 +218,11 @@ public class DeepOneMageServantWaterBolt extends WaterHurtingProjectile {
     @Override
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
-        if (!this.playedSplashSound) {
-            this.playedSplashSound = true;
-            this.playSound(ACSoundRegistry.SEA_STAFF_HIT.get());
-        }
         if (!this.level().isClientSide) {
+            if (!this.playedSplashSound) {
+                this.playedSplashSound = true;
+                this.playSound(ACSoundRegistry.SEA_STAFF_HIT.get());
+            }
             this.damageMobs();
             if (this.dieIn == -1) {
                 this.dieIn = 5;
@@ -235,7 +234,6 @@ public class DeepOneMageServantWaterBolt extends WaterHurtingProjectile {
         Entity owner = this.getOwner();
         DamageSource source = this.damageSources().mobProjectile(this, owner instanceof LivingEntity ? (LivingEntity) owner : null);
         AABB box = this.getBoundingBox().inflate(2.0D, 2.0D, 2.0D);
-        LivingEntity candidate = null;
         for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, box)) {
             if (this.isAlliedTo(entity)) {
                 continue;
@@ -254,61 +252,12 @@ public class DeepOneMageServantWaterBolt extends WaterHurtingProjectile {
             if (MobUtil.areAllies(entity, owner != null ? owner : this)) {
                 continue;
             }
-            candidate = entity;
             if (entity.hurt(source, 3.0F + this.damageBonus)) {
                 if (this.isBubbling()) {
                     entity.addEffect(new MobEffectInstance(ACEffectRegistry.BUBBLED.get(), 200));
                     AlexsCaves.sendMSGToAll(new UpdateEffectVisualityEntityMessage(entity.getId(), this.getId(), 1, 200));
                 }
             }
-        }
-        if (this.ricochet && candidate != null) {
-            this.ricochet = false;
-            this.onRicochetHit(candidate);
-        }
-    }
-
-    private void onRicochetHit(Entity target) {
-        Entity owner = this.getOwner();
-        AABB box = target.getBoundingBox().inflate(32.0D, 32.0D, 32.0D);
-        LivingEntity candidate = null;
-        for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, box)) {
-            if (this.isAlliedTo(entity)) {
-                continue;
-            }
-            if (entity instanceof DeepOneBaseEntity) {
-                continue;
-            }
-            if (entity.is(target)) {
-                continue;
-            }
-            if (owner != null) {
-                if (entity.is(owner)) {
-                    continue;
-                }
-                if (entity.isAlliedTo(owner)) {
-                    continue;
-                }
-            }
-            if (MobUtil.areAllies(entity, owner != null ? owner : this)) {
-                continue;
-            }
-            if (entity.distanceTo(target) > 3.0F) {
-                continue;
-            }
-            if (candidate != null && candidate.distanceTo(target) <= entity.distanceTo(target)) {
-                continue;
-            }
-            candidate = entity;
-        }
-        if (candidate != null && owner instanceof LivingEntity livingEntity) {
-            DeepOneMageServantWaterBolt bolt = new DeepOneMageServantWaterBolt(this.level(), livingEntity);
-            bolt.copyPosition(this);
-            bolt.setArcingTowards(candidate.getUUID());
-            Vec3 vec3 = candidate.position().add(0.0D, (double) (0.3F + 1.0F * candidate.getBbHeight()), 0.0D).subtract(this.position()).normalize();
-            bolt.setDeltaMovement(bolt.getDeltaMovement().add(vec3));
-            bolt.setBubbling(this.isBubbling());
-            this.level().addFreshEntity(bolt);
         }
     }
 

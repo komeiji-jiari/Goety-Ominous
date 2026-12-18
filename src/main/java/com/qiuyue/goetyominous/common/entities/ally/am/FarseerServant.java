@@ -361,7 +361,7 @@ public class FarseerServant extends Summoned implements IAnimatedEntity {
                         isStriking[i] = false;
                         this.level().broadcastEntityEvent(this, (byte) (44 + i));
                         if (target != null && distanceTo(target) <= 4F) {
-                            target.hurt(this.damageSources().mobAttack(this), 5 + random.nextInt(5));
+                            target.hurt(this.getServantAttack(), 5 + random.nextInt(5));
                         }
                     }
                 }

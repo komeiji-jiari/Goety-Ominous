@@ -195,7 +195,7 @@ public class EmuServant extends AnimalSummon implements IAnimatedEntity {
                 float f1 = this.getYRot() * ((float) Math.PI / 180F);
                 this.setDeltaMovement(this.getDeltaMovement().add(-Mth.sin(f1) * 0.02F, 0.0D, Mth.cos(f1) * 0.02F));
                 target.knockback(0.4F, target.getX() - this.getX(), target.getZ() - this.getZ());
-                target.hurt(this.damageSources().mobAttack(this), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                target.hurt(this.getServantAttack(), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
             }
         }
         if (!this.level().isClientSide && this.isAlive() && !this.isBaby() && --this.timeUntilNextEgg <= 0) {

@@ -77,8 +77,6 @@ public class ExtinctionCatalyst extends ReviveServantItem {
                     atlatitan.getBbWidth() * 0.5D,
                     0.35D);
         }
-        servant.playSound(SoundEvents.GENERIC_EXPLODE, 1.0F, 0.5F);
-        servant.playSound(ACSoundRegistry.LUXTRUCTOSAURUS_ROAR.get(), 3.0F, 0.5F);
         atlatitan.discard();
         player.swing(hand);
         SEHelper.addCooldown(player, this, MathHelper.secondsToTicks(ItemConfig.ReviveSecondsCool.get()));

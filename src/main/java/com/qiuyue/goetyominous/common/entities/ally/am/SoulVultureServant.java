@@ -1,6 +1,5 @@
 package com.qiuyue.goetyominous.common.entities.ally.am;
 
-import com.Polarice3.Goety.api.entities.IOwned;
 import com.Polarice3.Goety.common.entities.ai.SummonTargetGoal;
 import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
@@ -740,12 +739,9 @@ public class SoulVultureServant extends Summoned implements FlyingAnimal {
                 SoulVultureServant.this.yBodyRot = SoulVultureServant.this.getYRot();
                 if (SoulVultureServant.this.getBoundingBox().inflate(0.3D).intersects(target.getBoundingBox()) && SoulVultureServant.this.tackleCooldown == 0) {
                     SoulVultureServant.this.tackleCooldown = 100 + SoulVultureServant.this.random.nextInt(200);
-                    if (SoulVultureServant.this.getMasterOwner() instanceof Player master) {
-                        SEHelper.increaseSouls(master, 5);
-                    }
                     float dmg = (float) SoulVultureServant.this.getAttributeValue(Attributes.ATTACK_DAMAGE);
-                    if (target.hurt(SoulVultureServant.this.damageSources().mobAttack(SoulVultureServant.this), dmg)
-                            && !(target instanceof IOwned owned && owned.getMasterOwner() == SoulVultureServant.this)
+                    if (!SoulVultureServant.this.isAlliedTo(target)
+                            && target.hurt(SoulVultureServant.this.getServantAttack(), dmg)
                             && SoulVultureServant.this.getMasterOwner() instanceof Player master) {
                         SEHelper.increaseSouls(master, 5);
                     }

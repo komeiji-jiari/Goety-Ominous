@@ -174,6 +174,8 @@ public class NucleeperServant extends Summoned implements ActivatesSirens, Power
         compoundTag.putBoolean("Charged", this.isCharged());
         compoundTag.putInt("CloseTime", this.getCloseTime());
         compoundTag.putBoolean("ManuallyIgnited", this.manuallyIgnited);
+        compoundTag.putBoolean("Triggered", this.isTriggered());
+        compoundTag.putBoolean("Exploding", this.isExploding());
     }
 
     public void readAdditionalSaveData(CompoundTag compoundTag) {
@@ -181,6 +183,8 @@ public class NucleeperServant extends Summoned implements ActivatesSirens, Power
         this.setCharged(compoundTag.getBoolean("Charged"));
         this.setCloseTime(compoundTag.getInt("CloseTime"));
         this.manuallyIgnited = compoundTag.getBoolean("ManuallyIgnited");
+        this.setTriggered(compoundTag.getBoolean("Triggered"));
+        this.setExploding(compoundTag.getBoolean("Exploding"));
     }
 
     public void thunderHit(ServerLevel serverLevel, LightningBolt lightningBolt) {
@@ -284,7 +288,7 @@ public class NucleeperServant extends Summoned implements ActivatesSirens, Power
             }
             this.discard();
         }
-        if (this.isCharged() && this.isAlive() && this.tickCount % 150 == 0) {
+        if (this.isCharged() && this.isAlive() && this.tickCount % 150 == 0 && !this.level().isClientSide) {
             this.heal(1);
         }
     }

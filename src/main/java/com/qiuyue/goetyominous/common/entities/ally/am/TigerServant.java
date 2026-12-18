@@ -452,7 +452,7 @@ public class TigerServant extends AnimalSummon implements IAnimatedEntity, ICust
                 target.setDeltaMovement(minus);
                 target.hasImpulse = true;
                 if (this.holdTime % 20 == 0) {
-                    target.hurt(this.damageSources().mobAttack(this), (float) (5 + this.getRandom().nextInt(2)));
+                    target.hurt(this.getServantAttack(), (float) (5 + this.getRandom().nextInt(2)));
                 }
                 if (target.distanceTo(this) > 8.0F) {
                     this.setHolding(false);
@@ -614,7 +614,7 @@ public class TigerServant extends AnimalSummon implements IAnimatedEntity, ICust
                     TigerServant.this.setAnimation(TigerServant.this.getRandom().nextBoolean() ? ANIMATION_PAW_L : ANIMATION_PAW_R);
                 }
                 if (dist < (double) (4.0F + target.getBbWidth()) && (TigerServant.this.getAnimation() == ANIMATION_PAW_L || TigerServant.this.getAnimation() == ANIMATION_PAW_R) && TigerServant.this.getAnimationTick() == 8) {
-                    target.hurt(TigerServant.this.damageSources().mobAttack(TigerServant.this), (float) TigerServant.this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                    target.hurt(TigerServant.this.getServantAttack(), (float) TigerServant.this.getAttributeValue(Attributes.ATTACK_DAMAGE));
                 }
                 if (TigerServant.this.getAnimation() == ANIMATION_LEAP) {
                     TigerServant.this.getNavigation().stop();
@@ -629,7 +629,7 @@ public class TigerServant extends AnimalSummon implements IAnimatedEntity, ICust
                         TigerServant.this.setDeltaMovement(vector3d1.x, vector3d1.y + (double) 0.3F + (double) 0.1F * Mth.clamp(target.getEyeY() - TigerServant.this.getY(), 0.0D, 2.0D), vector3d1.z);
                     }
                     if (dist < (double) (target.getBbWidth() + 3.0F) && TigerServant.this.getAnimationTick() >= 15) {
-                        target.hurt(TigerServant.this.damageSources().mobAttack(TigerServant.this), 2.0F);
+                        target.hurt(TigerServant.this.getServantAttack(), 2.0F);
                         TigerServant.this.setRunning(false);
                         TigerServant.this.setStealth(false);
                         TigerServant.this.setHolding(true);

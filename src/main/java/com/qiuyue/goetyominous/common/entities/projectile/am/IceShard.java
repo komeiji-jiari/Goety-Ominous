@@ -14,15 +14,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.HitResult.Type;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.network.NetworkHooks;
@@ -81,32 +78,23 @@ public class IceShard extends SpellThrowableProjectile {
         }
 
         super.tick();
-        Vec3 vector3d = this.getDeltaMovement();
-        HitResult raytraceresult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
-        if (raytraceresult != null && raytraceresult.getType() != Type.MISS) {
-            this.onImpact(raytraceresult);
-        }
-
-        double d0 = this.getX() + vector3d.x;
-        double d1 = this.getY() + vector3d.y;
-        double d2 = this.getZ() + vector3d.z;
-        this.updateRotation();
         if (this.level().getBlockStates(this.getBoundingBox()).noneMatch(BlockBehaviour.BlockStateBase::isAir)) {
             this.remove(RemovalReason.DISCARDED);
         } else if (this.isInWaterOrBubble()) {
             this.remove(RemovalReason.DISCARDED);
-        } else {
-            this.setDeltaMovement(vector3d.scale(0.9900000095367432));
-            if (!this.isNoGravity()) {
-                this.setDeltaMovement(this.getDeltaMovement().add(0.0, -0.019999999552965164, 0.0));
-            }
-
-            this.setPos(d0, d1, d2);
         }
 
     }
 
+    @Override
+    protected float getGravity() {
+        return 0.02F;
+    }
+
     protected void onEntityHit(EntityHitResult hitResult) {
+        if (this.level().isClientSide) {
+            return;
+        }
         LivingEntity owner = this.getOwner();
         Entity target = hitResult.getEntity();
         if (owner != null && target != owner && !(target instanceof FroststalkerServant) && !owner.isAlliedTo(target)) {
@@ -179,16 +167,6 @@ public class IceShard extends SpellThrowableProjectile {
         this.shoot((double)f, (double)f1, (double)f2, p_234612_5_, p_234612_6_);
         Vec3 vector3d = p_234612_1_.getDeltaMovement();
         this.setDeltaMovement(this.getDeltaMovement().add(vector3d.x, p_234612_1_.onGround() ? 0.0 : vector3d.y, vector3d.z));
-    }
-
-    protected void onImpact(HitResult result) {
-        HitResult.Type raytraceresult$type = result.getType();
-        if (raytraceresult$type == Type.ENTITY) {
-            this.onEntityHit((EntityHitResult)result);
-        } else if (raytraceresult$type == Type.BLOCK) {
-            this.onHitBlock((BlockHitResult)result);
-        }
-
     }
 
     @OnlyIn(Dist.CLIENT)

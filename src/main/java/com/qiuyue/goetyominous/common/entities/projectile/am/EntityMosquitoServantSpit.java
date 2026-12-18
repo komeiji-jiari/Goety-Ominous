@@ -75,4 +75,13 @@ public class EntityMosquitoServantSpit extends SpellThrowableProjectile {
             this.discard();
         }
     }
+
+    @Override
+    protected boolean canHitEntity(Entity target) {
+        if (!super.canHitEntity(target)) {
+            return false;
+        }
+        LivingEntity owner = this.getOwner();
+        return owner == null || !ServantAllyUtil.areAllied(owner, target);
+    }
 }

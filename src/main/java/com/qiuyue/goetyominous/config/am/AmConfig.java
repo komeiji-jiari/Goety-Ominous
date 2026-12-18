@@ -70,6 +70,7 @@ public class AmConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> SoulVultureServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> TusklinServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> TigerServantLimit;
+    public static final ForgeConfigSpec.ConfigValue<Integer> CrimsonMosquitoServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> WarpedMoscoUnholyBloodHealthBonus;
     public static final ForgeConfigSpec.ConfigValue<Integer> WarpedMoscoUnholyBloodDamageBonus;
     public static final ForgeConfigSpec.ConfigValue<Boolean> WarpedMoscoUnholyBloodTexture;
@@ -134,8 +135,8 @@ public class AmConfig {
         BUILDER.push("Murmur Servant");
         MurmurServantHealth = BUILDER.comment("How much Max Health Murmur Servants have, Default: 30.0")
                 .defineInRange("murmurServantHealth", 30.0, 1.0, Double.MAX_VALUE);
-        MurmurServantDamage = BUILDER.comment("How much damage Murmur Servants deal, Default: 3.0")
-                .defineInRange("murmurServantDamage", 3.0, 1.0, Double.MAX_VALUE);
+        MurmurServantDamage = BUILDER.comment("How much damage Murmur Servants deal, Default: 5.0")
+                .defineInRange("murmurServantDamage", 5.0, 1.0, Double.MAX_VALUE);
         BUILDER.pop();
         BUILDER.push("Farseer Servant");
         FarseerServantHealth = BUILDER.comment("How much Max Health Farseer Servants have, Default: 70.0")
@@ -311,6 +312,9 @@ public class AmConfig {
         TigerServantLimit = BUILDER
                 .comment("Maximum number of Tiger Servants that can be summoned (Default: 8)")
                 .defineInRange("tigerServantLimit", 8, 1, 100);
+        CrimsonMosquitoServantLimit = BUILDER
+                .comment("Maximum number of Crimson Mosquito Servants that can be summoned (Default: 16)")
+                .defineInRange("crimsonMosquitoServantLimit", 16, 1, 100);
         BUILDER.pop();
         BUILDER.push("Spells");
         BUILDER.push("Sandy Spell");

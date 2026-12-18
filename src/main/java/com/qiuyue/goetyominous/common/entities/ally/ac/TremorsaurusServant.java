@@ -233,7 +233,7 @@ public class TremorsaurusServant extends AnimalSummon implements LaysEggs, Keybi
                 stompSoundCooldown = 3;
             }
         }
-        if (this.tickCount % 100 == 0 && this.getHealth() < this.getMaxHealth()) {
+        if (this.tickCount % 100 == 0 && this.getHealth() < this.getMaxHealth() && !this.level().isClientSide) {
             this.heal(2);
         }
         if (isRunning() && !hasRunningAttributes) {
@@ -318,7 +318,7 @@ public class TremorsaurusServant extends AnimalSummon implements LaysEggs, Keybi
                     Vec3 shakePreyPos = getShakePreyPos();
                     Vec3 minus = new Vec3(shakePreyPos.x - entity.getX(), shakePreyPos.y - entity.getY(), shakePreyPos.z - entity.getZ());
                     entity.setDeltaMovement(minus);
-                    if (this.getAnimationTick() % 10 == 0) {
+                    if (this.getAnimationTick() % 10 == 0 && !this.level().isClientSide) {
                         entity.hurt(damageSources().mobAttack(this), 5 + this.getRandom().nextInt(2));
                     }
                 } else {

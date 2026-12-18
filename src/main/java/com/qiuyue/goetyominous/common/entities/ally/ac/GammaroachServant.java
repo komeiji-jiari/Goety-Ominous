@@ -203,16 +203,18 @@ public class GammaroachServant extends Summoned implements IAnimatedEntity, Play
         super.tick();
         if (this.getAnimation() == ANIMATION_SPRAY) {
             if (this.getAnimationTick() == 10) {
-                AreaEffectCloud areaeffectcloud = new AreaEffectCloud(this.level(), this.getX(), this.getY() + 0.2F, this.getZ());
-                areaeffectcloud.setParticle(ACParticleRegistry.GAMMAROACH.get());
-                areaeffectcloud.setFixedColor(0X77D60E);
-                areaeffectcloud.addEffect(new MobEffectInstance(ACEffectRegistry.IRRADIATED.get(), 2000, 2));
-                areaeffectcloud.setOwner(this);
-                areaeffectcloud.setRadius(2.3F);
-                areaeffectcloud.setDuration(200);
-                areaeffectcloud.setWaitTime(10);
-                areaeffectcloud.setRadiusPerTick(-areaeffectcloud.getRadius() / (float) areaeffectcloud.getDuration());
-                this.level().addFreshEntity(areaeffectcloud);
+                if (!this.level().isClientSide) {
+                    AreaEffectCloud areaeffectcloud = new AreaEffectCloud(this.level(), this.getX(), this.getY() + 0.2F, this.getZ());
+                    areaeffectcloud.setParticle(ACParticleRegistry.GAMMAROACH.get());
+                    areaeffectcloud.setFixedColor(0X77D60E);
+                    areaeffectcloud.addEffect(new MobEffectInstance(ACEffectRegistry.IRRADIATED.get(), 2000, 2));
+                    areaeffectcloud.setOwner(this);
+                    areaeffectcloud.setRadius(2.3F);
+                    areaeffectcloud.setDuration(200);
+                    areaeffectcloud.setWaitTime(10);
+                    areaeffectcloud.setRadiusPerTick(-areaeffectcloud.getRadius() / (float) areaeffectcloud.getDuration());
+                    this.level().addFreshEntity(areaeffectcloud);
+                }
             } else if (this.getAnimationTick() >= 10 && this.getAnimationTick() <= 30) {
                 Vec3 randomOffset = new Vec3(random.nextFloat() - 0.5F, random.nextFloat() - 0.5F, random.nextFloat() - 0.5F).normalize().scale(1).add(this.getEyePosition());
                 this.level().addParticle(ACParticleRegistry.GAMMAROACH.get(), this.getRandomX(2), this.getEyeY(), this.getRandomZ(2), randomOffset.x, randomOffset.y + 0.23D, randomOffset.z);

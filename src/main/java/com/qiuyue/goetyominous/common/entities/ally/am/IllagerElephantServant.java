@@ -438,7 +438,7 @@ public class IllagerElephantServant extends RaiderServant implements ITargetsDro
                 target.knockback(1.0, target.getX() - this.getX(), target.getZ() - this.getZ());
                 target.hasImpulse = true;
                 target.setDeltaMovement(target.getDeltaMovement().add(0.0, 0.7, 0.0));
-                target.hurt(this.damageSources().mobAttack(this), 2.4f * (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
+                target.hurt(this.getServantAttack(), 2.4f * (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue());
                 this.launch(target, true);
                 this.setCharging(false);
                 this.setChargeCooldown(400);
@@ -472,7 +472,7 @@ public class IllagerElephantServant extends RaiderServant implements ITargetsDro
         if (!this.level().isClientSide && this.isAlive() && this.isCharging()) {
             for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(1.0))) {
                 if (entity == this || this.hasPassenger(entity) || this.isAlliedTo(entity)) continue;
-                entity.hurt(this.damageSources().mobAttack(this), 8.0f + this.random.nextFloat() * 8.0f);
+                entity.hurt(this.getServantAttack(), 8.0f + this.random.nextFloat() * 8.0f);
                 this.launch(entity, true);
             }
             this.setMaxUpStep(2.0f);
@@ -597,7 +597,7 @@ public class IllagerElephantServant extends RaiderServant implements ITargetsDro
                 } else {
                     target.knockback(0.3, target.getX() - this.getX(), target.getZ() - this.getZ());
                 }
-                target.hurt(this.damageSources().mobAttack(this), damage);
+                target.hurt(this.getServantAttack(), damage);
             }
         }
         return true;
@@ -615,7 +615,7 @@ public class IllagerElephantServant extends RaiderServant implements ITargetsDro
             }
             return InteractionResult.PASS;
         }
-        if (this.canTargetItem(stack) && this.getMainHandItem().isEmpty()) {
+        if (type == InteractionResult.PASS && this.canTargetItem(stack) && this.getMainHandItem().isEmpty()) {
             ItemStack rippedStack = stack.copy();
             rippedStack.setCount(1);
             if (!player.getAbilities().instabuild) {

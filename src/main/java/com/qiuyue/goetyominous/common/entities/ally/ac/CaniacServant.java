@@ -167,13 +167,15 @@ public class CaniacServant extends Summoned implements IAnimatedEntity {
                 this.rightArmRot = Mth.approachDegrees(this.rightArmRot, 0.0F, f);
             }
         }
-        if (this.isRunning() && !this.hasRunningAttributes) {
-            this.hasRunningAttributes = true;
-            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.4D);
-        }
-        if (!this.isRunning() && this.hasRunningAttributes) {
-            this.hasRunningAttributes = false;
-            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.25D);
+        if (!this.level().isClientSide) {
+            if (this.isRunning() && !this.hasRunningAttributes) {
+                this.hasRunningAttributes = true;
+                this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.4D);
+            }
+            if (!this.isRunning() && this.hasRunningAttributes) {
+                this.hasRunningAttributes = false;
+                this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.25D);
+            }
         }
         if (this.isRunning() && this.runProgress < 5.0F) {
             this.runProgress++;

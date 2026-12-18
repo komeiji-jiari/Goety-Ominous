@@ -674,6 +674,7 @@ public class GummyBearServant extends AnimalSummon implements IAnimatedEntity, I
         }
         compound.putBoolean("BearSleeping", this.isBearSleeping());
         compound.putBoolean("BearSitting", this.isSitting());
+        compound.putBoolean("BearStanding", this.isStanding());
         compound.putInt("SleepTime", this.sleepFor);
         compound.putInt("SitTime", this.sitFor);
     }
@@ -691,7 +692,8 @@ public class GummyBearServant extends AnimalSummon implements IAnimatedEntity, I
             }
         }
         this.setBearSleeping(compound.getBoolean("BearSleeping"));
-        this.setStanding(compound.getBoolean("BearSitting"));
+        this.setSitting(compound.getBoolean("BearSitting"));
+        this.setStanding(compound.getBoolean("BearStanding"));
         this.sleepFor = compound.getInt("SleepTime");
         this.sitFor = compound.getInt("SitTime");
     }

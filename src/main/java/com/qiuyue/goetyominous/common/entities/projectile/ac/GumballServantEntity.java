@@ -301,6 +301,9 @@ public class GumballServantEntity extends ThrowableProjectile {
 
     @Override
     protected void onHitEntity(EntityHitResult entityHitResult) {
+        if (this.level().isClientSide) {
+            return;
+        }
         Entity entity = entityHitResult.getEntity();
         Entity owner = this.getOwner();
         float damage = this.getDamage();

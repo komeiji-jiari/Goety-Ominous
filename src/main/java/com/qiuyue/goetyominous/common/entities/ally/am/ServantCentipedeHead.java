@@ -88,7 +88,7 @@ public class ServantCentipedeHead extends Summoned {
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this, new Class[0]));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, EntityCockroach.class, 45, true, true, (Predicate)null));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, EntityCockroach.class, 45, true, true, (Predicate<LivingEntity>) entity -> !this.isStaying() && !this.isCommanded()));
     }
 
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
