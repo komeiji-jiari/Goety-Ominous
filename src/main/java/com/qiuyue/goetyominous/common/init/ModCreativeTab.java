@@ -68,7 +68,7 @@ public class ModCreativeTab {
 
     public static final RegistryObject<CreativeModeTab> BLOCKS_TAB = CREATIVE_MODE_TABS
             .register("goetyominous_blocks", () -> CreativeModeTab.builder()
-                    .icon(() -> ModBlocks.CULT_STATUE.get().asItem().getDefaultInstance())
+                    .icon(() -> ModItems.WHIRLING_CAGE.get().getDefaultInstance())
                     .title(Component.translatable("itemGroup.goetyominous.blocks"))
                     .withTabsBefore(MAIN_TAB.getKey())
                     .withSearchBar()

@@ -1345,5 +1345,11 @@
   "message.goetyominous.plushie.60": "我似了",
   "message.goetyominous.plushie.61": "揍死你喵",
   "message.goetyominous.plushie.62": "做不到喵",
-  "message.goetyominous.plushie.63": "我已被气死"
+  "message.goetyominous.plushie.63": "我已被气死",
+  "entity.goetyominous.puff_bug_servant": "PuffBug Servant",
+  "entity.goetyominous.booflo_servant": "Booflo Servant",
+  "entity.goetyominous.booflo_adolescent_servant": "Booflo Adolescent Servant",
+  "entity.goetyominous.booflo_baby_servant": "Baby Booflo Servant",
+  "item.goetyominous.puff_bug_servant_spawn_egg": "PuffBug Servant Spawn Egg",
+  "item.goetyominous.booflo_servant_spawn_egg": "Booflo Servant Spawn Egg"
 }
