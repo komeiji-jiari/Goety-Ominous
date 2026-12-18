@@ -9,7 +9,9 @@ import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -17,9 +19,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
+import java.util.Map;
 
 public class SkeletonConquillagerServant extends SkeletonPillagerServant {
     private static final ResourceLocation TEXTURE = new ResourceLocation(GoetyOminous.MOD_ID,
@@ -73,6 +80,18 @@ public class SkeletonConquillagerServant extends SkeletonPillagerServant {
         } else {
             return this.isAggressive() ? AbstractIllagerServant.IllagerServantArmPose.ATTACKING
                     : AbstractIllagerServant.IllagerServantArmPose.NEUTRAL;
+        }
+    }
+
+    @Override
+    protected void enchantSpawnedWeapon(RandomSource randomsource, float p_241844_1_) {
+        super.enchantSpawnedWeapon(randomsource, p_241844_1_);
+        ItemStack itemstack = this.getMainHandItem();
+        if (itemstack.getItem() == Items.CROSSBOW) {
+            Map<Enchantment, Integer> map = EnchantmentHelper.getEnchantments(itemstack);
+            map.putIfAbsent(Enchantments.PIERCING, 4);
+            EnchantmentHelper.setEnchantments(map, itemstack);
+            this.setItemSlot(EquipmentSlot.MAINHAND, itemstack);
         }
     }
 
