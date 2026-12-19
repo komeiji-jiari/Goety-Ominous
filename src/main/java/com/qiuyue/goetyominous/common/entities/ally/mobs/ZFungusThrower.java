@@ -68,7 +68,7 @@ public class ZFungusThrower extends ZPiglinServant {
                 .add(Attributes.MAX_HEALTH, AttributesConfig.FungusThrowerServantHealth.get())
                 .add(Attributes.ARMOR, AttributesConfig.FungusThrowerServantArmor.get())
                 .add(Attributes.FOLLOW_RANGE, 32.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.35)
+                .add(Attributes.MOVEMENT_SPEED, 0.23)
                 .add(Attributes.ATTACK_DAMAGE, AttributesConfig.FungusThrowerServantDamage.get());
     }
 

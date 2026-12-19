@@ -56,7 +56,7 @@ public class ZHostileFungusThrower extends ZombifiedPiglin {
                 .add(Attributes.MAX_HEALTH, AttributesConfig.FungusThrowerServantHealth.get())
                 .add(Attributes.ARMOR, AttributesConfig.FungusThrowerServantArmor.get())
                 .add(Attributes.FOLLOW_RANGE, 32.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.35D)
+                .add(Attributes.MOVEMENT_SPEED, 0.23D)
                 .add(Attributes.ATTACK_DAMAGE, AttributesConfig.FungusThrowerServantDamage.get())
                 .add(Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0.0D);
     }
@@ -89,6 +89,22 @@ public class ZHostileFungusThrower extends ZombifiedPiglin {
 
     @Override
     protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {
+    }
+
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (target == this) {
+            return;
+        }
+        super.setTarget(target);
+    }
+
+    @Override
+    public void setLastHurtByMob(@Nullable LivingEntity target) {
+        if (target == this) {
+            return;
+        }
+        super.setLastHurtByMob(target);
     }
 
     @Override
