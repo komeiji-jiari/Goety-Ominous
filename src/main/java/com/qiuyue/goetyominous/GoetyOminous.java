@@ -216,10 +216,6 @@ public class GoetyOminous {
             com.qiuyue.goetyominous.compat.pp.PpCompatManager.init(modEventBus);
         }
 
-        if (com.qiuyue.goetyominous.compat.mod.EndergeticCompat.isLoaded()) {
-            com.qiuyue.goetyominous.compat.ee.EeCompatManager.init(modEventBus);
-        }
-
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, AttributesConfig.SPEC,
                 "goetyominous/goetyominous-attributes.toml");
         AttributesConfig.loadConfig(AttributesConfig.SPEC,
