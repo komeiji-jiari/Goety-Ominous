@@ -117,7 +117,8 @@
     "galesanctum.ResourceKeyArgumentGaleSanctumMixin",
     "galesanctum.ResourceOrTagKeyArgumentGaleSanctumMixin",
     "crypt.PithosOminousSkullLordMixin",
-    "crypt.SkullLordOminousBodyMixin"
+    "crypt.SkullLordOminousBodyMixin",
+    "ee.PuffBugStingDamageMixin"
   ],
   "client": [],
   "server": [],
