@@ -25,6 +25,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -35,7 +36,7 @@ import javax.annotation.Nullable;
 import java.util.Optional;
 import java.util.UUID;
 
-public abstract class BoofloBabySummoned extends BoofloBaby implements IServant, ICustomAttributes {
+public abstract class BoofloBabySummoned extends BoofloBaby implements IServant, ICustomAttributes, OwnableEntity {
 
     protected static final EntityDataAccessor<Integer> OWNER_CLIENT_ID = SynchedEntityData.defineId(BoofloBabySummoned.class, EntityDataSerializers.INT);
     protected static final EntityDataAccessor<Optional<UUID>> OWNER_UNIQUE_ID = SynchedEntityData.defineId(BoofloBabySummoned.class, EntityDataSerializers.OPTIONAL_UUID);
@@ -292,6 +293,18 @@ public abstract class BoofloBabySummoned extends BoofloBaby implements IServant,
     @Nullable
     public UUID getOwnerId() {
         return this.entityData.get(OWNER_UNIQUE_ID).orElse(null);
+    }
+
+    @Override
+    @Nullable
+    public UUID getOwnerUUID() {
+        return this.getOwnerId();
+    }
+
+    @Override
+    @Nullable
+    public LivingEntity getOwner() {
+        return this.getTrueOwner();
     }
 
     @Override
