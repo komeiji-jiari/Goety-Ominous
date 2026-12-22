@@ -1,0 +1,36 @@
+{
+  "name": "Crone Set",
+  "icon": "goety_soul_witch:crone_robe",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "category": "goety:ominous_crafts/garment",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The crones of the swamp are old, patient, and miserly with their secrets. Yet their craft is not beyond study. From the fel witches' rites you have learned to sew the Crone Robe; the Crone Hat, however, must be taken from a slain crone."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety_soul_witch:crone_robe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety_soul_witch:crone_robe",
+      "title": "Crone Robe",
+      "text": "The Crone Robe lets your fel servants draw on soul energy to heal themselves, halves the soul cost of fel spells, and grants 85%% resistance to magical damage. Hidden within it is a brewing stand opened with the witch robe key; beside a Crone Hat it brews faster still."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:crone_hat",
+      "title": "Crone Hat",
+      "text": "A Crone drops this hat on death. It keeps your fel servants from fading, halves the casting time of fel spells, and preserves its old habit of leaving a potion unconsumed 25%% of the time—or 10%% for a brew."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Passing the robe through a Cursed Infuser changes its appearance without diminishing its power; a second pass restores its old look."
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety_soul_witch:crone_robe": 1
+  }
+}

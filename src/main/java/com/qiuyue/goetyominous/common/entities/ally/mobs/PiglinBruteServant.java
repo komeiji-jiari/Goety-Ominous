@@ -155,7 +155,7 @@ public class PiglinBruteServant extends AbstractPiglinServant {
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
-        this.getInventory().removeAllItems().forEach(this::spawnAtLocation);
+        this.dropAllInventory();
         ZPiglinBruteServant zombified = new ZPiglinBruteServant(
                 com.Polarice3.Goety.common.entities.ModEntityType.ZPIGLIN_BRUTE_SERVANT.get(), serverLevel);
         zombified.copyTrueOwner(this);

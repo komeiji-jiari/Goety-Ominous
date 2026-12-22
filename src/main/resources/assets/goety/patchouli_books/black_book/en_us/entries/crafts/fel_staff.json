@@ -1,0 +1,24 @@
+{
+  "name": "Fel Staff",
+  "icon": "goety_soul_witch:fel_staff",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "category": "goety:ominous_crafts/staff",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Fel Staff is a witch's instrument, fashioned to draw the stagnant, venomous energies of the swamp into Fel magic. Whatever jokes the witches make about using it as a stick to whack imps, it is no common branch—when a Fel spell is cast through it, the mire answers its wielder's call."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety_soul_witch:fel_staff"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Held in hand, the staff lets Fel spells be shaped and directed far more readily. Those who study the witches' craft would do well to keep one close, for their focuses and rituals are built around its use."
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety_soul_witch:fel_staff": 1
+  }
+}

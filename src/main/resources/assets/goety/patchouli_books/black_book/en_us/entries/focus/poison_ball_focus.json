@@ -1,0 +1,22 @@
+{
+  "name": "Poison Ball Focus",
+  "icon": "goetyominous:poison_ball_focus",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This simple spell allows you to fire slimeballs that damage creatures. The slimeballs carry a poison effect by default; if you infuse the spell with a brew, the spell's innate poison is removed."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:poison_ball_focus",
+      "text": ""
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A Fel Staff allows you to fire 3 slimeballs at once."
+    }
+  ]
+}

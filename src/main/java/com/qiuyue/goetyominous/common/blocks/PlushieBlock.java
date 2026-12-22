@@ -128,7 +128,7 @@ public class PlushieBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         if ("skillupper".equals(this.name)) {
             return level.random.nextBoolean() ? SoundEvents.AXOLOTL_HURT : SoundEvents.AXOLOTL_DEATH;
         }
-        if ("wu1wu2".equals(this.name) || "heavy_silt_marble".equals(this.name)) {
+        if ("wu1wu2".equals(this.name) || "wu1wu2_alt".equals(this.name) || "heavy_silt_marble".equals(this.name)) {
             return SoundEvents.GENERIC_SPLASH;
         }
         if (this instanceof ApostlePlushieBlock) {

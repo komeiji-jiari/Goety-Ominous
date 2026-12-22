@@ -589,6 +589,22 @@ public class ModItems {
             "piglin_drummer_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.PIGLIN_DRUMMER, 0xE8B48C, 0x8B2A1E, egg()));
 
+    public static final RegistryObject<ServantSpawnEggItem> PIGLIN_FORGER_SPAWN_EGG = ITEMS.register(
+            "piglin_forger_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.PIGLIN_FORGER_SERVANT, 0xD9A066, 0x5C4033, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> ZPIGLIN_FORGER_SPAWN_EGG = ITEMS.register(
+            "zpiglin_forger_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.ZPIGLIN_FORGER, 0x6E8B3D, 0x5C4033, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> PIGLIN_ENCHANTER_SPAWN_EGG = ITEMS.register(
+            "piglin_enchanter_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.PIGLIN_ENCHANTER, 0xD9A066, 0x7A3E9A, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> ZPIGLIN_ENCHANTER_SPAWN_EGG = ITEMS.register(
+            "zpiglin_enchanter_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.ZPIGLIN_ENCHANTER, 0x6E8B3D, 0x7A3E9A, egg()));
+
     public static final RegistryObject<ServantSpawnEggItem> ZPIGLIN_DRUMMER_SPAWN_EGG = ITEMS.register(
             "zpiglin_drummer_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.ZPIGLIN_DRUMMER, 0xE6918B, 0x8B2A1E, egg()));

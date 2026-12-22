@@ -1,0 +1,21 @@
+{
+  "name": "Acid Pool Focus",
+  "icon": "goetyominous:acid_pool_focus",
+  "category": "goety:ominous_focuses",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This magic allows you to create a burst of potion beneath a creature's feet, violently launching them into the air and leaving a pool of acid on the ground. The effects of the potion burst and the acid depend on the type of brew you infuse into the spell."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:acid_pool_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A Fel Staff allows the spell's effects to exceed level 2."
+    }
+  ]
+}

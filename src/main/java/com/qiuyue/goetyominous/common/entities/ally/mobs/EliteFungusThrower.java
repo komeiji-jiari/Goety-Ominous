@@ -220,7 +220,7 @@ public class EliteFungusThrower extends FungusThrower {
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
-        this.getInventory().removeAllItems().forEach(this::spawnAtLocation);
+        this.dropAllInventory();
         ZEliteFungusThrower zombie = new ZEliteFungusThrower(
                 ModEntityTypes.ZELITE_FUNGUS_THROWER.get(), serverLevel);
         zombie.copyTrueOwner(this);

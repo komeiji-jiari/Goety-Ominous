@@ -40,6 +40,7 @@ public class ZPiglinAlchemistServant extends ZPiglinServant implements Alchemist
     @SuppressWarnings("unchecked")
     private static final EntityDataAccessor<ItemStack>[] BELT_SLOTS = defineBeltInventory(6);
     private final BeltInventory beltInventory = new BeltInventory();
+    private final boolean[] playerGivenSlots = new boolean[6];
     private int arrowsShot;
 
     public ZPiglinAlchemistServant(EntityType<? extends Summoned> type, Level level) {
@@ -139,6 +140,23 @@ public class ZPiglinAlchemistServant extends ZPiglinServant implements Alchemist
         this.beltInventory.set(slot, stack);
     }
 
+    public boolean isPlayerGivenSlot(int slot) {
+        return slot >= 0 && slot < this.playerGivenSlots.length && this.playerGivenSlots[slot];
+    }
+
+    public void setPlayerGivenSlot(int slot, boolean value) {
+        if (slot >= 0 && slot < this.playerGivenSlots.length) {
+            this.playerGivenSlots[slot] = value;
+        }
+    }
+
+    public void copyBeltFrom(PiglinAlchemistServant alchemist) {
+        for (int slot = 0; slot < this.beltInventory.size(); slot++) {
+            this.beltInventory.set(slot, alchemist.getBeltItem(slot).copy());
+            this.setPlayerGivenSlot(slot, alchemist.isPlayerGivenSlot(slot));
+        }
+    }
+
     @Override
     public ItemStack getItemShownOnOffhand() {
         return ItemStack.EMPTY;
@@ -190,6 +208,13 @@ public class ZPiglinAlchemistServant extends ZPiglinServant implements Alchemist
             }
         }
         tag.put("BeltItems", belt);
+        int givenMask = 0;
+        for (int i = 0; i < this.playerGivenSlots.length; i++) {
+            if (this.playerGivenSlots[i]) {
+                givenMask |= 1 << i;
+            }
+        }
+        tag.putInt("PlayerGivenBelt", givenMask);
     }
 
     @Override
@@ -200,18 +225,22 @@ public class ZPiglinAlchemistServant extends ZPiglinServant implements Alchemist
             this.beltInventory.set(i, belt.contains("Slot" + i)
                     ? ItemStack.of(belt.getCompound("Slot" + i)) : ItemStack.EMPTY);
         }
+        int givenMask = tag.getInt("PlayerGivenBelt");
+        for (int i = 0; i < this.playerGivenSlots.length; i++) {
+            this.playerGivenSlots[i] = (givenMask & (1 << i)) != 0;
+        }
     }
 
     @Override
-    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
+    protected void dropEquipment() {
+        super.dropEquipment();
         for (int i = 0; i < this.beltInventory.size(); i++) {
             ItemStack stack = this.beltInventory.get(i);
-            if (!stack.isEmpty()) {
+            if (!stack.isEmpty() && this.isPlayerGivenSlot(i)) {
                 this.spawnAtLocation(stack.copy());
             }
         }
         this.beltInventory.clear();
-        super.dropCustomDeathLoot(source, looting, recentlyHit);
     }
 
     @Override

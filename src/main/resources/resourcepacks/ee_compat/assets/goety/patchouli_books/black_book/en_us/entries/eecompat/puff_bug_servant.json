@@ -1,0 +1,24 @@
+{
+  "name": "Puff Bug Servant",
+  "icon": "endergetic:puffbug_hive",
+  "category": "goety:goetyabnormal/summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "These peculiar insects from the End normally drift about using bubbles, and when threatened they jab like a needle at anything that disturbs them."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:puff_bug_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "You can breed Puff Bug servants using Tall Poise Bush. The offspring will still be your servants. Wearing Void Robe will heal them."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:puff_bug_servant",
+      "text": ""
+    }
+  ]
+}

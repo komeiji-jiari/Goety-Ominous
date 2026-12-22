@@ -91,6 +91,7 @@ public class ElitePiglinHunterServant extends StrongPiglinHunterServant {
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
+        this.dropAllInventory();
         EliteZPiglinHunterServant zombified = new EliteZPiglinHunterServant(
                 ModEntityTypes.ELITE_ZPIGLIN_HUNTER_SERVANT.get(), serverLevel);
         zombified.copyTrueOwner(this);

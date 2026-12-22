@@ -49,10 +49,12 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> PiglinBruteServantEvolutionDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> StrongPiglinBruteServantEvolutionDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> BastionGuardServantEvolutionDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> PiglinForgerServantEvolutionDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> PiglinServantRangedEvolutionDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> PiglinHunterServantEvolutionDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> StrongPiglinHunterServantEvolutionDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> FungusThrowerEvolutionDamage;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> PiglinServantCollectLoot;
     public static final ForgeConfigSpec.ConfigValue<Boolean> RaidCaptainDropsOminousBottle;
     public static final ForgeConfigSpec.ConfigValue<Boolean> RaidOmen;
     public static final ForgeConfigSpec.ConfigValue<Boolean> ProtectTrialChambers;
@@ -116,6 +118,9 @@ public class MobsConfig {
         BastionGuardServantEvolutionDamage = BUILDER
                 .comment("How much melee damage a Firebrand-wielding piglin brute needs to evolve into a Bastion Guard, Default: 320")
                 .defineInRange("bastionGuardServantEvolutionDamage", 320, 1, Integer.MAX_VALUE);
+        PiglinForgerServantEvolutionDamage = BUILDER
+                .comment("How much melee damage a Hammer-wielding Piglin Servant needs to evolve into a Piglin Forger, Default: 60")
+                .defineInRange("piglinForgerServantEvolutionDamage", 60, 1, Integer.MAX_VALUE);
         PiglinServantRangedEvolutionDamage = BUILDER
                 .comment("How much ranged damage a Piglin Servant needs to evolve into a Hunter, Default: 60")
                 .defineInRange("piglinServantRangedEvolutionDamage", 60, 1, Integer.MAX_VALUE);
@@ -128,6 +133,9 @@ public class MobsConfig {
         FungusThrowerEvolutionDamage = BUILDER
                 .comment("How much ranged damage a Fungus Thrower needs to evolve into Elite, Default: 120")
                 .defineInRange("fungusThrowerEvolutionDamage", 120, 1, Integer.MAX_VALUE);
+        PiglinServantCollectLoot = BUILDER
+                .comment("Whether Piglin Servants will instantly store drops from their kills into their inventory, before throwing them back to their owner or store them in bounded chest, Default: true")
+                .define("piglinServantCollectLoot", true);
         HurricaneServantCore = BUILDER
                 .comment("Whether owned Hurricane Servants drop Hurricane Cores, Default: true")
                 .define("hurricaneServantCore", true);

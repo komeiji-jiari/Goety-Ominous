@@ -3,6 +3,7 @@ package com.qiuyue.goetyominous.common.entities.ally.mobs;
 import java.util.UUID;
 import javax.annotation.Nullable;
 
+import com.Polarice3.Goety.common.items.equipment.HammerItem;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.config.AttributesConfig;
@@ -114,6 +115,11 @@ public class PiglinServant extends AbstractPiglinServant implements CrossbowAtta
         }
     }
 
+    @Override
+    protected boolean isAcceptedWeapon(Item item) {
+        return super.isAcceptedWeapon(item) || item instanceof HammerItem;
+    }
+
     public void setItemSlot(EquipmentSlot p_149994_, ItemStack p_149995_) {
         super.setItemSlot(p_149994_, p_149995_);
         if (p_149994_ == EquipmentSlot.MAINHAND) {
@@ -164,8 +170,6 @@ public class PiglinServant extends AbstractPiglinServant implements CrossbowAtta
                 this.spawnAtLocation(itemstack);
             }
         }
-
-        this.getInventory().removeAllItems().forEach(this::spawnAtLocation);
     }
 
     protected ItemStack addToInventory(ItemStack p_34779_) {
@@ -327,11 +331,6 @@ public class PiglinServant extends AbstractPiglinServant implements CrossbowAtta
         return this.xpReward;
     }
 
-    protected void finishConversion(ServerLevel p_34756_) {
-        this.getInventory().removeAllItems().forEach(this::spawnAtLocation);
-        super.finishConversion(p_34756_);
-    }
-
     private ItemStack createSpawnWeapon() {
         return (double)this.random.nextFloat() < 0.5 ? new ItemStack(Items.CROSSBOW) : new ItemStack(Items.GOLDEN_SWORD);
     }
@@ -414,9 +413,48 @@ public class PiglinServant extends AbstractPiglinServant implements CrossbowAtta
 
     @Override
     protected void onMeleeDamageDealt() {
-        if (this.meleeDamageDealt >= MobsConfig.PiglinServantEvolutionDamage.get() && !this.level().isClientSide && this.isHoldingMeleeWeapon()) {
+        if (this.level().isClientSide) return;
+        if (this.tryForgerConversion()) return;
+        if (this.getMainHandItem().getItem() instanceof HammerItem) return;
+        if (this.meleeDamageDealt >= MobsConfig.PiglinServantEvolutionDamage.get() && this.isHoldingMeleeWeapon()) {
             this.convertToBrute();
         }
+    }
+
+    private boolean tryForgerConversion() {
+        if (this.upgradesLocked()) return false;
+        if (!(this.getMainHandItem().getItem() instanceof HammerItem)) return false;
+        if (this.meleeDamageDealt < MobsConfig.PiglinForgerServantEvolutionDamage.get()) return false;
+        if (!(this.level() instanceof ServerLevel serverLevel)) return false;
+        PiglinForgerServant forger = new PiglinForgerServant(
+                ModEntityTypes.PIGLIN_FORGER_SERVANT.get(), serverLevel);
+        forger.copyTrueOwner(this);
+        forger.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
+        forger.setBaby(this.isBaby());
+        forger.setHealth(forger.getMaxHealth());
+        if (this.isImmuneToZombification()) {
+            forger.setImmuneToZombification(true);
+        }
+        for (int i = 0; i < this.getInventory().getContainerSize(); i++) {
+            ItemStack stack = this.getInventory().getItem(i);
+            if (!stack.isEmpty()) {
+                forger.getInventory().setItem(i, stack.copy());
+            }
+        }
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            if (slot == EquipmentSlot.MAINHAND) {
+                continue;
+            }
+            ItemStack stack = this.getItemBySlot(slot);
+            if (!stack.isEmpty()) {
+                this.spawnAtLocation(stack.copy());
+            }
+        }
+        this.discard();
+        serverLevel.addFreshEntity(forger);
+        serverLevel.sendParticles(ParticleTypes.FLASH,
+                this.getX(), this.getY() + 1.0, this.getZ(), 1, 0, 0, 0, 0);
+        return true;
     }
 
     private void convertToBrute() {

@@ -1,0 +1,22 @@
+{
+  "name": "噬脑聚晶",
+  "icon": "goetyominous:braineater_focus",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "噬脑法术可以将你的经验转化为灵魂。该法术需要持续施法来抽出经验，当经验为空时则无法继续施法。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:braineater_focus",
+      "text": ""
+    },
+    {
+      "type": "patchouli:text",
+      "text": "用邪能魔杖可以翻倍灵魂的获取。高速附魔可以加速转化的进程。"
+    }
+  ]
+}

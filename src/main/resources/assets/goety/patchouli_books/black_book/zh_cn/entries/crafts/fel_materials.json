@@ -1,0 +1,42 @@
+{
+  "name": "邪能物品",
+  "icon": "goety_soul_witch:fel_core",
+  "category": "goety:ominous_crafts",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "女巫们似乎有着一些非常...女巫的小物件。这在制造女巫们的物品方面很有帮助。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:harmonious_diamond_craft",
+      "text": "这种紫色的钻石似乎被女巫们用于互相赠送，作为一种有些无聊的，老掉牙的礼节。除了用女巫们的方法制作以外，也可以通过诅咒注入器来炼制。"
+    },
+    {
+      "type": "goety:cauldron",
+      "recipe": "goetyominous:cauldron/fel_core"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goety:wicked_boline",
+      "text": "除了独行者以外，伯莱恩匕首在女巫们之中也很受欢迎。这种仪式刀可以用于获取多种女巫们的稀奇小玩意。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety_soul_witch:bat_wing",
+      "text": "蝙蝠翅膀可以通过使用伯莱恩匕首杀死蝙蝠获得。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety_soul_witch:wormy_apple",
+      "text": "虫蛀苹果可以通过使用伯莱恩匕首破坏橡树树叶概率获得。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety_soul_witch:wolf_tongue",
+      "text": "狗之舌可以通过使用伯莱恩匕首杀死黑狼获得。"
+    }
+  ]
+}

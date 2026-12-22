@@ -297,5 +297,45 @@ public class BuiltinPacksRegistry {
                 });
             }
         }
+
+        if (event.getPackType() == PackType.CLIENT_RESOURCES && EndergeticCompat.isLoaded()) {
+            Path packPath = modFile.findResource("resourcepacks/ee_compat");
+            if (packPath != null) {
+                event.addRepositorySource(consumer -> {
+                    Pack pack = Pack.readMetaAndCreate(
+                            "goetyominous/ee_compat",
+                            Component.literal("Endergetic Compatibility Pack"),
+                            true,
+                            id -> new PathPackResources(id, packPath, true),
+                            PackType.CLIENT_RESOURCES,
+                            Pack.Position.BOTTOM,
+                            PackSource.BUILT_IN
+                    );
+                    if (pack != null) {
+                        consumer.accept(pack);
+                    }
+                });
+            }
+        }
+
+        if (event.getPackType() == PackType.SERVER_DATA && EndergeticCompat.isLoaded()) {
+            Path packPath = modFile.findResource("resourcepacks/ee_compat");
+            if (packPath != null) {
+                event.addRepositorySource(consumer -> {
+                    Pack pack = Pack.readMetaAndCreate(
+                            "goetyominous/ee_compat_data",
+                            Component.literal("Endergetic Compatibility Data"),
+                            true,
+                            id -> new PathPackResources(id, packPath, true),
+                            PackType.SERVER_DATA,
+                            Pack.Position.TOP,
+                            PackSource.BUILT_IN
+                    );
+                    if (pack != null) {
+                        consumer.accept(pack);
+                    }
+                });
+            }
+        }
     }
 }

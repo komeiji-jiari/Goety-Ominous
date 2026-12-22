@@ -1,0 +1,21 @@
+{
+  "name": "女巫弓",
+  "icon": "goetyominous:witch_bow",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "category": "goety:ominous_crafts/equipment",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "女巫们对酿造有着独特的理解，这点在女巫们所使用的武器上也能有所体现。通过学习女巫们的技艺，你学会了制作一把女巫弓，用来发射带有药水效果的箭。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:witch_bow"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "除了普通弓都有的能力以外，当这把弓被附魔了无限以后，它将能够在不消耗药箭的情况下发射它们。"
+    }
+  ]
+}

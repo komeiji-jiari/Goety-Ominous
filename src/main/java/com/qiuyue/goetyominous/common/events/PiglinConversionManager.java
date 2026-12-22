@@ -11,6 +11,8 @@ import com.qiuyue.goetyominous.common.entities.ally.mobs.AllyPiglinShaman;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.Guzzler;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.ZGuzzler;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
+import com.qiuyue.goetyominous.common.entities.ally.pp.PiglinAlchemistServant;
+import com.qiuyue.goetyominous.common.entities.ally.pp.ZPiglinAlchemistServant;
 import com.qiuyue.goetyominous.common.entities.hostile.GuzzlerBoss;
 import com.qiuyue.goetyominous.common.entities.hostile.ZGuzzlerBoss;
 import com.qiuyue.goetyominous.common.entities.hostile.piglin.HostileFungusThrower;
@@ -20,7 +22,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,7 +29,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
@@ -203,13 +203,7 @@ public final class PiglinConversionManager {
         UUID ownerId = data.getUUID("Owner");
         ServerPlayer owner = ownerId == null ? null : server.getPlayerList().getPlayer(ownerId);
         if (target instanceof AbstractPiglinServant servant) {
-            SimpleContainer inventory = servant.getInventory();
-            for (int i = 0; i < inventory.getContainerSize(); ++i) {
-                ItemStack stack = inventory.getItem(i);
-                if (!stack.isEmpty()) {
-                    target.spawnAtLocation(stack.copy());
-                }
-            }
+            servant.dropAllInventory();
         }
         playSkillConvertedSound(target);
         Entity converted = MobUtil.convertTo(target, type, true, owner);
@@ -233,6 +227,9 @@ public final class PiglinConversionManager {
                 zombie.setUpgrade(ZGuzzler.MAX_UPGRADE_LEVEL, 0);
             } else if (target instanceof Guzzler guzzler && mob instanceof ZGuzzler zombie) {
                 zombie.setUpgrade(guzzler.getUpgradeLevel(), guzzler.getUpgradePoints());
+            }
+            if (target instanceof PiglinAlchemistServant alchemist && mob instanceof ZPiglinAlchemistServant zombie) {
+                zombie.copyBeltFrom(alchemist);
             }
             spawnBurst(mob, shaman);
             spawnConvertSoul(mob, shaman);

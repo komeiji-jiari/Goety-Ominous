@@ -1,0 +1,38 @@
+{
+  "name": "浮跃牛蛙仆从",
+  "icon": "endergetic:booflo_hide",
+  "category": "goety:goetyabnormal/summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "浮跃牛蛙可以作为在末地浮岛之间旅行的好帮手。通过黑魔法，你可以将一个浮跃牛蛙转化成更忠诚于你的优秀坐骑兼仆从。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:convert_booflo_to_booflo_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "和野生的亲戚们一样，你可以骑乘浮跃牛蛙仆从，它们的交互方式与野生个体基本无异。手持膨生莲果右键牛蛙可以用于喂食，喂食可以治愈你的浮跃牛蛙仆从。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:booflo_servant",
+      "text": ""
+    },
+    {
+      "type": "patchouli:text",
+      "text": "喂食幽仪菌簇可以繁殖浮跃牛蛙仆从，繁殖出的小牛蛙也是你的仆从。这些奇特的生物会经历多个成长周期，每次成长周期结束时都会掉落一层皮。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:booflo_baby_servant",
+      "text": ""
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:booflo_adolescent_servant",
+      "text": ""
+    }
+  ]
+}

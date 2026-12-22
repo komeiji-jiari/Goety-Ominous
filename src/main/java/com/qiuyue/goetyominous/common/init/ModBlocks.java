@@ -71,7 +71,7 @@ public class ModBlocks {
     public static final RegistryObject<PlushieBlock> PLUSHIE_422628022 = plushie("plushie_422628022", "422628022");
     public static final RegistryObject<PlushieBlock> PLUSHIE_9527FIX = plushie("plushie_9527fix", "9527fix");
     public static final RegistryObject<PlushieBlock> PLUSHIE_ADVCAGE = plushie("plushie_advcage", "advcage");
-    public static final RegistryObject<PlushieBlock> PLUSHIE_ALASJ_XIAONIAO = plushie("plushie_alasj_xiaoniao", "alasj_xiaoniao");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_ALASJ_XIAONIAO = alasjXiaoniaoPlushie("plushie_alasj_xiaoniao", "alasj_xiaoniao", "alasj_xiaoniao_glow");
     public static final RegistryObject<PlushieBlock> PLUSHIE_ANT_TENNA_1225 = plushie("plushie_ant_tenna_1225", "ant_tenna_1225");
     public static final RegistryObject<PlushieBlock> PLUSHIE_AWA_114514 = plushie("plushie_awa_114514", "awa_114514");
     public static final RegistryObject<PlushieBlock> PLUSHIE_CLPOM = plushie("plushie_clpom", "clpom");
@@ -122,6 +122,7 @@ public class ModBlocks {
     public static final RegistryObject<PlushieBlock> PLUSHIE_UINVE = plushie("plushie_uinve", "uinve");
     public static final RegistryObject<PlushieBlock> PLUSHIE_UUFGGTYDTHD = plushie("plushie_uufggtydthd", "uufggtydthd");
     public static final RegistryObject<PlushieBlock> PLUSHIE_WU1WU2 = plushie("plushie_wu1wu2", "wu1wu2");
+    public static final RegistryObject<PlushieBlock> PLUSHIE_WU1WU2_ALT = plushie("plushie_wu1wu2_alt", "wu1wu2_alt");
     public static final RegistryObject<PlushieBlock> PLUSHIE_XIAN_REN2 = plushie("plushie_xian_ren2", "xian_ren2");
     public static final RegistryObject<PlushieBlock> PLUSHIE_XIN_TIRIS = plushie("plushie_xin_tiris", "xin_tiris");
     public static final RegistryObject<PlushieBlock> PLUSHIE_XINJIMU = plushie("plushie_xinjimu", "xinjimu");
@@ -146,6 +147,13 @@ public class ModBlocks {
 
     private static RegistryObject<PlushieBlock> oldAZhaiPlushie(String name, String texture, String glowTexture) {
         RegistryObject<PlushieBlock> block = BLOCKS.register(name, () -> new OldAZhaiPlushieBlock(texture, glowTexture));
+        ModItems.ITEMS.register(name, () -> new PlushieBlockItem(block.get()));
+        PLUSHIES.add(block);
+        return block;
+    }
+
+    private static RegistryObject<PlushieBlock> alasjXiaoniaoPlushie(String name, String texture, String glowTexture) {
+        RegistryObject<PlushieBlock> block = BLOCKS.register(name, () -> new AlasjXiaoniaoPlushieBlock(texture, glowTexture));
         ModItems.ITEMS.register(name, () -> new PlushieBlockItem(block.get()));
         PLUSHIES.add(block);
         return block;

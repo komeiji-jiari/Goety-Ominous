@@ -1,0 +1,38 @@
+{
+  "name": "Booflo Servant",
+  "icon": "endergetic:booflo_hide",
+  "category": "goety:goetyabnormal/summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Booflos make excellent helpers for traveling between the floating islands of the End. Through dark magic, you can transform a Booflo into a loyal and capable mount and servant."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:convert_booflo_to_booflo_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Like their wild relatives, you can directly ride Booflo servants, and their interactions are largely the same as those of wild individuals. Right-clicking a Booflo with a Bolloom Fruit to feed it, and feeding it heals your Booflo servant."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:booflo_servant",
+      "text": ""
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Feeding them Poise Bush allows you to breed Booflo servants, and the offspring will also be your servants. These peculiar creatures go through multiple growth stages, shedding a layer of hide at the end of each stage."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:booflo_baby_servant",
+      "text": ""
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:booflo_adolescent_servant",
+      "text": ""
+    }
+  ]
+}

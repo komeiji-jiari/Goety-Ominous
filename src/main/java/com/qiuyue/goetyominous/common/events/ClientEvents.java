@@ -14,6 +14,7 @@ import com.qiuyue.goetyominous.common.blocks.trial.TrialBlocks;
 import com.qiuyue.goetyominous.client.render.entity.OminousItemSpawnerRenderer;
 import com.qiuyue.goetyominous.client.render.curios.NetherEternalCauldronCurioRenderer;
 import com.qiuyue.goetyominous.client.render.curios.PlushieCurioRenderer;
+import com.qiuyue.goetyominous.client.render.curios.StormNecroCapeRenderer;
 import com.qiuyue.goetyominous.common.init.ModBlockEntities;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.common.items.ModItems;
@@ -29,6 +30,7 @@ import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import com.qiuyue.goetyominous.common.init.ModParticleTypes;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 
 import java.util.List;
@@ -47,6 +49,16 @@ public class ClientEvents {
         PlushieCurioRenderer.register();
         CuriosRendererRegistry.register(ModItems.NETHER_ETERNAL_CAULDRON.get(),
                 NetherEternalCauldronCurioRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void clientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            CuriosRendererRegistry.register(com.Polarice3.Goety.common.items.ModItems.NECRO_CAPE.get(),
+                    () -> new StormNecroCapeRenderer(com.Polarice3.Goety.client.render.ModModelLayer.NECRO_CAPE));
+            CuriosRendererRegistry.register(com.Polarice3.Goety.common.items.ModItems.NECRO_CROWN.get(),
+                    () -> new StormNecroCapeRenderer(com.Polarice3.Goety.client.render.ModModelLayer.NECRO_CROWN));
+        });
     }
 
     @SubscribeEvent

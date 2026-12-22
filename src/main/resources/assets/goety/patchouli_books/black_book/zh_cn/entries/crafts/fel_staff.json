@@ -1,0 +1,24 @@
+{
+  "name": "邪能魔杖",
+  "icon": "goety_soul_witch:fel_staff",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "category": "goety:ominous_crafts/staff",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "邪能魔杖是女巫的施法器具，用来将沼泽中淤积的毒性能量引导为邪能法术。无论女巫们如何打趣说要拿它敲打小鬼，它都不是一根普通的树枝——以它施放邪能法术时，泥沼会回应持杖者的呼唤。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety_soul_witch:fel_staff"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "持握这根魔杖，邪能法术便能更顺畅地被塑造和引导。研究女巫技艺的人最好随身带上一根，因为她们的聚晶与仪式都围绕着它的使用而展开。"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety_soul_witch:fel_staff": 1
+  }
+}

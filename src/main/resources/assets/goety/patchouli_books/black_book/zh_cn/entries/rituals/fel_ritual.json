@@ -1,0 +1,25 @@
+{
+  "name": "邪能仪式",
+  "icon": "goety:witch_cauldron",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "category": "goety:ominous_rituals",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "需求：$(li)祭坛位于沼泽生物群系 $(br)$(l)或是$()$() $(li)1 个女巫坩埚 $(li)1 个水晶球或苍白水晶球 $(li)6 个朽木书架"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "goety_soul_witch:textures/gui/entries/fel_ritual.png"
+      ],
+      "border": true,
+      "text": "一个正确摆放仪式的例子"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "女巫对邪能仪式早已驾轻就熟：既能借沼泽中淤积的能量引出邪能，也能靠环绕祭坛的女巫坩埚、水晶球与六架朽木书架汇聚其力。你参透了她们的技艺，将这仪式化为己用——使它配得上一位黑魔法师。"
+    }
+  ]
+}

@@ -31,6 +31,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.monster.piglin.PiglinArmPose;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -131,6 +132,11 @@ public class PiglinDrummer extends AbstractPiglinServant {
 
     @Override
     public boolean canHaveWeapon() {
+        return false;
+    }
+
+    @Override
+    protected boolean isAcceptedWeapon(Item item) {
         return false;
     }
 
@@ -314,6 +320,7 @@ public class PiglinDrummer extends AbstractPiglinServant {
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
+        this.dropAllInventory();
         ItemStack mainHand = this.getMainHandItem();
         if (!mainHand.isEmpty()) {
             this.spawnAtLocation(mainHand);

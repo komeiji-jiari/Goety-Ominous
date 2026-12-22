@@ -5,12 +5,14 @@ import com.Polarice3.Goety.client.render.model.PlushieModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.client.render.model.block.AlasjXiaoniaoPlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.ApostlePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.GreenSmithPlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.HeavySiltMarblePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.ModeledPlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.NamelessOnePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.OldAZhaiPlushieModel;
+import com.qiuyue.goetyominous.common.blocks.AlasjXiaoniaoPlushieBlock;
 import com.qiuyue.goetyominous.common.blocks.ApostlePlushieBlock;
 import com.qiuyue.goetyominous.common.blocks.ModeledPlushieBlock;
 import com.qiuyue.goetyominous.common.blocks.OldAZhaiPlushieBlock;
@@ -47,6 +49,11 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
                 ? ApostlePlushieModel.LAYER_LOCATION
                 : ApostlePlushieModel.NO_NOSE_LAYER_LOCATION;
         return new ApostlePlushieModel(Minecraft.getInstance().getEntityModels().bakeLayer(layer));
+    }
+
+    private static AlasjXiaoniaoPlushieModel alasjXiaoniaoModel() {
+        return new AlasjXiaoniaoPlushieModel(Minecraft.getInstance().getEntityModels()
+                .bakeLayer(AlasjXiaoniaoPlushieModel.LAYER_LOCATION));
     }
 
     private static ModeledPlushieModel modeledModel(ModeledPlushieBlock.Kind kind) {
@@ -114,6 +121,19 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
                 plushieModel.renderToBuffer(poseStack, glowConsumer, LightTexture.FULL_BRIGHT,
                         OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
             }
+        } else if (blockstate.getBlock() instanceof AlasjXiaoniaoPlushieBlock) {
+            float ageSeconds = blockEntity.getLevel() != null
+                    ? (blockEntity.getLevel().getGameTime() % 800L + partialTicks) / 20.0F
+                    : 0.0F;
+            AlasjXiaoniaoPlushieModel plushieModel = alasjXiaoniaoModel();
+            plushieModel.setupAnim(f, rotateY, 0.0F, ageSeconds);
+            plushieModel.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            ResourceLocation glowTexture = getGlowTexture(blockstate);
+            if (glowTexture != null) {
+                VertexConsumer glowConsumer = buffer.getBuffer(RenderType.entityTranslucentEmissive(glowTexture));
+                plushieModel.renderToBuffer(poseStack, glowConsumer, LightTexture.FULL_BRIGHT,
+                        OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            }
         } else {
             PlushieModel plushieModel = model();
             plushieModel.setupAnim(f, rotateY, 0.0F);
@@ -168,6 +188,17 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
                 plushieModel.renderToBuffer(poseStack, glowConsumer, LightTexture.FULL_BRIGHT,
                         OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
             }
+        } else if (blockState.getBlock() instanceof AlasjXiaoniaoPlushieBlock) {
+            float ageSeconds = (Util.getMillis() % 40000L) / 1000.0F;
+            AlasjXiaoniaoPlushieModel plushieModel = alasjXiaoniaoModel();
+            plushieModel.setupAnim(0.0F, rotateY, 0.0F, ageSeconds);
+            plushieModel.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            ResourceLocation glowTexture = getGlowTexture(blockState);
+            if (glowTexture != null) {
+                VertexConsumer glowConsumer = buffer.getBuffer(RenderType.entityTranslucentEmissive(glowTexture));
+                plushieModel.renderToBuffer(poseStack, glowConsumer, LightTexture.FULL_BRIGHT,
+                        OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+            }
         } else {
             PlushieModel plushieModel = model();
             plushieModel.setupAnim(0.0F, rotateY, 0.0F);
@@ -201,6 +232,10 @@ public class PlushieBlockEntityRenderer implements BlockEntityRenderer<PlushieBl
         if (block instanceof OldAZhaiPlushieBlock oldAZhai && oldAZhai.getGlowTexture() != null) {
             return new ResourceLocation(GoetyOminous.MOD_ID,
                     "textures/entity/plushie/" + oldAZhai.getGlowTexture() + ".png");
+        }
+        if (block instanceof AlasjXiaoniaoPlushieBlock alasj && alasj.getGlowTexture() != null) {
+            return new ResourceLocation(GoetyOminous.MOD_ID,
+                    "textures/entity/plushie/" + alasj.getGlowTexture() + ".png");
         }
         if (block instanceof PlushieBlock plushie && "him".equals(plushie.getPlushieName())) {
             return new ResourceLocation(GoetyOminous.MOD_ID, "textures/entity/plushie/him_glow.png");

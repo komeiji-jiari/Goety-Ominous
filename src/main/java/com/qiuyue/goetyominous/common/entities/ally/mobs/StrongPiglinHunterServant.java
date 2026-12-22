@@ -34,6 +34,7 @@ public class StrongPiglinHunterServant extends PiglinHunterServant {
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
+        this.dropAllInventory();
         StrongZPiglinHunterServant zombified = new StrongZPiglinHunterServant(
                 com.qiuyue.goetyominous.common.init.ModEntityTypes.STRONG_ZPIGLIN_HUNTER_SERVANT.get(), serverLevel);
         zombified.copyTrueOwner(this);

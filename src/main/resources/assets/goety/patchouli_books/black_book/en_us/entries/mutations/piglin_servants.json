@@ -16,7 +16,7 @@
     {
       "type": "patchouli:entity",
       "entity": "goetyominous:piglin_servant",
-      "text": "You can equip them with swords, axes, or crossbows. They can also accept any type of armor."
+      "text": "You can equip them with swords, axes, hammers, or crossbows. They can also accept any type of armor."
     },
     {
       "type": "patchouli:spotlight",
@@ -38,6 +38,30 @@
     {
       "type": "patchouli:text",
       "text": "These ancient tribal warriors possess immense strength and astonishing resilience. To train one for this role, a Piglin Brute must deal a considerable amount of damage to creatures using a Firebrand. If their shield is damaged, you can hand them Gold Ingots to repair it. After studying the Guard Scroll and combining it with some of the Illagers you have encountered, you had a flash of inspiration and devised this role."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:piglin_forger"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A Piglin wielding a great hammer can become a Forger after training with it. They also learned take ore from a chest they're bound to and smelt them at a nearby Furnace or Blast Furnace, and will also craft weapons to other Piglin Servants if they're somehow deprived of them, or make a better version if they have the resources and the Piglin Servant in question doesn't have an enchanted weapon. They're also capable of creating Repair Putties, which they will use to repair nearby damaged golems."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Thanks to their mastery of forging, Forgers can produce a Firebrand without relying on rituals and at a lower cost, requiring an Iron Axe, a Cursed Metal Ingot, and Blaze Powder."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:piglin_enchanter"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:convert_piglin_forger_to_piglin_enchanter"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Piglin Enchanters possess not only all the abilities of Forgers' forging tools and repairing Golems, but can also apply enchantments to the items they craft. Each Enchanter has a unique Enchanted Book slot. You can right-click them with an Enchanted Book to hand it over; once they have accepted a better Enchanted Book, they will not accept a lower-level one. Right-clicking them with a Stick retrieves the Enchanted Book you last gave them. The Enchanter's enchanting does not consume the Enchanted Book. If the Enchanted Books given to them conflict with each other, the Enchanter prioritizes the earlier-given enchantment and applies it to the tool. Enchanters can only apply enchantments to tools that are valid for that tool."
     },
     {
       "type": "patchouli:entity",

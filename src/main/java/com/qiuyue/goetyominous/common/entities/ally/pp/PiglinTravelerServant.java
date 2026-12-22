@@ -145,6 +145,17 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
     }
 
     @Override
+    public void dropAllInventory() {
+        super.dropAllInventory();
+        for (ItemStack stack : this.expeditionLoot) {
+            if (!stack.isEmpty()) {
+                this.spawnAtLocation(stack.copy());
+            }
+        }
+        this.expeditionLoot.clear();
+    }
+
+    @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         if (!this.level().isClientSide && held.isEmpty() && player.getUUID().equals(this.getOwnerId())
@@ -273,6 +284,7 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
+        this.dropAllInventory();
         this.markExpeditionBindingDead(serverLevel);
         ZPiglinTravelerServant zombified = new ZPiglinTravelerServant(
                 PpEntityRegistry.ZPIGLIN_TRAVELER_SERVANT.get(), serverLevel);

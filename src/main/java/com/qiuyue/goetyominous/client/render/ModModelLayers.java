@@ -5,6 +5,7 @@ import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.client.init.ModEntityLayers;
 import com.qiuyue.goetyominous.client.render.layer.CursedWolfArmorLayer;
 import com.qiuyue.goetyominous.client.render.model.*;
+import com.qiuyue.goetyominous.client.render.model.block.AlasjXiaoniaoPlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.ApostlePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.GreenSmithPlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.HeavySiltMarblePlushieModel;
@@ -225,6 +226,9 @@ public class ModModelLayers {
         event.registerLayerDefinition(PiglinDrummerModel.LAYER_LOCATION,
                 PiglinDrummerModel::createBodyLayer);
 
+        event.registerLayerDefinition(PiglinForgerModel.LAYER_LOCATION,
+                PiglinForgerModel::createBodyLayer);
+
         event.registerLayerDefinition(EliteFungusThrowerModel.LAYER_LOCATION,
                 EliteFungusThrowerModel::createBodyLayer);
 
@@ -280,6 +284,9 @@ public class ModModelLayers {
 
         event.registerLayerDefinition(ApostlePlushieModel.NO_NOSE_LAYER_LOCATION,
                 ApostlePlushieModel::createNoNoseLayer);
+
+        event.registerLayerDefinition(AlasjXiaoniaoPlushieModel.LAYER_LOCATION,
+                AlasjXiaoniaoPlushieModel::createBodyLayer);
 
         event.registerLayerDefinition(OldAZhaiPlushieModel.LAYER_LOCATION,
                 OldAZhaiPlushieModel::createBodyLayer);
@@ -578,6 +585,14 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.PIGLIN_MERCHANT.get(), PiglinMerchantRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.PIGLIN_DRUMMER.get(), PiglinDrummerRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.PIGLIN_FORGER_SERVANT.get(), PiglinForgerRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.ZPIGLIN_FORGER.get(), ZPiglinForgerRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.PIGLIN_ENCHANTER.get(), PiglinEnchanterRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.ZPIGLIN_ENCHANTER.get(), ZPiglinEnchanterRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.ZPIGLIN_DRUMMER.get(), ZPiglinDrummerRenderer::new);
 

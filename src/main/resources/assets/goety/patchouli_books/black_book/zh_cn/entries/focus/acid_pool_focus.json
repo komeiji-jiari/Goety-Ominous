@@ -1,0 +1,21 @@
+{
+  "name": "酸液池聚晶",
+  "icon": "goetyominous:acid_pool_focus",
+  "category": "goety:ominous_focuses",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这个魔法允许你在生物脚下产生一阵药水冲击，将他们猛烈掀至空中，并在地面上留下一滩酸液。药水冲击和酸液的效果取决于你注入法术的药酿种类。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:acid_pool_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "邪能魔杖允许法术的效果突破2级。"
+    }
+  ]
+}

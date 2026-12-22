@@ -227,7 +227,7 @@ public class FungusThrower extends AbstractPiglinServant {
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
-        this.getInventory().removeAllItems().forEach(this::spawnAtLocation);
+        this.dropAllInventory();
         ZFungusThrower zombie = new ZFungusThrower(
                 ModEntityTypes.ZFUNGUS_THROWER_SERVANT.get(), serverLevel);
         zombie.copyTrueOwner(this);

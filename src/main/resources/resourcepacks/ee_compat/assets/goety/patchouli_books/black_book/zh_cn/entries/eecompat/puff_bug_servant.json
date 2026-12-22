@@ -1,0 +1,24 @@
+{
+  "name": "泡泡虫仆从",
+  "icon": "endergetic:puffbug_hive",
+  "category": "goety:goetyabnormal/summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这些来自末地的奇特昆虫平时借助泡泡滑行，受到威胁时就会像一根针似的扎向打扰它们的人。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:puff_bug_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "你可以用高幽仪菌丛繁殖泡泡虫仆从，繁殖得到的泡泡虫仍然是你的仆从。穿着虚空长袍即可治疗它们。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:puff_bug_servant",
+      "text": ""
+    }
+  ]
+}

@@ -183,7 +183,7 @@ public class BastionGuardServant extends AbstractPiglinServant implements IShiel
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
-        this.getInventory().removeAllItems().forEach(this::spawnAtLocation);
+        this.dropAllInventory();
         ZBastionGuardServant zombified = new ZBastionGuardServant(
                 ModEntityTypes.ZBASTION_GUARD_SERVANT.get(), serverLevel);
         zombified.copyTrueOwner(this);

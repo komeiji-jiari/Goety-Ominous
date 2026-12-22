@@ -1,0 +1,22 @@
+{
+  "name": "毒液弹聚晶",
+  "icon": "goetyominous:poison_ball_focus",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "这个简单的法术允许你射出粘液球伤害生物。粘液球自带剧毒效果，如果你给法术钻入了药酿，则会移除法术原有的毒性。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:poison_ball_focus",
+      "text": ""
+    },
+    {
+      "type": "patchouli:text",
+      "text": "邪能魔杖允许你一次发射3个粘液球。"
+    }
+  ]
+}

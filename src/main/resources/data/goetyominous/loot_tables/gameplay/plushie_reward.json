@@ -58,6 +58,7 @@
         { "type": "minecraft:item", "name": "goetyominous:plushie_uinve", "weight": 2 },
         { "type": "minecraft:item", "name": "goetyominous:plushie_uufggtydthd", "weight": 2 },
         { "type": "minecraft:item", "name": "goetyominous:plushie_wu1wu2", "weight": 2 },
+        { "type": "minecraft:item", "name": "goetyominous:plushie_wu1wu2_alt", "weight": 2 },
         { "type": "minecraft:item", "name": "goetyominous:plushie_xian_ren2", "weight": 2 },
         { "type": "minecraft:item", "name": "goetyominous:plushie_xin_tiris", "weight": 2 },
         { "type": "minecraft:item", "name": "goetyominous:plushie_xinjimu", "weight": 2 },

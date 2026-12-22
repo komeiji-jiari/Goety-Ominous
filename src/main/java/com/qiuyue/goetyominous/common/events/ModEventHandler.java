@@ -44,7 +44,6 @@ import net.minecraftforge.fml.common.Mod;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 
-import java.util.Collection;
 import java.util.Optional;
 
 @Mod.EventBusSubscriber(modid = GoetyOminous.MOD_ID)
@@ -211,21 +210,25 @@ public class ModEventHandler {
         }
 
         com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant piglin = null;
-        if (sourceEntity instanceof com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant direct) {
-            piglin = direct;
-        } else if (sourceEntity instanceof com.Polarice3.Goety.api.entities.IOwned owned
-                && owned.getTrueOwner() instanceof com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant owner) {
-            piglin = owner;
+        if (killedEntity instanceof net.minecraft.world.entity.Mob && MobsConfig.PiglinServantCollectLoot.get()) {
+            LivingEntity lastHurt = killedEntity.getLastHurtByMob();
+            if (lastHurt instanceof com.Polarice3.Goety.api.entities.IOwned minion) {
+                if (minion.getTrueOwner() instanceof com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant owner) {
+                    piglin = owner;
+                }
+            } else if (sourceEntity instanceof com.Polarice3.Goety.api.entities.IOwned minion
+                    && minion.getTrueOwner() instanceof com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant owner) {
+                piglin = owner;
+            }
+            if (lastHurt instanceof com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant direct) {
+                piglin = direct;
+            } else if (sourceEntity instanceof com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant direct) {
+                piglin = direct;
+            }
         }
         if (piglin != null && piglin.getTrueOwner() != null) {
-            Collection<ItemEntity> drops = event.getDrops();
-            for (ItemEntity item : drops) {
-                ItemStack stack = item.getItem();
-                if (piglin.getInventory().canAddItem(stack)) {
-                    piglin.getInventory().addItem(stack.copyAndClear());
-                }
-            }
-            drops.clear();
+            piglin.addDrops(event.getDrops());
+            event.getDrops().clear();
         }
     }
 

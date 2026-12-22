@@ -522,7 +522,7 @@ public class Guzzler extends AbstractPiglinServant {
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
-        this.getInventory().removeAllItems().forEach(this::spawnAtLocation);
+        this.dropAllInventory();
         ZGuzzler zombified = new ZGuzzler(ModEntityTypes.ZGUZZLER.get(), serverLevel);
         zombified.copyTrueOwner(this);
         zombified.setUpgrade(this.upgradeLevel, this.upgradePoints);
@@ -956,9 +956,6 @@ public class Guzzler extends AbstractPiglinServant {
         this.getNavigation().stop();
         this.setDeltaMovement(0.0D, Math.min(this.getDeltaMovement().y, 0.0D), 0.0D);
         this.hasImpulse = true;
-        if (!this.level().isClientSide) {
-            this.getInventory().removeAllItems().forEach(this::spawnAtLocation);
-        }
         super.die(source);
     }
 

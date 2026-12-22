@@ -1,0 +1,39 @@
+package com.qiuyue.goetyominous.client.render;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.client.render.model.PiglinForgerModel;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Mob;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+@OnlyIn(Dist.CLIENT)
+public class ZPiglinEnchanterRenderer extends LivingEntityRenderer<Mob, PiglinForgerModel<Mob>> {
+    private static final ResourceLocation TEXTURE = new ResourceLocation(GoetyOminous.MOD_ID,
+            "textures/entity/piglin/zpiglin_enchanter.png");
+    private static final ResourceLocation GLOW = new ResourceLocation(GoetyOminous.MOD_ID,
+            "textures/entity/piglin/zpiglin_enchanter_glow.png");
+
+    public ZPiglinEnchanterRenderer(EntityRendererProvider.Context context) {
+        super(context, new PiglinForgerModel<>(context.bakeLayer(PiglinForgerModel.LAYER_LOCATION)), 0.5F);
+        this.addLayer(new PiglinEnchanterGlowLayer(this, GLOW));
+    }
+
+    @Override
+    protected void scale(Mob entity, PoseStack poseStack, float partialTicks) {
+        poseStack.scale(1.3333F, 1.3333F, 1.3333F);
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(Mob entity) {
+        return TEXTURE;
+    }
+
+    @Override
+    protected boolean shouldShowName(Mob entity) {
+        return false;
+    }
+}

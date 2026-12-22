@@ -13,6 +13,14 @@
     {
       "id": "goetyominous:chorusling_servant",
       "required": false
+    },
+    {
+      "id": "goetyominous:puff_bug_servant",
+      "required": false
+    },
+    {
+      "id": "goetyominous:booflo_servant",
+      "required": false
     }
   ]
 }

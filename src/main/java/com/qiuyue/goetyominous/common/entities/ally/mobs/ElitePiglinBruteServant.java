@@ -53,7 +53,7 @@ public class ElitePiglinBruteServant extends PiglinBruteServant {
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
-        this.getInventory().removeAllItems().forEach(this::spawnAtLocation);
+        this.dropAllInventory();
         EliteZPiglinBruteServant zombified = new EliteZPiglinBruteServant(
                 ModEntityTypes.ELITE_ZPIGLIN_BRUTE_SERVANT.get(), serverLevel);
         zombified.copyTrueOwner(this);

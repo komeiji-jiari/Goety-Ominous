@@ -53,6 +53,7 @@ import net.minecraft.world.entity.npc.InventoryCarrier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -599,6 +600,7 @@ public abstract class AbstractPiglinServant extends Summoned implements ILooter 
     }
 
     protected void finishConversion(ServerLevel serverLevel) {
+        this.dropAllInventory();
         com.Polarice3.Goety.common.entities.neutral.ZPiglinServant zombifiedpiglin =
                 new com.Polarice3.Goety.common.entities.neutral.ZPiglinServant(
                         com.Polarice3.Goety.common.entities.ModEntityType.ZPIGLIN_SERVANT.get(), serverLevel);
@@ -624,6 +626,7 @@ public abstract class AbstractPiglinServant extends Summoned implements ILooter 
                 && !this.isBaby()) {
             EntityType<? extends Mob> variantType = getZombieVariantType();
             if (variantType != null) {
+                this.dropAllInventory();
                 Mob zombie = this.convertTo(variantType, true);
                 if (zombie instanceof Owned owned) {
                     owned.copyTrueOwner(this);
@@ -642,6 +645,34 @@ public abstract class AbstractPiglinServant extends Summoned implements ILooter 
     protected void afterZombieConversion(Mob zombie) {
     }
 
+    @Override
+    protected void dropEquipment() {
+        this.dropAllInventory();
+    }
+
+    public void dropAllInventory() {
+        for (int i = 0; i < this.getInventory().getContainerSize(); ++i) {
+            ItemStack itemstack = this.getInventory().getItem(i);
+            if (!itemstack.isEmpty()) {
+                if (!EnchantmentHelper.hasVanishingCurse(itemstack)) {
+                    this.spawnAtLocation(itemstack);
+                }
+                this.getInventory().removeItemNoUpdate(i);
+            }
+        }
+    }
+
+    public void addDrops(Collection<ItemEntity> items) {
+        for (ItemStack itemStack : items.stream().filter(Objects::nonNull).map(ItemEntity::getItem)
+                .filter(stack -> !stack.isEmpty()).toList()) {
+            if (this.getInventory().canAddItem(itemStack)) {
+                this.getInventory().addItem(itemStack);
+            } else {
+                this.spawnAtLocation(itemStack);
+            }
+        }
+    }
+
     @Nullable
     protected EntityType<? extends Mob> getZombieVariantType() {
         if (this instanceof ElitePiglinHunterServant) return ModEntityTypes.ELITE_ZPIGLIN_HUNTER_SERVANT.get();
@@ -655,6 +686,7 @@ public abstract class AbstractPiglinServant extends Summoned implements ILooter 
         if (this instanceof FungusThrower) return ModEntityTypes.ZFUNGUS_THROWER_SERVANT.get();
         if (this instanceof PiglinDrummer) return ModEntityTypes.ZPIGLIN_DRUMMER.get();
         if (this instanceof BastionGuardServant) return ModEntityTypes.ZBASTION_GUARD_SERVANT.get();
+        if (this instanceof PiglinForgerServant) return ModEntityTypes.ZPIGLIN_FORGER.get();
         return null;
     }
 
@@ -1157,6 +1189,10 @@ public abstract class AbstractPiglinServant extends Summoned implements ILooter 
 
     protected boolean isAcceptedWeapon(Item item) {
         return item instanceof SwordItem || item instanceof AxeItem || item instanceof CrossbowItem;
+    }
+
+    public boolean acceptsWeapon(ItemStack itemStack) {
+        return itemStack != null && !itemStack.isEmpty() && this.isAcceptedWeapon(itemStack.getItem());
     }
 
     @Override

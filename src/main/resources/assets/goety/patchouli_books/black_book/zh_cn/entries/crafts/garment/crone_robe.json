@@ -1,0 +1,36 @@
+{
+  "name": "巫婆套装",
+  "icon": "goety_soul_witch:crone_robe",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "category": "goety:ominous_crafts/garment",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "沼泽里的巫婆年迈、耐心，而且把秘密看得比什么都紧。不过她们的手艺并非不可研究：从邪能女巫的仪式里，你学会了缝制巫婆长袍；至于巫婆帽，就只能从一位死去的巫婆头上摘下来。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety_soul_witch:crone_robe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety_soul_witch:crone_robe",
+      "title": "巫婆长袍",
+      "text": "巫婆长袍允许邪能仆从借灵魂能量恢复自身，使邪能法术的灵魂消耗减半，并提供85%%的魔法伤害抗性。袍中藏有一座内部酿造台，可用女巫长袍对应的按键打开；若同时戴着巫婆帽，这座酿造台还会转得更快。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:crone_hat",
+      "title": "巫婆帽",
+      "text": "巫婆帽会在巫婆死去时掉落。戴上它，你的邪能仆从不会像恼鬼一样消散，邪能法术的施法时间减半；它还保留着旧习气：饮用药剂时有25%%概率不消耗，药酿则为10%%。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "把巫婆长袍放入诅咒注入器，可以改成另一种外观，而不会削弱它的力量；再处理一次便会恢复原貌。"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety_soul_witch:crone_robe": 1
+  }
+}

@@ -347,6 +347,34 @@ public class ModEntityTypes {
                     .clientTrackingRange(8)
                     .build(MOD_ID + ":zpiglin_drummer"));
 
+    public static final RegistryObject<EntityType<PiglinForgerServant>> PIGLIN_FORGER_SERVANT = ENTITY_TYPES.register(
+            "piglin_forger",
+            () -> EntityType.Builder.of(PiglinForgerServant::new, MobCategory.MISC)
+                    .sized(0.75F, 2.0F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":piglin_forger"));
+
+    public static final RegistryObject<EntityType<ZPiglinForger>> ZPIGLIN_FORGER = ENTITY_TYPES.register(
+            "zpiglin_forger",
+            () -> EntityType.Builder.of(ZPiglinForger::new, MobCategory.MISC)
+                    .sized(0.75F, 2.0F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":zpiglin_forger"));
+
+    public static final RegistryObject<EntityType<PiglinEnchanter>> PIGLIN_ENCHANTER = ENTITY_TYPES.register(
+            "piglin_enchanter",
+            () -> EntityType.Builder.of(PiglinEnchanter::new, MobCategory.MISC)
+                    .sized(0.75F, 2.0F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":piglin_enchanter"));
+
+    public static final RegistryObject<EntityType<ZPiglinEnchanter>> ZPIGLIN_ENCHANTER = ENTITY_TYPES.register(
+            "zpiglin_enchanter",
+            () -> EntityType.Builder.of(ZPiglinEnchanter::new, MobCategory.MISC)
+                    .sized(0.75F, 2.0F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":zpiglin_enchanter"));
+
     public static final RegistryObject<EntityType<HeresiarchServant>> HERESIARCH_SERVANT = ENTITY_TYPES.register(
             "heresiarch_servant",
             () -> EntityType.Builder.of(HeresiarchServant::new, MobCategory.MISC)

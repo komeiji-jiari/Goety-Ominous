@@ -91,7 +91,7 @@ public class PiglinHunterServant extends AbstractPiglinServant implements Crossb
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
-        this.getInventory().removeAllItems().forEach(this::spawnAtLocation);
+        this.dropAllInventory();
         ZPiglinHunterServant zombified = new ZPiglinHunterServant(
                 com.qiuyue.goetyominous.common.init.ModEntityTypes.ZPIGLIN_HUNTER_SERVANT.get(), serverLevel);
         zombified.copyTrueOwner(this);

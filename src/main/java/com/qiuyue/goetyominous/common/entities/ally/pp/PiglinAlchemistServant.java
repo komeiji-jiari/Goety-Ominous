@@ -27,7 +27,6 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.piglin.PiglinArmPose;
@@ -326,7 +325,8 @@ public class PiglinAlchemistServant extends AbstractPiglinServant implements Alc
     }
 
     @Override
-    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
+    protected void dropEquipment() {
+        super.dropEquipment();
         for (int i = 0; i < this.beltInventory.size(); i++) {
             ItemStack stack = this.beltInventory.get(i);
             if (!stack.isEmpty() && this.isPlayerGivenSlot(i)) {
@@ -339,7 +339,6 @@ public class PiglinAlchemistServant extends AbstractPiglinServant implements Alc
         this.setItemShownOnOffhand(ItemStack.EMPTY);
         this.clearPlayerGivenSlots();
         this.beltInventory.clear();
-        super.dropCustomDeathLoot(source, looting, recentlyHit);
     }
 
     @Nullable
@@ -352,9 +351,7 @@ public class PiglinAlchemistServant extends AbstractPiglinServant implements Alc
     protected void afterZombieConversion(Mob zombie) {
         if (zombie instanceof ZPiglinAlchemistServant zombified) {
             zombified.setItemSlot(EquipmentSlot.MAINHAND, this.getMainHandItem().copy());
-            for (int slot = 0; slot < this.beltInventory.size(); slot++) {
-                zombified.setBeltItem(slot, this.beltInventory.get(slot).copy());
-            }
+            zombified.copyBeltFrom(this);
         }
     }
 
@@ -365,6 +362,7 @@ public class PiglinAlchemistServant extends AbstractPiglinServant implements Alc
 
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
+        this.dropAllInventory();
         ZPiglinAlchemistServant zombified = new ZPiglinAlchemistServant(
                 PpEntityRegistry.ZPIGLIN_ALCHEMIST_SERVANT.get(), serverLevel);
         zombified.copyTrueOwner(this);
@@ -375,9 +373,7 @@ public class PiglinAlchemistServant extends AbstractPiglinServant implements Alc
         zombified.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(this.blockPosition()),
                 MobSpawnType.CONVERSION, null, null);
         zombified.setItemSlot(EquipmentSlot.MAINHAND, this.getMainHandItem().copy());
-        for (int slot = 0; slot < this.beltInventory.size(); slot++) {
-            zombified.setBeltItem(slot, this.beltInventory.get(slot).copy());
-        }
+        zombified.copyBeltFrom(this);
         ForgeEventFactory.onLivingConvert(this, zombified);
         this.discard();
         serverLevel.addFreshEntity(zombified);

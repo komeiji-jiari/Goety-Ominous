@@ -9,6 +9,8 @@ import com.qiuyue.goetyominous.common.entities.ally.mobs.Guzzler;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.ZFungusThrower;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.ZGuzzler;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
+import com.qiuyue.goetyominous.common.entities.ally.pp.PiglinAlchemistServant;
+import com.qiuyue.goetyominous.common.entities.ally.pp.ZPiglinAlchemistServant;
 import com.qiuyue.goetyominous.common.entities.hostile.GuzzlerBoss;
 import com.qiuyue.goetyominous.common.entities.hostile.ZGuzzlerBoss;
 import com.qiuyue.goetyominous.common.entities.hostile.piglin.HostileFungusThrower;
@@ -80,6 +82,11 @@ public class PiglinShamanConversionHandler {
 
     private static void finishConversion(LivingEntity dead) {
         clearEquipment(dead);
+        if (dead instanceof PiglinAlchemistServant alchemist) {
+            alchemist.beltInventory.clear();
+            alchemist.setItemShownOnOffhand(ItemStack.EMPTY);
+            alchemist.setShownOffhandPlayerGiven(false);
+        }
         PENDING_REMOVAL.add(dead);
     }
 
@@ -127,6 +134,9 @@ public class PiglinShamanConversionHandler {
         converted.setBaby(dead.isBaby());
         clearEquipment(converted);
         copyEquipment(dead, converted);
+        if (dead instanceof PiglinAlchemistServant alchemist && converted instanceof ZPiglinAlchemistServant zombie) {
+            zombie.copyBeltFrom(alchemist);
+        }
         if (dead instanceof Guzzler guzzler && converted instanceof ZGuzzler zombie) {
             zombie.setUpgrade(guzzler.getUpgradeLevel(), guzzler.getUpgradePoints());
         } else if (dead instanceof GuzzlerBoss && converted instanceof ZGuzzler zombie) {

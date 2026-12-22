@@ -1,0 +1,42 @@
+{
+  "name": "Fel Materials",
+  "icon": "goety_soul_witch:fel_core",
+  "category": "goety:ominous_crafts",
+  "advancement": "goety_soul_witch:witch_lesson",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Witches seem to have some very... witchy trinkets. These are quite helpful for crafting witches' items."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:harmonious_diamond_craft",
+      "text": "These purple diamonds seem to be exchanged among witches as gifts—a rather dull, old-fashioned courtesy. Besides being made the witches' way, they can also be refined through a Cursed Infuser."
+    },
+    {
+      "type": "goety:cauldron",
+      "recipe": "goetyominous:cauldron/fel_core"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goety:wicked_boline",
+      "text": "Besides Mavericks, the Wicked Boline is also popular among witches. This ritual knife can be used to obtain various curious little witchy trinkets."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety_soul_witch:bat_wing",
+      "text": "Bat Wings can be obtained by killing Bats with a Wicked Boline."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety_soul_witch:wormy_apple",
+      "text": "Wormy Apples can be obtained with a chance by breaking Oak Leaves with a Wicked Boline."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety_soul_witch:wolf_tongue",
+      "text": "Wolf Tongues can be obtained by killing Black Wolves with a Wicked Boline."
+    }
+  ]
+}

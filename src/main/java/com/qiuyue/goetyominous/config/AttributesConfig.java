@@ -113,6 +113,11 @@ public class AttributesConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> PiglinDrummerArmorToughness;
     public static final ForgeConfigSpec.ConfigValue<Double> PiglinDrummerFollowRange;
     public static final ForgeConfigSpec.ConfigValue<Double> PiglinDrummerDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> PiglinForgerHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> PiglinForgerArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> PiglinForgerArmorToughness;
+    public static final ForgeConfigSpec.ConfigValue<Double> PiglinForgerFollowRange;
+    public static final ForgeConfigSpec.ConfigValue<Double> PiglinForgerDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> BastionGuardServantHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> BastionGuardServantArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> BastionGuardServantArmorToughness;
@@ -404,6 +409,18 @@ public class AttributesConfig {
                 .defineInRange("piglinDrummerFollowRange", 32.0D, 0.0D, Double.MAX_VALUE);
         PiglinDrummerDamage = BUILDER.comment("How much attack damage Piglin Drummers and their zombified version have, Default: 1.0")
                 .defineInRange("piglinDrummerDamage", 1.0D, 1.0D, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Piglin Forger");
+        PiglinForgerHealth = BUILDER.comment("How much Max Health Piglin Forger Servants have, Default: 40.0")
+                .defineInRange("piglinForgerHealth", 40.0D, 1.0D, Double.MAX_VALUE);
+        PiglinForgerArmor = BUILDER.comment("How much natural Armor Piglin Forger Servants have, Default: 0.0")
+                .defineInRange("piglinForgerArmor", 0.0D, 0.0D, Double.MAX_VALUE);
+        PiglinForgerArmorToughness = BUILDER.comment("How much natural Armor Toughness Piglin Forger Servants have, Default: 0.0")
+                .defineInRange("piglinForgerArmorToughness", 0.0D, 0.0D, Double.MAX_VALUE);
+        PiglinForgerFollowRange = BUILDER.comment("How far Piglin Forger Servants target enemies, Default: 32.0")
+                .defineInRange("piglinForgerFollowRange", 32.0D, 0.0D, Double.MAX_VALUE);
+        PiglinForgerDamage = BUILDER.comment("How much attack damage Piglin Forger Servants have, Default: 10.0")
+                .defineInRange("piglinForgerDamage", 10.0D, 1.0D, Double.MAX_VALUE);
         BUILDER.pop();
         BUILDER.push("Bastion Guard Servant");
         BastionGuardServantHealth = BUILDER.comment("How much Max Health Bastion Guard Servants have (Default: 40.0)")

@@ -1,7 +1,9 @@
 package com.qiuyue.goetyominous.compat.jade;
 
+import com.Polarice3.Goety.common.items.equipment.HammerItem;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.PiglinBruteServant;
+import com.qiuyue.goetyominous.common.entities.ally.mobs.PiglinServant;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -19,6 +21,9 @@ public enum PiglinEvolutionProvider implements IServerDataProvider<EntityAccesso
             tag.putBoolean("UpgradesLocked", piglin.upgradesLocked());
             if (piglin instanceof PiglinBruteServant brute) {
                 tag.putBoolean("Firebrand", brute.isFirebrandHeld());
+            }
+            if (piglin instanceof PiglinServant) {
+                tag.putBoolean("Hammer", piglin.getMainHandItem().getItem() instanceof HammerItem);
             }
         }
     }

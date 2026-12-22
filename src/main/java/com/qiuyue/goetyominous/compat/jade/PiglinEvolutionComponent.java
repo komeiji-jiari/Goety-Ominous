@@ -28,9 +28,16 @@ public enum PiglinEvolutionComponent implements IEntityComponentProvider {
         int ranged = data.getInt("RangedDamageDealt");
         boolean firebrand = data.getBoolean("Firebrand");
         boolean locked = data.getBoolean("UpgradesLocked");
+        boolean hammer = data.getBoolean("Hammer");
         if (entity instanceof PiglinBruteServant && firebrand) {
             if (!locked) {
                 addBastionGuardProgress(tooltip, melee);
+            }
+            return;
+        }
+        if (entity instanceof PiglinServant && hammer) {
+            if (!locked) {
+                addForgerProgress(tooltip, melee);
             }
             return;
         }
@@ -73,6 +80,14 @@ public enum PiglinEvolutionComponent implements IEntityComponentProvider {
         int max = MobsConfig.BastionGuardServantEvolutionDamage.get();
         if (max > 0) {
             tooltip.add(Component.translatable("jade.goetyominous.bastion_guard_progress",
+                    progress, max));
+        }
+    }
+
+    private void addForgerProgress(ITooltip tooltip, int progress) {
+        int max = MobsConfig.PiglinForgerServantEvolutionDamage.get();
+        if (max > 0) {
+            tooltip.add(Component.translatable("jade.goetyominous.piglin_forger_progress",
                     progress, max));
         }
     }

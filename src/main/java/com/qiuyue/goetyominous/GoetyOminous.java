@@ -411,6 +411,10 @@ public class GoetyOminous {
         event.put(ModEntityTypes.PIGLIN_MERCHANT.get(), PiglinMerchant.createAttributes().build());
         event.put(ModEntityTypes.PIGLIN_DRUMMER.get(), PiglinDrummer.createAttributes().build());
         event.put(ModEntityTypes.ZPIGLIN_DRUMMER.get(), ZPiglinDrummer.createAttributes().build());
+        event.put(ModEntityTypes.PIGLIN_FORGER_SERVANT.get(), PiglinForgerServant.createAttributes().build());
+        event.put(ModEntityTypes.ZPIGLIN_FORGER.get(), ZPiglinForger.createAttributes().build());
+        event.put(ModEntityTypes.PIGLIN_ENCHANTER.get(), PiglinEnchanter.createAttributes().build());
+        event.put(ModEntityTypes.ZPIGLIN_ENCHANTER.get(), ZPiglinEnchanter.createAttributes().build());
         event.put(ModEntityTypes.PIGLIN_SERVANT.get(), PiglinServant.createAttributes().build());
         event.put(ModEntityTypes.PIGLIN_BRUTE_SERVANT.get(), PiglinBruteServant.createAttributes().build());
         event.put(ModEntityTypes.STRONG_PIGLIN_BRUTE_SERVANT.get(), StrongPiglinBruteServant.createAttributes().build());
