@@ -22,7 +22,7 @@ import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractMiredEntity;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractUrbhadhach;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.CrimsonSpiderServant;
 import com.qiuyue.goetyominous.common.entities.hostile.Scorch;
-import com.qiuyue.goetyominous.common.entities.hostile.LavaChickenEntity;
+import com.qiuyue.goetyominous.common.entities.hostile.lavachicken.LavaChickenEntity;
 import com.qiuyue.goetyominous.common.entities.hostile.cultists.Disciple;
 import com.qiuyue.goetyominous.common.entities.hostile.BoggedEntity;
 import com.qiuyue.goetyominous.common.entities.hostile.BreezeEntity;
@@ -179,6 +179,7 @@ public class GoetyOminous {
         com.qiuyue.goetyominous.compat.pp.PpCompatManager.registerConfig();
         com.qiuyue.goetyominous.compat.mm.MmCompatManager.registerConfig();
         com.qiuyue.goetyominous.compat.of.OfCompatManager.registerConfig();
+        com.qiuyue.goetyominous.compat.ee.EeCompatManager.registerConfig();
 
         if (com.qiuyue.goetyominous.compat.mod.IronsSpellbooksCompat.isLoaded()) {
             com.qiuyue.goetyominous.compat.iss.IssCompatManager.init(modEventBus);

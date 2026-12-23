@@ -236,6 +236,10 @@
     {
       "id": "goetyominous:flare_focus",
       "required": false
+    },
+    {
+      "id": "goetyominous:puff_focus",
+      "required": false
     }
   ]
 }

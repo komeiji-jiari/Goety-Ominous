@@ -1,0 +1,19 @@
+{
+  "name": "泡泡聚晶",
+  "icon": "goetyominous:puff_focus",
+  "category": "goety:goetyabnormal/focuses",
+  "pages": [
+    {
+      "type": "text",
+      "text": "你的天资让你在踏入末地外岛的紫色荒野时，就学会如何制作一个法术，让居住在幽仪森林的泡泡虫相应你的召唤。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:puff_focus"
+    },
+    {
+      "type": "text",
+      "text": "使用虚空魔杖可以增加召唤的泡泡虫的数量。"
+    }
+  ]
+}

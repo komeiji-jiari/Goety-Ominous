@@ -11,6 +11,8 @@ import com.Polarice3.Goety.config.MobsConfig;
 import com.Polarice3.Goety.utils.EntityFinder;
 import com.Polarice3.Goety.utils.MathHelper;
 import com.Polarice3.Goety.utils.ModDamageSource;
+import com.Polarice3.Goety.utils.MobUtil;
+import com.qiuyue.goetyominous.config.ee.EeConfig;
 import com.teamabnormals.endergetic.common.entity.puffbug.PuffBug;
 import com.teamabnormals.endergetic.common.entity.puffbug.ai.PuffBugAttackGoal;
 import com.teamabnormals.endergetic.common.entity.puffbug.ai.PuffBugRotateToFireGoal;
@@ -28,9 +30,12 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
@@ -43,6 +48,7 @@ import net.minecraft.world.scores.Team;
 import javax.annotation.Nullable;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 public abstract class PuffBugSummoned extends PuffBug implements IServant, ICustomAttributes, OwnableEntity {
 
@@ -80,6 +86,26 @@ public abstract class PuffBugSummoned extends PuffBug implements IServant, ICust
     protected PuffBugSummoned(EntityType<? extends PuffBugSummoned> type, Level level) {
         super(type, level);
         this.checkHostility();
+    }
+
+    public static AttributeSupplier.Builder setCustomAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.ATTACK_DAMAGE, EeConfig.PuffBugServantAttackDamage.get())
+                .add(Attributes.FLYING_SPEED, 0.75D)
+                .add(Attributes.ATTACK_KNOCKBACK, 0.15F)
+                .add(Attributes.MAX_HEALTH, 8.0D)
+                .add(Attributes.FOLLOW_RANGE, 16.0D)
+                .add(Attributes.ARMOR, EeConfig.PuffBugServantArmor.get());
+    }
+
+    @Override
+    public int getSummonLimit(LivingEntity owner) {
+        return EeConfig.PuffBugServantLimit.get();
+    }
+
+    @Override
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof PuffBugSummoned;
     }
 
     @Override
@@ -142,12 +168,24 @@ public abstract class PuffBugSummoned extends PuffBug implements IServant, ICust
     }
 
     @Override
+    public boolean canFallInLove() {
+        return super.canFallInLove() && !this.limitedLifespan && this.limitedLifeTicks <= 0;
+    }
+
+    @Override
+    public void setInLove(@Nullable Player player) {
+        if (!this.limitedLifespan && this.limitedLifeTicks <= 0) {
+            super.setInLove(player);
+        }
+    }
+
+    @Override
     protected void doPush(Entity entity) {
         if (!this.level().isClientSide && !this.isStaying()) {
             if (!this.isInflated() && !(entity instanceof PuffBug) && this.isProjectile()) {
                 LivingEntity owner = this.getTrueOwner();
                 DamageSource source = owner != null ? ModDamageSource.summonAttack(this, owner) : this.damageSources().mobAttack(this);
-                if (entity.hurt(source, 5.0F)) {
+                if (entity.hurt(source, (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE))) {
                     this.setInflated(true);
                     this.removeFireDirection();
                     this.stuckInBlock = false;
@@ -672,5 +710,7 @@ public abstract class PuffBugSummoned extends PuffBug implements IServant, ICust
 
     @Override
     public void setConfigurableAttributes() {
+        MobUtil.setBaseAttributes(this.getAttribute(Attributes.ATTACK_DAMAGE), EeConfig.PuffBugServantAttackDamage.get());
+        MobUtil.setBaseAttributes(this.getAttribute(Attributes.ARMOR), EeConfig.PuffBugServantArmor.get());
     }
 }

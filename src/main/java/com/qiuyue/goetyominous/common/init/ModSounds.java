@@ -167,6 +167,7 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> SHAMAN_BOSS = create("shaman_boss");
     public static final RegistryObject<SoundEvent> GUZZLER_BOSS = create("guzzler_boss");
     public static final RegistryObject<SoundEvent> GUZZLER_BOSS_POST = create("guzzler_boss_post");
+    public static final RegistryObject<SoundEvent> LAVACHICKEN_BOSS = create("lavachickenboss");
 
     public static final RegistryObject<SoundEvent> MUSIC_DISC_PRECIPICE = create("music_disc_precipice");
 

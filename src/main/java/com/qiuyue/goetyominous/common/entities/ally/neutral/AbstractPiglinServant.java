@@ -622,8 +622,7 @@ public abstract class AbstractPiglinServant extends Summoned implements ILooter 
         if (!this.level().isClientSide
                 && this.getShrine() == null
                 && this.getTrueOwner() != null
-                && CuriosFinder.hasNamelessSet(this.getTrueOwner())
-                && !this.isBaby()) {
+                && CuriosFinder.hasNamelessSet(this.getTrueOwner())) {
             EntityType<? extends Mob> variantType = getZombieVariantType();
             if (variantType != null) {
                 this.dropAllInventory();

@@ -1,0 +1,22 @@
+{
+  "name": "聚魂魔杖",
+  "icon": "goety_soul_witch:soulgather_staff",
+  "category": "goety:ominous_crafts/staff",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "聚魂魔杖并不将灵魂视作可供消耗的能量，而是把灵魂本身当作施法的媒介。持杖者能更直接地驱使灵魂，使灵魂法术更加纯净。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety_soul_witch:soulgather_staff"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "在聚魂魔杖的引导下，灵魂法术会褪去杂质，以更纯粹、更凝练的形式展现其力量。"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety_soul_witch:soulgather_staff": 1
+  }
+}

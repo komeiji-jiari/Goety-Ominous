@@ -1,0 +1,19 @@
+{
+  "name": "Puff Focus",
+  "icon": "goetyominous:puff_focus",
+  "category": "goety:goetyabnormal/focuses",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Your talent allowed you to learn, upon setting foot in the purple wilds of the End's outer islands, how to craft a spell that calls the Puff Bugs dwelling in the Poise Forest to answer your summons."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:puff_focus"
+    },
+    {
+      "type": "text",
+      "text": "Using a Void Staff increases the number of Puff Bugs summoned."
+    }
+  ]
+}

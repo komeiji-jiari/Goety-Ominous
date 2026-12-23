@@ -21,6 +21,7 @@ import com.qiuyue.goetyominous.common.entities.ally.mobs.*;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.StormNecromancerServant;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.CrimsonSpiderServant;
 import com.qiuyue.goetyominous.common.entities.hostile.*;
+import com.qiuyue.goetyominous.common.entities.hostile.lavachicken.LavaChickenEntity;
 import com.qiuyue.goetyominous.common.entities.hostile.cultists.*;
 import com.qiuyue.goetyominous.common.entities.hostile.grimmonarch.GrimMonarchEntity;
 import com.qiuyue.goetyominous.common.entities.projectile.*;
@@ -928,6 +929,7 @@ public class ModEntityTypes {
                     .fireImmune()
                     .sized(0.4F, 0.7F)
                     .clientTrackingRange(10)
+                    .updateInterval(1)
                     .build(MOD_ID + ":lava_chicken"));
 
     public static final RegistryObject<EntityType<DarkLlamaServant>> DARK_LLAMA_SERVANT = ENTITY_TYPES.register(

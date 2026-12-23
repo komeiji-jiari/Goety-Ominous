@@ -10,7 +10,7 @@ import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.blocks.HimPlushieRitual;
 import com.qiuyue.goetyominous.common.blocks.PlushieBlock;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.HeresiarchServant;
-import com.qiuyue.goetyominous.common.entities.hostile.LavaChickenEntity;
+import com.qiuyue.goetyominous.common.entities.hostile.lavachicken.LavaChickenEntity;
 import com.qiuyue.goetyominous.common.init.ModBlocks;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.common.items.ModItems;

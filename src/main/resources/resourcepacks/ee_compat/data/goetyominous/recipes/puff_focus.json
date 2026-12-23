@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern":
+  [
+    "sfs",
+    "fef",
+    "sfs"
+  ],
+  "key":
+  {
+    "e":
+    {
+      "item": "goety:empty_focus"
+    },
+    "f":
+    {
+      "item": "endergetic:bolloom_fruit"
+    },
+    "s":
+    {
+      "item": "endergetic:tall_poise_bush"
+    }
+  },
+  "result":
+  {
+    "item": "goetyominous:puff_focus",
+    "count": 1
+  }
+}

@@ -10,6 +10,7 @@ import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractWebBroodMoth
 import com.qiuyue.goetyominous.common.entities.hostile.CaveBroodMother;
 import com.qiuyue.goetyominous.common.entities.hostile.GuzzlerBoss;
 import com.qiuyue.goetyominous.common.entities.hostile.StormNecromancer;
+import com.qiuyue.goetyominous.common.entities.hostile.lavachicken.LavaChickenEntity;
 import com.qiuyue.goetyominous.common.entities.hostile.piglin.PiglinShaman;
 import com.qiuyue.goetyominous.common.init.ModSounds;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -32,6 +33,12 @@ public final class BossMusicClientEvents {
             return;
         }
         if (!(boss.level() instanceof ClientLevel)) {
+            return;
+        }
+        if (boss instanceof LavaChickenEntity lavaChicken) {
+            if (!lavaChicken.isNoAi()) {
+                ClientEvents.playBossMusic(ModSounds.LAVACHICKEN_BOSS.get(), lavaChicken, 1.0F, 1.0F);
+            }
             return;
         }
         if (boss.isNoAi() || !(MiscCapHelper.getMobTarget(boss) instanceof Player)) {

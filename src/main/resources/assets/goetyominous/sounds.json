@@ -850,6 +850,14 @@
       }
     ]
   },
+  "lavachickenboss": {
+    "sounds": [
+      {
+        "name": "goetyominous:lavachickenboss",
+        "stream": true
+      }
+    ]
+  },
   "music_disc_precipice": {
     "sounds": [
       {

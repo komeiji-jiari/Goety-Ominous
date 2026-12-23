@@ -118,7 +118,9 @@
     "galesanctum.ResourceOrTagKeyArgumentGaleSanctumMixin",
     "crypt.PithosOminousSkullLordMixin",
     "crypt.SkullLordOminousBodyMixin",
-    "ee.PuffBugStingDamageMixin"
+    "ee.PuffBugStingDamageMixin",
+    "CuriosFinderMixin",
+    "VoidRiftMixin"
   ],
   "client": [],
   "server": [],

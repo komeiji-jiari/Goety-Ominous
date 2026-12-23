@@ -3,7 +3,7 @@ package com.qiuyue.goetyominous.client.render.model;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.qiuyue.goetyominous.GoetyOminous;
-import com.qiuyue.goetyominous.common.entities.hostile.LavaChickenEntity;
+import com.qiuyue.goetyominous.common.entities.hostile.lavachicken.LavaChickenEntity;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -70,6 +70,14 @@ public class LavaChickenModel<T extends LavaChickenEntity> extends EntityModel<T
                 .texOffs(40, 15).addBox(-2.0F, 3.0F, 1.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offsetAndRotation(-3.0F, 3.0F, 0.0F, 1.5708F, 0.0F, 0.0F));
 
         return LayerDefinition.create(meshdefinition, 64, 32);
+    }
+
+    public ModelPart getHead() {
+        return this.head;
+    }
+
+    public ModelPart getGroup() {
+        return this.group;
     }
 
     @Override

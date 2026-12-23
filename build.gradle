@@ -235,6 +235,7 @@ dependencies {
     compileOnly fg.deobf("curse.maven:assault-expansion-1748170:9469237")
     compileOnly fg.deobf("curse.maven:goety-supreme-1788618:9522131")
 
+    compileOnly fg.deobf("curse.maven:royal-variations-989611:9374587")
     compileOnly fg.deobf("curse.maven:savage-and-ravage-381736:7115735")
     compileOnly fg.deobf("curse.maven:blueprint-382216:8048579")
     compileOnly fg.deobf("curse.maven:upgrade-aquatic-326895:6393133")

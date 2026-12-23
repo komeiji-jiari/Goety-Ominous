@@ -1,17 +1,20 @@
 package com.qiuyue.goetyominous.client.events;
 
 import com.Polarice3.Goety.client.events.BossBarEvent;
+import com.Polarice3.Goety.common.entities.ally.Doppelganger;
 import com.Polarice3.Goety.config.MainConfig;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.qiuyue.goetyominous.GoetyOminous;
-import com.qiuyue.goetyominous.common.entities.hostile.LavaChickenEntity;
+import com.qiuyue.goetyominous.common.entities.hostile.lavachicken.LavaChickenEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Mob;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
+import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -59,11 +62,25 @@ public final class LavaChickenClientEvents {
             }
         }
         graphics.blit(FRAME, x, y, 0.0F, 0.0F, 200, 16, 256, 256);
-        Component name = lavaChicken.getDisplayName();
+        Component name = event.getBossEvent().getName();
         int nameWidth = minecraft.font.width(name);
         graphics.drawString(minecraft.font, name, screenWidth / 2 - nameWidth / 2, y - 9, 0xFFFFFF);
         if (y < minecraft.getWindow().getGuiScaledHeight() / 3) {
             event.setIncrement(21);
         }
+    }
+
+    @SubscribeEvent
+    public static void renderEcho(RenderLivingEvent.Pre<?, ?> event) {
+        if (!(event.getEntity() instanceof Doppelganger mirror)) {
+            return;
+        }
+        if (!(mirror.getTrueOwner() instanceof LavaChickenEntity owner)) {
+            return;
+        }
+        EntityRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(owner);
+        event.setCanceled(true);
+        renderer.render(owner, mirror.getYRot(), event.getPartialTick(), event.getPoseStack(),
+                event.getMultiBufferSource(), event.getPackedLight());
     }
 }

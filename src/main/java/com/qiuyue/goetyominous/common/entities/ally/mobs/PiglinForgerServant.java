@@ -1354,7 +1354,7 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
         private List<AbstractPiglinServant> getAllies() {
             if (--this.allyCheckCooldown <= 0) {
                 this.cachedAllies = this.mob.level().getEntitiesOfClass(AbstractPiglinServant.class, this.mob.getBoundingBox().inflate(16.0D),
-                        ally -> ally != this.mob && ally.getTrueOwner() == this.mob.getTrueOwner() && ally.canWearArmor());
+                        ally -> ally != this.mob && ally.getTrueOwner() == this.mob.getTrueOwner() && ally.canHaveWeapon());
                 this.allyCheckCooldown = 60;
             }
             return this.cachedAllies;

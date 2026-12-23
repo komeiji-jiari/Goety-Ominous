@@ -242,7 +242,7 @@ public class MobsConfig {
         BUILDER.pop();
         BUILDER.push("Easter Eggs");
         LavaChickenJoinWorld = BUILDER
-                .comment("Whether the Lava Chicken is allowed to join the world. When false, /summon and every other spawn attempt fail; already-saved Lava Chickens are kept (Default: false)")
+                .comment("Allows 'Lava Chicken, The Sanguine Raptor' to join the world. SEVERE WARNING: this easter egg is extremely destructive (Default: false)")
                 .define("lavaChickenJoinWorld", false);
         BUILDER.pop();
         SPEC = BUILDER.build();

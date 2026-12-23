@@ -1,0 +1,22 @@
+{
+  "name": "Soulgather Staff",
+  "icon": "goety_soul_witch:soulgather_staff",
+  "category": "goety:ominous_crafts/staff",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Soulgather Staff does not treat souls as expendable energy, but as the medium of magic itself. Its wielder can command souls more directly, making Soul Spells purer and more refined."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety_soul_witch:soulgather_staff"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Guided by the Soulgather Staff, Soul Spells shed their impurities and manifest in a purer, more condensed form."
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety_soul_witch:soulgather_staff": 1
+  }
+}

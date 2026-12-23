@@ -149,7 +149,8 @@ public class PiglinEnchanter extends PiglinForgerServant {
                     this.playSound(SoundEvents.ENCHANTMENT_TABLE_USE, 1.0F, 1.0F);
                     return InteractionResult.SUCCESS;
                 }
-                return InteractionResult.PASS;
+                this.playSound(SoundEvents.PIGLIN_BRUTE_ANGRY, 1.0F, 1.0F);
+                return super.mobInteract(player, hand);
             }
             if (itemStack.is(Items.STICK)) {
                 if (this.level().isClientSide) {
@@ -262,7 +263,7 @@ public class PiglinEnchanter extends PiglinForgerServant {
             if (magic > 0.0F) {
                 int invulnerable = target.invulnerableTime;
                 target.invulnerableTime = 0;
-                target.hurt(attacker.damageSources().indirectMagic(attacker, attacker), magic);
+                target.hurt(attacker.damageSources().indirectMagic(attacker, attacker.getTrueOwner()), magic);
                 target.invulnerableTime = invulnerable;
             }
             attacker.setLastHurtMob(target);

@@ -10,6 +10,8 @@ import com.Polarice3.Goety.config.MobsConfig;
 import com.Polarice3.Goety.utils.EntityFinder;
 import com.Polarice3.Goety.utils.MathHelper;
 import com.Polarice3.Goety.utils.ModDamageSource;
+import com.Polarice3.Goety.utils.MobUtil;
+import com.qiuyue.goetyominous.config.ee.EeConfig;
 import com.teamabnormals.endergetic.common.entity.booflo.Booflo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -23,9 +25,12 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -34,6 +39,7 @@ import net.minecraft.world.scores.Team;
 import javax.annotation.Nullable;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 public abstract class BoofloSummoned extends Booflo implements IServant, ICustomAttributes, OwnableEntity {
 
@@ -70,6 +76,26 @@ public abstract class BoofloSummoned extends Booflo implements IServant, ICustom
     protected BoofloSummoned(EntityType<? extends BoofloSummoned> type, Level level) {
         super(type, level);
         this.checkHostility();
+    }
+
+    public static AttributeSupplier.Builder setCustomAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.ATTACK_DAMAGE, EeConfig.BoofloServantAttackDamage.get())
+                .add(Attributes.MAX_HEALTH, 40.0D)
+                .add(Attributes.MOVEMENT_SPEED, 1.05F)
+                .add(Attributes.ARMOR, EeConfig.BoofloServantArmor.get())
+                .add(Attributes.FOLLOW_RANGE, 22.0D)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.6F);
+    }
+
+    @Override
+    public int getSummonLimit(LivingEntity owner) {
+        return EeConfig.BoofloServantLimit.get();
+    }
+
+    @Override
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof BoofloSummoned || entity instanceof BoofloAdolescentSummoned || entity instanceof BoofloBabySummoned;
     }
 
     @Override
@@ -639,5 +665,7 @@ public abstract class BoofloSummoned extends Booflo implements IServant, ICustom
 
     @Override
     public void setConfigurableAttributes() {
+        MobUtil.setBaseAttributes(this.getAttribute(Attributes.ATTACK_DAMAGE), EeConfig.BoofloServantAttackDamage.get());
+        MobUtil.setBaseAttributes(this.getAttribute(Attributes.ARMOR), EeConfig.BoofloServantArmor.get());
     }
 }

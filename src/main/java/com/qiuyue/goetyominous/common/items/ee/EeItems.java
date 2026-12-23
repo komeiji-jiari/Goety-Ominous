@@ -3,6 +3,7 @@ package com.qiuyue.goetyominous.common.items.ee;
 import com.Polarice3.Goety.common.items.ServantSpawnEggItem;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.init.ee.EeEntityRegistry;
+import com.qiuyue.goetyominous.common.magic.spells.ee.PuffSpell;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -13,6 +14,9 @@ public class EeItems {
 
     public static final DeferredRegister<Item> EE_ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, GoetyOminous.MOD_ID);
+
+    public static final RegistryObject<Item> PUFF_FOCUS = EE_ITEMS.register("puff_focus",
+            () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new PuffSpell()));
 
     public static final RegistryObject<ServantSpawnEggItem> PUFF_BUG_SERVANT_SPAWN_EGG =
             EE_ITEMS.register("puff_bug_servant_spawn_egg",
