@@ -15,6 +15,7 @@ import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.common.entities.neutral.TotemicWall;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -683,14 +684,8 @@ final class Army {
         if (!this.members.isEmpty() || !this.guards.isEmpty() || this.boss.isAddedToWorld()) {
             StageLedger.end(this.boss);
         }
-        for (LivingEntity e : this.members) {
-            if (e.isRemoved()) continue;
-            e.discard();
-        }
-        for (LivingEntity e : this.guards) {
-            if (e.isRemoved()) continue;
-            e.discard();
-        }
+        List<LivingEntity> members = new ArrayList<>(this.members);
+        List<LivingEntity> guards = new ArrayList<>(this.guards);
         this.members.clear();
         this.guards.clear();
         this.unloaded.clear();
@@ -701,6 +696,16 @@ final class Army {
         this.issued.clear();
         this.guardsSummoned = false;
         this.nextSupport = 0L;
+        for (LivingEntity e : members) {
+            if (!e.isRemoved()) {
+                e.discard();
+            }
+        }
+        for (LivingEntity e : guards) {
+            if (!e.isRemoved()) {
+                e.discard();
+            }
+        }
     }
 
     static boolean isGuard(Entity e) {
