@@ -16,9 +16,9 @@ public class AttributesConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> DarkLlamaServantDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> DarkLlamaServantMinHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> DarkLlamaServantMaxHealth;
-    public static final ForgeConfigSpec.ConfigValue<Double> CaerbannogRabbitServantHealth;
-    public static final ForgeConfigSpec.ConfigValue<Double> CaerbannogRabbitServantDamage;
-    public static final ForgeConfigSpec.ConfigValue<Double> CaerbannogRabbitServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> KillerBunnyServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> KillerBunnyServantDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> KillerBunnyServantArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> HurricaneHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> HurricaneArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> HurricanePunchDamage;
@@ -480,13 +480,13 @@ public class AttributesConfig {
         DarkLlamaServantDamage = BUILDER.comment("How much damage a Dark Llama Servant's spit deals (Default: 2.0)")
                 .defineInRange("darkLlamaServantDamage", 2.0D, 0.0D, Double.MAX_VALUE);
         BUILDER.pop();
-        BUILDER.push("Caerbannog Rabbit Servant");
-        CaerbannogRabbitServantHealth = BUILDER.comment("How much Max Health a Caerbannog Rabbit Servant has (Default: 3.0)")
-                .defineInRange("caerbannogRabbitServantHealth", 3.0D, 1.0D, Double.MAX_VALUE);
-        CaerbannogRabbitServantDamage = BUILDER.comment("How much damage a Caerbannog Rabbit Servant deals (Default: 8.0)")
-                .defineInRange("caerbannogRabbitServantDamage", 8.0D, 0.0D, Double.MAX_VALUE);
-        CaerbannogRabbitServantArmor = BUILDER.comment("How much natural Armor a Caerbannog Rabbit Servant has (Default: 8.0)")
-                .defineInRange("caerbannogRabbitServantArmor", 8.0D, 0.0D, Double.MAX_VALUE);
+        BUILDER.push("Killer Bunny Servant");
+        KillerBunnyServantHealth = BUILDER.comment("How much Max Health a Killer Bunny Servant has (Default: 3.0)")
+                .defineInRange("killerBunnyServantHealth", 3.0D, 1.0D, Double.MAX_VALUE);
+        KillerBunnyServantDamage = BUILDER.comment("How much damage a Killer Bunny Servant deals (Default: 8.0)")
+                .defineInRange("killerBunnyServantDamage", 8.0D, 0.0D, Double.MAX_VALUE);
+        KillerBunnyServantArmor = BUILDER.comment("How much natural Armor a Killer Bunny Servant has (Default: 8.0)")
+                .defineInRange("killerBunnyServantArmor", 8.0D, 0.0D, Double.MAX_VALUE);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

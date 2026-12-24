@@ -254,6 +254,9 @@ public class ModItems {
     public static final RegistryObject<MagicFocus> ABYSS_BREATH_FOCUS = ITEMS.register("abyss_breath_focus",
             () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.AbyssBreathSpell()));
 
+    public static final RegistryObject<MagicFocus> KILLER_FOCUS = ITEMS.register("killer_focus",
+            () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.KillerSpell()));
+
     public static final RegistryObject<Item> BREEZE_FOCUS = ITEMS.register("breeze_focus",
             () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.BreezeSpell()));
 
@@ -734,9 +737,9 @@ public class ModItems {
             "dark_llama_servant_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.DARK_LLAMA_SERVANT, 0x1E1B24, 0x7A5FA0, egg()));
 
-    public static final RegistryObject<ServantSpawnEggItem> CAERBANNOG_RABBIT_SERVANT_SPAWN_EGG = ITEMS.register(
-            "caerbannog_rabbit_servant_spawn_egg",
-            () -> new ServantSpawnEggItem(ModEntityTypes.CAERBANNOG_RABBIT_SERVANT, 0xFFFFFF, 0xFF0000, egg()));
+    public static final RegistryObject<ServantSpawnEggItem> KILLER_BUNNY_SERVANT_SPAWN_EGG = ITEMS.register(
+            "killer_bunny_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.KILLER_BUNNY_SERVANT, 0xFFFFFF, 0xFF0000, egg()));
 
     public static Item.Properties egg() {
         return new Item.Properties();

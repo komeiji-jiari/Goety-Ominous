@@ -92,10 +92,15 @@ public class ModModelLayers {
                     new net.minecraft.resources.ResourceLocation(
                             com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "dark_llama_servant"), "decor");
 
-    public static final net.minecraft.client.model.geom.ModelLayerLocation CAERBANNOG_RABBIT_SERVANT =
+    public static final net.minecraft.client.model.geom.ModelLayerLocation KILLER_BUNNY_SERVANT =
             new net.minecraft.client.model.geom.ModelLayerLocation(
                     new net.minecraft.resources.ResourceLocation(
-                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "caerbannog_rabbit_servant"), "main");
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "killer_bunny_servant"), "main");
+
+    public static final net.minecraft.client.model.geom.ModelLayerLocation KILLER_BUNNY_SERVANT_BABY =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "killer_bunny_servant"), "baby");
 
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -308,8 +313,10 @@ public class ModModelLayers {
                 () -> com.qiuyue.goetyominous.client.render.model.DarkLlamaServantModel
                         .createBodyLayer(new CubeDeformation(0.5F)));
 
-        event.registerLayerDefinition(CAERBANNOG_RABBIT_SERVANT,
-                com.qiuyue.goetyominous.client.render.model.CaerbannogRabbitModel::createBodyLayer);
+        event.registerLayerDefinition(KILLER_BUNNY_SERVANT,
+                com.qiuyue.goetyominous.client.render.model.KillerBunnyModel::createBodyLayer);
+        event.registerLayerDefinition(KILLER_BUNNY_SERVANT_BABY,
+                com.qiuyue.goetyominous.client.render.model.KillerBunnyModel::createBabyBodyLayer);
     }
 
     @SubscribeEvent
@@ -649,8 +656,8 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.DARK_LLAMA_SPIT.get(),
                 com.qiuyue.goetyominous.client.render.DarkLlamaSpitRenderer::new);
 
-        event.registerEntityRenderer(ModEntityTypes.CAERBANNOG_RABBIT_SERVANT.get(),
-                com.qiuyue.goetyominous.client.render.CaerbannogRabbitServantRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.KILLER_BUNNY_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.KillerBunnyServantRenderer::new);
     }
 
     @SubscribeEvent

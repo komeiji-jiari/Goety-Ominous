@@ -1,0 +1,31 @@
+{
+  "name": "Killer Bunny",
+  "icon": "minecraft:rabbit",
+  "category": "goety:ominous_summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Legends from all over the world speak of some kind of supernatural, demonic, bloodthirsty rabbit. These dreadful creatures are fiercely aggressive and excel at instantly crushing the bones of other creatures with their sharp teeth and astonishing strength. Through dark magic, you have learned how to summon a Killer Bunny that is friendly to you."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:summon_killer_bunny"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "As a Wild servant, Killer Bunnies receive passive healing from Wild Robe. When you're wearing Wild Robe, the Killer Bunnies you summon are converted into an empowered version with higher stats. Alternatively, you can heal your Killer Bunny with meat, they will also actively pick up meat on the ground and eat it."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:killer_bunny"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Breeding Killer Bunnies requires Carrots, Golden Carrots, or Dandelions. Their breeding cooldown is shorter, and each breeding produces 1–3 baby Killer Bunnies. The babies also grow faster than other animals."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "When these ferocious creatures are injured and there are more than five of their own kind nearby, they will kill and devour nearby kin with equal or lower health to fully heal themselves."
+    }
+  ]
+}

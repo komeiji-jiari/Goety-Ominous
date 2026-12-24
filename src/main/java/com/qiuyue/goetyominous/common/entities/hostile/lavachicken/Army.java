@@ -12,6 +12,7 @@ import com.Polarice3.Goety.common.entities.ally.Whisperer;
 import com.Polarice3.Goety.common.entities.neutral.AbstractNecromancer;
 import com.Polarice3.Goety.common.entities.neutral.AbstractVine;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
+import com.Polarice3.Goety.common.entities.neutral.SpiderEgg;
 import com.Polarice3.Goety.common.entities.neutral.TotemicWall;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
@@ -283,7 +284,7 @@ final class Army {
         if (!army.members.contains(entity) && !army.guards.contains(entity)) {
             army.restored(entity);
         }
-        if (entity instanceof Owned && (owned = (Owned)entity).hasLifespan()) {
+        if (entity instanceof Owned && !(entity instanceof SpiderEgg) && (owned = (Owned)entity).hasLifespan()) {
             owned.setHasLifespan(false);
         }
         if (entity instanceof Whisperer) {
@@ -712,6 +713,10 @@ final class Army {
         return e.getPersistentData().getBoolean(GUARD);
     }
 
+    static void markGuard(Entity e) {
+        e.getPersistentData().putBoolean(GUARD, true);
+    }
+
     void beginTail() {
         this.guardsSummoned = false;
         this.issued.clear();
@@ -772,6 +777,14 @@ final class Army {
         }
         this.guards.removeIf(g -> g.getUUID().equals(servant.getUUID()));
         this.guards.add((LivingEntity)servant);
+        if (servant instanceof SpiderEgg) {
+            if (servant.isHostile()) {
+                servant.setHostile(false);
+            }
+            servant.setPersistenceRequired();
+            servant.setCanPickUpLoot(false);
+            return;
+        }
         servant.setTrueOwner((LivingEntity)this.boss);
         if (servant.isHostile()) {
             servant.setHostile(false);

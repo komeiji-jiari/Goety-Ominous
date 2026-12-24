@@ -9,6 +9,7 @@ import com.Polarice3.Goety.common.entities.projectiles.SpellEntity;
 import com.Polarice3.Goety.common.entities.util.AbstractTrap;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -103,6 +105,10 @@ public final class LavaChickenEvents {
             }
             return;
         }
+        if (e instanceof ItemEntity item && guardedDrop(item)) {
+            event.setCanceled(true);
+            return;
+        }
         if (e instanceof Owned owned) {
             LivingEntity parent = owned.getTrueOwner();
             LavaChickenEntity boss = controller(parent);
@@ -132,8 +138,27 @@ public final class LavaChickenEvents {
                 return;
             }
             Army.markEffect(e, owner);
+            if (source != null && Army.isGuard(source)) {
+                Army.markGuard(e);
+            }
             owner.fight.remnants.add(e);
         }
+    }
+
+    private static boolean guardedDrop(ItemEntity item) {
+        CompoundTag tag = item.getItem().getTag();
+        if (tag == null || !(item.level() instanceof ServerLevel level)) {
+            return false;
+        }
+        UUID owner = null;
+        if (tag.hasUUID("owner")) {
+            owner = tag.getUUID("owner");
+        } else if (tag.hasUUID("Owner")) {
+            owner = tag.getUUID("Owner");
+        } else if (tag.contains("entity", 10) && tag.getCompound("entity").hasUUID("Owner")) {
+            owner = tag.getCompound("entity").getUUID("Owner");
+        }
+        return owner != null && level.getEntity(owner) instanceof LavaChickenEntity;
     }
 
     @SubscribeEvent

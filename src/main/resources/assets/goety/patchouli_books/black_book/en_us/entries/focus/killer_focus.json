@@ -1,0 +1,19 @@
+{
+  "name": "Killer Focus",
+  "icon": "goetyominous:killer_focus",
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "After studying simple Wild magic, you have created a crude spell that allows you to summon Killer Bunnies. Channeling the spell lets you summon them continuously. Sneak-casting recalls your Killer Bunnies to your side."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:killer_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "When cast with a $(l:crafts/staff/wild_staff)Wild Staff$(), the number of Killer Bunnies summoned is doubled."
+    }
+  ]
+}

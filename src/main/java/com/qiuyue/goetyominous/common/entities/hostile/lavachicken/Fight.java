@@ -307,6 +307,9 @@ final class Fight {
         this.waves = 0;
         Arrays.fill(this.cooldown, 0);
         this.target = this.b.getTarget();
+        if (this.target == null) {
+            this.target = this.b.scriptOpponent();
+        }
         this.center = this.target != null ? this.target.position() : this.b.position();
         this.start = this.memory = this.b.position();
         this.lock = this.anchor = this.center;
@@ -323,7 +326,7 @@ final class Fight {
         this.waves = 0;
         this.fixed = false;
         this.stopActions();
-        this.clearShots();
+        this.clearShots(true);
         this.army.resetWave();
     }
 
@@ -345,11 +348,21 @@ final class Fight {
     }
 
     void clearShots() {
+        this.clearShots(false);
+    }
+
+    void clearShots(boolean keepGuards) {
+        List<Entity> kept = new ArrayList<Entity>();
         for (Entity e : this.remnants) {
             if (e.isRemoved() || Army.belongs(e, this.b)) continue;
+            if (keepGuards && Army.isGuard(e)) {
+                kept.add(e);
+                continue;
+            }
             e.discard();
         }
         this.remnants.clear();
+        this.remnants.addAll(kept);
         this.hazards.clear();
         for (Entity p : this.shots) {
             if (p.isRemoved()) continue;

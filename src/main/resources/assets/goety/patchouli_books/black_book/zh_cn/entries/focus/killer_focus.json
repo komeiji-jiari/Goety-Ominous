@@ -1,0 +1,19 @@
+{
+  "name": "骇兔聚晶",
+  "icon": "goetyominous:killer_focus",
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "学习了简单的荒野魔法之后，你创造出一个粗糙的的法术允许你召唤杀手兔，持续施法可以连续召唤。蹲下施法即可将杀手兔召回到你的身边。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:killer_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "使用$(l:crafts/staff/wild_staff)荒野法杖$()施放时，可以翻倍召唤的杀手兔的数量。"
+    }
+  ]
+}

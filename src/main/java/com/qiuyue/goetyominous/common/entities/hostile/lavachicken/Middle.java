@@ -448,7 +448,7 @@ final class Middle {
                 this.f.aim(121, vec3, c.add(0.0, 1.0, 0.0), 0.74);
             }
         }
-        if (t == 235 && (double)this.b.distanceTo((Entity)this.f.target) <= 4.5) {
+        if (t == 235 && this.b.hostile(this.f.target) && (double)this.b.distanceTo((Entity)this.f.target) <= 4.5) {
             this.f.terrain.banish(this.f.target, c);
         }
         if (t == 243 && !this.b.hasLineOfSight((Entity)this.f.target)) {

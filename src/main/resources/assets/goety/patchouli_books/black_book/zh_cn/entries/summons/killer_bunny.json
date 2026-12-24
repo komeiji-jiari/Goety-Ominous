@@ -1,0 +1,31 @@
+{
+  "name": "杀手兔",
+  "icon": "minecraft:rabbit",
+  "category": "goety:ominous_summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "世界各地的传说都提到了某种超自然的恶魔般的嗜血兔子。这种可怖的生物相当凶猛，擅长以尖锐的牙齿和惊人的力量瞬间咬碎其他生物的骨头。通过一些黑魔法，你学会了如何召唤一只对你友好的杀手兔。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:summon_killer_bunny"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "作为荒野仆从，杀手兔可以从荒野长袍获得被动的治疗。当你穿着荒野长袍时，你召唤的杀手兔将会转换为强化版本，拥有更高的属性。或者用肉即可治愈你的杀手兔，它们也会主动捡起地上的肉类并食用。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:killer_bunny"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "繁殖杀手兔需要用胡萝卜，金胡萝卜或者蒲公英。杀手兔的繁殖冷却更短且一次繁殖将会产生1-3个小杀手兔，小杀手兔的成长速度也比其他动物更快。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "这些凶残的生物在自身不健康且周围的同类个体大于五只的情况下，它们会杀死并食用比他们血量相等或更低的同类来完全治愈自己。"
+    }
+  ]
+}

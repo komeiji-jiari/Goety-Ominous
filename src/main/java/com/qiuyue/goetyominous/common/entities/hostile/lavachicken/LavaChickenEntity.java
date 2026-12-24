@@ -3,10 +3,13 @@ package com.qiuyue.goetyominous.common.entities.hostile.lavachicken;
 import com.Polarice3.Goety.api.entities.IOwned;
 import com.Polarice3.Goety.common.entities.projectiles.NetherMeteor;
 import com.Polarice3.Goety.common.network.ModServerBossInfo;
+import com.Polarice3.Goety.utils.ExplosionUtil;
+import com.Polarice3.Goety.utils.LootingExplosion;
 import com.Polarice3.Goety.utils.MiscCapHelper;
 import com.Polarice3.Goety.utils.MobUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -17,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
@@ -27,8 +31,10 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -38,6 +44,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
@@ -56,6 +63,7 @@ public class LavaChickenEntity extends Monster {
     private static final double DOMAIN_RADIUS = 32.0D;
     private static final float REGEN_PER_SECOND = 1.5F;
     private static final int TARGET_TIMEOUT_TICKS = 3600;
+    private static final int FINAL_XP = 12000;
     private static final EntityDataAccessor<Integer> LIFE =
             SynchedEntityData.defineId(LavaChickenEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> BATTLING =
@@ -90,6 +98,8 @@ public class LavaChickenEntity extends Monster {
     private UUID killer;
     private int restoreWait;
     private int shownTitle = -1;
+    private int idleTicks;
+    private int deathStep;
 
     public LavaChickenEntity(EntityType<? extends LavaChickenEntity> type, Level level) {
         super(type, level);
@@ -262,6 +272,26 @@ public class LavaChickenEntity extends Monster {
         return true;
     }
 
+    LivingEntity scriptOpponent() {
+        if (this.killer != null) {
+            Entity actor = this.server().getEntity(this.killer);
+            if (actor instanceof LivingEntity living && living.isAlive() && living.level() == this.level()) {
+                return living;
+            }
+        }
+        Player nearest = null;
+        double best = Double.MAX_VALUE;
+        for (Player player : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(40.0D),
+                player -> player != null && !player.isSpectator())) {
+            double dist = this.distanceToSqr(player);
+            if (dist < best) {
+                best = dist;
+                nearest = player;
+            }
+        }
+        return nearest;
+    }
+
     private LivingEntity chooseTarget() {
         LivingEntity current = this.getTarget();
         if (current != null && this.hostile(current) && this.distanceToSqr(current) < 9216.0D) {
@@ -334,6 +364,16 @@ public class LavaChickenEntity extends Monster {
         }
         LivingEntity target = this.checkTargetTimeout(this.chooseTarget());
         this.entityData.set(BATTLING, target != null || this.inTail() && this.entered);
+        if (!this.inTail() && this.life() == 7 && target instanceof Player) {
+            if (++this.idleTicks >= 6000) {
+                this.idleTicks = 0;
+                this.say(chat(Component.translatable("message.goetyominous.lava_chicken.timeout")));
+                this.die(this.damageSources().generic());
+                return;
+            }
+        } else {
+            this.idleTicks = 0;
+        }
         if (!this.inTail() && !this.hasEffect(MobEffects.MOVEMENT_SPEED)) {
             this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, -1, 1, false, false, false));
         }
@@ -355,8 +395,9 @@ public class LavaChickenEntity extends Monster {
         } else {
             this.setDeltaMovement(Vec3.ZERO);
             this.fallDistance = 0.0F;
-            if (target != null) {
-                this.fight.finale(target, this.tail);
+            LivingEntity opponent = target != null ? target : this.scriptOpponent();
+            if (opponent != null) {
+                this.fight.finale(opponent, this.tail);
             } else {
                 this.fight.noOpponent();
             }
@@ -387,6 +428,9 @@ public class LavaChickenEntity extends Monster {
                 || source.getEntity() != null && this.own(source.getEntity())) {
             return false;
         }
+        if (!this.level().isClientSide && source.getEntity() instanceof Player) {
+            this.idleTicks = 0;
+        }
         if (!(this.level().isClientSide || !(source.getEntity() instanceof LivingEntity aggressor)
                 || aggressor instanceof Player p && (p.isCreative() || p.isSpectator())
                 || this.getTarget() != null && this.getTarget().isAlive())) {
@@ -409,6 +453,7 @@ public class LavaChickenEntity extends Monster {
         }
         this.tier = 3;
         this.tail = 0;
+        this.idleTicks = 0;
         this.lethal = source;
         this.killer = source.getEntity() == null ? null : source.getEntity().getUUID();
         this.getNavigation().stop();
@@ -443,6 +488,63 @@ public class LavaChickenEntity extends Monster {
         this.beginTail(source);
     }
 
+    @Override
+    protected void tickDeath() {
+        ++this.deathStep;
+        if (this.level().isClientSide) {
+            return;
+        }
+        if (!this.finished) {
+            if (this.deathStep >= 20 && !this.isRemoved()) {
+                this.remove(RemovalReason.KILLED);
+            }
+            return;
+        }
+        this.setNoGravity(true);
+        if (this.deathStep < 180) {
+            if (this.deathStep > 20) {
+                this.move(MoverType.SELF, new Vec3(0.0D, 0.1D, 0.0D));
+            }
+            ExplosionUtil.lootExplode(this.level(), this, this.getRandomX(1.0D), this.getRandomY(), this.getRandomZ(1.0D),
+                    0.0F, false, Explosion.BlockInteraction.KEEP, LootingExplosion.Mode.LOOT);
+        } else if (this.deathStep != 200) {
+            this.move(MoverType.SELF, Vec3.ZERO);
+        }
+        if (this.deathStep >= 200) {
+            this.move(MoverType.SELF, new Vec3(0.0D, -4.0D, 0.0D));
+            if (this.onGround() || this.getY() <= (double) this.level().getMinBuildHeight()) {
+                ServerLevel serverLevel = this.server();
+                for (int k = 0; k < 200; ++k) {
+                    float f2 = this.random.nextFloat() * 4.0F;
+                    float f1 = this.random.nextFloat() * ((float) Math.PI * 2F);
+                    double d1 = (double) (Mth.cos(f1) * f2);
+                    double d2 = 0.01D + this.random.nextDouble() * 0.5D;
+                    double d3 = (double) (Mth.sin(f1) * f2);
+                    serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX() + d1 * 0.1D, this.getY() + 0.3D, this.getZ() + d3 * 0.1D, 0, d1, d2, d3, 0.5D);
+                    serverLevel.sendParticles(ParticleTypes.FLAME, this.getX() + d1 * 0.1D, this.getY() + 0.3D, this.getZ() + d3 * 0.1D, 0, d1, d2, d3, 0.5D);
+                }
+                serverLevel.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY(), this.getZ(), 0, 1.0D, 0.0D, 0.0D, 0.5D);
+                this.playSound(SoundEvents.GENERIC_EXPLODE, 4.0F, (1.0F + (this.level().random.nextFloat() - this.level().random.nextFloat()) * 0.2F) * 0.7F);
+                ExperienceOrb.award(serverLevel, this.position(), FINAL_XP);
+                for (ServerPlayer player : serverLevel.getServer().getPlayerList().getPlayers()) {
+                    player.playNotifySound(SoundEvents.CHICKEN_DEATH, SoundSource.HOSTILE, 10.0F, 0.5F);
+                }
+                this.die(this.lethal);
+                this.remove(RemovalReason.KILLED);
+            }
+        }
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == 3 && this.level().isClientSide) {
+            this.setHealth(0.0F);
+            this.die(this.damageSources().generic());
+            return;
+        }
+        super.handleEntityEvent(id);
+    }
+
     private void finishTail() {
         this.fight.reset();
         this.setNoGravity(false);
@@ -468,7 +570,9 @@ public class LavaChickenEntity extends Monster {
                 }
             }
             this.setHealth(0.0F);
-            super.die(this.lethal == null ? this.damageSources().generic() : this.lethal);
+            if (this.lethal == null) {
+                this.lethal = this.damageSources().generic();
+            }
             return;
         }
         this.entityData.set(LIFE, this.life() + 1);
@@ -582,6 +686,8 @@ public class LavaChickenEntity extends Monster {
         tag.putInt("Tail", this.tail);
         tag.putBoolean("InGroup", this.entered);
         tag.putBoolean("Finished", this.finished);
+        tag.putInt("Idle", this.idleTicks);
+        tag.putInt("DeathStep", this.deathStep);
         if (this.preferred != null) {
             tag.putUUID("Opponent", this.preferred);
         }
@@ -602,6 +708,8 @@ public class LavaChickenEntity extends Monster {
                 ? Mth.clamp(tag.getInt("Tail"), -1, Repertoire.DURATION[this.life()] - 1) : -1;
         this.entered = tag.getBoolean("InGroup");
         this.finished = tag.getBoolean("Finished");
+        this.idleTicks = tag.getInt("Idle");
+        this.deathStep = tag.getInt("DeathStep");
         this.preferred = tag.hasUUID("Opponent") ? tag.getUUID("Opponent") : null;
         this.killer = tag.hasUUID("Killer") ? tag.getUUID("Killer") : null;
         this.fight.load(tag.getCompound("Fight"));
@@ -646,6 +754,9 @@ public class LavaChickenEntity extends Monster {
     public void tick() {
         super.tick();
         if (!(this.level() instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        if (this.finished) {
             return;
         }
         this.passiveRegen();

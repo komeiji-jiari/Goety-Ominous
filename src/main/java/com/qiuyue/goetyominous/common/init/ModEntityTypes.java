@@ -947,12 +947,12 @@ public class ModEntityTypes {
                     .updateInterval(10)
                     .build(MOD_ID + ":dark_llama_spit"));
 
-    public static final RegistryObject<EntityType<CaerbannogRabbitServant>> CAERBANNOG_RABBIT_SERVANT = ENTITY_TYPES.register(
-            "caerbannog_rabbit_servant",
-            () -> EntityType.Builder.<CaerbannogRabbitServant>of(CaerbannogRabbitServant::new, MobCategory.MISC)
-                    .sized(0.4F, 0.5F)
+    public static final RegistryObject<EntityType<KillerBunnyServant>> KILLER_BUNNY_SERVANT = ENTITY_TYPES.register(
+            "killer_bunny",
+            () -> EntityType.Builder.<KillerBunnyServant>of(KillerBunnyServant::new, MobCategory.MISC)
+                    .sized(0.49F, 0.6F)
                     .clientTrackingRange(8)
-                    .build(MOD_ID + ":caerbannog_rabbit_servant"));
+                    .build(MOD_ID + ":killer_bunny"));
 
     public static void register(IEventBus modEventBus) {
         ENTITY_TYPES.register(modEventBus);

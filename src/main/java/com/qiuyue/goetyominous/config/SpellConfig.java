@@ -70,6 +70,10 @@ public class SpellConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> AbyssBreathCooldown;
     public static final ForgeConfigSpec.ConfigValue<Double> AbyssBreathDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> AbyssBreathDuration;
+    public static final ForgeConfigSpec.ConfigValue<Integer> KillerSoulCost;
+    public static final ForgeConfigSpec.ConfigValue<Integer> KillerCoolDown;
+    public static final ForgeConfigSpec.ConfigValue<Integer> KillerSummonDown;
+    public static final ForgeConfigSpec.ConfigValue<Integer> KillerMaxCastTime;
 
     static {
         BUILDER.push("Spells");
@@ -222,6 +226,16 @@ public class SpellConfig {
                 .defineInRange("abyssBreathDamage", 1.0, 0.0, Double.MAX_VALUE);
         AbyssBreathDuration = BUILDER.comment("Breath duration of Abyss Breath (Default: 100)")
                 .defineInRange("abyssBreathDuration", 100, 0, 1000);
+        BUILDER.pop();
+        BUILDER.push("Killer Spell");
+        KillerSoulCost = BUILDER.comment("Soul cost of Killer spell (Default: 8)")
+                .defineInRange("killerSoulCost", 8, 0, Integer.MAX_VALUE);
+        KillerCoolDown = BUILDER.comment("Cooldown of Killer spell in ticks (Default: 400)")
+                .defineInRange("killerCoolDown", 400, 0, 72000);
+        KillerSummonDown = BUILDER.comment("Summon down duration of Killer spell for a full cast in ticks (Default: 200)")
+                .defineInRange("killerSummonDown", 200, 0, 72000);
+        KillerMaxCastTime = BUILDER.comment("Maximum channel time of Killer spell in ticks (Default: 200, five summons at 2s intervals)")
+                .defineInRange("killerMaxCastTime", 200, 40, 72000);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }
