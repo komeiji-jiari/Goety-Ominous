@@ -3924,7 +3924,7 @@ public class TheObliteratorServant extends IAnimatedBossServant {
             }
             float entityRelativeAngle = entityHitAngle - entityAttackingAngle;
             float entityHitDistance = (float) Math.sqrt((entityHit.getZ() - this.getZ()) * (entityHit.getZ() - this.getZ()) + (entityHit.getX() - this.getX()) * (entityHit.getX() - this.getX()));
-            if (!(entityHitDistance <= range && entityRelativeAngle <= arc / 2.0F && entityRelativeAngle >= -arc / 2.0F || entityRelativeAngle >= 360.0F - arc / 2.0F) && !(entityRelativeAngle <= -360.0F + arc / 2.0F) || this.isAlliedTo(entityHit) || entityHit instanceof TheObliteratorServant || entityHit == this) continue;
+            if (!(entityHitDistance <= range && entityRelativeAngle <= arc / 2.0F && entityRelativeAngle >= -arc / 2.0F || entityRelativeAngle >= 360.0F - arc / 2.0F) && !(entityRelativeAngle <= -360.0F + arc / 2.0F) || this.isAlliedTo(entityHit) || entityHit == this) continue;
             boolean flag = entityHit.hurt(this.getAttackState() == 14 || this.getAttackState() == 40 || this.getAttackState() == 50 ? ModDamageTypes.causeAnnihilationDamage(this, this) : this.damageSources().mobAttack(this), (float) (((double) damage * ServantMath.opArmorNerf(entityHit, this.getAttackState()) + (double) ServantMath.entityBasedHpDamage(entityHit, precentage))));
             if (flag) {
                 EntityUtil.cancelBuffs(entityHit);
@@ -3969,7 +3969,7 @@ public class TheObliteratorServant extends IAnimatedBossServant {
             }
             float entityRelativeAngle = entityHitAngle - entityAttackingAngle;
             float entityHitDistance = (float) Math.sqrt((entityHit.getZ() - this.getZ()) * (entityHit.getZ() - this.getZ()) + (entityHit.getX() - this.getX()) * (entityHit.getX() - this.getX()));
-            if (!(entityHitDistance <= range && entityRelativeAngle <= arc / 2.0F && entityRelativeAngle >= -arc / 2.0F || entityRelativeAngle >= 360.0F - arc / 2.0F) && !(entityRelativeAngle <= -360.0F + arc / 2.0F) || this.isAlliedTo(entityHit) || entityHit instanceof TheObliteratorServant || entityHit == this) continue;
+            if (!(entityHitDistance <= range && entityRelativeAngle <= arc / 2.0F && entityRelativeAngle >= -arc / 2.0F || entityRelativeAngle >= 360.0F - arc / 2.0F) && !(entityRelativeAngle <= -360.0F + arc / 2.0F) || this.isAlliedTo(entityHit) || entityHit == this) continue;
             hitAny = true;
             boolean entityHitisTarget = entityHit == this.target();
             boolean mounted = entityHitisTarget && entityHit.startRiding(this, true);
@@ -4008,7 +4008,7 @@ public class TheObliteratorServant extends IAnimatedBossServant {
             }
             float entityHitDistance = (float) Math.sqrt(dx * dx + dz * dz);
             float entityRelativeAngle = entityHitAngle - entityAttackingAngle;
-            if (!(entityHitDistance <= range) || !(entityRelativeAngle <= arc / 2.0F && entityRelativeAngle >= -arc / 2.0F || entityRelativeAngle >= 360.0F - arc / 2.0F) && !(entityRelativeAngle <= -360.0F + arc / 2.0F) || this.isAlliedTo(entityHit) || entityHit instanceof TheObliteratorServant || entityHit == this) continue;
+            if (!(entityHitDistance <= range) || !(entityRelativeAngle <= arc / 2.0F && entityRelativeAngle >= -arc / 2.0F || entityRelativeAngle >= 360.0F - arc / 2.0F) && !(entityRelativeAngle <= -360.0F + arc / 2.0F) || this.isAlliedTo(entityHit) || entityHit == this) continue;
             boolean flag = entityHit.hurt(this.getAttackState() == 14 || this.getAttackState() == 53 ? ModDamageTypes.causeAnnihilationDamage(this, this) : this.damageSources().mobAttack(this), (float) (((double) damage * ServantMath.opArmorNerf(entityHit, this.getAttackState()) + (double) ServantMath.entityBasedHpDamage(entityHit, precentage))));
             if (flag) {
                 EntityUtil.cancelBuffs(entityHit);

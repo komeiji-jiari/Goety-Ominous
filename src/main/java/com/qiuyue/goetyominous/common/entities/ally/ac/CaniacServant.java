@@ -261,7 +261,7 @@ public class CaniacServant extends Summoned implements IAnimatedEntity {
         AABB hurtBox = new AABB(armHurtPosition.x - 1.0F, armHurtPosition.y - 1.0F, armHurtPosition.z - 1.0F, armHurtPosition.x + 1.0F, armHurtPosition.y + 1.0F, armHurtPosition.z + 1.0F);
         DamageSource damageSource = this.damageSources().mobAttack(this);
         for (LivingEntity living : this.level().getEntitiesOfClass(LivingEntity.class, hurtBox, EntitySelector.NO_CREATIVE_OR_SPECTATOR)) {
-            if (living.is(this) || this.isAlliedTo(living) || living.getType() == this.getType()) continue;
+            if (living.is(this) || this.isAlliedTo(living)) continue;
             if (living.distanceTo(this) < 3.15F && living.hurt(damageSource, damageAmount)) {
                 living.knockback(knockbackAmount, this.getX() - living.getX(), this.getZ() - living.getZ());
             }

@@ -1151,7 +1151,7 @@ public class TremorzillaServant extends AnimalSummon
         boolean flag = false;
         DamageSource damageSource = radioactive ? ACDamageTypes.causeTremorzillaBeamDamage(this.level().registryAccess(), this) : this.damageSources().mobAttack(this);
         for (LivingEntity living : this.level().getEntitiesOfClass(LivingEntity.class, aabb, EntitySelector.NO_CREATIVE_OR_SPECTATOR)) {
-            if (living.is(this) || this.isAlliedTo(living) || living.getType() == this.getType()) continue;
+            if (living.is(this) || this.isAlliedTo(living)) continue;
             double d = center.x;
             double d2 = stretchY ? living.getY() : center.y;
             if (!(living.distanceToSqr(d, d2, center.z) <= (double) (radius * radius)) || radioactive && !this.canEntityBeHurtByBeam(living, center) || !hurtsOtherKaiju && living instanceof KaijuMob) continue;

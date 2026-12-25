@@ -20,7 +20,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class ModNetwork {
-    private static final String PROTOCOL_VERSION = "14";
+    private static final String PROTOCOL_VERSION = "15";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(GoetyOminous.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
@@ -95,6 +95,14 @@ public class ModNetwork {
                 SSoulBoltTrailPacket::encode,
                 SSoulBoltTrailPacket::decode,
                 SSoulBoltTrailPacket::handle);
+        register(WarBoarChargePacket.class,
+                WarBoarChargePacket::encode,
+                WarBoarChargePacket::decode,
+                WarBoarChargePacket::handle);
+        register(WarBoarStompPacket.class,
+                WarBoarStompPacket::encode,
+                WarBoarStompPacket::decode,
+                WarBoarStompPacket::handle);
     }
 
     public static <T> void register(Class<T> messageType,

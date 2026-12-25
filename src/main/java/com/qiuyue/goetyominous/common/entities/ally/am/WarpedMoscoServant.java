@@ -586,7 +586,7 @@ public class WarpedMoscoServant extends Summoned implements IAnimatedEntity {
             if (this.getAnimation() == ANIMATION_SLAM) {
                 if (this.getAnimationTick() == 19) {
                     for (Entity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(5.0D))) {
-                        if (!isAlliedTo(entity) && !(entity instanceof WarpedMoscoServant) && entity != this) {
+                        if (!isAlliedTo(entity) && entity != this) {
                             entity.hurt(this.getServantAttack(), 10.0F + random.nextFloat() * 8.0F);
                             launch(entity, true);
                         }

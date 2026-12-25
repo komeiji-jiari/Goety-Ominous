@@ -378,7 +378,7 @@ public class CandicornServant extends AnimalSummon implements IAnimatedEntity, P
             Vec3 chargeFocalPoint = this.position().add(new Vec3(0.0F, 0.0F, 1.0F).yRot((float) Math.toRadians(-this.getChargeYaw())));
             for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.5D))) {
                 float dist = (float) entity.distanceToSqr(chargeFocalPoint);
-                if (!this.isAlliedTo(entity) && !entity.isAlliedTo(this) && !entity.isPassengerOfSameVehicle(this) && !(entity instanceof CandicornServant) && entity != this && dist < 7.0F) {
+                if (!this.isAlliedTo(entity) && !entity.isAlliedTo(this) && !entity.isPassengerOfSameVehicle(this) && entity != this && dist < 7.0F) {
                     float dmgExtra = 7.0F - dist;
                     entity.hurt(this.damageSources().mobAttack(this), 7.0F + dmgExtra);
                     entity.knockback(2.0F, chargeFocalPoint.x - entity.getX(), chargeFocalPoint.z - entity.getZ());

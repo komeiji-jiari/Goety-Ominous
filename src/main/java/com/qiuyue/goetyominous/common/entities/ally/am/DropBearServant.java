@@ -795,7 +795,7 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
         if (!this.level().isClientSide) {
             level().broadcastEntityEvent(this, (byte) 39);
             for (Entity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(2.5D))) {
-                if (!isAlliedTo(entity) && !(entity instanceof DropBearServant) && entity != this) {
+                if (!isAlliedTo(entity) && entity != this) {
                     entity.hurt(this.getServantAttack(), 2.0F + random.nextFloat() * 5F);
                     launch(entity, true);
                 }

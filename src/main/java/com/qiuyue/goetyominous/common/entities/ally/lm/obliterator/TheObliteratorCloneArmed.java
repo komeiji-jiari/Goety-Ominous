@@ -495,7 +495,7 @@ public class TheObliteratorCloneArmed extends LmAnimatedProjectile {
                     || entityRelativeAngle >= 360.0F - arc / 2.0F)
                     && !(entityRelativeAngle <= -360.0F + arc / 2.0F)
                     || this.getCaster() == null || this.getCaster().isAlliedTo(entityHit)
-                    || entityHit instanceof TheObliteratorServant || entityHit == this.getCaster()) {
+                    || entityHit == this.getCaster()) {
                 continue;
             }
             boolean flag = entityHit.hurt(ModDamageTypes.causeAnnihilationDamage(this.getCaster(), this.getCaster()),

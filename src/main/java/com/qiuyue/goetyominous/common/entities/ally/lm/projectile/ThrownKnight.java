@@ -127,9 +127,7 @@ public class ThrownKnight extends SpellThrowableProjectile {
             boolean inArc = entityHitDistance <= range && entityRelativeAngle <= arc / 2.0F && entityRelativeAngle >= -arc / 2.0F
                     || entityRelativeAngle >= 360.0F - arc / 2.0F || entityRelativeAngle <= -360.0F + arc / 2.0F;
             if (!inArc
-                    || this.isAlly(entityHit)
-                    || entityHit instanceof BeheadedKnightServant
-                    || entityHit instanceof ResurrectedKnightServant) {
+                    || this.isAlly(entityHit)) {
                 continue;
             }
             entityHit.hurt(ModDamageTypes.causeGhostlyDamage(owner, owner), damage);

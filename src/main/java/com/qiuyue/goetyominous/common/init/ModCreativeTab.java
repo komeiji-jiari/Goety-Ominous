@@ -5,6 +5,7 @@ import com.Polarice3.Goety.common.items.magic.DarkStaff;
 import com.Polarice3.Goety.common.items.magic.MagicFocus;
 import com.Polarice3.Goety.common.items.revive.ReviveServantItem;
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.common.blocks.PlushieBlock;
 import com.qiuyue.goetyominous.common.blocks.trial.TrialBlocks;
 import com.qiuyue.goetyominous.common.items.ModItems;
 import com.qiuyue.goetyominous.common.items.OminousIconItem;
@@ -18,6 +19,7 @@ import net.minecraftforge.registries.RegistryObject;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -95,12 +97,16 @@ public class ModCreativeTab {
 
     public static final RegistryObject<CreativeModeTab> PLUSHIE_TAB = CREATIVE_MODE_TABS
             .register("goetyominous_plushies", () -> CreativeModeTab.builder()
-                    .icon(() -> ModBlocks.PLUSHIE_HIM.get().asItem().getDefaultInstance())
+                    .icon(() -> ModBlocks.PLUSHIE_APOSTLE.get().asItem().getDefaultInstance())
                     .title(Component.translatable("itemGroup.goetyominous.plushies"))
                     .withTabsBefore(SERVANT_TAB.getKey())
                     .withSearchBar()
                     .displayItems((parameters, output) -> {
-                        ModBlocks.PLUSHIES.forEach(block -> output.accept(block.get()));
+                        ModBlocks.PLUSHIES.stream()
+                                .sorted(Comparator
+                                        .comparingInt((RegistryObject<PlushieBlock> obj) -> PlushieOrder.INDEX.getOrDefault(obj.get(), -1) + 1)
+                                        .thenComparing(obj -> obj.getId().getPath()))
+                                .forEach(block -> output.accept(block.get()));
                     }).build());
 
     public static final RegistryObject<CreativeModeTab> COMPAT_TAB = CREATIVE_MODE_TABS
@@ -258,8 +264,8 @@ public class ModCreativeTab {
         items.sort((a, b) -> Integer.compare(order.getOrDefault(a, tail), order.getOrDefault(b, tail)));
     }
 
-    private static Map<Item, Integer> index(List<Item> list) {
-        Map<Item, Integer> map = new HashMap<>();
+    private static <T> Map<T, Integer> index(List<T> list) {
+        Map<T, Integer> map = new HashMap<>();
         for (int i = 0; i < list.size(); i++) {
             map.put(list.get(i), i);
         }
@@ -328,6 +334,23 @@ public class ModCreativeTab {
                 ModItems.DARK_ANKH.get(),
                 ModItems.SCREAMING_SKULL_JAR.get());
         static final Map<Item, Integer> INDEX = index(LIST);
+    }
+
+    private static final class PlushieOrder {
+        static final List<PlushieBlock> LIST = List.of(
+                ModBlocks.PLUSHIE_HEAVY_SILT_MARBLE.get(),
+                ModBlocks.PLUSHIE_GREEN_SMITH.get(),
+                ModBlocks.PLUSHIE_NAMELESS_ONE.get(),
+                ModBlocks.PLUSHIE_OLDAZHAI_PLUS.get(),
+                ModBlocks.PLUSHIE_OLDAZHAI_PLUS_VARIANT.get(),
+                ModBlocks.PLUSHIE_ALASJ_XIAONIAO.get(),
+                ModBlocks.PLUSHIE_APOSTLE.get(),
+                ModBlocks.PLUSHIE_APOSTLE_SECOND.get(),
+                ModBlocks.PLUSHIE_APOLLYON.get(),
+                ModBlocks.PLUSHIE_APOLLYON_SECOND.get(),
+                ModBlocks.PLUSHIE_NETHER_APOLLYON.get(),
+                ModBlocks.PLUSHIE_NETHER_APOLLYON_SECOND.get());
+        static final Map<PlushieBlock, Integer> INDEX = index(LIST);
     }
 
     private static boolean isWeapon(Item item) {

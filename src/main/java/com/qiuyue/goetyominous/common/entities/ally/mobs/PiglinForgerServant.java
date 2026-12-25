@@ -1499,18 +1499,16 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
                 return false;
             }
             SimpleContainer inventory = this.piglin.getInventory();
+            int selfIndex = indexOf(inventory, itemStack);
             for (int i = 0; i < inventory.getContainerSize(); ++i) {
                 ItemStack other = inventory.getItem(i);
                 if (other == itemStack || !ItemStack.isSameItemSameTags(other, itemStack)) {
                     continue;
                 }
-                if (other.getCount() < itemStack.getCount()) {
+                if (other.getCount() < itemStack.getCount()
+                        || other.getCount() == itemStack.getCount() && i < selfIndex) {
                     return false;
                 }
-                if (other.getCount() != itemStack.getCount() || indexOf(inventory, other) >= indexOf(inventory, itemStack)) {
-                    continue;
-                }
-                return false;
             }
             return true;
         }

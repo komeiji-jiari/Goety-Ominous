@@ -15,6 +15,7 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> BreezeServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> HurricaneServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Boolean> HurricaneServantCore;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> WarBoarArmorDrop;
     public static final ForgeConfigSpec.ConfigValue<Integer> CerberusLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> DarkLlamaServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> KillerBunnyServantLimit;
@@ -143,6 +144,9 @@ public class MobsConfig {
         HurricaneServantCore = BUILDER
                 .comment("Whether owned Hurricane Servants drop Hurricane Cores, Default: true")
                 .define("hurricaneServantCore", true);
+        WarBoarArmorDrop = BUILDER
+                .comment("Whether armored War Boars owned by players will drop their armor, Default: true")
+                .define("warBoarArmorDrop", true);
         LeapkelpMoistness = BUILDER.comment("Whether Leapkelp Servants have a moistness meter; when false they never dry out (Default: true)")
                 .define("leapkelpMoistness", true);
         BUILDER.pop();

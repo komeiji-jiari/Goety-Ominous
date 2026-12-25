@@ -225,7 +225,7 @@ public class RockyRollerServant extends Summoned implements ICustomCollisions {
         LivingEntity trueOwner = this.getTrueOwner();
         List<LivingEntity> list = this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(6, 8, 6));
         for (LivingEntity e : list) {
-            if (!(e instanceof RockyRollerServant) && e.isAlive() && e != trueOwner
+            if (e.isAlive() && e != trueOwner
                     && !(e instanceof IOwned owned && owned.getTrueOwner() == trueOwner)
                     && !this.isAlliedTo(e)) {
                 e.addEffect(new MobEffectInstance(AMEffectRegistry.EARTHQUAKE.get(), 20, 0, false, false, true));
@@ -368,7 +368,7 @@ public class RockyRollerServant extends Summoned implements ICustomCollisions {
 
     public boolean hurt(DamageSource dmg, float amount) {
         if (!this.isRollMoving() && !dmg.is(DamageTypes.MAGIC) && dmg.getDirectEntity() instanceof LivingEntity livingentity
-                && !(livingentity instanceof RockyRollerServant) && !this.isAlliedTo(livingentity)) {
+                && !this.isAlliedTo(livingentity)) {
             if (!dmg.is(DamageTypes.EXPLOSION) && !livingentity.hurtMarked) {
                 livingentity.hurt(damageSources().thorns(this), 2.0F);
             }

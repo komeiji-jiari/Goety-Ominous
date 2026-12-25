@@ -769,7 +769,7 @@ public class AtlatitanServant extends AnimalSummon
         boolean flag = false;
         DamageSource damageSource = this.damageSources().mobAttack(this);
         for (LivingEntity living : this.level().getEntitiesOfClass(LivingEntity.class, aabb, EntitySelector.NO_CREATIVE_OR_SPECTATOR)) {
-            if (living.is(this) || this.isAlliedTo(living) || living.getType() == this.getType()
+            if (living.is(this) || this.isAlliedTo(living)
                     || living.distanceToSqr(center.x, center.y, center.z) > (double) (radius * radius)) {
                 continue;
             }

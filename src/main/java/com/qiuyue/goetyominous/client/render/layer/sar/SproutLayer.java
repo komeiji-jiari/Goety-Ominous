@@ -2,7 +2,6 @@ package com.qiuyue.goetyominous.client.render.layer.sar;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.entities.ally.sar.CreepieServant;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -16,7 +15,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public class SproutLayer<E extends CreepieServant, M extends EntityModel<E>> extends RenderLayer<E, M> {
-    private static final ResourceLocation SPROUT_TEXTURE = new ResourceLocation(GoetyOminous.MOD_ID, "textures/entity/creepie_sprout.png");
+    private static final ResourceLocation SPROUT_TEXTURE = new ResourceLocation("savage_and_ravage", "textures/entity/creepie_sprout.png");
 
     public SproutLayer(RenderLayerParent<E, M> entityRenderer) {
         super(entityRenderer);

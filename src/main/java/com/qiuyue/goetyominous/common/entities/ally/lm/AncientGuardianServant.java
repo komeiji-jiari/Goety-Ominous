@@ -601,7 +601,7 @@ public class AncientGuardianServant extends IAnimatedMiniBossServant {
                     && (entityRelativeAngle <= arc / 2 && entityRelativeAngle >= -arc / 2)
                     || (entityRelativeAngle >= 360 - arc / 2 || entityRelativeAngle <= -360 + arc / 2)) {
                 if (this.isAlliedTo(entityHit) || ServantAllyUtil.areAllied(this, entityHit)
-                        || entityHit instanceof AncientGuardianServant || entityHit == this) {
+                        || entityHit == this) {
                     continue;
                 }
 

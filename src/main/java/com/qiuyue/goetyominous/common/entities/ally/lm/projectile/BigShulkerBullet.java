@@ -129,7 +129,7 @@ public class BigShulkerBullet extends AbstractFlyingProjectile {
         if (entity == this || entity == this.getOwner()) {
             return true;
         }
-        if (entity instanceof ShulkerMimicServant || entity instanceof ShulkerMimicServantPart) {
+        if (entity instanceof ShulkerMimicServantPart) {
             return true;
         }
         return this.getOwner() instanceof LivingEntity owner && entity instanceof LivingEntity living

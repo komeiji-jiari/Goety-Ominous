@@ -252,7 +252,7 @@ public class HoveringHurricaneServant extends IAnimatedMonsterServant {
             if ((entityHitDistance <= range && entityRelativeAngle <= arc / 2.0F && entityRelativeAngle >= -arc / 2.0F)
                     || entityRelativeAngle >= 360.0F - arc / 2.0F
                     || entityRelativeAngle <= -360.0F + arc / 2.0F) {
-                if (ServantAllyUtil.areAllied(this, entityHit) || entityHit instanceof HoveringHurricaneServant || entityHit == this) {
+                if (ServantAllyUtil.areAllied(this, entityHit) || entityHit == this) {
                     continue;
                 }
                 entityHit.hurt(this.damageSources().mobAttack(this),

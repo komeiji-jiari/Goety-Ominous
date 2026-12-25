@@ -2,11 +2,9 @@ package com.qiuyue.goetyominous.common.entities.ally.mm;
 
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.utils.MobUtil;
-import com.alexander.mutantmore.ai.goals.AllDirectionsTargetGoal;
 import com.alexander.mutantmore.ai.goals.ApproachTargetGoal;
 import com.alexander.mutantmore.ai.goals.GroundPullAntiCheeseGoal;
 import com.alexander.mutantmore.ai.goals.LookAtTargetGoal;
-import com.alexander.mutantmore.config.MutantMoreGroupedOptionsCommonConfig;
 import com.alexander.mutantmore.config.mutant_shulker.MutantShulkerCommonConfig;
 import com.alexander.mutantmore.entities.MutantShulkerBullet;
 import com.qiuyue.goetyominous.compat.mm.MmScreenShake;
@@ -219,9 +217,6 @@ public class MutantShulkerServant extends AbstractMutantServant implements IHasC
             }
         });
         this.targetSelector.addGoal(0, new HurtByTargetGoal(this, new Class[0]).setUnseenMemoryTicks(6000));
-        if (MutantShulkerCommonConfig.attacks_players.get() && !MutantMoreGroupedOptionsCommonConfig.mutants_attack_players_off.get()) {
-            this.targetSelector.addGoal(1, (new AllDirectionsTargetGoal(this, Player.class, true)).setUnseenMemoryTicks(6000));
-        }
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<LivingEntity>(this, LivingEntity.class, 20, false, false,
                 entity -> MobUtil.isOwnedTargetable(this, entity) || MutantTargeting.isDefendingOwner(this, entity)) {
             protected AABB getTargetSearchArea(double p_26069_) {

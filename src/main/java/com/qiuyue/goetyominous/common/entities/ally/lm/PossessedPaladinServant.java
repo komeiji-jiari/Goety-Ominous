@@ -3312,7 +3312,6 @@ public class PossessedPaladinServant extends IAnimatedBossServant {
                     || entityRelativeAngle >= 360.0F - arc / 2.0F
                     || entityRelativeAngle <= -360.0F + arc / 2.0F)
                     && !this.isAlliedTo(entityHit)
-                    && !(entityHit instanceof PossessedPaladinServant)
                     && entityHit != this) {
                 DamageSource damageSource = !gambited && this.isMagicAttack()
                         ? ModDamageTypes.causeGhostlyDamage(this, this)

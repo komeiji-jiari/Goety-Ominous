@@ -436,7 +436,7 @@ public class GumWormServant extends Summoned implements KaijuMob {
         LivingEntity target = this.getTarget();
         DamageSource damageSource = this.damageSources().mobAttack(this);
         for (LivingEntity living : this.level().getEntitiesOfClass(LivingEntity.class, hurtBox, EntitySelector.NO_CREATIVE_OR_SPECTATOR)) {
-            if (living.is(this) || this.isAlliedTo(living) || this.isRidingPlayer(living) || living.getType() == this.getType()) {
+            if (living.is(this) || this.isAlliedTo(living) || this.isRidingPlayer(living)) {
                 continue;
             }
             if (living.hurt(damageSource, damageAmount)) {

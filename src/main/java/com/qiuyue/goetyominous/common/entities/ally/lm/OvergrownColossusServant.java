@@ -897,7 +897,7 @@ public class OvergrownColossusServant extends IAnimatedMiniBossServant {
             float entityRelativeAngle = entityHitAngle - entityAttackingAngle;
             float entityHitDistance = (float) Math.sqrt((entityHit.getZ() - this.getZ()) * (entityHit.getZ() - this.getZ()) + (entityHit.getX() - this.getX()) * (entityHit.getX() - this.getX()));
             if (entityHitDistance <= range && (entityRelativeAngle <= arc / 2 && entityRelativeAngle >= -arc / 2) || (entityRelativeAngle >= 360 - arc / 2 || entityRelativeAngle <= -360 + arc / 2)) {
-                if (!isAlliedTo(entityHit) && !ServantAllyUtil.areAllied(this, entityHit) && !(entityHit instanceof OvergrownColossusServant) && entityHit != this) {
+                if (!isAlliedTo(entityHit) && !ServantAllyUtil.areAllied(this, entityHit) && entityHit != this) {
                     if (!stun) {
                         if (!entityHit.isBlocking() && Math.random() > 0.5) {
 

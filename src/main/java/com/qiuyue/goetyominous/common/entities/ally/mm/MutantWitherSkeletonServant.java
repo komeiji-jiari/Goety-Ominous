@@ -278,10 +278,6 @@ public class MutantWitherSkeletonServant extends AbstractMutantServant implement
         this.goalSelector.addGoal(12, new LookAtPlayerGoal(this, Mob.class, 10.0F));
         this.goalSelector.addGoal(13, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(0, (new HurtByTargetGoal(this, new Class[0])).setUnseenMemoryTicks(6000));
-        if ((Boolean)MutantWitherSkeletonCommonConfig.attacks_players.get() && !(Boolean)MutantMoreGroupedOptionsCommonConfig.mutants_attack_players_off.get()) {
-            this.targetSelector.addGoal(1, (new AllDirectionsTargetGoal(this, Player.class, true)).setUnseenMemoryTicks(6000));
-        }
-
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<LivingEntity>(this, LivingEntity.class, 20, false, false, (entity) -> {
             return (entity.getType().is(EntityTypes.MUTANT_WITHER_SKELETON_TARGETS)
                     && !(entity instanceof AbstractPiglin)

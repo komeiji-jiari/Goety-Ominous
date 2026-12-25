@@ -899,7 +899,7 @@ public class ResurrectedKnightServant extends IAnimatedMiniBossServant {
             if (!(entityHitDistance <= range)
                     || !(entityRelativeAngle <= arc / 2.0F && entityRelativeAngle >= -arc / 2.0F || entityRelativeAngle >= 360.0F - arc / 2.0F)
                     && !(entityRelativeAngle <= -360.0F + arc / 2.0F)
-                    || this.isAlliedTo(entityHit) || entityHit instanceof BeheadedKnightServant || entityHit == this) {
+                    || this.isAlliedTo(entityHit) || entityHit == this) {
                 continue;
             }
             boolean flag = entityHit.hurt(this.damageSources().mobAttack(this), damage);

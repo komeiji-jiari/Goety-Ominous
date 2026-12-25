@@ -146,7 +146,7 @@ public class SkyvernServantChargeGoal extends Goal {
         List<LivingEntity> nearbyEntities = this.skyvern.level().getNearbyEntities(LivingEntity.class, TargetingConditions.forCombat(), this.skyvern, this.skyvern.getBoundingBox().inflate(1.5D));
         if (!nearbyEntities.isEmpty()) {
             LivingEntity entity = nearbyEntities.get(0);
-            if (!(entity instanceof SkyvernServant) && !MobUtil.areAllies(this.skyvern, entity)) {
+            if (!MobUtil.areAllies(this.skyvern, entity)) {
                 entity.hurt(entity.damageSources().mobAttack(this.skyvern), (float) this.skyvern.getAttributeValue(Attributes.ATTACK_DAMAGE));
                 if (entity.isDamageSourceBlocked(this.skyvern.damageSources().mobAttack(this.skyvern)) && entity instanceof Player player) {
                     player.disableShield(true);

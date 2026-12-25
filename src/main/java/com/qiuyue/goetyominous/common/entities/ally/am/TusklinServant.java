@@ -388,7 +388,7 @@ public class TusklinServant extends AnimalSummon implements IAnimatedEntity {
             }
             if (this.isAlive() && riddenMove > 0.1D) {
                 for (Entity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(1.0D))) {
-                    if (!(entity instanceof TusklinServant) && !entity.isPassengerOfSameVehicle(this) && !this.isAlliedTo(entity)) {
+                    if (!entity.isPassengerOfSameVehicle(this) && !this.isAlliedTo(entity)) {
                         entity.hurt(this.getServantAttack(), 4F + random.nextFloat() * 3.0F);
                         if (entity.onGround()) {
                             double d0 = entity.getX() - this.getX();

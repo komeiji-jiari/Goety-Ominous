@@ -14,7 +14,6 @@ import com.Polarice3.Goety.utils.WandUtil;
 import com.qiuyue.goetyominous.config.SpellConfig;
 import java.util.List;
 
-import com.qiuyue.goetyominous.utils.ac.CurseOfRlyehHelper;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -33,7 +32,18 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public class AbyssBreathSpell extends BreathingSpell {
 
+    public interface KeyStaffBonus {
+        float amplifyDamage(LivingEntity target, float amount);
+
+        void applyCurseOnHit(LivingEntity target, ItemStack staff);
+    }
+
     private static final ResourceLocation KEY_OF_RLYEH = new ResourceLocation("goetyominous", "key_of_rlyeh");
+    private static volatile KeyStaffBonus keyStaffBonus;
+
+    public static void setKeyStaffBonus(KeyStaffBonus bonus) {
+        keyStaffBonus = bonus;
+    }
 
     @Override
     public SpellStat defaultStats() {
@@ -125,16 +135,17 @@ public class AbyssBreathSpell extends BreathingSpell {
 
         boolean keyStaff = isKeyOfRlyeh(staff);
         boolean rightStaff = this.rightStaff(staff);
+        KeyStaffBonus bonus = keyStaff ? keyStaffBonus : null;
         DamageSource source = ModDamageSource.directDrench(caster);
         for (Entity target : this.getBreathTarget(caster, (double) range)) {
             LivingEntity living = MobUtil.getLivingTarget(target);
             if (living == null) {
                 continue;
             }
-            float hitDamage = keyStaff ? CurseOfRlyehHelper.amplifyKeySpellDamage(living, damage) : damage;
+            float hitDamage = bonus != null ? bonus.amplifyDamage(living, damage) : damage;
             if (living.hurt(source, hitDamage)) {
-                if (keyStaff) {
-                    CurseOfRlyehHelper.applyCurseOnHit(living, staff);
+                if (bonus != null) {
+                    bonus.applyCurseOnHit(living, staff);
                 }
                 if (rightStaff) {
                     living.addEffect(new MobEffectInstance(GoetyEffects.SAPPED.get(), MathHelper.secondsToTicks(5) * duration));

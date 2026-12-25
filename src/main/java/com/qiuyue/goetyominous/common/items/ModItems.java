@@ -642,7 +642,7 @@ public class ModItems {
 
     public static final RegistryObject<ServantSpawnEggItem> WARBOAR_SPAWN_EGG = ITEMS.register(
             "warboar_spawn_egg",
-            () -> new ServantSpawnEggItem(ModEntityTypes.WARBOAR, 0x8C4A2F, 0x2B1B12, egg()));
+            () -> new ServantSpawnEggItem(ModEntityTypes.WARBOAR, 0xD5957A, 0x7A2621, egg()));
 
     public static final RegistryObject<ForgeSpawnEggItem> GUZZLER_BOSS_SPAWN_EGG = ITEMS.register(
             "guzzler_boss_spawn_egg",

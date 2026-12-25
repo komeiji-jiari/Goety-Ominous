@@ -335,7 +335,7 @@ public class ShulkerMimicServant extends IAnimatedMiniBossServant {
     }
 
     private boolean isFriendlyTo(LivingEntity other) {
-        return other == this || other instanceof ShulkerMimicServant || ServantAllyUtil.areAllied(this, other);
+        return other == this || ServantAllyUtil.areAllied(this, other);
     }
 
     private void tickPart(ShulkerMimicServantPart part, double offsetX, double offsetY, double offsetZ) {

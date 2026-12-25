@@ -30,9 +30,13 @@ import com.qiuyue.goetyominous.common.entities.ally.ac.VesperServant;
 import com.qiuyue.goetyominous.common.events.ac.*;
 import com.qiuyue.goetyominous.common.init.ac.*;
 import com.qiuyue.goetyominous.common.items.ac.AcItems;
+import com.qiuyue.goetyominous.common.magic.spells.AbyssBreathSpell;
 import com.qiuyue.goetyominous.compat.curios.CuriosIntegration;
 import com.qiuyue.goetyominous.compat.mod.PatchouliCompat;
 import com.qiuyue.goetyominous.config.ac.AcConfig;
+import com.qiuyue.goetyominous.utils.ac.CurseOfRlyehHelper;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -54,6 +58,18 @@ public class AcCompatManager {
                 CuriosIntegration.registerCompatCurio(AcItems.RAYCAT_AMULET);
                 AcParticles.register(modEventBus);
                 AcEffects.register(modEventBus);
+
+                AbyssBreathSpell.setKeyStaffBonus(new AbyssBreathSpell.KeyStaffBonus() {
+                    @Override
+                    public float amplifyDamage(LivingEntity target, float amount) {
+                        return CurseOfRlyehHelper.amplifyKeySpellDamage(target, amount);
+                    }
+
+                    @Override
+                    public void applyCurseOnHit(LivingEntity target, ItemStack staff) {
+                        CurseOfRlyehHelper.applyCurseOnHit(target, staff);
+                    }
+                });
 
                 MinecraftForge.EVENT_BUS.register(CataclysmKeySpellHandler.class);
                 MinecraftForge.EVENT_BUS.register(NucleeperNukeProtectionHandler.class);

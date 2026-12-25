@@ -1,5 +1,6 @@
 package com.qiuyue.goetyominous.common.entities.ally.of.goals;
 
+import com.Polarice3.Goety.utils.MobUtil;
 import com.qiuyue.goetyominous.common.entities.ally.of.RamblerServant;
 import com.unusualmodding.opposing_force.entity.utils.OPPoses;
 import com.unusualmodding.opposing_force.registry.OPSoundEvents;
@@ -90,7 +91,7 @@ public class RamblerServantFlailGoal extends RamblerServantAttackGoal {
                 LivingEntity.class, TargetingConditions.forCombat(), this.rambler, this.rambler.getBoundingBox().inflate(1.25));
         if (!nearbyEntities.isEmpty()) {
             LivingEntity entity = nearbyEntities.get(0);
-            if (!(entity instanceof RamblerServant)) {
+            if (!MobUtil.areAllies(this.rambler, entity)) {
                 entity.hurt(entity.damageSources().mobAttack(this.rambler), (float)this.rambler.getAttributeValue(Attributes.ATTACK_DAMAGE));
                 entity.knockback((double)((float)this.rambler.getAttribute(Attributes.ATTACK_KNOCKBACK).getValue()),
                         this.rambler.position().x - entity.getX(), this.rambler.position().z - entity.getZ());

@@ -359,7 +359,7 @@ public class DeepOneMageServant extends Summoned implements IDeepOneBarterer, IA
                 AABB bashBox = this.getBoundingBox().inflate(2.0D, 0, 2.0D);
                 for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, bashBox)) {
                     if (entity != this && !this.isAlliedTo(entity) && !entity.isAlliedTo(this)
-                            && !MobUtil.areAllies(entity, this) && !(entity instanceof DeepOneMageServant)) {
+                            && !MobUtil.areAllies(entity, this)) {
                         checkAndDealMeleeDamage(entity, 0.4F, 1.0F);
                     }
                 }

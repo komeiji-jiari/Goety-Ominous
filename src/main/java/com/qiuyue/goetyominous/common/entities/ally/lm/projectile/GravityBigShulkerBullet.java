@@ -80,7 +80,7 @@ public class GravityBigShulkerBullet extends SpellThrowableProjectile {
         if (entity == this || entity == this.getOwner()) {
             return true;
         }
-        if (entity instanceof ShulkerMimicServant || entity instanceof ShulkerMimicServantPart) {
+        if (entity instanceof ShulkerMimicServantPart) {
             return true;
         }
         LivingEntity owner = this.getOwner();

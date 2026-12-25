@@ -3,7 +3,6 @@ package com.qiuyue.goetyominous.common.entities.ally.mm;
 import com.Polarice3.Goety.api.items.magic.IWand;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.init.ModMobType;
-import com.alexander.mutantmore.ai.goals.AllDirectionsTargetGoal;
 import com.alexander.mutantmore.ai.goals.ApproachTargetGoal;
 import com.alexander.mutantmore.ai.goals.GroundPullAntiCheeseGoal;
 import com.alexander.mutantmore.ai.goals.LookAtTargetGoal;
@@ -12,7 +11,6 @@ import com.qiuyue.goetyominous.common.entities.ally.mm.goals.MutantHoglinServant
 import com.qiuyue.goetyominous.common.entities.ally.mm.goals.MutantHoglinServant.MutantHoglinKickAttackGoal;
 import com.qiuyue.goetyominous.common.entities.ally.mm.goals.MutantHoglinServant.MutantHoglinMeleeAttackGoal;
 import com.qiuyue.goetyominous.common.entities.ally.mm.goals.MutantHoglinServant.MutantHoglinStompAttackGoal;
-import com.alexander.mutantmore.config.MutantMoreGroupedOptionsCommonConfig;
 import com.alexander.mutantmore.config.mutant_hoglin.MutantHoglinCommonConfig;
 
 import com.qiuyue.goetyominous.compat.mm.MmScreenShake;
@@ -363,10 +361,6 @@ public class MutantHoglinServant extends AbstractMutantServant implements Player
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Mob.class, 10.0F));
         this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(0, (new HurtByTargetGoal(this, new Class[0])).setUnseenMemoryTicks(6000));
-        if ((Boolean)MutantHoglinCommonConfig.attacks_players.get() && !(Boolean)MutantMoreGroupedOptionsCommonConfig.mutants_attack_players_off.get()) {
-            this.targetSelector.addGoal(1, (new AllDirectionsTargetGoal(this, Player.class, true)).setUnseenMemoryTicks(6000));
-        }
-
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<LivingEntity>(this, LivingEntity.class, 20, false, false, (entity) -> {
             return entity.getType().is(EntityTypes.MUTANT_HOGLIN_TARGETS)
                     || MutantTargeting.isDefendingOwner(this, entity);

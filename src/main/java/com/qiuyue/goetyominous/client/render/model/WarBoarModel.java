@@ -20,6 +20,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.joml.Vector3f;
 
+import java.util.List;
+
 @OnlyIn(Dist.CLIENT)
 public class WarBoarModel<T extends Entity> extends HierarchicalModel<T> {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
@@ -27,6 +29,7 @@ public class WarBoarModel<T extends Entity> extends HierarchicalModel<T> {
     private static final Vector3f ANIMATION_VECTOR = new Vector3f();
     private static final float WALK_WEIGHT_GAIN = 4.0F;
     private static final float WALK_TIME_SCALE = 2.0F;
+    private static final float STATE_BLEND_TICKS = 4.0F;
     private static final float STUN_HEAD_PITCH = 0.55F;
     private static final float STUN_BODY_PITCH = 0.15F;
     private static final float STUN_HEAD_SWAY = 0.3491F;
@@ -45,6 +48,7 @@ public class WarBoarModel<T extends Entity> extends HierarchicalModel<T> {
     private final ModelPart left_leg;
     private final ModelPart rightleg;
     private final ModelPart leftleg;
+    private final List<ModelPart> blendParts;
 
     public WarBoarModel(ModelPart root) {
         this.root = root;
@@ -59,6 +63,7 @@ public class WarBoarModel<T extends Entity> extends HierarchicalModel<T> {
         this.left_leg = this.allbody.getChild("left_leg");
         this.rightleg = this.hoglin.getChild("rightleg");
         this.leftleg = this.hoglin.getChild("leftleg");
+        this.blendParts = root.getAllParts().toList();
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -133,6 +138,32 @@ public class WarBoarModel<T extends Entity> extends HierarchicalModel<T> {
             return;
         }
         int state = boar.getAnimState();
+        if (state != boar.renderPreviousAnimState) {
+            float[] prev = boar.renderPoseSnapshot;
+            if (prev != null) {
+                if (boar.renderBlendFrom == null || boar.renderBlendFrom.length != prev.length) {
+                    boar.renderBlendFrom = new float[prev.length];
+                }
+                System.arraycopy(prev, 0, boar.renderBlendFrom, 0, prev.length);
+                boar.renderBlendFromValid = true;
+                boar.renderStateChangeAge = ageInTicks;
+            } else {
+                boar.renderBlendFromValid = false;
+                boar.renderStateChangeAge = ageInTicks - STATE_BLEND_TICKS;
+            }
+            boar.renderPreviousAnimState = state;
+        }
+        this.applyAnim(boar, state, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        float[] snapshot = boar.renderPoseSnapshot;
+        if (snapshot == null) {
+            snapshot = new float[this.blendParts.size() * 6];
+            boar.renderPoseSnapshot = snapshot;
+        }
+        this.applyStateBlend(boar, ageInTicks);
+        this.storePose(snapshot);
+    }
+
+    private void applyAnim(WarBoar boar, int state, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         switch (state) {
             case WarBoar.ANIM_ATTACK -> {
                 this.animate(boar.attackAnimationState, WarBoarAnimations.ATTACK, ageInTicks);
@@ -144,6 +175,10 @@ public class WarBoarModel<T extends Entity> extends HierarchicalModel<T> {
             }
             case WarBoar.ANIM_STOMP_RIDDEN -> {
                 this.animate(boar.stompRiddenAnimationState, WarBoarAnimations.STOMP_RIDDEN, ageInTicks);
+                return;
+            }
+            case WarBoar.ANIM_STOMP_RIDDEN_RIGHT -> {
+                this.animate(boar.stompRiddenRightAnimationState, WarBoarAnimations.STOMP_RIDDEN_RIGHT, ageInTicks);
                 return;
             }
             case WarBoar.ANIM_CHARGE_PREPARE -> {
@@ -182,7 +217,8 @@ public class WarBoarModel<T extends Entity> extends HierarchicalModel<T> {
     }
 
     private void applyLocomotion(WarBoar boar, float limbSwing, float limbSwingAmount, float ageInTicks) {
-        float walkWeight = Mth.clamp(limbSwingAmount * WALK_WEIGHT_GAIN, 0.0F, 1.0F);
+        float walkWeight = boar.getAnimState() == WarBoar.ANIM_STUN ? 0.0F
+                : Mth.clamp(limbSwingAmount * WALK_WEIGHT_GAIN, 0.0F, 1.0F);
         if (walkWeight > 0.0F) {
             KeyframeAnimations.animate(this, WarBoarAnimations.WALK, (long) (limbSwing * 50.0F * WALK_TIME_SCALE), walkWeight, ANIMATION_VECTOR);
         }
@@ -190,6 +226,41 @@ public class WarBoarModel<T extends Entity> extends HierarchicalModel<T> {
         boar.idleAnimationState.updateTime(ageInTicks, 1.0F);
         if (idleWeight > 0.0F) {
             boar.idleAnimationState.ifStarted(state -> KeyframeAnimations.animate(this, WarBoarAnimations.IDLE, state.getAccumulatedTime(), idleWeight, ANIMATION_VECTOR));
+        }
+    }
+
+    private void applyStateBlend(WarBoar boar, float ageInTicks) {
+        if (!boar.renderBlendFromValid || boar.renderBlendFrom == null) {
+            return;
+        }
+        float t = Mth.clamp((ageInTicks - boar.renderStateChangeAge) / STATE_BLEND_TICKS, 0.0F, 1.0F);
+        if (t >= 1.0F) {
+            return;
+        }
+        t = t * t * (3.0F - 2.0F * t);
+        float[] from = boar.renderBlendFrom;
+        for (int i = 0; i < this.blendParts.size(); i++) {
+            ModelPart part = this.blendParts.get(i);
+            int base = i * 6;
+            part.x = Mth.lerp(t, from[base], part.x);
+            part.y = Mth.lerp(t, from[base + 1], part.y);
+            part.z = Mth.lerp(t, from[base + 2], part.z);
+            part.xRot = Mth.lerp(t, from[base + 3], part.xRot);
+            part.yRot = Mth.lerp(t, from[base + 4], part.yRot);
+            part.zRot = Mth.lerp(t, from[base + 5], part.zRot);
+        }
+    }
+
+    private void storePose(float[] snapshot) {
+        for (int i = 0; i < this.blendParts.size(); i++) {
+            ModelPart part = this.blendParts.get(i);
+            int base = i * 6;
+            snapshot[base] = part.x;
+            snapshot[base + 1] = part.y;
+            snapshot[base + 2] = part.z;
+            snapshot[base + 3] = part.xRot;
+            snapshot[base + 4] = part.yRot;
+            snapshot[base + 5] = part.zRot;
         }
     }
 }

@@ -69,6 +69,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     public static final int ANIM_CHARGE_END_HIT = 7;
     public static final int ANIM_CHARGE_END_MISS = 8;
     public static final int ANIM_STUN = 9;
+    public static final int ANIM_STOMP_RIDDEN_RIGHT = 10;
 
     public static final int ATTACK_TICKS = 35;
     public static final int ATTACK_RIDDEN_TICKS = 15;
@@ -82,7 +83,6 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     public static final int STOMP_RIDDEN_TICKS = 25;
     public static final int STOMP_HIT_TICK = 23;
     public static final int STOMP_RIDDEN_HIT_TICK = 12;
-    public static final int STOMP_COOLDOWN_TICKS = 60;
     public static final int CHARGE_PREPARE_TICKS = 53;
     public static final int CHARGE_RUN_TICKS = 80;
     public static final int CHARGE_EARLY_TICKS = 30;
@@ -90,9 +90,15 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     public static final int CHARGE_END_MISS_TICKS = 20;
     public static final int CHARGE_END_HIT_STOMP_TICK = 23;
     public static final int STUN_TICKS = 60;
+    public static final int STOMP_COOLDOWN_TICKS = 60;
     public static final int CHARGE_COOLDOWN_TICKS = 200;
     public static final float CHARGE_CHANCE = 0.25F;
 
+    private static final int RIDER_ATTACK_INTERVAL = 20;
+    private static final int RIDER_ACTION_BUFFER_TICKS = 20;
+    private static final int RIDER_ACTION_NONE = 0;
+    private static final int RIDER_ACTION_CHARGE = 2;
+    private static final int CHARGE_STUCK_LIMIT = 5;
     private static final double CHARGE_MIN_DISTANCE = 5.0D;
     private static final float CHARGE_TURN_DEGREES = 2.0F;
     private static final double CHARGE_SLIDE_DECAY = 0.6D;
@@ -104,7 +110,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     private static final double LAUNCH_BONUS_X = 1.0D;
     private static final double LAUNCH_BONUS_Y = 0.35D;
     private static final double SEAT_FORWARD = 0.23D;
-    private static final double SEAT_HEIGHT = 2.37D;
+    private static final double SEAT_HEIGHT = 2.40D;
     private static final double RIDER_FEET_OFFSET = SEAT_HEIGHT - 0.75D;
     private static final double FRONT_LEG_FORWARD = 0.66D;
     private static final double LEFT_FOOT_SIDE = 0.44D;
@@ -131,18 +137,33 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     public final AnimationState attackRiddenAnimationState = new AnimationState();
     public final AnimationState stompAnimationState = new AnimationState();
     public final AnimationState stompRiddenAnimationState = new AnimationState();
+    public final AnimationState stompRiddenRightAnimationState = new AnimationState();
     public final AnimationState chargePrepareAnimationState = new AnimationState();
     public final AnimationState chargeRunAnimationState = new AnimationState();
     public final AnimationState chargeEndHitAnimationState = new AnimationState();
     public final AnimationState chargeEndMissAnimationState = new AnimationState();
+    public int renderPreviousAnimState = -1;
+    public float renderStateChangeAge;
+    public float[] renderPoseSnapshot;
+    public float[] renderBlendFrom;
+    public boolean renderBlendFromValid;
 
     private int actionTicks;
     private int chargeTicks;
     private int chargeCooldown;
     private int stompCooldown;
+    private int riderAttackCooldown;
+    private int pendingRiderAction = RIDER_ACTION_NONE;
+    private int pendingRiderTicks;
+    private int chargeStuckTicks;
+    private double lastChargeX;
+    private double lastChargeZ;
     private boolean hitApplied;
     private double slideX;
     private double slideZ;
+    private boolean riderSlideStarted;
+    private boolean riderStompHeld;
+    private boolean nextStompLeft = true;
     private float stunYaw;
     private double chargeSpeed;
     private double lungeRemaining;
@@ -245,7 +266,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     public void setArmorEquipment(ItemStack armor, boolean sound) {
         if (!this.level().isClientSide) {
             this.setItemSlot(EquipmentSlot.CHEST, armor);
-            this.setDropChance(EquipmentSlot.CHEST, 2.0F);
+            this.setDropChance(EquipmentSlot.CHEST, MobsConfig.WarBoarArmorDrop.get() ? 2.0F : 0.0F);
             this.updateArmor();
             if (sound) {
                 this.playSound(SoundEvents.HORSE_ARMOR, 0.5F, 1.0F);
@@ -324,9 +345,15 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     public void positionRider(Entity passenger, Entity.MoveFunction moveFunction) {
         if (this.isPassengerOfSameVehicle(passenger) && passenger instanceof LivingEntity living) {
             if (!this.touchingUnloadedChunk()) {
-                living.setYBodyRot(this.yBodyRot);
                 living.fallDistance = 0.0F;
-                this.clampRotation(living, 105.0F);
+                if (living instanceof Player) {
+                    living.setYBodyRot(this.yBodyRot);
+                    this.clampRotation(living, 105.0F);
+                } else {
+                    float aimYaw = living.getYHeadRot();
+                    living.setYRot(aimYaw);
+                    living.setYBodyRot(aimYaw);
+                }
                 Vec3 facing = Vec3.directionFromRotation(0.0F, this.getYRot());
                 moveFunction.accept(passenger, this.getX() + facing.x * SEAT_FORWARD,
                         this.getY() + RIDER_FEET_OFFSET, this.getZ() + facing.z * SEAT_FORWARD);
@@ -375,6 +402,10 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
 
     @Override
     protected Vec3 getRiddenInput(Player player, Vec3 travelVector) {
+        int state = this.getAnimState();
+        if (state != ANIM_IDLE && state != ANIM_ATTACK_RIDDEN) {
+            return Vec3.ZERO;
+        }
         float sideways = player.xxa * 0.5F;
         float forward = player.zza;
         if (forward <= 0.0F) {
@@ -386,6 +417,46 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     @Override
     protected void tickRidden(Player player, Vec3 travelVector) {
         super.tickRidden(player, travelVector);
+        int state = this.getAnimState();
+        if (state == ANIM_CHARGE_RUN) {
+            float yaw = this.getYRot();
+            float delta = Mth.clamp(Mth.wrapDegrees(player.getYRot() - yaw), -CHARGE_TURN_DEGREES, CHARGE_TURN_DEGREES);
+            yaw = Mth.wrapDegrees(yaw + delta);
+            this.setYRot(yaw);
+            this.yBodyRot = yaw;
+            this.yHeadRot = yaw;
+            Vec3 dir = Vec3.directionFromRotation(0.0F, yaw);
+            double speed = this.calcChargeSpeed();
+            this.setDeltaMovement(dir.x * speed, this.getDeltaMovement().y, dir.z * speed);
+            return;
+        }
+        if (state == ANIM_CHARGE_PREPARE || state == ANIM_CHARGE_END_HIT || state == ANIM_CHARGE_END_MISS
+                || state == ANIM_STUN || state == ANIM_STOMP_RIDDEN || state == ANIM_STOMP_RIDDEN_RIGHT) {
+            Vec3 motion = this.getDeltaMovement();
+            if ((state == ANIM_CHARGE_END_HIT || state == ANIM_CHARGE_END_MISS || state == ANIM_STUN)
+                    && this.isControlledByLocalInstance()) {
+                if (!this.riderSlideStarted) {
+                    this.riderSlideStarted = true;
+                    Vec3 dir = Vec3.directionFromRotation(0.0F, this.getYRot());
+                    double slideSpeed = state == ANIM_STUN ? -STUN_PUSH : this.calcChargeSpeed();
+                    this.slideX = dir.x * slideSpeed;
+                    this.slideZ = dir.z * slideSpeed;
+                } else {
+                    this.slideX *= CHARGE_SLIDE_DECAY;
+                    this.slideZ *= CHARGE_SLIDE_DECAY;
+                }
+                if (this.horizontalCollision) {
+                    this.slideX = 0.0D;
+                    this.slideZ = 0.0D;
+                }
+                this.setDeltaMovement(this.slideX, motion.y, this.slideZ);
+            } else {
+                this.setDeltaMovement(0.0D, motion.y, 0.0D);
+            }
+            if (state != ANIM_CHARGE_PREPARE && state != ANIM_STOMP_RIDDEN && state != ANIM_STOMP_RIDDEN_RIGHT) {
+                return;
+            }
+        }
         this.setYRot(player.getYRot());
         this.yRotO = this.getYRot();
         this.setXRot(player.getXRot() * 0.5F);
@@ -410,44 +481,53 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!this.level().isClientSide && player == this.getTrueOwner()) {
-            if (this.hasSaddle() && !player.isCrouching()) {
-                if (this.getFirstPassenger() != null && this.getFirstPassenger() != player) {
-                    this.getFirstPassenger().stopRiding();
-                    return InteractionResult.SUCCESS;
-                }
-                if (!(player.getItemInHand(hand).getItem() instanceof IWand)) {
-                    this.doPlayerRide(player);
-                    return InteractionResult.SUCCESS;
-                }
-            } else {
-                if (stack.is(Items.SADDLE) && !this.hasSaddle()) {
-                    if (!player.getAbilities().instabuild) {
-                        stack.shrink(1);
-                    }
-                    this.equipSaddle(true);
-                    return InteractionResult.SUCCESS;
-                }
-                if (this.isArmor(stack) && this.hasSaddle()) {
-                    if (!this.getArmor().isEmpty()) {
-                        if (this.spawnAtLocation(this.getArmor()) != null) {
-                            this.setArmorEquipment(stack.copy(), true);
-                            if (!player.getAbilities().instabuild) {
-                                stack.shrink(1);
-                            }
-                        }
-                    } else {
+        if (player == this.getTrueOwner()) {
+            if (this.isArmor(stack) && this.hasSaddle()) {
+                if (!this.level().isClientSide) {
+                    if (this.getArmor().isEmpty() || this.spawnAtLocation(this.getArmor()) != null) {
                         this.setArmorEquipment(stack.copy(), true);
                         if (!player.getAbilities().instabuild) {
                             stack.shrink(1);
                         }
                     }
-                    return InteractionResult.SUCCESS;
                 }
-                if (stack.is(Items.STICK) && !this.getArmor().isEmpty() && this.spawnAtLocation(this.getArmor()) != null) {
+                return InteractionResult.sidedSuccess(this.level().isClientSide);
+            }
+            if (stack.is(Items.STICK) && !this.getArmor().isEmpty()) {
+                if (!this.level().isClientSide && this.spawnAtLocation(this.getArmor()) != null) {
                     this.setArmorEquipment(ItemStack.EMPTY, true);
-                    return InteractionResult.SUCCESS;
                 }
+                return InteractionResult.sidedSuccess(this.level().isClientSide);
+            }
+            if (stack.is(Items.SHEARS) && this.hasSaddle() && !this.isVehicle()) {
+                if (!this.level().isClientSide) {
+                    stack.hurtAndBreak(1, player, (e) -> {
+                    });
+                    if (this.spawnAtLocation(Items.SADDLE) != null) {
+                        this.setSaddle(false);
+                    }
+                }
+                return InteractionResult.sidedSuccess(this.level().isClientSide);
+            }
+            if (this.hasSaddle() && !player.isCrouching()) {
+                if (this.getFirstPassenger() != null && this.getFirstPassenger() != player) {
+                    if (!this.level().isClientSide) {
+                        this.getFirstPassenger().stopRiding();
+                    }
+                    return InteractionResult.sidedSuccess(this.level().isClientSide);
+                }
+                if (!(stack.getItem() instanceof IWand)) {
+                    this.doPlayerRide(player);
+                    return InteractionResult.sidedSuccess(this.level().isClientSide);
+                }
+            } else if (stack.is(Items.SADDLE) && !this.hasSaddle()) {
+                if (!this.level().isClientSide) {
+                    if (!player.getAbilities().instabuild) {
+                        stack.shrink(1);
+                    }
+                    this.equipSaddle(true);
+                }
+                return InteractionResult.sidedSuccess(this.level().isClientSide);
             }
         }
         return super.mobInteract(player, hand);
@@ -516,12 +596,16 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
         if (DATA_ANIM.equals(accessor) && this.level().isClientSide) {
+            this.riderSlideStarted = false;
+            this.slideX = 0.0D;
+            this.slideZ = 0.0D;
             this.stopSpecialAnimations();
             switch (this.getAnimState()) {
                 case ANIM_ATTACK -> this.attackAnimationState.start(this.tickCount);
                 case ANIM_ATTACK_RIDDEN -> this.attackRiddenAnimationState.start(this.tickCount);
                 case ANIM_STOMP -> this.stompAnimationState.start(this.tickCount);
                 case ANIM_STOMP_RIDDEN -> this.stompRiddenAnimationState.start(this.tickCount);
+                case ANIM_STOMP_RIDDEN_RIGHT -> this.stompRiddenRightAnimationState.start(this.tickCount);
                 case ANIM_CHARGE_PREPARE -> this.chargePrepareAnimationState.start(this.tickCount);
                 case ANIM_CHARGE_RUN -> this.chargeRunAnimationState.start(this.tickCount);
                 case ANIM_CHARGE_END_HIT -> this.chargeEndHitAnimationState.start(this.tickCount);
@@ -538,6 +622,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         this.attackRiddenAnimationState.stop();
         this.stompAnimationState.stop();
         this.stompRiddenAnimationState.stop();
+        this.stompRiddenRightAnimationState.stop();
         this.chargePrepareAnimationState.stop();
         this.chargeRunAnimationState.stop();
         this.chargeEndHitAnimationState.stop();
@@ -597,7 +682,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     }
 
     private void startAttack(LivingEntity target) {
-        boolean ridden = this.isVehicle();
+        boolean ridden = this.isControlledByPlayer();
         this.actionTicks = 0;
         this.hitApplied = false;
         if (ridden) {
@@ -615,9 +700,14 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     private void startStomp(LivingEntity target) {
         this.actionTicks = 0;
         this.hitApplied = false;
-        this.setAnimState(this.isVehicle() ? ANIM_STOMP_RIDDEN : ANIM_STOMP);
+        if (this.isControlledByPlayer()) {
+            this.setAnimState(this.nextStompLeft ? ANIM_STOMP_RIDDEN : ANIM_STOMP_RIDDEN_RIGHT);
+            this.nextStompLeft = !this.nextStompLeft;
+        } else {
+            this.setAnimState(ANIM_STOMP);
+            this.stompCooldown = STOMP_COOLDOWN_TICKS;
+        }
         this.stopHorizontalMovement();
-        this.stompCooldown = STOMP_COOLDOWN_TICKS;
         this.playSound(SoundEvents.HOGLIN_ANGRY, 1.0F, this.getVoicePitch());
         if (target != null) {
             MobUtil.instaLook(this, target);
@@ -627,10 +717,34 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     private void startCharge() {
         this.actionTicks = 0;
         this.chargeTicks = 0;
+        this.chargeStuckTicks = 0;
         this.hitApplied = false;
         this.setAnimState(ANIM_CHARGE_PREPARE);
         this.stopHorizontalMovement();
         this.playSound(SoundEvents.HOGLIN_ANGRY, 1.0F, this.getVoicePitch());
+    }
+
+    public void triggerRiderCharge() {
+        if (!(this.getControllingPassenger() instanceof Player)) {
+            return;
+        }
+        if (!this.onGround() || this.isInWaterOrBubble() || this.isInLava() || this.chargeCooldown > 0) {
+            return;
+        }
+        if (this.getAnimState() != ANIM_IDLE) {
+            this.pendingRiderAction = RIDER_ACTION_CHARGE;
+            this.pendingRiderTicks = RIDER_ACTION_BUFFER_TICKS;
+            return;
+        }
+        this.startCharge();
+    }
+
+    public void setRiderStompHeld(boolean held) {
+        if (!(this.getControllingPassenger() instanceof Player)) {
+            this.riderStompHeld = false;
+            return;
+        }
+        this.riderStompHeld = held;
     }
 
     private void enterChargeEndHit(LivingEntity target) {
@@ -691,11 +805,47 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         if (this.stompCooldown > 0) {
             --this.stompCooldown;
         }
-        switch (this.getAnimState()) {
+        if (this.riderAttackCooldown > 0) {
+            --this.riderAttackCooldown;
+        }
+        if (!this.isControlledByPlayer()) {
+            this.riderStompHeld = false;
+        }
+        int state = this.getAnimState();
+        if (state == ANIM_IDLE && this.pendingRiderAction != RIDER_ACTION_NONE && this.pendingRiderTicks > 0) {
+            int action = this.pendingRiderAction;
+            this.pendingRiderAction = RIDER_ACTION_NONE;
+            this.pendingRiderTicks = 0;
+            if (action == RIDER_ACTION_CHARGE && this.chargeCooldown <= 0) {
+                this.startCharge();
+            }
+            state = this.getAnimState();
+        } else if (this.pendingRiderTicks > 0) {
+            --this.pendingRiderTicks;
+            if (this.pendingRiderTicks <= 0) {
+                this.pendingRiderAction = RIDER_ACTION_NONE;
+            }
+        }
+        if (state == ANIM_IDLE && this.riderStompHeld && this.getControllingPassenger() instanceof Player rider
+                && !rider.isShiftKeyDown() && rider.getMainHandItem().isEmpty() && rider.getOffhandItem().isEmpty()
+                && this.onGround() && !this.isInWaterOrBubble() && !this.isInLava()) {
+            this.startStomp(null);
+            state = this.getAnimState();
+        }
+        if (state == ANIM_IDLE && this.isControlledByPlayer() && this.riderAttackCooldown <= 0
+                && this.onGround() && !this.isInWaterOrBubble() && !this.isInLava()) {
+            LivingEntity target = this.findRiderAttackTarget();
+            if (target != null) {
+                this.riderAttackCooldown = RIDER_ATTACK_INTERVAL;
+                this.startAttack(target);
+                state = this.getAnimState();
+            }
+        }
+        switch (state) {
             case ANIM_ATTACK -> this.tickAttack();
             case ANIM_ATTACK_RIDDEN -> this.tickAttackRidden();
             case ANIM_STOMP -> this.tickStomp(false);
-            case ANIM_STOMP_RIDDEN -> this.tickStomp(true);
+            case ANIM_STOMP_RIDDEN, ANIM_STOMP_RIDDEN_RIGHT -> this.tickStomp(true);
             case ANIM_CHARGE_PREPARE -> this.tickChargePrepare();
             case ANIM_CHARGE_RUN -> this.tickChargeRun();
             case ANIM_CHARGE_END_HIT -> this.tickChargeEndHit();
@@ -766,19 +916,25 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     private void tickChargePrepare() {
         ++this.actionTicks;
         this.stopHorizontalMovement();
+        boolean controlled = this.isControlledByPlayer();
         LivingEntity target = this.getTarget();
-        if (target == null || !target.isAlive()) {
+        if (!controlled && (target == null || !target.isAlive())) {
             this.setAnimState(ANIM_IDLE);
             this.chargeCooldown = CHARGE_COOLDOWN_TICKS;
             return;
         }
-        MobUtil.instaLook(this, target);
+        if (!controlled) {
+            MobUtil.instaLook(this, target);
+        }
         if (this.actionTicks == 16 || this.actionTicks == 34) {
             this.playSound(SoundEvents.RAVAGER_STEP, 0.8F, this.getVoicePitch());
         }
         if (this.actionTicks >= CHARGE_PREPARE_TICKS) {
             this.actionTicks = 0;
             this.chargeTicks = 0;
+            this.chargeStuckTicks = 0;
+            this.lastChargeX = this.getX();
+            this.lastChargeZ = this.getZ();
             this.chargeSpeed = this.calcChargeSpeed();
             this.setAnimState(ANIM_CHARGE_RUN);
         }
@@ -786,9 +942,26 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
 
     private void tickChargeRun() {
         ++this.chargeTicks;
+        boolean controlled = this.isControlledByPlayer();
+        if (controlled) {
+            double movedX = this.getX() - this.lastChargeX;
+            double movedZ = this.getZ() - this.lastChargeZ;
+            double moved = Math.sqrt(movedX * movedX + movedZ * movedZ);
+            if (this.chargeTicks > 3 && moved < this.chargeSpeed * 0.25D) {
+                ++this.chargeStuckTicks;
+            } else {
+                this.chargeStuckTicks = 0;
+            }
+            this.lastChargeX = this.getX();
+            this.lastChargeZ = this.getZ();
+            if (this.chargeStuckTicks >= CHARGE_STUCK_LIMIT) {
+                this.enterChargeEndMiss();
+                return;
+            }
+        }
         LivingEntity target = this.getTarget();
         float yaw = this.getYRot();
-        if (target != null && target.isAlive()) {
+        if (!controlled && target != null && target.isAlive()) {
             float wanted = this.yawTo(target);
             float delta = Mth.clamp(Mth.wrapDegrees(wanted - yaw), -CHARGE_TURN_DEGREES, CHARGE_TURN_DEGREES);
             yaw = Mth.wrapDegrees(yaw + delta);
@@ -818,7 +991,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
                 }
                 return;
             }
-            if (late && !this.isVehicle()) {
+            if (late) {
                 this.enterChargeEndHit(e);
                 return;
             }
@@ -838,7 +1011,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         this.applySlide();
         if (this.actionTicks == CHARGE_END_HIT_STOMP_TICK && !this.hitApplied) {
             this.hitApplied = true;
-            this.performStomp(false);
+            this.performStomp(this.isControlledByPlayer());
         }
         if (this.actionTicks >= CHARGE_END_HIT_TICKS) {
             this.setAnimState(ANIM_IDLE);
@@ -869,20 +1042,50 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         }
     }
 
-    private void performAttackAoe(boolean ridden) {
-        float size = ridden ? RIDDEN_ATTACK_AOE : NO_RIDER_ATTACK_AOE;
-        double offset = ridden ? RIDDEN_AOE_OFFSET : NO_RIDER_AOE_OFFSET;
+    private AABB getRiderAttackBox() {
         Vec3 fwd = MobUtil.getHorizontalLookAngle(this);
-        double centerX = this.getX() + fwd.x * offset;
-        double centerZ = this.getZ() + fwd.z * offset;
-        double half = size * 0.5D;
+        double half = RIDDEN_ATTACK_AOE * 0.5D;
+        double centerX = this.getX() + fwd.x * RIDDEN_AOE_OFFSET;
+        double centerZ = this.getZ() + fwd.z * RIDDEN_AOE_OFFSET;
         double centerY = this.getY() + half;
-        AABB box = new AABB(centerX - half, centerY - half, centerZ - half,
+        return new AABB(centerX - half, centerY - half, centerZ - half,
                 centerX + half, centerY + half, centerZ + half);
+    }
+
+    private LivingEntity findRiderAttackTarget() {
+        AABB box = this.getRiderAttackBox();
+        LivingEntity nearest = null;
+        double best = Double.MAX_VALUE;
+        for (LivingEntity e : this.level().getEntitiesOfClass(LivingEntity.class, box,
+                e -> e != this && e.isAlive() && !MobUtil.areAllies(this, e)
+                        && MobUtil.isOwnedTargetable(this, e))) {
+            double distance = this.distanceToSqr(e);
+            if (distance < best) {
+                best = distance;
+                nearest = e;
+            }
+        }
+        return nearest;
+    }
+
+    private void performAttackAoe(boolean ridden) {
+        AABB box;
+        if (ridden) {
+            box = this.getRiderAttackBox();
+        } else {
+            Vec3 fwd = MobUtil.getHorizontalLookAngle(this);
+            double centerX = this.getX() + fwd.x * NO_RIDER_AOE_OFFSET;
+            double centerZ = this.getZ() + fwd.z * NO_RIDER_AOE_OFFSET;
+            double half = NO_RIDER_ATTACK_AOE * 0.5D;
+            double centerY = this.getY() + half;
+            box = new AABB(centerX - half, centerY - half, centerZ - half,
+                    centerX + half, centerY + half, centerZ + half);
+        }
         List<LivingEntity> targets = this.level().getEntitiesOfClass(LivingEntity.class, box,
                 e -> e != this && e.isAlive() && !MobUtil.areAllies(this, e));
         LivingEntity target = this.getTarget();
-        if (target != null && target.isAlive() && !MobUtil.areAllies(this, target) && !targets.contains(target)) {
+        if (target != null && target.isAlive() && !MobUtil.areAllies(this, target) && !targets.contains(target)
+                && !ridden) {
             targets.add(target);
         }
         for (LivingEntity e : targets) {
@@ -905,8 +1108,9 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         double centerX = this.getX() + forward.x * FRONT_LEG_FORWARD;
         double centerZ = this.getZ() + forward.z * FRONT_LEG_FORWARD;
         if (ridden) {
-            centerX += left.x * LEFT_FOOT_SIDE;
-            centerZ += left.z * LEFT_FOOT_SIDE;
+            double side = this.getAnimState() == ANIM_STOMP_RIDDEN_RIGHT ? -LEFT_FOOT_SIDE : LEFT_FOOT_SIDE;
+            centerX += left.x * side;
+            centerZ += left.z * side;
         }
         double radius = ridden ? STOMP_RIDDEN_RADIUS : STOMP_RADIUS;
         return new AABB(centerX - radius, this.getY() - 1.0D, centerZ - radius,
@@ -954,8 +1158,9 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         @Override
         public boolean canContinueToUse() {
             int state = WarBoar.this.getAnimState();
-            if (state == ANIM_ATTACK || state == ANIM_ATTACK_RIDDEN) {
-                return true;
+            if (state == ANIM_ATTACK) {
+                LivingEntity target = WarBoar.this.getTarget();
+                return target != null && target.isAlive() && !WarBoar.this.isControlledByPlayer();
             }
             if (state != ANIM_IDLE || WarBoar.this.isControlledByPlayer()) {
                 return false;
@@ -1024,14 +1229,14 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
                 forward = new Vec3(dx / len, 0.0D, dz / len);
             }
             Vec3 left = new Vec3(forward.z, 0.0D, -forward.x);
-            return WarBoar.this.getStompBox(WarBoar.this.isVehicle(), forward, left)
+            return WarBoar.this.getStompBox(WarBoar.this.isControlledByPlayer(), forward, left)
                     .inflate(0.2D).intersects(target.getBoundingBox());
         }
 
         @Override
         public boolean canContinueToUse() {
             int state = WarBoar.this.getAnimState();
-            return state == ANIM_STOMP || state == ANIM_STOMP_RIDDEN;
+            return state == ANIM_STOMP || state == ANIM_STOMP_RIDDEN || state == ANIM_STOMP_RIDDEN_RIGHT;
         }
 
         @Override

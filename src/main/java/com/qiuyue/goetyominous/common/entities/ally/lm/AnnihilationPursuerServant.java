@@ -536,7 +536,7 @@ public class AnnihilationPursuerServant extends IAnimatedMiniBossServant {
     }
 
     private boolean isFriendlyTo(LivingEntity other) {
-        return other == this || other instanceof AnnihilationPursuerServant || ServantAllyUtil.areAllied(this, other);
+        return other == this || ServantAllyUtil.areAllied(this, other);
     }
 
     public void UpdateWithAttack() {
