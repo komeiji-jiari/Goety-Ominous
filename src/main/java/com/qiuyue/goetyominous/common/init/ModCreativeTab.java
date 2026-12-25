@@ -352,7 +352,8 @@ public class ModCreativeTab {
     private static boolean isMobArmor(Item item) {
         return item instanceof com.qiuyue.goetyominous.common.items.CursedMetalWolfArmorItem
                 || item instanceof com.qiuyue.goetyominous.common.items.CursedWargArmorItem
-                || item instanceof com.qiuyue.goetyominous.common.items.CursedBlackBeastArmorItem;
+                || item instanceof com.qiuyue.goetyominous.common.items.CursedBlackBeastArmorItem
+                || item instanceof com.qiuyue.goetyominous.common.items.BoarArmorItem;
     }
 
     private static boolean isServantEgg(Item item) {

@@ -21,6 +21,7 @@ import com.Polarice3.Goety.utils.MobUtil;
 import com.Polarice3.Goety.utils.ServerParticleUtil;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.entities.ai.PiglinChestGoal;
+import com.qiuyue.goetyominous.common.entities.ai.PiglinStoreChestGoal;
 import com.qiuyue.goetyominous.common.items.BoneCudgelItem;
 import com.qiuyue.goetyominous.common.recipes.ForgerFirebrandRecipe;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
@@ -70,6 +71,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.BlastFurnaceBlock;
 import net.minecraft.world.level.block.FurnaceBlock;
@@ -170,6 +172,7 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
         this.goalSelector.addGoal(0, new ForgeFinishGoal(this));
         this.goalSelector.addGoal(0, new MeleeGoal());
         this.goalSelector.addGoal(1, new AttackGoal(1.0D));
+        this.goalSelector.addGoal(6, new StoreSmeltedGoal(this));
         this.goalSelector.addGoal(8, new ForgePuttyGoal<>(this));
         this.goalSelector.addGoal(9, new ForgeArmorGoal<>(this));
         this.goalSelector.addGoal(9, new RepairShieldGoal(this));
@@ -561,6 +564,24 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
         }
         return !canSmelt(stack, level).isEmpty()
                 && (stack.is(Tags.Items.RAW_MATERIALS) || stack.is(Tags.Items.ORES) || stack.is(FORGER_CAN_SMELT));
+    }
+
+    public static int emptySlots(Container container) {
+        int i = 0;
+        for (int j = 0; j < container.getContainerSize(); ++j) {
+            if (!container.getItem(j).isEmpty()) {
+                continue;
+            }
+            ++i;
+        }
+        return i;
+    }
+
+    public static boolean isSmeltedMineral(ItemStack itemStack, ServerLevel serverLevel) {
+        if (itemStack.isEmpty() || canBeSmelted(itemStack, serverLevel)) {
+            return false;
+        }
+        return itemStack.is(Tags.Items.INGOTS) || itemStack.is(Tags.Items.GEMS) || itemStack.is(Tags.Items.NUGGETS);
     }
 
     public static boolean validCraft(ItemStack itemStack) {
@@ -1464,6 +1485,92 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
         }
     }
 
+    public static class StoreSmeltedGoal extends PiglinStoreChestGoal<PiglinForgerServant> {
+        public StoreSmeltedGoal(PiglinForgerServant piglin) {
+            super(piglin);
+            this.predicate = itemStack -> piglin.level() instanceof ServerLevel serverLevel
+                    && isSmeltedMineral(itemStack, serverLevel)
+                    && !this.isKeptStack(itemStack);
+            this.chestPredicate = itemStack -> true;
+        }
+
+        public boolean isKeptStack(ItemStack itemStack) {
+            if (itemStack.getCount() >= itemStack.getMaxStackSize()) {
+                return false;
+            }
+            SimpleContainer inventory = this.piglin.getInventory();
+            for (int i = 0; i < inventory.getContainerSize(); ++i) {
+                ItemStack other = inventory.getItem(i);
+                if (other == itemStack || !ItemStack.isSameItemSameTags(other, itemStack)) {
+                    continue;
+                }
+                if (other.getCount() < itemStack.getCount()) {
+                    return false;
+                }
+                if (other.getCount() != itemStack.getCount() || indexOf(inventory, other) >= indexOf(inventory, itemStack)) {
+                    continue;
+                }
+                return false;
+            }
+            return true;
+        }
+
+        private static int indexOf(Container inventory, ItemStack stack) {
+            for (int i = 0; i < inventory.getContainerSize(); ++i) {
+                if (inventory.getItem(i) == stack) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        @Override
+        public boolean canUse() {
+            if (emptySlots(this.piglin.getInventory()) > 0) {
+                return false;
+            }
+            return super.canUse();
+        }
+
+        @Override
+        protected boolean isValidTarget(LevelReader worldIn, BlockPos pos) {
+            return pos != null && this.getChest(worldIn, pos) != null;
+        }
+
+        @Override
+        public void chestInteract(Container container) {
+            for (ItemStack itemStack : this.piglin.itemsInInv(this.predicate)) {
+                insert(container, itemStack);
+            }
+            this.piglin.getInventory().setChanged();
+            container.setChanged();
+        }
+
+        public static void insert(Container container, ItemStack itemStack) {
+            int i;
+            for (i = 0; i < container.getContainerSize() && !itemStack.isEmpty(); ++i) {
+                ItemStack containerItem = container.getItem(i);
+                if (containerItem.isEmpty() || !ItemStack.isSameItemSameTags(containerItem, itemStack)) {
+                    continue;
+                }
+                int max = Math.min(container.getMaxStackSize(), containerItem.getMaxStackSize());
+                int k = Math.min(itemStack.getCount(), max - containerItem.getCount());
+                if (k <= 0) {
+                    continue;
+                }
+                containerItem.grow(k);
+                itemStack.shrink(k);
+            }
+            for (i = 0; i < container.getContainerSize() && !itemStack.isEmpty(); ++i) {
+                if (!container.getItem(i).isEmpty() || !container.canPlaceItem(i, itemStack)) {
+                    continue;
+                }
+                int k = Math.min(itemStack.getCount(), Math.min(container.getMaxStackSize(), itemStack.getMaxStackSize()));
+                container.setItem(i, itemStack.split(k));
+            }
+        }
+    }
+
     public static class SmeltingGoal<T extends PiglinForgerServant> extends MobFurnaceGoal<T> {
         public SmeltingGoal(T mob) {
             super(mob, 100, 0.75F);
@@ -1472,18 +1579,31 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
         @Override
         public boolean canStartFurnaceUsing() {
             if (this.mob.level() instanceof ServerLevel serverLevel) {
-                return !this.mob.itemsInInv(itemStack -> canBeSmelted(itemStack, serverLevel)).isEmpty();
+                return !this.mob.itemsInInv(itemStack -> this.canSmeltStack(itemStack, serverLevel)).isEmpty();
             }
             return false;
         }
 
+        public boolean canSmeltStack(ItemStack itemStack, ServerLevel serverLevel) {
+            if (!canBeSmelted(itemStack, serverLevel)) {
+                return false;
+            }
+            if (itemStack.getCount() <= 1) {
+                return true;
+            }
+            return this.mob.getInventory().canAddItem(smelt(itemStack.copyWithCount(1), serverLevel));
+        }
+
         @Override
         public void onSmelt(ServerLevel serverLevel) {
-            Optional<ItemStack> optional = this.mob.itemsInInv(itemStack -> canBeSmelted(itemStack, serverLevel)).stream().findFirst();
+            Optional<ItemStack> optional = this.mob.itemsInInv(itemStack -> this.canSmeltStack(itemStack, serverLevel)).stream().findFirst();
             if (optional.isPresent()) {
                 ItemStack itemStack = smelt(optional.get().split(1), serverLevel);
                 if (this.mob.getInventory().canAddItem(itemStack)) {
-                    this.mob.getInventory().addItem(itemStack);
+                    itemStack = this.mob.getInventory().addItem(itemStack);
+                }
+                if (!itemStack.isEmpty()) {
+                    this.mob.spawnAtLocation(itemStack);
                 }
             }
         }
@@ -1502,6 +1622,8 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
     }
 
     public static class LootOreGoal extends PiglinChestGoal<PiglinForgerServant> {
+        public static final int MIN_FREE_SLOTS_FOR_INGREDIENTS = 4;
+
         public LootOreGoal(PiglinForgerServant piglin) {
             super(piglin);
             this.chestPredicate = itemStack -> {
@@ -1539,16 +1661,43 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
                 if (craftableCount >= 24) {
                     return false;
                 }
+                if (!this.hasAnythingToTake(serverLevel)) {
+                    return false;
+                }
             }
             return super.canUse();
         }
 
+        public boolean hasAnythingToTake(ServerLevel serverLevel) {
+            Container container = this.getChest(serverLevel, this.piglin.getChestPos());
+            if (container != null) {
+                for (ItemStack itemStack : this.getItems(container)) {
+                    if (this.canTake(itemStack, serverLevel)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        public boolean canTake(ItemStack itemStack, ServerLevel serverLevel) {
+            if (itemStack.isEmpty() || !this.piglin.getInventory().canAddItem(itemStack)) {
+                return false;
+            }
+            if (canBeSmelted(itemStack, serverLevel)) {
+                return true;
+            }
+            return emptySlots(this.piglin.getInventory()) >= MIN_FREE_SLOTS_FOR_INGREDIENTS;
+        }
+
         @Override
         public void chestInteract(Container container) {
-            for (ItemStack itemStack : this.getItems(container)) {
-                if (this.piglin.getInventory().canAddItem(itemStack)) {
-                    this.piglin.getInventory().addItem(itemStack.copyAndClear());
-                    container.setChanged();
+            if (this.piglin.level() instanceof ServerLevel serverLevel) {
+                for (ItemStack itemStack : this.getItems(container)) {
+                    if (!this.canTake(itemStack, serverLevel)) {
+                        continue;
+                    }
+                    this.takeFromChest(container, itemStack, itemStack.getCount());
                 }
             }
         }
@@ -1579,6 +1728,9 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
             if (!this.isChestRaidable(this.piglin.level(), this.piglin.getChestPos())) {
                 return false;
             }
+            if (this.hasNoRoomForLoot()) {
+                return false;
+            }
             int getPutties = this.piglin.itemsInInv(stack -> stack.is(ModItems.REPAIR_PUTTY.get())).size();
             if (getPutties >= 24) {
                 return false;
@@ -1589,10 +1741,10 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
         @Override
         public void chestInteract(Container container) {
             for (ItemStack itemStack : this.getItems(container)) {
-                if (this.piglin.getInventory().canAddItem(itemStack)) {
-                    this.piglin.getInventory().addItem(itemStack.copyAndClear());
-                    container.setChanged();
+                if (!this.piglin.getInventory().canAddItem(itemStack)) {
+                    continue;
                 }
+                this.takeFromChest(container, itemStack, itemStack.getCount());
             }
         }
     }

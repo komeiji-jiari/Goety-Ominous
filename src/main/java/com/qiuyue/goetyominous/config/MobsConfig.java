@@ -18,6 +18,7 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> CerberusLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> DarkLlamaServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> KillerBunnyServantLimit;
+    public static final ForgeConfigSpec.ConfigValue<Integer> WarBoarLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> UrbhadhachServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> HeresiarchServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Boolean> LeapkelpMoistness;
@@ -96,6 +97,9 @@ public class MobsConfig {
         KillerBunnyServantLimit = BUILDER
                 .comment("Maximum number of Killer Bunny Servants that an individual player can have in total (Default: 32)")
                 .defineInRange("killerBunnyServantLimit", 32, 1, 100);
+        WarBoarLimit = BUILDER
+                .comment("Maximum number of War Boars that an individual player can have in total (Default: 6)")
+                .defineInRange("warBoarLimit", 6, 1, 100);
         BUILDER.pop();
         BUILDER.push("Servants");
         HeresiarchHysteriaEnabled = BUILDER

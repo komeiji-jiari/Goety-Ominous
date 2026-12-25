@@ -185,6 +185,32 @@ public abstract class PiglinChestGoal<T extends AbstractPiglinServant & ILooter>
         return items;
     }
 
+    public boolean hasNoRoomForLoot() {
+        if (this.piglin.getChestPos() != null) {
+            Container container = this.getChest(this.piglin.level(), this.piglin.getChestPos());
+            if (container != null) {
+                for (ItemStack itemStack : this.getItems(container)) {
+                    if (!itemStack.isEmpty() && this.piglin.getInventory().canAddItem(itemStack)) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    public void takeFromChest(Container container, ItemStack itemStack, int amount) {
+        int wanted = Math.min(amount, itemStack.getCount());
+        if (wanted > 0) {
+            ItemStack remainder = this.piglin.getInventory().addItem(itemStack.copyWithCount(wanted));
+            int taken = wanted - remainder.getCount();
+            if (taken > 0) {
+                itemStack.shrink(taken);
+                container.setChanged();
+            }
+        }
+    }
+
     public void tick() {
         super.tick();
         if (this.blockPos == null) {

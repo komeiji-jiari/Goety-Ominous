@@ -115,6 +115,18 @@ public class ModItems {
     public static final RegistryObject<DarkBlackBeastArmorItem> DARK_BLACK_BEAST_ARMOR = ITEMS.register(
             "black_beast_dark_armor", () -> new DarkBlackBeastArmorItem(new Item.Properties()));
 
+    public static final RegistryObject<BoarArmorItem> IRON_BOAR_ARMOR = ITEMS.register(
+            "iron_boar_armor", () -> new BoarArmorItem(7, "iron", 0.0D, 0.0D, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<BoarArmorItem> GOLD_BOAR_ARMOR = ITEMS.register(
+            "gold_boar_armor", () -> new BoarArmorItem(11, "golden", 0.0D, 0.0D, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<BoarArmorItem> DIAMOND_BOAR_ARMOR = ITEMS.register(
+            "diamond_boar_armor", () -> new BoarArmorItem(15, "diamond", 2.0D, 0.0D, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<BoarArmorItem> NETHERITE_BOAR_ARMOR = ITEMS.register(
+            "netherite_boar_armor", () -> new BoarArmorItem(20, "netherite", 3.0D, 0.1D, new Item.Properties().stacksTo(1).fireResistant()));
+
     public static final RegistryObject<FrostHunterArmorItem> FROST_HUNTER_HELMET = ITEMS.register(
             "frost_hunter_helmet", () -> new FrostHunterArmorItem(ArmorItem.Type.HELMET));
 
@@ -627,6 +639,10 @@ public class ModItems {
     public static final RegistryObject<ServantSpawnEggItem> ZGUZZLER_SPAWN_EGG = ITEMS.register(
             "zguzzler_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.ZGUZZLER, 0xE6918B, 0x4E6B4E, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> WARBOAR_SPAWN_EGG = ITEMS.register(
+            "warboar_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.WARBOAR, 0x8C4A2F, 0x2B1B12, egg()));
 
     public static final RegistryObject<ForgeSpawnEggItem> GUZZLER_BOSS_SPAWN_EGG = ITEMS.register(
             "guzzler_boss_spawn_egg",

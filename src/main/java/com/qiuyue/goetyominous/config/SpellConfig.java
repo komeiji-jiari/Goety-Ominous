@@ -50,7 +50,7 @@ public class SpellConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> RedstoneSummonDown;
     public static final ForgeConfigSpec.ConfigValue<Integer> RedstoneCubeLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> HauntSoulCost;
-    public static final ForgeConfigSpec.ConfigValue<Integer> HauntCastDuration;
+    public static final ForgeConfigSpec.ConfigValue<Integer> HauntMaxCastTime;
     public static final ForgeConfigSpec.ConfigValue<Integer> HauntCoolDown;
     public static final ForgeConfigSpec.ConfigValue<Integer> HauntSummonDown;
     public static final ForgeConfigSpec.ConfigValue<Integer> HauntLimit;
@@ -176,14 +176,14 @@ public class SpellConfig {
                 .defineInRange("redstoneCubeLimit", 16, 1, 100);
         BUILDER.pop();
         BUILDER.push("Haunt Spell");
-        HauntSoulCost = BUILDER.comment("Soul cost of Haunt spell (Default: 6)")
-                .defineInRange("hauntCost", 6, 1, 100);
-        HauntCastDuration = BUILDER.comment("Cast duration of Haunt spell in ticks (Default: 20)")
-                .defineInRange("hauntDuration", 20, 0, 500);
-        HauntCoolDown = BUILDER.comment("Cooldown of Haunt spell in ticks (Default: 60)")
-                .defineInRange("hauntCoolDown", 60, 0, 5000);
-        HauntSummonDown = BUILDER.comment("Summon down duration of Haunt spell in ticks (Default: 60)")
-                .defineInRange("hauntSummonDown", 60, 0, 5000);
+        HauntSoulCost = BUILDER.comment("Soul cost of Haunt spell (Default: 4)")
+                .defineInRange("hauntCost", 4, 0, Integer.MAX_VALUE);
+        HauntCoolDown = BUILDER.comment("Cooldown of Haunt spell in ticks (Default: 200)")
+                .defineInRange("hauntCoolDown", 200, 0, 72000);
+        HauntSummonDown = BUILDER.comment("Summon down duration of Haunt spell for a full cast in ticks (Default: 200)")
+                .defineInRange("hauntSummonDown", 200, 0, 72000);
+        HauntMaxCastTime = BUILDER.comment("Maximum channel time of Haunt spell in ticks (Default: 150, five summons at 1.5s intervals)")
+                .defineInRange("hauntMaxCastTime", 150, 40, 72000);
         HauntLimit = BUILDER.comment("Max number of Haunt summoned (Default: 32)")
                 .defineInRange("hauntLimit", 32, 1, 100);
         BUILDER.pop();

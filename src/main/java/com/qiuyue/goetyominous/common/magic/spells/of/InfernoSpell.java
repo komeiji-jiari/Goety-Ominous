@@ -78,35 +78,37 @@ public class InfernoSpell extends SummonSpell {
             duration += WandUtil.getLevels(ModEnchantments.DURATION.get(), caster) + 1;
         }
 
-        int count = this.rightStaff(staff) ? 2 : 1;
-        float yRot = caster.getViewYRot(0.0F);
-        float xRot = caster.getXRot();
-        float bodyRot = caster.getYRot();
-        double dirX = -Mth.sin(bodyRot * ((float) Math.PI / 180.0F)) * Mth.cos(xRot * ((float) Math.PI / 180.0F));
-        double dirY = -Mth.sin(xRot * ((float) Math.PI / 180.0F));
-        double dirZ = Mth.cos(bodyRot * ((float) Math.PI / 180.0F)) * Mth.cos(xRot * ((float) Math.PI / 180.0F));
+        if (!this.isShifting(caster)) {
+            int count = this.rightStaff(staff) ? 2 : 1;
+            float yRot = caster.getViewYRot(0.0F);
+            float xRot = caster.getXRot();
+            float bodyRot = caster.getYRot();
+            double dirX = -Mth.sin(bodyRot * ((float) Math.PI / 180.0F)) * Mth.cos(xRot * ((float) Math.PI / 180.0F));
+            double dirY = -Mth.sin(xRot * ((float) Math.PI / 180.0F));
+            double dirZ = Mth.cos(bodyRot * ((float) Math.PI / 180.0F)) * Mth.cos(xRot * ((float) Math.PI / 180.0F));
 
-        for (int i = 0; i < count; ++i) {
-            FireSlimeServant slime = new FireSlimeServant(OfEntityRegistry.FIRE_SLIME_SERVANT.get(), worldIn);
-            slime.shootFromOwner(dirX, dirY, dirZ, 1.5F, 0.75F);
-            Vec3 motion = slime.getDeltaMovement();
-            Vec3 casterMotion = caster.getDeltaMovement();
-            slime.setDeltaMovement(motion.add(casterMotion.x, caster.onGround() ? 0.0D : casterMotion.y, casterMotion.z));
-            slime.setPos(caster.getEyePosition().add(slime.getDeltaMovement().normalize()));
-            slime.yBodyRot = yRot;
-            slime.setYHeadRot(yRot);
-            slime.setTrueOwner(caster);
-            slime.setLimitedLife(MobUtil.getSummonLifespan(worldIn) * duration);
-            slime.finalizeSpawn(worldIn, caster.level().getCurrentDifficultyAt(caster.blockPosition()), MobSpawnType.TRIGGERED, (SpawnGroupData) null, (CompoundTag) null);
-            this.buffSummon(caster, slime, potency);
-            this.SummonSap(caster, slime);
-            this.setTarget(caster, slime);
-            if (worldIn.addFreshEntity(slime)) {
-                this.uponSummon(worldIn, caster, staff, slime);
+            for (int i = 0; i < count; ++i) {
+                FireSlimeServant slime = new FireSlimeServant(OfEntityRegistry.FIRE_SLIME_SERVANT.get(), worldIn);
+                slime.shootFromOwner(dirX, dirY, dirZ, 1.5F, 0.75F);
+                Vec3 motion = slime.getDeltaMovement();
+                Vec3 casterMotion = caster.getDeltaMovement();
+                slime.setDeltaMovement(motion.add(casterMotion.x, caster.onGround() ? 0.0D : casterMotion.y, casterMotion.z));
+                slime.setPos(caster.getEyePosition().add(slime.getDeltaMovement().normalize()));
+                slime.yBodyRot = yRot;
+                slime.setYHeadRot(yRot);
+                slime.setTrueOwner(caster);
+                slime.setLimitedLife(MobUtil.getSummonLifespan(worldIn) * duration);
+                slime.finalizeSpawn(worldIn, caster.level().getCurrentDifficultyAt(caster.blockPosition()), MobSpawnType.TRIGGERED, (SpawnGroupData) null, (CompoundTag) null);
+                this.buffSummon(caster, slime, potency);
+                this.SummonSap(caster, slime);
+                this.setTarget(caster, slime);
+                if (worldIn.addFreshEntity(slime)) {
+                    this.uponSummon(worldIn, caster, staff, slime);
+                }
+                this.summonAdvancement(caster, slime);
             }
-            this.summonAdvancement(caster, slime);
-        }
 
-        this.playSound(worldIn, caster, ModSounds.SUMMON_SPELL.get());
+            this.playSound(worldIn, caster, ModSounds.SUMMON_SPELL.get());
+        }
     }
 }

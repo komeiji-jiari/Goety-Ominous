@@ -220,7 +220,7 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
-    implementation fg.deobf("curse.maven:goety-586095:9881969")
+    implementation fg.deobf("curse.maven:goety-586095:10576011")
     implementation fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1")
     // Goety:Soul Witch 库：更新时替换 libs/goety_soul_witch-<version>.jar 即可
     implementation fg.deobf(files('libs/goety_soul_witch-1.0.17-all.jar'))

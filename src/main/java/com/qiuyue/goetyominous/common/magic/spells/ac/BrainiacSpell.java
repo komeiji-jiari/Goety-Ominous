@@ -74,34 +74,36 @@ public class BrainiacSpell extends SummonSpell {
             duration += WandUtil.getLevels(ModEnchantments.DURATION.get(), caster) + 1;
         }
 
-        int i = 1;
-        if (this.rightStaff(staff)) {
-            if (staff.getItem() instanceof com.Polarice3.Goety.common.items.magic.NamelessStaff) {
-                i = 3;
-            } else {
-                i = 2 + caster.level().random.nextInt(2);
+        if (!this.isShifting(caster)) {
+            int i = 1;
+            if (this.rightStaff(staff)) {
+                if (staff.getItem() instanceof com.Polarice3.Goety.common.items.magic.NamelessStaff) {
+                    i = 3;
+                } else {
+                    i = 2 + caster.level().random.nextInt(2);
+                }
             }
-        }
 
-        for (int i1 = 0; i1 < i; ++i1) {
-            BrainiacServant summonedentity = new BrainiacServant(
-                    AcEntityRegistry.BRAINIAC_SERVANT.get(), worldIn);
-            summonedentity.setTrueOwner(caster);
-            summonedentity.moveTo(BlockFinder.SummonRadius(caster.blockPosition(), summonedentity, worldIn), 0.0F, 0.0F);
-            MobUtil.moveDownToGround(summonedentity);
-            summonedentity.setPersistenceRequired();
-            summonedentity.setLimitedLife(MobUtil.getSummonLifespan(worldIn) * duration);
-            summonedentity.finalizeSpawn(worldIn, caster.level().getCurrentDifficultyAt(caster.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
-            this.buffSummon(caster, summonedentity, potency);
-            this.SummonSap(caster, summonedentity);
-            this.setTarget(caster, summonedentity);
-            if (worldIn.addFreshEntity(summonedentity)) {
-                this.uponSummon(worldIn, caster, staff, summonedentity);
+            for (int i1 = 0; i1 < i; ++i1) {
+                BrainiacServant summonedentity = new BrainiacServant(
+                        AcEntityRegistry.BRAINIAC_SERVANT.get(), worldIn);
+                summonedentity.setTrueOwner(caster);
+                summonedentity.moveTo(BlockFinder.SummonRadius(caster.blockPosition(), summonedentity, worldIn), 0.0F, 0.0F);
+                MobUtil.moveDownToGround(summonedentity);
+                summonedentity.setPersistenceRequired();
+                summonedentity.setLimitedLife(MobUtil.getSummonLifespan(worldIn) * duration);
+                summonedentity.finalizeSpawn(worldIn, caster.level().getCurrentDifficultyAt(caster.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
+                this.buffSummon(caster, summonedentity, potency);
+                this.SummonSap(caster, summonedentity);
+                this.setTarget(caster, summonedentity);
+                if (worldIn.addFreshEntity(summonedentity)) {
+                    this.uponSummon(worldIn, caster, staff, summonedentity);
+                }
+                this.summonAdvancement(caster, summonedentity);
             }
-            this.summonAdvancement(caster, summonedentity);
-        }
 
-        this.SummonDown(caster);
-        com.Polarice3.Goety.utils.SoundUtil.playNecromancerSummon(caster);
+            this.SummonDown(caster);
+            com.Polarice3.Goety.utils.SoundUtil.playNecromancerSummon(caster);
+        }
     }
 }

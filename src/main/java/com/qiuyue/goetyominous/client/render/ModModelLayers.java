@@ -240,6 +240,9 @@ public class ModModelLayers {
         event.registerLayerDefinition(BastionGuardModel.LAYER_LOCATION,
                 BastionGuardModel::createBodyLayer);
 
+        event.registerLayerDefinition(WarBoarModel.LAYER_LOCATION,
+                WarBoarModel::createBodyLayer);
+
         event.registerLayerDefinition(GuzzlerModel.LAYER_LOCATION,
                 GuzzlerModel::createBodyLayer);
 
@@ -614,6 +617,9 @@ public class ModModelLayers {
 
         event.registerEntityRenderer(ModEntityTypes.ZBASTION_GUARD_SERVANT.get(),
                 context -> new BastionGuardRenderer<>(context));
+
+        event.registerEntityRenderer(ModEntityTypes.WARBOAR.get(),
+                context -> new WarBoarRenderer<>(context));
 
         event.registerEntityRenderer(ModEntityTypes.GUZZLER.get(), context -> new GuzzlerRenderer<>(context));
 

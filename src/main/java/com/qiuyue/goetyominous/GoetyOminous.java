@@ -391,6 +391,7 @@ public class GoetyOminous {
         event.put(ModEntityTypes.ZGUZZLER.get(), ZGuzzler.createAttributes().build());
         event.put(ModEntityTypes.GUZZLER_BOSS.get(), GuzzlerBoss.createAttributes().build());
         event.put(ModEntityTypes.ZGUZZLER_BOSS.get(), ZGuzzlerBoss.createAttributes().build());
+        event.put(ModEntityTypes.WARBOAR.get(), WarBoar.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_SKULL_LORD.get(), OminousSkullLord.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_BONE_LORD.get(), OminousBoneLord.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_BROOD_MOTHER.get(), OminousBroodMother.createAttributes().build());

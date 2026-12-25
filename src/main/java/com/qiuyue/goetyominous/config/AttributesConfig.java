@@ -124,6 +124,10 @@ public class AttributesConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> BastionGuardServantAttackDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> GuzzlerServantHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> GuzzlerServantAttackDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> WarBoarHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> WarBoarArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> WarBoarSpeed;
+    public static final ForgeConfigSpec.ConfigValue<Double> WarBoarDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> PiglinShamanHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> PiglinShamanArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> PiglinShamanDamage;
@@ -437,6 +441,16 @@ public class AttributesConfig {
                 .defineInRange("guzzlerServantHealth", 90.0D, 1.0D, Double.MAX_VALUE);
         GuzzlerServantAttackDamage = BUILDER.comment("How much damage Guzzlers deal (Default: 12.0)")
                 .defineInRange("guzzlerServantAttackDamage", 12.0D, 1.0D, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("War Boar");
+        WarBoarHealth = BUILDER.comment("How much Max Health War Boars have (Default: 70.0)")
+                .defineInRange("warBoarHealth", 70.0D, 1.0D, Double.MAX_VALUE);
+        WarBoarArmor = BUILDER.comment("How much natural Armor War Boars have (Default: 0.0)")
+                .defineInRange("warBoarArmor", 0.0D, 0.0D, Double.MAX_VALUE);
+        WarBoarSpeed = BUILDER.comment("How fast War Boars move (Default: 0.32)")
+                .defineInRange("warBoarSpeed", 0.32D, 0.0D, Double.MAX_VALUE);
+        WarBoarDamage = BUILDER.comment("How much damage War Boars deal (Default: 9.0)")
+                .defineInRange("warBoarDamage", 9.0D, 1.0D, Double.MAX_VALUE);
         BUILDER.pop();
         BUILDER.pop();
         BUILDER.push("Grim Monarch");

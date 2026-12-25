@@ -790,6 +790,13 @@ public class ModEntityTypes {
                     .clientTrackingRange(8)
                     .build(MOD_ID + ":zbastion_guard_servant"));
 
+    public static final RegistryObject<EntityType<WarBoar>> WARBOAR = ENTITY_TYPES.register(
+            "warboar",
+            () -> EntityType.Builder.of(WarBoar::new, MobCategory.MISC)
+                    .sized(1.5F, 2.4F)
+                    .clientTrackingRange(10)
+                    .build(MOD_ID + ":warboar"));
+
     public static final RegistryObject<EntityType<Guzzler>> GUZZLER = ENTITY_TYPES.register(
             "guzzler",
             () -> EntityType.Builder.of(Guzzler::new, MobCategory.MISC)

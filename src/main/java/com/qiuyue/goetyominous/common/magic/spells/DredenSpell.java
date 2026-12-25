@@ -75,30 +75,32 @@ public class DredenSpell extends SummonSpell {
             duration += WandUtil.getLevels(ModEnchantments.DURATION.get(), caster) + 1;
         }
 
-        int i = 1;
-        if (this.rightStaff(staff)) {
-            i = 2 + caster.level().random.nextInt(4);
-        }
-
-        for (int i1 = 0; i1 < i; ++i1) {
-            DredenServant summonedentity = new DredenServant(
-                    ModEntityTypes.DREDEN_SERVANT.get(), worldIn);
-            summonedentity.setTrueOwner(caster);
-            summonedentity.moveTo(BlockFinder.SummonRadius(caster.blockPosition(), summonedentity, worldIn), 0.0F, 0.0F);
-            MobUtil.moveDownToGround(summonedentity);
-            summonedentity.setPersistenceRequired();
-            summonedentity.setLimitedLife(MobUtil.getSummonLifespan(worldIn) * duration);
-            summonedentity.finalizeSpawn(worldIn, caster.level().getCurrentDifficultyAt(caster.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
-            this.buffSummon(caster, summonedentity, potency);
-            this.SummonSap(caster, summonedentity);
-            this.setTarget(caster, summonedentity);
-            if (worldIn.addFreshEntity(summonedentity)) {
-                this.uponSummon(worldIn, caster, staff, summonedentity);
+        if (!this.isShifting(caster)) {
+            int i = 1;
+            if (this.rightStaff(staff)) {
+                i = 2 + caster.level().random.nextInt(4);
             }
-            this.summonAdvancement(caster, summonedentity);
-        }
 
-        this.SummonDown(caster);
-        com.Polarice3.Goety.utils.SoundUtil.playNecromancerSummon(caster);
+            for (int i1 = 0; i1 < i; ++i1) {
+                DredenServant summonedentity = new DredenServant(
+                        ModEntityTypes.DREDEN_SERVANT.get(), worldIn);
+                summonedentity.setTrueOwner(caster);
+                summonedentity.moveTo(BlockFinder.SummonRadius(caster.blockPosition(), summonedentity, worldIn), 0.0F, 0.0F);
+                MobUtil.moveDownToGround(summonedentity);
+                summonedentity.setPersistenceRequired();
+                summonedentity.setLimitedLife(MobUtil.getSummonLifespan(worldIn) * duration);
+                summonedentity.finalizeSpawn(worldIn, caster.level().getCurrentDifficultyAt(caster.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
+                this.buffSummon(caster, summonedentity, potency);
+                this.SummonSap(caster, summonedentity);
+                this.setTarget(caster, summonedentity);
+                if (worldIn.addFreshEntity(summonedentity)) {
+                    this.uponSummon(worldIn, caster, staff, summonedentity);
+                }
+                this.summonAdvancement(caster, summonedentity);
+            }
+
+            this.SummonDown(caster);
+            com.Polarice3.Goety.utils.SoundUtil.playNecromancerSummon(caster);
+        }
     }
 }
