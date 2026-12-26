@@ -100,7 +100,6 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     private static final int RIDER_ACTION_CHARGE = 2;
     private static final int CHARGE_STUCK_LIMIT = 5;
     private static final double CHARGE_MIN_DISTANCE = 5.0D;
-    private static final float CHARGE_TURN_DEGREES = 2.0F;
     private static final double CHARGE_SLIDE_DECAY = 0.6D;
     private static final double STUN_PUSH = 0.30D;
     private static final double STRONG_KNOCKBACK_X = 1.2D;
@@ -420,9 +419,6 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         int state = this.getAnimState();
         if (state == ANIM_CHARGE_RUN) {
             float yaw = this.getYRot();
-            float delta = Mth.clamp(Mth.wrapDegrees(player.getYRot() - yaw), -CHARGE_TURN_DEGREES, CHARGE_TURN_DEGREES);
-            yaw = Mth.wrapDegrees(yaw + delta);
-            this.setYRot(yaw);
             this.yBodyRot = yaw;
             this.yHeadRot = yaw;
             Vec3 dir = Vec3.directionFromRotation(0.0F, yaw);
@@ -675,10 +671,6 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     private double calcChargeSpeed() {
         double attr = this.getAttributeValue(Attributes.MOVEMENT_SPEED);
         return attr * attr * 3.0D * 0.98D / (1.0D - 0.546D);
-    }
-
-    private float yawTo(LivingEntity target) {
-        return (float) (Mth.atan2(target.getZ() - this.getZ(), target.getX() - this.getX()) * (180.0D / Math.PI)) - 90.0F;
     }
 
     private void startAttack(LivingEntity target) {
@@ -959,14 +951,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
                 return;
             }
         }
-        LivingEntity target = this.getTarget();
         float yaw = this.getYRot();
-        if (!controlled && target != null && target.isAlive()) {
-            float wanted = this.yawTo(target);
-            float delta = Mth.clamp(Mth.wrapDegrees(wanted - yaw), -CHARGE_TURN_DEGREES, CHARGE_TURN_DEGREES);
-            yaw = Mth.wrapDegrees(yaw + delta);
-        }
-        this.setYRot(yaw);
         this.yBodyRot = yaw;
         this.yHeadRot = yaw;
         Vec3 dir = Vec3.directionFromRotation(0.0F, yaw);
