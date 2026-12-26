@@ -24,6 +24,11 @@ public class WarBoarRenderer<T extends Mob> extends MobRenderer<T, WarBoarModel<
     }
 
     @Override
+    protected boolean isShaking(T entity) {
+        return super.isShaking(entity) || (entity instanceof WarBoar boar && boar.isConverting());
+    }
+
+    @Override
     public ResourceLocation getTextureLocation(T entity) {
         if (entity instanceof WarBoar boar) {
             ItemStack armor = boar.getArmor();

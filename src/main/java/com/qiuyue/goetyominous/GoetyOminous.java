@@ -28,6 +28,7 @@ import com.qiuyue.goetyominous.common.entities.hostile.BoggedEntity;
 import com.qiuyue.goetyominous.common.entities.hostile.BreezeEntity;
 import com.qiuyue.goetyominous.common.entities.hostile.GuzzlerBoss;
 import com.qiuyue.goetyominous.common.entities.hostile.ZGuzzlerBoss;
+import com.qiuyue.goetyominous.common.entities.hostile.ZWarBoar;
 import com.qiuyue.goetyominous.common.entities.hostile.OminousBoneLord;
 import com.qiuyue.goetyominous.common.entities.hostile.OminousBroodMother;
 import com.qiuyue.goetyominous.common.entities.hostile.CaveBroodMother;
@@ -392,6 +393,7 @@ public class GoetyOminous {
         event.put(ModEntityTypes.GUZZLER_BOSS.get(), GuzzlerBoss.createAttributes().build());
         event.put(ModEntityTypes.ZGUZZLER_BOSS.get(), ZGuzzlerBoss.createAttributes().build());
         event.put(ModEntityTypes.WARBOAR.get(), WarBoar.createAttributes().build());
+        event.put(ModEntityTypes.ZWARBOAR.get(), ZWarBoar.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_SKULL_LORD.get(), OminousSkullLord.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_BONE_LORD.get(), OminousBoneLord.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_BROOD_MOTHER.get(), OminousBroodMother.createAttributes().build());

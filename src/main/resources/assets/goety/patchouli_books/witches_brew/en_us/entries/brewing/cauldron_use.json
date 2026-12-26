@@ -26,6 +26,14 @@
     {
       "type": "patchouli:text",
       "text": "But Granny wants to see your face get a proper fiery funeral! Burn, kid, burn! Nobody's here to fine Granny for illegal fire usage, HAHAHA!"
+    },
+    {
+      "type": "goety:cauldron",
+      "recipe": "goetyominous:cauldron/crimson_salad"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "HAHAHAHAHA! Child, care for a bowl of Nether-specialty Lethe Soup? Just kidding, it's Granny's witch soup. *witchy wink*"
     }
   ]
 }

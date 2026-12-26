@@ -1,0 +1,22 @@
+{
+  "type": "goety:cauldron",
+  "soulCost": 0,
+  "color": 11546150,
+  "take_with": {
+    "item": "minecraft:bowl"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:crimson_fungus"
+    },
+    {
+      "item": "minecraft:crimson_fungus"
+    },
+    {
+      "item": "minecraft:crimson_roots"
+    }
+  ],
+  "result": {
+    "item": "goetyominous:crimson_salad"
+  }
+}

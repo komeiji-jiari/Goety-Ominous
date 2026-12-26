@@ -34,8 +34,16 @@ public class BoarArmorItem extends Item {
     }
 
     public ResourceLocation getEntityTexture(boolean saddle) {
+        return this.getEntityTexture("warboar", saddle);
+    }
+
+    public ResourceLocation getZombieEntityTexture(boolean saddle) {
+        return this.getEntityTexture("zwarboar", saddle);
+    }
+
+    private ResourceLocation getEntityTexture(String prefix, boolean saddle) {
         return new ResourceLocation(GoetyOminous.MOD_ID,
-                "textures/entity/warboar/warboar_" + this.material + "_armor" + (saddle ? "_saddle" : "") + ".png");
+                "textures/entity/warboar/" + prefix + "_" + this.material + "_armor" + (saddle ? "_saddle" : "") + ".png");
     }
 
     @Override

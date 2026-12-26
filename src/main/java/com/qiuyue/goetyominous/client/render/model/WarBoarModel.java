@@ -3,6 +3,7 @@ package com.qiuyue.goetyominous.client.render.model;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.client.render.model.animation.WarBoarAnimations;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.WarBoar;
+import com.qiuyue.goetyominous.common.entities.hostile.ZWarBoar;
 import net.minecraft.client.animation.KeyframeAnimations;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -15,6 +16,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -134,75 +136,111 @@ public class WarBoarModel<T extends Entity> extends HierarchicalModel<T> {
     @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.root().getAllParts().forEach(ModelPart::resetPose);
-        if (!(entity instanceof WarBoar boar)) {
-            return;
-        }
-        int state = boar.getAnimState();
-        if (state != boar.renderPreviousAnimState) {
-            float[] prev = boar.renderPoseSnapshot;
-            if (prev != null) {
-                if (boar.renderBlendFrom == null || boar.renderBlendFrom.length != prev.length) {
-                    boar.renderBlendFrom = new float[prev.length];
+        if (entity instanceof WarBoar boar) {
+            int state = boar.getAnimState();
+            if (state != boar.renderPreviousAnimState) {
+                float[] prev = boar.renderPoseSnapshot;
+                if (prev != null) {
+                    if (boar.renderBlendFrom == null || boar.renderBlendFrom.length != prev.length) {
+                        boar.renderBlendFrom = new float[prev.length];
+                    }
+                    System.arraycopy(prev, 0, boar.renderBlendFrom, 0, prev.length);
+                    boar.renderBlendFromValid = true;
+                    boar.renderStateChangeAge = ageInTicks;
+                } else {
+                    boar.renderBlendFromValid = false;
+                    boar.renderStateChangeAge = ageInTicks - STATE_BLEND_TICKS;
                 }
-                System.arraycopy(prev, 0, boar.renderBlendFrom, 0, prev.length);
-                boar.renderBlendFromValid = true;
-                boar.renderStateChangeAge = ageInTicks;
-            } else {
-                boar.renderBlendFromValid = false;
-                boar.renderStateChangeAge = ageInTicks - STATE_BLEND_TICKS;
+                boar.renderPreviousAnimState = state;
             }
-            boar.renderPreviousAnimState = state;
+            this.applyAnim(state, boar.idleAnimationState, boar.attackAnimationState, boar.attackRiddenAnimationState,
+                    boar.stompAnimationState, boar.stompRiddenAnimationState, boar.stompRiddenRightAnimationState,
+                    boar.chargePrepareAnimationState, boar.chargeRunAnimationState,
+                    boar.chargeEndHitAnimationState, boar.chargeEndMissAnimationState,
+                    limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            float[] snapshot = boar.renderPoseSnapshot;
+            if (snapshot == null) {
+                snapshot = new float[this.blendParts.size() * 6];
+                boar.renderPoseSnapshot = snapshot;
+            }
+            this.applyStateBlend(boar.renderBlendFromValid, boar.renderBlendFrom, boar.renderStateChangeAge, ageInTicks);
+            this.storePose(snapshot);
+        } else if (entity instanceof ZWarBoar boar) {
+            int state = boar.getAnimState();
+            if (state != boar.renderPreviousAnimState) {
+                float[] prev = boar.renderPoseSnapshot;
+                if (prev != null) {
+                    if (boar.renderBlendFrom == null || boar.renderBlendFrom.length != prev.length) {
+                        boar.renderBlendFrom = new float[prev.length];
+                    }
+                    System.arraycopy(prev, 0, boar.renderBlendFrom, 0, prev.length);
+                    boar.renderBlendFromValid = true;
+                    boar.renderStateChangeAge = ageInTicks;
+                } else {
+                    boar.renderBlendFromValid = false;
+                    boar.renderStateChangeAge = ageInTicks - STATE_BLEND_TICKS;
+                }
+                boar.renderPreviousAnimState = state;
+            }
+            this.applyAnim(state, boar.idleAnimationState, boar.attackAnimationState, boar.attackRiddenAnimationState,
+                    boar.stompAnimationState, boar.stompRiddenAnimationState, boar.stompRiddenRightAnimationState,
+                    boar.chargePrepareAnimationState, boar.chargeRunAnimationState,
+                    boar.chargeEndHitAnimationState, boar.chargeEndMissAnimationState,
+                    limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            float[] snapshot = boar.renderPoseSnapshot;
+            if (snapshot == null) {
+                snapshot = new float[this.blendParts.size() * 6];
+                boar.renderPoseSnapshot = snapshot;
+            }
+            this.applyStateBlend(boar.renderBlendFromValid, boar.renderBlendFrom, boar.renderStateChangeAge, ageInTicks);
+            this.storePose(snapshot);
         }
-        this.applyAnim(boar, state, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-        float[] snapshot = boar.renderPoseSnapshot;
-        if (snapshot == null) {
-            snapshot = new float[this.blendParts.size() * 6];
-            boar.renderPoseSnapshot = snapshot;
-        }
-        this.applyStateBlend(boar, ageInTicks);
-        this.storePose(snapshot);
     }
 
-    private void applyAnim(WarBoar boar, int state, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+    private void applyAnim(int state, AnimationState idle, AnimationState attack, AnimationState attackRidden,
+                           AnimationState stomp, AnimationState stompRidden, AnimationState stompRiddenRight,
+                           AnimationState chargePrepare, AnimationState chargeRun,
+                           AnimationState chargeEndHit, AnimationState chargeEndMiss,
+                           float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         switch (state) {
             case WarBoar.ANIM_ATTACK -> {
-                this.animate(boar.attackAnimationState, WarBoarAnimations.ATTACK, ageInTicks);
+                this.animate(attack, WarBoarAnimations.ATTACK, ageInTicks);
                 return;
             }
             case WarBoar.ANIM_STOMP -> {
-                this.animate(boar.stompAnimationState, WarBoarAnimations.STOMP, ageInTicks);
+                this.animate(stomp, WarBoarAnimations.STOMP, ageInTicks);
                 return;
             }
             case WarBoar.ANIM_STOMP_RIDDEN -> {
-                this.animate(boar.stompRiddenAnimationState, WarBoarAnimations.STOMP_RIDDEN, ageInTicks);
+                this.animate(stompRidden, WarBoarAnimations.STOMP_RIDDEN, ageInTicks);
                 return;
             }
             case WarBoar.ANIM_STOMP_RIDDEN_RIGHT -> {
-                this.animate(boar.stompRiddenRightAnimationState, WarBoarAnimations.STOMP_RIDDEN_RIGHT, ageInTicks);
+                this.animate(stompRiddenRight, WarBoarAnimations.STOMP_RIDDEN_RIGHT, ageInTicks);
                 return;
             }
             case WarBoar.ANIM_CHARGE_PREPARE -> {
-                this.animate(boar.chargePrepareAnimationState, WarBoarAnimations.CHARGE_PREPARE, ageInTicks);
+                this.animate(chargePrepare, WarBoarAnimations.CHARGE_PREPARE, ageInTicks);
                 return;
             }
             case WarBoar.ANIM_CHARGE_RUN -> {
-                this.animate(boar.chargeRunAnimationState, WarBoarAnimations.CHARGE_RUN, ageInTicks);
+                this.animate(chargeRun, WarBoarAnimations.CHARGE_RUN, ageInTicks);
                 return;
             }
             case WarBoar.ANIM_CHARGE_END_HIT -> {
-                this.animate(boar.chargeEndHitAnimationState, WarBoarAnimations.CHARGE_END_HIT, ageInTicks);
+                this.animate(chargeEndHit, WarBoarAnimations.CHARGE_END_HIT, ageInTicks);
                 return;
             }
             case WarBoar.ANIM_CHARGE_END_MISS -> {
-                this.animate(boar.chargeEndMissAnimationState, WarBoarAnimations.CHARGE_END_MISS, ageInTicks);
+                this.animate(chargeEndMiss, WarBoarAnimations.CHARGE_END_MISS, ageInTicks);
                 return;
             }
             default -> {
             }
         }
-        this.applyLocomotion(boar, limbSwing, limbSwingAmount, ageInTicks);
+        this.applyLocomotion(state, idle, limbSwing, limbSwingAmount, ageInTicks);
         if (state == WarBoar.ANIM_ATTACK_RIDDEN) {
-            this.animate(boar.attackRiddenAnimationState, WarBoarAnimations.ATTACK_RIDDEN, ageInTicks);
+            this.animate(attackRidden, WarBoarAnimations.ATTACK_RIDDEN, ageInTicks);
             return;
         }
         this.head.yRot += netHeadYaw * ((float) Math.PI / 180F);
@@ -216,38 +254,37 @@ public class WarBoarModel<T extends Entity> extends HierarchicalModel<T> {
         }
     }
 
-    private void applyLocomotion(WarBoar boar, float limbSwing, float limbSwingAmount, float ageInTicks) {
-        float walkWeight = boar.getAnimState() == WarBoar.ANIM_STUN ? 0.0F
+    private void applyLocomotion(int state, AnimationState idle, float limbSwing, float limbSwingAmount, float ageInTicks) {
+        float walkWeight = state == WarBoar.ANIM_STUN ? 0.0F
                 : Mth.clamp(limbSwingAmount * WALK_WEIGHT_GAIN, 0.0F, 1.0F);
         if (walkWeight > 0.0F) {
             KeyframeAnimations.animate(this, WarBoarAnimations.WALK, (long) (limbSwing * 50.0F * WALK_TIME_SCALE), walkWeight, ANIMATION_VECTOR);
         }
         float idleWeight = 1.0F - walkWeight;
-        boar.idleAnimationState.updateTime(ageInTicks, 1.0F);
+        idle.updateTime(ageInTicks, 1.0F);
         if (idleWeight > 0.0F) {
-            boar.idleAnimationState.ifStarted(state -> KeyframeAnimations.animate(this, WarBoarAnimations.IDLE, state.getAccumulatedTime(), idleWeight, ANIMATION_VECTOR));
+            idle.ifStarted(s -> KeyframeAnimations.animate(this, WarBoarAnimations.IDLE, s.getAccumulatedTime(), idleWeight, ANIMATION_VECTOR));
         }
     }
 
-    private void applyStateBlend(WarBoar boar, float ageInTicks) {
-        if (!boar.renderBlendFromValid || boar.renderBlendFrom == null) {
+    private void applyStateBlend(boolean blendFromValid, float[] blendFrom, float stateChangeAge, float ageInTicks) {
+        if (!blendFromValid || blendFrom == null) {
             return;
         }
-        float t = Mth.clamp((ageInTicks - boar.renderStateChangeAge) / STATE_BLEND_TICKS, 0.0F, 1.0F);
+        float t = Mth.clamp((ageInTicks - stateChangeAge) / STATE_BLEND_TICKS, 0.0F, 1.0F);
         if (t >= 1.0F) {
             return;
         }
         t = t * t * (3.0F - 2.0F * t);
-        float[] from = boar.renderBlendFrom;
         for (int i = 0; i < this.blendParts.size(); i++) {
             ModelPart part = this.blendParts.get(i);
             int base = i * 6;
-            part.x = Mth.lerp(t, from[base], part.x);
-            part.y = Mth.lerp(t, from[base + 1], part.y);
-            part.z = Mth.lerp(t, from[base + 2], part.z);
-            part.xRot = Mth.lerp(t, from[base + 3], part.xRot);
-            part.yRot = Mth.lerp(t, from[base + 4], part.yRot);
-            part.zRot = Mth.lerp(t, from[base + 5], part.zRot);
+            part.x = Mth.lerp(t, blendFrom[base], part.x);
+            part.y = Mth.lerp(t, blendFrom[base + 1], part.y);
+            part.z = Mth.lerp(t, blendFrom[base + 2], part.z);
+            part.xRot = Mth.lerp(t, blendFrom[base + 3], part.xRot);
+            part.yRot = Mth.lerp(t, blendFrom[base + 4], part.yRot);
+            part.zRot = Mth.lerp(t, blendFrom[base + 5], part.zRot);
         }
     }
 

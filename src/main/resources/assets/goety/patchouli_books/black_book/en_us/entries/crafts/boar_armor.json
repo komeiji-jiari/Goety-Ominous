@@ -1,0 +1,37 @@
+{
+  "name": "Warboar Armor",
+  "icon": "goetyominous:iron_boar_armor",
+  "category": "goety:ominous_crafts",
+  "advancement": "goetyominous:goetyominous/read_bastion_scroll",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "After reading the Bastion Scroll, you have figured out how to craft reinforced armor for your Warboars, turning them into even more immovable, massive mounts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Crafting armor for Warboars requires a great deal of iron. Perhaps the iron goods found in Bastion Remnants today were once the very materials the ancient Piglin society used to forge Warboar armor... Regardless, this armor provides excellent protection for Warboars, and the diamond and netherite versions even provide additional armor toughness."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:iron_boar_armor"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:gold_boar_armor"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:diamond_boar_armor"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:netherite_boar_armor"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "To remove armor from your Warboar, simply right-click an armored Warboar with a Stick."
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
 import net.minecraftforge.common.ForgeSpawnEggItem;
@@ -82,6 +83,10 @@ public class ModItems {
 
     public static final RegistryObject<Item> COLD_HEART = ITEMS.register("cold_heart",
             () -> new ColdHeartItem());
+
+    public static final RegistryObject<Item> CRIMSON_SALAD = ITEMS.register("crimson_salad",
+            () -> new CrimsonSaladItem(new Item.Properties().stacksTo(1)
+                    .food((new FoodProperties.Builder()).nutrition(6).saturationMod(0.6F).build())));
 
     public static final RegistryObject<Item> URBHADHACH_LEATHER = ITEMS.register("urbhadhach_leather",
             () -> new Item(new Item.Properties()));
@@ -643,6 +648,10 @@ public class ModItems {
     public static final RegistryObject<ServantSpawnEggItem> WARBOAR_SPAWN_EGG = ITEMS.register(
             "warboar_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.WARBOAR, 0xD5957A, 0x7A2621, egg()));
+
+    public static final RegistryObject<ForgeSpawnEggItem> ZWARBOAR_SPAWN_EGG = ITEMS.register(
+            "zwarboar_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.ZWARBOAR, 0xB0524A, 0x3B1A16, egg()));
 
     public static final RegistryObject<ForgeSpawnEggItem> GUZZLER_BOSS_SPAWN_EGG = ITEMS.register(
             "guzzler_boss_spawn_egg",

@@ -19,6 +19,7 @@ import com.qiuyue.goetyominous.common.blocks.CultStatueBlock;
 import com.qiuyue.goetyominous.common.blocks.entities.CultStatueBlockEntity;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.*;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
+import com.qiuyue.goetyominous.common.items.ModItems;
 import com.qiuyue.goetyominous.common.items.NetherWartPotion;
 import com.qiuyue.goetyominous.config.MobsConfig;
 import net.minecraft.core.BlockPos;
@@ -868,6 +869,21 @@ public abstract class AbstractPiglinServant extends Summoned implements ILooter 
                 this.rangedDamageDealt = 0;
                 this.meleeDamageDealt = 0;
                 this.playSound(SoundEvents.PIGLIN_JEALOUS, 1.0F, 1.0F);
+                return InteractionResult.SUCCESS;
+            }
+
+            if (itemstack.is(ModItems.CRIMSON_SALAD.get())) {
+                if (!pPlayer.getAbilities().instabuild) {
+                    pPlayer.setItemInHand(pHand, new ItemStack(Items.BOWL));
+                }
+                this.heal(10.0F);
+                this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 6000, 0));
+                this.playSound(SoundEvents.GENERIC_EAT, 1.0F, 1.0F);
+                if (this.level() instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                            this.getX(), this.getY() + 1.0D, this.getZ(),
+                            7, 0.5D, 0.5D, 0.5D, 0.0D);
+                }
                 return InteractionResult.SUCCESS;
             }
 

@@ -310,6 +310,7 @@ public class ModCreativeTab {
                 com.goety_soul_witch.registry.GoetyOminousItems.BAT_WING.get(),
                 com.goety_soul_witch.registry.GoetyOminousItems.WORMY_APPLE.get(),
                 ModItems.ACID_FUNGUS.get(),
+                ModItems.CRIMSON_SALAD.get(),
                 ModItems.NETHER_WART_POTION.get(),
                 ModItems.BURNING_POTION.get(),
                 ModItems.WITCH_BOMB.get(),

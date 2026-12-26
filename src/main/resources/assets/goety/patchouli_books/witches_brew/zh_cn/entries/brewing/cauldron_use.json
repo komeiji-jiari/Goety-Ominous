@@ -26,6 +26,14 @@
     {
       "type": "patchouli:text",
       "text": "可是奶奶想看着你的脸被风光火葬！烧吧孩子烧吧！这里可没人罚奶奶违规用火哈哈哈！"
+    },
+    {
+      "type": "goety:cauldron",
+      "recipe": "goetyominous:cauldron/crimson_salad"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "哈哈哈哈哈！孩子，想喝一碗下界特产孟婆汤不？开玩笑的，奶奶这碗是巫婆汤*老太婆眨眼*。"
     }
   ]
 }

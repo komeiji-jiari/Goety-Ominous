@@ -1,0 +1,37 @@
+{
+  "name": "战猪盔甲",
+  "icon": "goetyominous:iron_boar_armor",
+  "category": "goety:ominous_crafts",
+  "advancement": "goetyominous:goetyominous/read_bastion_scroll",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "阅读了守卫卷轴以后，你想到了如何为你的战猪也制作一种加固的盔甲，让它们成为更加难以撼动的庞大坐骑。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "为战猪制作盔甲需要用到大量的铁。或许当今堡垒遗迹里发现的铁制品正是过去猪灵社会为战猪铸造盔甲的材料...无论如何，这些盔甲能为战猪提供很好的防护，钻石以及下界合金的盔甲甚至提供了额外的护甲韧性。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:iron_boar_armor"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:gold_boar_armor"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:diamond_boar_armor"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:netherite_boar_armor"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "要为你的战猪解除盔甲，用木棍右击已经装备了盔甲的战猪即可。"
+    }
+  ]
+}

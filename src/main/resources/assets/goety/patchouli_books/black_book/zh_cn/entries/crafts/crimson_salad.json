@@ -1,0 +1,15 @@
+{
+  "name": "绯红沙拉",
+  "icon": "goetyominous:crimson_salad",
+  "category": "goety:ominous_crafts",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "用绯红森林的特产，你制作成了一碗颜色鲜艳的沙拉，尽管它看起来并不是很适合食用。你不禁开始思考，如果你将这种沙拉喂食给你的疣猪兽仆从会有什么用呢..."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:crimson_salad"
+    }
+  ]
+}

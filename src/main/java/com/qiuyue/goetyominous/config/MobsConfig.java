@@ -56,6 +56,7 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> PiglinHunterServantEvolutionDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> StrongPiglinHunterServantEvolutionDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> FungusThrowerEvolutionDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> WarBoarEvolutionDamage;
     public static final ForgeConfigSpec.ConfigValue<Boolean> PiglinServantCollectLoot;
     public static final ForgeConfigSpec.ConfigValue<Boolean> RaidCaptainDropsOminousBottle;
     public static final ForgeConfigSpec.ConfigValue<Boolean> RaidOmen;
@@ -138,6 +139,9 @@ public class MobsConfig {
         FungusThrowerEvolutionDamage = BUILDER
                 .comment("How much ranged damage a Fungus Thrower needs to evolve into Elite, Default: 120")
                 .defineInRange("fungusThrowerEvolutionDamage", 120, 1, Integer.MAX_VALUE);
+        WarBoarEvolutionDamage = BUILDER
+                .comment("How much damage a Hoglin Servant needs to deal to ascend into a War Boar, Default: 200")
+                .defineInRange("warBoarEvolutionDamage", 200, 1, Integer.MAX_VALUE);
         PiglinServantCollectLoot = BUILDER
                 .comment("Whether Piglin Servants will instantly store drops from their kills into their inventory, before throwing them back to their owner or store them in bounded chest, Default: true")
                 .define("piglinServantCollectLoot", true);

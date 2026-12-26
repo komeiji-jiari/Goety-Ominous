@@ -1,0 +1,32 @@
+{
+  "name": "战猪",
+  "icon": "goety:savage_tooth",
+  "category": "goety:ominous_mutations",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "战猪是一种经过精心培养的疣猪兽变体，来自下界的古老绘卷上记载了某些猪灵英雄骑乘战猪时的图绘...你意识到你也能够效仿古代猪灵们培育战猪的办法，为自己创造一头这样的野兽。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:crimson_salad"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:warboar"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goetyominous:crimson_salad",
+      "text": "绯红沙拉可以被喂食给疣猪兽仆从。一旦疣猪兽仆从食用了绯红沙拉，它们便可以和其他猪灵仆从一样，通过战斗的方法来升级。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "这头强大的野兽可以骑乘，它们能够翻越3格高的墙壁。要骑乘战猪，必须先为它装备鞍，用剪刀即可解下鞍。骑乘时按下骑乘冲刺键(默认G)即可命令你的战猪向你所指的方向冲刺。空手右键即可命令它发动践踏，伤害周围的生物。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "拿着绯红菌潜行右键来治愈你的战猪，或者穿戴下界长袍也能让战猪获得被动治疗。然而作为一种疣猪兽的变体，战猪仍然会在下界以外的地方转化成僵尸战猪，僵尸战猪将不再视你为主人，并且无差别攻击周围的生物。要防止它们变成僵尸战猪，可以给它们喂食下界疣瓶，或者装备一件下界长袍。"
+    }
+  ]
+}

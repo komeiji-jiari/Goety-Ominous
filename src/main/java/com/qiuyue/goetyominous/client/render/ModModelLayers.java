@@ -621,6 +621,9 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.WARBOAR.get(),
                 context -> new WarBoarRenderer<>(context));
 
+        event.registerEntityRenderer(ModEntityTypes.ZWARBOAR.get(),
+                ZWarBoarRenderer::new);
+
         event.registerEntityRenderer(ModEntityTypes.GUZZLER.get(), context -> new GuzzlerRenderer<>(context));
 
         event.registerEntityRenderer(ModEntityTypes.ZGUZZLER.get(), context -> new GuzzlerRenderer<>(context));

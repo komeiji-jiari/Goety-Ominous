@@ -1,0 +1,32 @@
+{
+  "name": "Warboar",
+  "icon": "goety:savage_tooth",
+  "category": "goety:ominous_mutations",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Warboar is a carefully bred variant of the Hoglin. Ancient paints from the Nether record illustrations of certain Piglin heroes riding Warboars... You realize you too can emulate the ancient Piglins' methods of breeding Warboars and create such a beast for yourself."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:crimson_salad"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:warboar"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goetyominous:crimson_salad",
+      "text": "Crimson Salad can be fed to Hoglin Servants. Once a Hoglin Servant eats Crimson Salad, it can upgrade through combat just like other Piglin servants."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "This powerful beast can be ridden and can leap over walls up to 3 blocks high. To ride a Warboar, it must first be equipped with a Saddle, which can be removed with Shears. While riding, press the mount sprint key (default: G) to command your Warboar to charge in the direction you are facing. Right-click with an empty hand to command it to stomp, damaging nearby creatures."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sneak-right-click your Warboar with Crimson Fungus to heal it, or wear Nether Robe to grant it passive healing. However, as a Hoglin variant, the Warboar will still transform into a Zogboar outside the Nether. A Zogboar no longer recognizes you as its owner and indiscriminately attacks nearby creatures. To prevent them from turning into Zogboars, feed them a Potion of Nether Wart or equip them with Nether Robes."
+    }
+  ]
+}

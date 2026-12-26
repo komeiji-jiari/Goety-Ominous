@@ -7,14 +7,19 @@ import com.Polarice3.Goety.client.particles.SlamParticleOption;
 import com.Polarice3.Goety.common.entities.ai.ModMeleeAttackGoal;
 import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
-import com.Polarice3.Goety.init.ModSounds;
 import com.Polarice3.Goety.utils.ColorUtil;
+import com.Polarice3.Goety.utils.CuriosFinder;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.qiuyue.goetyominous.common.entities.ai.CenteredGroundNavigation;
+import com.qiuyue.goetyominous.common.entities.hostile.ZWarBoar;
+import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.common.items.BoarArmorItem;
+import com.qiuyue.goetyominous.common.items.ModItems;
+import com.qiuyue.goetyominous.common.items.NetherWartPotion;
 import com.qiuyue.goetyominous.config.AttributesConfig;
 import com.qiuyue.goetyominous.config.MobsConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -26,6 +31,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -43,9 +50,11 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.hoglin.HoglinBase;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
@@ -90,7 +99,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     public static final int CHARGE_END_MISS_TICKS = 20;
     public static final int CHARGE_END_HIT_STOMP_TICK = 23;
     public static final int STUN_TICKS = 60;
-    public static final int STOMP_COOLDOWN_TICKS = 60;
+    public static final int STOMP_COOLDOWN_TICKS = 90;
     public static final int CHARGE_COOLDOWN_TICKS = 200;
     public static final float CHARGE_CHANCE = 0.25F;
 
@@ -98,7 +107,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     private static final int RIDER_ACTION_BUFFER_TICKS = 20;
     private static final int RIDER_ACTION_NONE = 0;
     private static final int RIDER_ACTION_CHARGE = 2;
-    private static final int CHARGE_STUCK_LIMIT = 5;
+    private static final int CHARGE_STUCK_LIMIT = 10;
     private static final double CHARGE_MIN_DISTANCE = 5.0D;
     private static final double CHARGE_SLIDE_DECAY = 0.6D;
     private static final double STUN_PUSH = 0.30D;
@@ -113,8 +122,8 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     private static final double RIDER_FEET_OFFSET = SEAT_HEIGHT - 0.75D;
     private static final double FRONT_LEG_FORWARD = 0.66D;
     private static final double LEFT_FOOT_SIDE = 0.44D;
-    private static final double STOMP_RADIUS = 3.0D;
-    private static final double STOMP_RIDDEN_RADIUS = 2.5D;
+    private static final double STOMP_RADIUS = 4.0D;
+    private static final double STOMP_RIDDEN_RADIUS = 3.5D;
     private static final float NO_RIDER_ATTACK_AOE = 2.0F;
     private static final float RIDDEN_ATTACK_AOE = 1.5F;
     private static final double NO_RIDER_AOE_OFFSET = 1.5D;
@@ -129,6 +138,8 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     private static final EntityDataAccessor<Integer> DATA_ANIM = SynchedEntityData.defineId(
             WarBoar.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_SADDLE = SynchedEntityData.defineId(
+            WarBoar.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_IMMUNE_TO_ZOMBIFICATION = SynchedEntityData.defineId(
             WarBoar.class, EntityDataSerializers.BOOLEAN);
 
     public final AnimationState idleAnimationState = new AnimationState();
@@ -157,6 +168,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     private int chargeStuckTicks;
     private double lastChargeX;
     private double lastChargeZ;
+    private int timeInOverworld;
     private boolean hitApplied;
     private double slideX;
     private double slideZ;
@@ -200,6 +212,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         super.defineSynchedData();
         this.entityData.define(DATA_ANIM, ANIM_IDLE);
         this.entityData.define(DATA_SADDLE, false);
+        this.entityData.define(DATA_IMMUNE_TO_ZOMBIFICATION, false);
     }
 
     @Override
@@ -208,6 +221,8 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         tag.putBoolean("Saddle", this.hasSaddle());
         tag.putInt("ChargeCool", this.chargeCooldown);
         tag.putInt("StompCool", this.stompCooldown);
+        tag.putBoolean("IsImmuneToZombification", this.isImmuneToZombification());
+        tag.putInt("TimeInOverworld", this.timeInOverworld);
         ItemStack armor = this.getArmor();
         if (!armor.isEmpty()) {
             CompoundTag armorTag = new CompoundTag();
@@ -222,6 +237,8 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         this.setSaddle(tag.getBoolean("Saddle"));
         this.chargeCooldown = tag.getInt("ChargeCool");
         this.stompCooldown = tag.getInt("StompCool");
+        this.setImmuneToZombification(tag.getBoolean("IsImmuneToZombification"));
+        this.timeInOverworld = tag.getInt("TimeInOverworld");
         this.setConfigurableAttributes();
         if (tag.contains("ArmorItem")) {
             CompoundTag armorTag = tag.getCompound("ArmorItem");
@@ -229,6 +246,21 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
                 this.setArmorEquipment(ItemStack.of(armorTag), false);
             }
         }
+    }
+
+    public void setImmuneToZombification(boolean immune) {
+        this.entityData.set(DATA_IMMUNE_TO_ZOMBIFICATION, immune);
+    }
+
+    public boolean isImmuneToZombification() {
+        return this.entityData.get(DATA_IMMUNE_TO_ZOMBIFICATION);
+    }
+
+    public boolean isConverting() {
+        return !this.level().dimensionType().piglinSafe()
+                && !this.isImmuneToZombification()
+                && !this.isNoAi()
+                && !(this.getTrueOwner() != null && CuriosFinder.hasNetherRobe(this.getTrueOwner()));
     }
 
     public int getAnimState() {
@@ -478,6 +510,70 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player == this.getTrueOwner()) {
+            if (stack.getItem() instanceof NetherWartPotion && !this.isImmuneToZombification()) {
+                if (!player.getAbilities().instabuild) {
+                    stack.shrink(1);
+                    ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
+                    if (!player.getInventory().add(bottle)) {
+                        player.drop(bottle, false);
+                    }
+                }
+                this.setImmuneToZombification(true);
+                this.playSound(SoundEvents.GENERIC_EAT, 1.0F, 1.0F);
+                if (this.level() instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                            this.getX(), this.getY() + 1.0D, this.getZ(),
+                            7, 0.5D, 0.5D, 0.5D, 0.0D);
+                }
+                return InteractionResult.SUCCESS;
+            }
+            if (isNetherwardTinctureItem(stack.getItem()) && !this.isImmuneToZombification()) {
+                if (!player.getAbilities().instabuild) {
+                    stack.shrink(1);
+                }
+                this.setImmuneToZombification(true);
+                this.playSound(SoundEvents.GENERIC_EAT, 1.0F, 1.0F);
+                this.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
+                if (this.level() instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                            this.getX(), this.getY() + 1.0D, this.getZ(),
+                            7, 0.5D, 0.5D, 0.5D, 0.0D);
+                }
+                return InteractionResult.SUCCESS;
+            }
+            if (player.isCrouching() && stack.is(ModItems.CRIMSON_SALAD.get())) {
+                if (!player.getAbilities().instabuild) {
+                    player.setItemInHand(hand, new ItemStack(Items.BOWL));
+                }
+                this.heal(10.0F);
+                this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 6000, 0));
+                this.playSound(SoundEvents.GENERIC_EAT, 1.0F, 1.0F);
+                if (this.level() instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                            this.getX(), this.getY() + 1.0D, this.getZ(),
+                            7, 0.5D, 0.5D, 0.5D, 0.0D);
+                }
+                return InteractionResult.SUCCESS;
+            }
+            if (player.isCrouching() && stack.is(Items.CRIMSON_FUNGUS) && this.getHealth() < this.getMaxHealth()) {
+                this.heal(2.0F);
+                if (!player.getAbilities().instabuild) {
+                    stack.shrink(1);
+                }
+                this.gameEvent(GameEvent.EAT, this);
+                this.eat(this.level(), stack);
+                if (this.level() instanceof ServerLevel serverLevel) {
+                    for (int i = 0; i < 7; ++i) {
+                        double d0 = this.random.nextGaussian() * 0.02D;
+                        double d1 = this.random.nextGaussian() * 0.02D;
+                        double d2 = this.random.nextGaussian() * 0.02D;
+                        serverLevel.sendParticles(ModParticleTypes.HEAL_EFFECT.get(), this.getRandomX(1.0D),
+                                this.getRandomY() + 0.5D, this.getRandomZ(1.0D), 0, d0, d1, d2, 0.5D);
+                    }
+                }
+                player.swing(hand);
+                return InteractionResult.SUCCESS;
+            }
             if (this.isArmor(stack) && this.hasSaddle()) {
                 if (!this.level().isClientSide) {
                     if (this.getArmor().isEmpty() || this.spawnAtLocation(this.getArmor()) != null) {
@@ -530,8 +626,8 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     }
 
     @Override
-    protected void dropEquipment() {
-        super.dropEquipment();
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
+        super.dropCustomDeathLoot(source, looting, recentlyHit);
         if (this.hasSaddle()) {
             this.spawnAtLocation(Items.SADDLE);
         }
@@ -639,7 +735,63 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         if (!this.level().isClientSide) {
             this.tickActions();
             this.breakLeaves();
+            this.tickConversion();
         }
+    }
+
+    private void tickConversion() {
+        if (!this.isAlive()) {
+            return;
+        }
+        if (this.isConverting()) {
+            ++this.timeInOverworld;
+            if (this.timeInOverworld > 300 && ForgeEventFactory.canLivingConvert(this, ModEntityTypes.ZWARBOAR.get(),
+                    (timer) -> this.timeInOverworld = timer)) {
+                this.playSound(SoundEvents.HOGLIN_CONVERTED_TO_ZOMBIFIED, 1.0F, 1.0F);
+                this.finishConversion((ServerLevel) this.level());
+            }
+        } else {
+            this.timeInOverworld = 0;
+        }
+    }
+
+    private void finishConversion(ServerLevel serverLevel) {
+        for (Entity passenger : List.copyOf(this.getPassengers())) {
+            passenger.stopRiding();
+            if (passenger instanceof LivingEntity living) {
+                float angle = this.random.nextFloat() * ((float) Math.PI * 2.0F);
+                MobUtil.push(living, Mth.cos(angle) * LAUNCH_BONUS_X, LAUNCH_BONUS_Y, Mth.sin(angle) * LAUNCH_BONUS_X);
+            }
+        }
+        ZWarBoar zw = ModEntityTypes.ZWARBOAR.get().create(serverLevel);
+        if (zw == null) {
+            return;
+        }
+        zw.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
+        zw.setYHeadRot(this.getYHeadRot());
+        zw.setYBodyRot(this.yBodyRot);
+        zw.yHeadRotO = this.yHeadRotO;
+        zw.yBodyRotO = this.yBodyRotO;
+        zw.yRotO = this.yRotO;
+        zw.xRotO = this.xRotO;
+        if (this.hasCustomName()) {
+            zw.setCustomName(this.getCustomName());
+            zw.setCustomNameVisible(this.isCustomNameVisible());
+        }
+        if (this.hasSaddle()) {
+            zw.setSaddle(true);
+        }
+        ItemStack armor = this.getArmor();
+        if (!armor.isEmpty()) {
+            zw.setArmorEquipment(armor.copy(), false);
+        }
+        if (this.isPersistenceRequired()) {
+            zw.setPersistenceRequired();
+        }
+        zw.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
+        ForgeEventFactory.onLivingConvert(this, zw);
+        this.discard();
+        serverLevel.addFreshEntity(zw);
     }
 
     private void breakLeaves() {
@@ -674,7 +826,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     }
 
     private void startAttack(LivingEntity target) {
-        boolean ridden = this.isControlledByPlayer();
+        boolean ridden = this.isVehicle();
         this.actionTicks = 0;
         this.hitApplied = false;
         if (ridden) {
@@ -692,11 +844,13 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     private void startStomp(LivingEntity target) {
         this.actionTicks = 0;
         this.hitApplied = false;
-        if (this.isControlledByPlayer()) {
+        if (this.isVehicle()) {
             this.setAnimState(this.nextStompLeft ? ANIM_STOMP_RIDDEN : ANIM_STOMP_RIDDEN_RIGHT);
             this.nextStompLeft = !this.nextStompLeft;
         } else {
             this.setAnimState(ANIM_STOMP);
+        }
+        if (!this.isControlledByPlayer()) {
             this.stompCooldown = STOMP_COOLDOWN_TICKS;
         }
         this.stopHorizontalMovement();
@@ -939,7 +1093,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
             double movedX = this.getX() - this.lastChargeX;
             double movedZ = this.getZ() - this.lastChargeZ;
             double moved = Math.sqrt(movedX * movedX + movedZ * movedZ);
-            if (this.chargeTicks > 3 && moved < this.chargeSpeed * 0.25D) {
+            if (this.chargeTicks > 3 && moved < this.chargeSpeed * 0.05D) {
                 ++this.chargeStuckTicks;
             } else {
                 this.chargeStuckTicks = 0;
@@ -976,7 +1130,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
                 }
                 return;
             }
-            if (late) {
+            if (late && !this.isVehicle()) {
                 this.enterChargeEndHit(e);
                 return;
             }
@@ -996,7 +1150,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         this.applySlide();
         if (this.actionTicks == CHARGE_END_HIT_STOMP_TICK && !this.hitApplied) {
             this.hitApplied = true;
-            this.performStomp(this.isControlledByPlayer());
+            this.performStomp(false);
         }
         if (this.actionTicks >= CHARGE_END_HIT_TICKS) {
             this.setAnimState(ANIM_IDLE);
@@ -1122,11 +1276,20 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
             serverLevel.sendParticles(new SlamParticleOption(SLAM_COLOR, radius, 20),
                     centerX, this.getY(), centerZ, 1, 0.0D, 0.0D, 0.0D, 0.0D);
         }
-        this.playSound(ModSounds.LEAPLEAF_SMASH.get(), this.getSoundVolume() * 1.5F, this.getVoicePitch());
+        this.playSound(SoundEvents.RAVAGER_STEP, 1.0F, this.getVoicePitch());
     }
 
     private boolean isControlledByPlayer() {
         return this.getFirstPassenger() instanceof Player;
+    }
+
+    private static boolean isNetherwardTinctureItem(Item item) {
+        try {
+            Class<?> clazz = Class.forName("io.redspace.ironsspellbooks.item.consumables.NetherwardTinctureItem");
+            return clazz.isInstance(item);
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
     }
 
     class WarBoarMeleeGoal extends ModMeleeAttackGoal {
@@ -1143,7 +1306,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         @Override
         public boolean canContinueToUse() {
             int state = WarBoar.this.getAnimState();
-            if (state == ANIM_ATTACK) {
+            if (state == ANIM_ATTACK || state == ANIM_ATTACK_RIDDEN) {
                 LivingEntity target = WarBoar.this.getTarget();
                 return target != null && target.isAlive() && !WarBoar.this.isControlledByPlayer();
             }
@@ -1214,7 +1377,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
                 forward = new Vec3(dx / len, 0.0D, dz / len);
             }
             Vec3 left = new Vec3(forward.z, 0.0D, -forward.x);
-            return WarBoar.this.getStompBox(WarBoar.this.isControlledByPlayer(), forward, left)
+            return WarBoar.this.getStompBox(WarBoar.this.isVehicle(), forward, left)
                     .inflate(0.2D).intersects(target.getBoundingBox());
         }
 
