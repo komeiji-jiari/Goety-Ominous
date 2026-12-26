@@ -373,6 +373,11 @@ public class ZWarBoar extends Monster implements HoglinBase {
     }
 
     @Override
+    protected int calculateFallDamage(float distance, float multiplier) {
+        return distance <= 8.0F ? 0 : super.calculateFallDamage(distance - 5.0F, multiplier);
+    }
+
+    @Override
     public void tick() {
         super.tick();
         if (this.level().isClientSide) {

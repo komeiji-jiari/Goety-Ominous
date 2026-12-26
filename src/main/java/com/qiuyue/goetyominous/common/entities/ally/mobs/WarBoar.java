@@ -93,8 +93,8 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     public static final int STOMP_HIT_TICK = 23;
     public static final int STOMP_RIDDEN_HIT_TICK = 12;
     public static final int CHARGE_PREPARE_TICKS = 53;
-    public static final int CHARGE_RUN_TICKS = 80;
-    public static final int CHARGE_EARLY_TICKS = 30;
+    public static final int CHARGE_RUN_TICKS = 50;
+    public static final int CHARGE_EARLY_TICKS = 20;
     public static final int CHARGE_END_HIT_TICKS = 32;
     public static final int CHARGE_END_MISS_TICKS = 20;
     public static final int CHARGE_END_HIT_STOMP_TICK = 23;
@@ -368,6 +368,22 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     }
 
     @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        boolean result = super.causeFallDamage(distance, multiplier, source);
+        if (!this.level().isClientSide) {
+            for (Entity passenger : this.getPassengers()) {
+                passenger.resetFallDistance();
+            }
+        }
+        return result;
+    }
+
+    @Override
+    protected int calculateFallDamage(float distance, float multiplier) {
+        return distance <= 8.0F ? 0 : super.calculateFallDamage(distance - 5.0F, multiplier);
+    }
+
+    @Override
     public double getPassengersRidingOffset() {
         return SEAT_HEIGHT;
     }
@@ -495,7 +511,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
 
     @Override
     protected float getRiddenSpeed(Player player) {
-        return (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED) * (player.isSprinting() ? 1.25F : 1.0F);
+        return (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.5F * (player.isSprinting() ? 1.25F : 1.0F);
     }
 
     protected void doPlayerRide(Player player) {
@@ -726,6 +742,10 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         super.tick();
         if (this.level().isClientSide) {
             this.idleAnimationState.animateWhen(!this.isDeadOrDying(), this.tickCount);
+        } else {
+            for (Entity passenger : this.getPassengers()) {
+                passenger.fallDistance = 0.0F;
+            }
         }
     }
 
