@@ -184,6 +184,8 @@ public class Beldam extends AbstractGOCultist implements RangedAttackMob, ICulti
     public void aiStep() {
         if (!this.level().isClientSide && this.isAlive()) {
             this.healRaidersGoal.decrementCooldown();
+            this.attackPlayersGoal.setCanAttack(this.healRaidersGoal.getCooldown() <= 0);
+            this.setAggressive(this.getTarget() != null);
 
             if (this.isDrinkingPotion()) {
                 if (this.usingTime-- <= 0) {
@@ -501,10 +503,11 @@ public class Beldam extends AbstractGOCultist implements RangedAttackMob, ICulti
         }
 
         @Override
-        public boolean canContinueToUse() { return canUse() || !this.beldam.getNavigation().isDone(); }
+        public boolean canContinueToUse() { return this.canUse(); }
 
         @Override
         public void stop() {
+            this.beldam.getNavigation().stop();
             this.target = null;
             this.seeTime = 0;
             this.attackTime = -1;
