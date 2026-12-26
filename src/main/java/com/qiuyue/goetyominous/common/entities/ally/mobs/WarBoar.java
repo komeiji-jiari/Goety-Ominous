@@ -577,7 +577,6 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
                     stack.shrink(1);
                 }
                 this.gameEvent(GameEvent.EAT, this);
-                this.eat(this.level(), stack);
                 if (this.level() instanceof ServerLevel serverLevel) {
                     for (int i = 0; i < 7; ++i) {
                         double d0 = this.random.nextGaussian() * 0.02D;
@@ -808,6 +807,10 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         if (this.isPersistenceRequired()) {
             zw.setPersistenceRequired();
         }
+        for (MobEffectInstance effect : this.getActiveEffects()) {
+            zw.addEffect(new MobEffectInstance(effect));
+        }
+        zw.setNoAi(this.isNoAi());
         zw.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
         ForgeEventFactory.onLivingConvert(this, zw);
         this.discard();

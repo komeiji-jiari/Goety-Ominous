@@ -1,5 +1,6 @@
 package com.qiuyue.goetyominous.common.events;
 
+import com.Polarice3.Goety.api.entities.IOwned;
 import com.Polarice3.Goety.common.entities.ally.HoglinServant;
 import com.Polarice3.Goety.common.ritual.RitualRequirements;
 import com.qiuyue.goetyominous.GoetyOminous;
@@ -15,12 +16,15 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.LogicalSide;
@@ -31,6 +35,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 public class HoglinServantAscensionEvents {
     public static final String KEY_UNLOCKED = "WarBoarAscension";
     public static final String KEY_DAMAGE = "WarBoarAscensionDamage";
+    public static final String KEY_READY = "WarBoarAscensionReady";
 
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
@@ -54,6 +59,7 @@ public class HoglinServantAscensionEvents {
             if (!unlocked && !hoglin.isBaby()) {
                 data.putBoolean(KEY_UNLOCKED, true);
                 data.putInt(KEY_DAMAGE, 0);
+                data.putBoolean(KEY_READY, false);
             }
             hoglin.heal(10.0F);
             hoglin.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 6000, 0));
@@ -69,6 +75,7 @@ public class HoglinServantAscensionEvents {
             }
             data.putBoolean(KEY_UNLOCKED, false);
             data.putInt(KEY_DAMAGE, 0);
+            data.putBoolean(KEY_READY, false);
             hoglin.playSound(SoundEvents.PIGLIN_JEALOUS, 1.0F, 1.0F);
         }
         event.setCancellationResult(InteractionResult.SUCCESS);
@@ -86,15 +93,60 @@ public class HoglinServantAscensionEvents {
         int dealt = (int) Math.ceil(event.getAmount());
         if (dealt <= 0) return;
         int max = MobsConfig.WarBoarEvolutionDamage.get();
-        int total = Math.min(data.getInt(KEY_DAMAGE) + dealt, max);
+        int prev = data.getInt(KEY_DAMAGE);
+        int total = Math.min(prev + dealt, max);
         data.putInt(KEY_DAMAGE, total);
-        if (total >= max && !hoglin.isBaby()) {
-            LivingEntity owner = hoglin.getTrueOwner();
-            if (!(owner instanceof Player player)
-                    || RitualRequirements.canSummon(hoglin.level(), player, ModEntityTypes.WARBOAR.get())) {
-                ascend(hoglin);
+        if (prev < max && total >= max && !hoglin.isBaby() && !data.getBoolean(KEY_READY)) {
+            if (!tryAscend(hoglin, true)) {
+                data.putBoolean(KEY_READY, true);
             }
         }
+    }
+
+    @SubscribeEvent
+    public static void onLivingTick(LivingEvent.LivingTickEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (entity.level().isClientSide) return;
+        if (!(entity instanceof HoglinServant hoglin)) return;
+        if (hoglin.tickCount % 20 != 0) return;
+        if (hoglin.isBaby()) return;
+        CompoundTag data = hoglin.getPersistentData();
+        if (!data.getBoolean(KEY_UNLOCKED)) return;
+        if (data.getInt(KEY_DAMAGE) < MobsConfig.WarBoarEvolutionDamage.get()) return;
+        if (!data.getBoolean(KEY_READY)) {
+            if (!tryAscend(hoglin, true)) {
+                data.putBoolean(KEY_READY, true);
+            }
+        } else {
+            tryAscend(hoglin, false);
+        }
+    }
+
+    private static boolean tryAscend(HoglinServant hoglin, boolean notify) {
+        if (!(hoglin.level() instanceof ServerLevel serverLevel)) return false;
+        LivingEntity owner = hoglin.getTrueOwner();
+        if (owner instanceof Player player) {
+            boolean allowed = notify
+                    ? RitualRequirements.canSummon(serverLevel, player, ModEntityTypes.WARBOAR.get())
+                    : canAscendSilently(serverLevel, player);
+            if (!allowed) return false;
+        }
+        ascend(hoglin);
+        return true;
+    }
+
+    private static boolean canAscendSilently(ServerLevel level, Player player) {
+        WarBoar probe = ModEntityTypes.WARBOAR.get().create(level);
+        if (probe == null) return true;
+        int count = 0;
+        for (ServerLevel other : level.getServer().getAllLevels()) {
+            for (Entity entity : other.getAllEntities()) {
+                if (!(entity instanceof IOwned servant)) continue;
+                if (!probe.summonPredicate().test(entity) || servant.getTrueOwner() != player) continue;
+                ++count;
+            }
+        }
+        return count < probe.getSummonLimit(player);
     }
 
     private static void ascend(HoglinServant hoglin) {
@@ -113,6 +165,10 @@ public class HoglinServantAscensionEvents {
             boar.setCustomNameVisible(hoglin.isCustomNameVisible());
         }
         boar.setHealth(boar.getMaxHealth());
+        for (MobEffectInstance effect : hoglin.getActiveEffects()) {
+            boar.addEffect(new MobEffectInstance(effect));
+        }
+        boar.setNoAi(hoglin.isNoAi());
         if (hoglin.isPersistenceRequired()) {
             boar.setPersistenceRequired();
         }
@@ -121,6 +177,7 @@ public class HoglinServantAscensionEvents {
         if (hoglinTag.getBoolean("IsImmuneToZombification")) {
             boar.setImmuneToZombification(true);
         }
+        ForgeEventFactory.onLivingConvert(hoglin, boar);
         hoglin.discard();
         serverLevel.addFreshEntity(boar);
         serverLevel.sendParticles(ParticleTypes.FLASH, boar.getX(), boar.getY() + 1.0D, boar.getZ(),

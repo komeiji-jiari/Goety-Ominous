@@ -805,6 +805,14 @@ public class ModEntityTypes {
                     .clientTrackingRange(10)
                     .build(MOD_ID + ":zwarboar"));
 
+    public static final RegistryObject<EntityType<HowlingBehemoth>> HOWLING_BEHEMOTH = ENTITY_TYPES.register(
+            "howling_behemoth",
+            () -> EntityType.Builder.of(HowlingBehemoth::new, MobCategory.MONSTER)
+                    .fireImmune()
+                    .sized(4.0F, 5.4F)
+                    .clientTrackingRange(10)
+                    .build(MOD_ID + ":howling_behemoth"));
+
     public static final RegistryObject<EntityType<Guzzler>> GUZZLER = ENTITY_TYPES.register(
             "guzzler",
             () -> EntityType.Builder.of(Guzzler::new, MobCategory.MISC)

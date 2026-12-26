@@ -61,6 +61,7 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Boolean> RaidCaptainDropsOminousBottle;
     public static final ForgeConfigSpec.ConfigValue<Boolean> RaidOmen;
     public static final ForgeConfigSpec.ConfigValue<Boolean> ProtectTrialChambers;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> MonstrosityLeafBreak;
     public static final ForgeConfigSpec.ConfigValue<Integer> CultStatueBindLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> CultStatueReviveCost;
     public static final ForgeConfigSpec.ConfigValue<Boolean> GrimMonarchBossBar;
@@ -224,6 +225,9 @@ public class MobsConfig {
         ProtectTrialChambers = BUILDER
                 .comment("Whether trial chamber structures are protected from worldgen features replacing their solid blocks (Default: true)")
                 .define("protectTrialChambers", true);
+        MonstrosityLeafBreak = BUILDER
+                .comment("Whether Howling Behemoths break leaves and certain blocks if mob griefing is enabled (Default: true)")
+                .define("monstrosityLeafBreak", true);
         BUILDER.pop();
         BUILDER.push("Cult Statue");
         CultStatueBindLimit = BUILDER
