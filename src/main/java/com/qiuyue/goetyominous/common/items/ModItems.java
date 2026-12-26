@@ -653,10 +653,6 @@ public class ModItems {
             "zwarboar_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.ZWARBOAR, 0xB0524A, 0x3B1A16, egg()));
 
-    public static final RegistryObject<ForgeSpawnEggItem> HOWLING_BEHEMOTH_SPAWN_EGG = ITEMS.register(
-            "howling_behemoth_spawn_egg",
-            () -> new ForgeSpawnEggItem(ModEntityTypes.HOWLING_BEHEMOTH, 0x4A5560, 0x31D0BE, egg()));
-
     public static final RegistryObject<ForgeSpawnEggItem> GUZZLER_BOSS_SPAWN_EGG = ITEMS.register(
             "guzzler_boss_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.GUZZLER_BOSS, 0xD9A066, 0x8B1A1A, egg()));

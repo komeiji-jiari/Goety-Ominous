@@ -243,9 +243,6 @@ public class ModModelLayers {
         event.registerLayerDefinition(WarBoarModel.LAYER_LOCATION,
                 WarBoarModel::createBodyLayer);
 
-        event.registerLayerDefinition(HowlingBehemothModel.LAYER_LOCATION,
-                HowlingBehemothModel::createBodyLayer);
-
         event.registerLayerDefinition(GuzzlerModel.LAYER_LOCATION,
                 GuzzlerModel::createBodyLayer);
 
@@ -626,9 +623,6 @@ public class ModModelLayers {
 
         event.registerEntityRenderer(ModEntityTypes.ZWARBOAR.get(),
                 ZWarBoarRenderer::new);
-
-        event.registerEntityRenderer(ModEntityTypes.HOWLING_BEHEMOTH.get(),
-                HowlingBehemothRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.GUZZLER.get(), context -> new GuzzlerRenderer<>(context));
 
