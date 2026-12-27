@@ -87,7 +87,7 @@ public class PiglinBannerLoomGoal extends Goal {
             ++this.workTick;
             if (this.workTick > 100) {
                 this.piglin.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-                ItemStack result = this.piglin.getLeaderBannerInstance();
+                ItemStack result = this.piglin.getLeaderBannerWithNameInstance();
                 ItemEntity itementity = new ItemEntity(this.piglin.level(),
                         (double) ((float) this.loom.getX() + 0.5F),
                         (double) ((float) this.loom.getY() + 1.0F),
