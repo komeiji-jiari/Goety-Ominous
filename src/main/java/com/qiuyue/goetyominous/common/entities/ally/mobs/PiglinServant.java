@@ -4,7 +4,10 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 
 import com.Polarice3.Goety.common.items.equipment.HammerItem;
+import com.Polarice3.Goety.utils.ItemHelper;
+import com.qiuyue.goetyominous.common.entities.ai.PiglinBannerLoomGoal;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadWanderGoal;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.config.AttributesConfig;
 import com.qiuyue.goetyominous.config.MobsConfig;
@@ -17,7 +20,10 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -95,7 +101,8 @@ public class PiglinServant extends AbstractPiglinServant implements CrossbowAtta
                 return PiglinServant.this.isBaby() && super.canUse();
             }
         });
-        this.goalSelector.addGoal(8, new com.Polarice3.Goety.common.entities.ally.Summoned.WanderGoal<>(this, 0.6D));
+        this.goalSelector.addGoal(7, new PiglinBannerLoomGoal(this));
+        this.goalSelector.addGoal(8, new PiglinSquadWanderGoal<>(this, 0.6D));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 15.0F, 1.0F));
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 15.0F));
     }
@@ -447,9 +454,15 @@ public class PiglinServant extends AbstractPiglinServant implements CrossbowAtta
             }
             ItemStack stack = this.getItemBySlot(slot);
             if (!stack.isEmpty()) {
+                if (slot == EquipmentSlot.HEAD && stack.is(ItemTags.BANNERS)) {
+                    forger.setItemSlot(EquipmentSlot.HEAD, stack.copy());
+                    forger.setGuaranteedDrop(EquipmentSlot.HEAD);
+                    continue;
+                }
                 this.spawnAtLocation(stack.copy());
             }
         }
+        forger.setLeader(this.getLeader());
         this.discard();
         serverLevel.addFreshEntity(forger);
         serverLevel.sendParticles(ParticleTypes.FLASH,
@@ -481,6 +494,7 @@ public class PiglinServant extends AbstractPiglinServant implements CrossbowAtta
             }
         }
         brute.setGuaranteedDrop(EquipmentSlot.MAINHAND);
+        brute.setLeader(this.getLeader());
 
         boolean immune = this.isImmuneToZombification();
 
@@ -498,6 +512,37 @@ public class PiglinServant extends AbstractPiglinServant implements CrossbowAtta
 
     public boolean startRiding(Entity p_34701_, boolean p_34702_) {
         return super.startRiding(p_34701_, p_34702_);
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (this.getTrueOwner() != null && player.getUUID().equals(this.getTrueOwner().getUUID())) {
+            if (!this.isBaby() && hand == InteractionHand.MAIN_HAND && stack.is(ItemTags.BANNERS)
+                    && this.getMainHandItem().isEmpty()) {
+                if (!this.hasLeaderBannerPattern()) {
+                    this.playSound(SoundEvents.PIGLIN_JEALOUS, 1.0F, 1.0F);
+                    return InteractionResult.FAIL;
+                }
+                if (!ItemHelper.sameBanner(stack, this.getBannerPatternInstance())) {
+                    if (!this.level().isClientSide) {
+                        this.setItemSlot(EquipmentSlot.MAINHAND, stack.copyWithCount(1));
+                        if (!player.getAbilities().instabuild) {
+                            stack.shrink(1);
+                        }
+                        this.playSound(SoundEvents.ITEM_PICKUP, 1.0F, 1.0F);
+                    }
+                    return InteractionResult.SUCCESS;
+                }
+            } else if (player.getMainHandItem().isEmpty() && player.isShiftKeyDown()
+                    && this.getMainHandItem().is(ItemTags.BANNERS)) {
+                ItemStack banner = this.getItemBySlot(EquipmentSlot.MAINHAND);
+                this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+                this.dropEquipment(EquipmentSlot.MAINHAND, banner);
+                return InteractionResult.SUCCESS;
+            }
+        }
+        return super.mobInteract(player, hand);
     }
 
     protected SoundEvent getAmbientSound() {

@@ -80,6 +80,7 @@ public class StrongPiglinBruteServant extends PiglinBruteServant {
                     }
                     if (this.isImmuneToZombification()) elite.setImmuneToZombification(true);
                     elite.setGuaranteedDrop(EquipmentSlot.MAINHAND);
+                    elite.setLeader(this.getLeader());
 
                     this.discard();
                     ((ServerLevel) this.level()).addFreshEntity(elite);
@@ -99,9 +100,11 @@ public class StrongPiglinBruteServant extends PiglinBruteServant {
         zombified.copyTrueOwner(this);
         zombified.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
         this.copyConversionRotation(zombified);
+        this.copyLeaderBannerTo(zombified);
         zombified.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
         zombified.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(this.blockPosition()),
                 MobSpawnType.CONVERSION, null, null);
+        this.keepLeaderBannerDrop(zombified);
         ForgeEventFactory.onLivingConvert(this, zombified);
         this.discard();
         serverLevel.addFreshEntity(zombified);

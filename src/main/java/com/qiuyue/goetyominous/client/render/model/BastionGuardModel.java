@@ -28,7 +28,7 @@ import org.joml.Vector3f;
 import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
-public class BastionGuardModel<T extends Mob> extends HierarchicalModel<T> {
+public class BastionGuardModel<T extends Mob> extends HierarchicalModel<T> implements BannerHeadModel {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
 			new ResourceLocation(GoetyOminous.MOD_ID, "bastion_guard"), "main");
 	private static final Vector3f ANIMATION_VECTOR = new Vector3f();
@@ -49,6 +49,13 @@ public class BastionGuardModel<T extends Mob> extends HierarchicalModel<T> {
 	private final ModelPart LeftLeg;
 	private List<ModelPart> animationParts;
 	private float[] poseSnapshot;
+
+	@Override
+	public void translateToBannerHead(PoseStack poseStack) {
+		this.root.translateAndRotate(poseStack);
+		this.Body.translateAndRotate(poseStack);
+		this.head.translateAndRotate(poseStack);
+	}
 
 	public BastionGuardModel(ModelPart root) {
 		this.root = root.getChild("root");

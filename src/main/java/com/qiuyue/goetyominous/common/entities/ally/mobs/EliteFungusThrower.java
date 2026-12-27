@@ -233,6 +233,7 @@ public class EliteFungusThrower extends FungusThrower {
             if (!stack.isEmpty()) zombie.setItemSlot(slot, stack.copy());
         }
         zombie.setGuaranteedDrop(EquipmentSlot.CHEST);
+        this.keepLeaderBannerDrop(zombie);
         ForgeEventFactory.onLivingConvert(this, zombie);
         this.discard();
         serverLevel.addFreshEntity(zombie);

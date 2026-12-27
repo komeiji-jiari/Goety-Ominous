@@ -1,6 +1,7 @@
 package com.qiuyue.goetyominous.client.render;
 
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.client.render.layer.PiglinBannerHeadLayer;
 import com.qiuyue.goetyominous.client.render.model.PiglinForgerModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -16,6 +17,7 @@ public class ZPiglinForgerRenderer extends LivingEntityRenderer<Mob, PiglinForge
 
     public ZPiglinForgerRenderer(EntityRendererProvider.Context context) {
         super(context, new PiglinForgerModel<>(context.bakeLayer(PiglinForgerModel.LAYER_LOCATION)), 0.5F);
+        this.addLayer(new PiglinBannerHeadLayer<>(this, context));
     }
 
     @Override

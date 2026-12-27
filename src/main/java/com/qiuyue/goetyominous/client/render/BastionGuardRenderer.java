@@ -1,6 +1,7 @@
 package com.qiuyue.goetyominous.client.render;
 
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.client.render.layer.PiglinBannerHeadLayer;
 import com.qiuyue.goetyominous.client.render.model.BastionGuardModel;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.ZBastionGuardServant;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
@@ -20,6 +21,7 @@ public class BastionGuardRenderer<T extends Mob> extends MobRenderer<T, BastionG
 
     public BastionGuardRenderer(EntityRendererProvider.Context context) {
         super(context, new BastionGuardModel<>(context.bakeLayer(BastionGuardModel.LAYER_LOCATION)), 0.5F);
+        this.addLayer(new PiglinBannerHeadLayer<>(this, context));
     }
 
     @Override

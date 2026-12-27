@@ -12,6 +12,10 @@ import com.Polarice3.Goety.utils.ColorUtil;
 import com.Polarice3.Goety.utils.CuriosFinder;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.qiuyue.goetyominous.common.entities.ai.CenteredGroundNavigation;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadFollowGoal;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadHelper;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadWanderGoal;
 import com.qiuyue.goetyominous.common.entities.hostile.ZWarBoar;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.common.items.BoarArmorItem;
@@ -22,6 +26,7 @@ import com.qiuyue.goetyominous.config.MobsConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -364,9 +369,43 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         this.goalSelector.addGoal(1, new WarBoarChargeGoal());
         this.goalSelector.addGoal(2, new WarBoarStompGoal());
         this.goalSelector.addGoal(3, new WarBoarMeleeGoal());
-        this.goalSelector.addGoal(8, new Summoned.WanderGoal<>(this, 0.6D));
+        this.goalSelector.addGoal(8, new PiglinSquadWanderGoal<>(this, 0.6D));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 8.0F));
+    }
+
+    @Override
+    public void followGoal() {
+        this.goalSelector.addGoal(5, new PiglinSquadFollowGoal(this, this.getFollowSpeed(), 10.0F, 2.0F));
+    }
+
+    @Override
+    public void setCommandPosEntity(@Nullable LivingEntity living) {
+        if (PiglinSquadHelper.tryJoinFromCommand(this, living, false)) {
+            return;
+        }
+        super.setCommandPosEntity(living);
+    }
+
+    @Override
+    public void setCommandPosEntityOrder(LivingEntity living) {
+        if (PiglinSquadHelper.tryJoinFromCommand(this, living, true)) {
+            return;
+        }
+        super.setCommandPosEntity(living);
+    }
+
+    @Override
+    public void updateMoveMode(Player player) {
+        AbstractPiglinServant leader = PiglinSquadHelper.getLeader(this);
+        if (leader != null) {
+            player.displayClientMessage(Component.translatable("info.goety.servant.removeLeader",
+                    this.getDisplayName(), leader.getDisplayName()), true);
+            PiglinSquadHelper.setLeader(this, null);
+            this.playSound(SoundEvents.ZOMBIE_VILLAGER_CONVERTED, 1.0F, 1.0F);
+        } else {
+            super.updateMoveMode(player);
+        }
     }
 
     @Override
@@ -746,6 +785,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     @Override
     public void tick() {
         super.tick();
+        PiglinSquadHelper.tickFollower(this);
         if (this.level().isClientSide) {
             this.idleAnimationState.animateWhen(!this.isDeadOrDying(), this.tickCount);
         } else {

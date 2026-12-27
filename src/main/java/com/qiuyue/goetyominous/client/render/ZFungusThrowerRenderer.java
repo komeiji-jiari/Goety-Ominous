@@ -2,6 +2,7 @@ package com.qiuyue.goetyominous.client.render;
 
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.client.init.ModEntityLayers;
+import com.qiuyue.goetyominous.client.render.layer.PiglinBannerHeadLayer;
 import com.qiuyue.goetyominous.client.render.model.ZFungusThrowerServantModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
@@ -21,6 +22,7 @@ public class ZFungusThrowerRenderer extends HumanoidMobRenderer<Mob, ZFungusThro
                 new net.minecraft.client.model.HumanoidModel<>(context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.ZOMBIFIED_PIGLIN_INNER_ARMOR)),
                 new net.minecraft.client.model.HumanoidModel<>(context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.ZOMBIFIED_PIGLIN_OUTER_ARMOR)),
                 context.getModelManager()));
+        this.addLayer(new PiglinBannerHeadLayer<>(this, context));
     }
 
     @Override

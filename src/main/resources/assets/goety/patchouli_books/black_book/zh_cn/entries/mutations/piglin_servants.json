@@ -140,6 +140,35 @@
       "item": "goety:snap_warts",
       "title": "停止训练",
       "text": "有时候出于一些原因，你不想让你的猪灵升级。通过喂食他们砰砰疣，即可永久暂停猪灵仆从的升级进度并移除所有点数。注意的是，这个操作是不可逆的。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:black_banner",
+      "anchor": "banner",
+      "title": "注册个人旗帜",
+      "text": "就像灾厄村民们，猪灵也可以在战斗时高举你的部族旗帜。要注册个人旗帜，只需放下一面旗帜，再手持魔杖或法杖右键它。记得先确认杖上没有选用会对方块生效的法术，譬如$(l:goety:focuses/geomancy/pulverize_focus)瓦解聚晶$()的法术。"
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "部族首领",
+      "entity": "goetyominous:piglin_hunter_servant{HandItems:[{Count:1,id:\"minecraft:crossbow\"},{}], ArmorItems:[{},{},{},{Count:1,id:\"minecraft:black_banner\"}]}",
+      "scale": 0.5,
+      "text": "猪灵猎手等猪灵都能担任部族首领。但并非所有猪灵都能成为首领。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "把你的个人旗帜交给一名猪灵，让其成为一名部族首领。用$(l:goety:focuses/command_focus)命令聚晶$()或$(l:goety:focuses/order_focus)敕令聚晶$()指挥其他猪灵前往首领身边，他们便会转而跟随首领。某些与猪灵相关的生物，如疣猪兽或者战猪，也能这样编入队伍。改变队员的行为模式，即可让他停止跟随队长。空手右键队长，他便会丢下旗帜。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:golden_chest",
+      "text": "除了普通箱子，猪灵们还能再绑定一个黄金箱子。他们会优先把战利品存进黄金箱子，且不会从中取走任何物品。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:soul_healer",
+      "title": "饰品",
+      "text": "猪灵在你的手下也学会了额外的本领用来武装自己。手持饰品右键猪灵即可为他装备，手持木棍右键他则可取下饰品。"
     }
   ]
 }

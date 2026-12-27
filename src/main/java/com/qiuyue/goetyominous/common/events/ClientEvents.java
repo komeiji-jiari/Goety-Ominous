@@ -4,6 +4,7 @@ import com.Polarice3.Goety.client.particles.GatheringParticle;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.client.particle.*;
 import com.qiuyue.goetyominous.client.render.ChasseurArrowRenderer;
+import com.qiuyue.goetyominous.client.render.block.GoldenChestRenderer;
 import com.qiuyue.goetyominous.client.render.block.PlushieBlockEntityRenderer;
 import com.qiuyue.goetyominous.client.render.projectile.QuadStarRenderer;
 import com.qiuyue.goetyominous.client.render.block.TrialSpawnerRenderer;
@@ -46,6 +47,8 @@ public class ClientEvents {
         event.registerEntityRenderer(ModEntityTypes.CHASSEUR_ARROW.get(), ChasseurArrowRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.QUAD_STAR.get(), QuadStarRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.PLUSHIE.get(), PlushieBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.GOLDEN_CHEST.get(), GoldenChestRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.GOLDEN_TRAPPED_CHEST.get(), GoldenChestRenderer::new);
         PlushieCurioRenderer.register();
         CuriosRendererRegistry.register(ModItems.NETHER_ETERNAL_CAULDRON.get(),
                 NetherEternalCauldronCurioRenderer::new);

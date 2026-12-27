@@ -8,6 +8,7 @@ import com.qiuyue.goetyominous.common.items.PlushieBlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HalfTransparentBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -64,6 +65,22 @@ public class ModBlocks {
 
     public static final RegistryObject<Block> GOLDEN_PIGLIN_STATUE =
             BLOCKS.register("golden_piglin_statue", GoldenPiglinStatueBlock::new);
+
+    public static final RegistryObject<Block> GOLDEN_CHEST = BLOCKS.register("golden_chest",
+            () -> new GoldenChestBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .instrument(NoteBlockInstrument.BELL)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.METAL)));
+
+    public static final RegistryObject<Block> TRAPPED_GOLDEN_CHEST = BLOCKS.register("trapped_golden_chest",
+            () -> new GoldenTrappedChestBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .instrument(NoteBlockInstrument.BELL)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.METAL)));
 
     public static final List<RegistryObject<PlushieBlock>> PLUSHIES = new ArrayList<>();
 

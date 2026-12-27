@@ -104,6 +104,7 @@ public class ElitePiglinHunterServant extends StrongPiglinHunterServant {
             ItemStack stack = this.getItemBySlot(slot);
             if (!stack.isEmpty()) zombified.setItemSlot(slot, stack.copy());
         }
+        this.keepLeaderBannerDrop(zombified);
         ForgeEventFactory.onLivingConvert(this, zombified);
         this.discard();
         serverLevel.addFreshEntity(zombified);

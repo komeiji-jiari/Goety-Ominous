@@ -325,6 +325,12 @@ public class ModItems {
     public static final RegistryObject<Item> GOLDEN_PIGLIN_STATUE = ITEMS.register("golden_piglin_statue",
             () -> new CultStatueBlockItem(ModBlocks.GOLDEN_PIGLIN_STATUE.get()));
 
+    public static final RegistryObject<Item> GOLDEN_CHEST = ITEMS.register("golden_chest",
+            () -> new GoldenChestBlockItem(ModBlocks.GOLDEN_CHEST.get()));
+
+    public static final RegistryObject<Item> TRAPPED_GOLDEN_CHEST = ITEMS.register("trapped_golden_chest",
+            () -> new GoldenChestBlockItem(ModBlocks.TRAPPED_GOLDEN_CHEST.get()));
+
     public static final RegistryObject<Item> WHIRLING_CAGE = ITEMS.register("whirling_cage",
             () -> new BlockItemBase(ModBlocks.WHIRLING_CAGE.get()));
 

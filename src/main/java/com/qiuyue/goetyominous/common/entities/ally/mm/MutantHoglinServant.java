@@ -11,6 +11,10 @@ import com.qiuyue.goetyominous.common.entities.ally.mm.goals.MutantHoglinServant
 import com.qiuyue.goetyominous.common.entities.ally.mm.goals.MutantHoglinServant.MutantHoglinKickAttackGoal;
 import com.qiuyue.goetyominous.common.entities.ally.mm.goals.MutantHoglinServant.MutantHoglinMeleeAttackGoal;
 import com.qiuyue.goetyominous.common.entities.ally.mm.goals.MutantHoglinServant.MutantHoglinStompAttackGoal;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadFollowGoal;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadHelper;
+import com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadWaterStrollGoal;
 import com.alexander.mutantmore.config.mutant_hoglin.MutantHoglinCommonConfig;
 
 import com.qiuyue.goetyominous.compat.mm.MmScreenShake;
@@ -25,6 +29,7 @@ import com.qiuyue.goetyominous.utils.ServantAllyUtil;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -357,7 +362,7 @@ public class MutantHoglinServant extends AbstractMutantServant implements Player
         this.goalSelector.addGoal(6, new ApproachTargetGoal(this, (Double)MutantHoglinCommonConfig.follow_target_wanted_distance.get(), (Double)MutantHoglinCommonConfig.following_movement_speed_multiplier.get(), true));
         this.goalSelector.addGoal(7, new LookAtTargetGoal(this));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 20.0F));
-        this.goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 1.0));
+        this.goalSelector.addGoal(8, new PiglinSquadWaterStrollGoal(this, 1.0));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Mob.class, 10.0F));
         this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(0, (new HurtByTargetGoal(this, new Class[0])).setUnseenMemoryTicks(6000));
@@ -369,6 +374,46 @@ public class MutantHoglinServant extends AbstractMutantServant implements Player
                 return this.mob.getBoundingBox().inflate((Double)MutantHoglinCommonConfig.follow_non_player_distance.get(), (Double)MutantHoglinCommonConfig.follow_non_player_distance.get(), (Double)MutantHoglinCommonConfig.follow_non_player_distance.get());
             }
         });
+    }
+
+    @Override
+    public void followGoal() {
+        this.goalSelector.addGoal(5, new PiglinSquadFollowGoal(this, this.getFollowSpeed(), 10.0F, 2.0F));
+    }
+
+    @Override
+    public void setCommandPosEntity(LivingEntity living) {
+        if (PiglinSquadHelper.tryJoinFromCommand(this, living, false)) {
+            return;
+        }
+        super.setCommandPosEntity(living);
+    }
+
+    @Override
+    public void setCommandPosEntityOrder(LivingEntity living) {
+        if (PiglinSquadHelper.tryJoinFromCommand(this, living, true)) {
+            return;
+        }
+        super.setCommandPosEntity(living);
+    }
+
+    @Override
+    public void updateMoveMode(Player player) {
+        AbstractPiglinServant leader = PiglinSquadHelper.getLeader(this);
+        if (leader != null) {
+            player.displayClientMessage(Component.translatable("info.goety.servant.removeLeader",
+                    this.getDisplayName(), leader.getDisplayName()), true);
+            PiglinSquadHelper.setLeader(this, null);
+            this.playSound(SoundEvents.ZOMBIE_VILLAGER_CONVERTED, 1.0F, 1.0F);
+        } else {
+            super.updateMoveMode(player);
+        }
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        PiglinSquadHelper.tickFollower(this);
     }
 
     public boolean shouldBeStationary() {

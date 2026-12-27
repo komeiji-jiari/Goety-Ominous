@@ -122,7 +122,7 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
         this.goalSelector.addGoal(2, new TravelerKickGoal<>(this));
         this.goalSelector.addGoal(4, new ExpeditionLootChestGoal<>(this));
         this.goalSelector.addGoal(6, new TravelerSitGoal<>(this));
-        this.goalSelector.addGoal(8, new com.Polarice3.Goety.common.entities.ally.Summoned.WanderGoal<>(this, 0.6D));
+        this.goalSelector.addGoal(8, new com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadWanderGoal<>(this, 0.6D));
         this.goalSelector.addGoal(9, new LookAtPlayerWhenIdleGoal(this, Player.class, 15.0F, 1.0F));
         this.goalSelector.addGoal(10, new LookAtPlayerWhenIdleGoal(this, Mob.class, 15.0F));
     }
@@ -180,10 +180,11 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
         if (this.isFollowing() || this.isStaying() || this.getTarget() != null) {
             return false;
         }
-        if (!this.hasUsableChestLink()) {
+        BlockPos chestPos = this.getUsableLootChestPos();
+        if (chestPos == null) {
             return false;
         }
-        return ExpeditionLootStorage.hasRoom(this.level(), this.getChestPos(), this.expeditionLoot);
+        return ExpeditionLootStorage.hasRoom(this.level(), chestPos, this.expeditionLoot);
     }
 
     @Override
@@ -292,9 +293,11 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
         zombified.setBaby(this.isBaby());
         zombified.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
         this.copyConversionRotation(zombified);
+        this.copyLeaderBannerTo(zombified);
         zombified.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
         zombified.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(this.blockPosition()),
                 MobSpawnType.CONVERSION, null, null);
+        this.keepLeaderBannerDrop(zombified);
         zombified.setItemSlot(EquipmentSlot.MAINHAND, this.getMainHandItem().copy());
         ForgeEventFactory.onLivingConvert(this, zombified);
         this.discard();

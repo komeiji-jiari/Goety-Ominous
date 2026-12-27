@@ -4,6 +4,7 @@ import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServan
 import com.qiuyue.goetyominous.common.explore.ExpeditionLootStorage;
 import com.qiuyue.goetyominous.common.explore.IExpeditionLootHolder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 
@@ -15,6 +16,16 @@ public class ExpeditionLootChestGoal<T extends AbstractPiglinServant & IExpediti
     }
 
     @Override
+    protected boolean findNearestBlock() {
+        BlockPos lootChestPos = this.piglin.getUsableLootChestPos();
+        if (lootChestPos != null) {
+            this.blockPos = lootChestPos;
+            return this.piglin.distanceToSqr((double) ((float) lootChestPos.getX() + 0.5F), (double) ((float) lootChestPos.getY() + 0.5F), (double) ((float) lootChestPos.getZ() + 0.5F)) <= (double) Mth.square(this.searchRange);
+        }
+        return super.findNearestBlock();
+    }
+
+    @Override
     public boolean canUse() {
         if (this.piglin.isFollowing() || this.piglin.isStaying()) {
             return false;
@@ -22,7 +33,7 @@ public class ExpeditionLootChestGoal<T extends AbstractPiglinServant & IExpediti
         if (!this.piglin.hasExpeditionLoot() || !this.piglin.hasUsableChestLink()) {
             return false;
         }
-        BlockPos chestPos = this.piglin.getChestPos();
+        BlockPos chestPos = this.piglin.getUsableLootChestPos();
         if (chestPos == null || this.getChest(this.piglin.level(), chestPos) == null) {
             return false;
         }

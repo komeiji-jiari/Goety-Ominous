@@ -140,6 +140,36 @@
       "item": "goety:snap_warts",
       "title": "Stop Training",
       "text": "Sometimes, for various reasons, you may not want your Piglins to upgrade. By feeding them Snap Warts, you can permanently halt a Piglin servant's upgrade progress and remove all accumulated points. Note that this action is irreversible."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:black_banner",
+      "anchor": "banner",
+      "title": "Registering a Personal Banner",
+      "text": "Like Illagers, Piglins can also raise your tribe's banner in battle. To register your own personal banner, simply place down a banner and right-click it with a Wand or Staff. Make sure the staff doesn't have a Block-based spell selected, such as $(l:goety:focuses/geomancy/pulverize_focus)Pulverize$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Tribe Leader",
+      "anchor": "captain",
+      "entity": "goetyominous:piglin_hunter_servant{HandItems:[{Count:1,id:\"minecraft:crossbow\"},{}], ArmorItems:[{},{},{},{Count:1,id:\"minecraft:black_banner\"}]}",
+      "scale": 0.5,
+      "text": "Piglins such as Piglin Hunter Servants can be made a Tribe Leader. However, not all Piglins can become Tribe Leaders."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Give one of your personal banners to a Piglin to make them a Tribe Leader. Using a $(l:goety:focuses/command_focus)Command$() / $(l:goety:focuses/order_focus)Order$() Focus to command other Piglins to a Tribe Leader will cause them to follow the Tribe Leader instead. Certain Piglin-related creatures, like Hoglins or War Boars, can also be brought into the group this way. Changing a follower's movement stance will stop them from following the Tribe Leader. Right-clicking on the Tribe Leader with an empty hand will cause them to drop their banner."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:golden_chest",
+      "text": "A Piglin can also register another chest aside from regular ones. When registered to this, Piglin will try to deposit any loot they have in this above their other chest and will not take items from it."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:soul_healer",
+      "title": "Charms",
+      "text": "Piglins under your command have also learned additional skills to arm themselves. Right-clicking on a Piglin with a charm will equip it to them, and right-clicking on them with a Stick will remove their charms."
     }
   ]
 }

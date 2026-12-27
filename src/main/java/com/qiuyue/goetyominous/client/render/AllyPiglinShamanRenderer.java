@@ -2,6 +2,7 @@ package com.qiuyue.goetyominous.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.client.render.layer.PiglinBannerHeadLayer;
 import com.qiuyue.goetyominous.client.render.model.AllyPiglinShamanModel;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.AllyPiglinShaman;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -20,6 +21,7 @@ public class AllyPiglinShamanRenderer extends MobRenderer<AllyPiglinShaman, Ally
     public AllyPiglinShamanRenderer(EntityRendererProvider.Context context) {
         super(context, new AllyPiglinShamanModel<>(context.bakeLayer(AllyPiglinShamanModel.LAYER_LOCATION)), 1.0F);
         this.addLayer(new AllyPiglinShamanGlowLayer(this));
+        this.addLayer(new PiglinBannerHeadLayer<>(this, context));
     }
 
     @Override

@@ -67,7 +67,7 @@ public class PiglinHunterServant extends AbstractPiglinServant implements Crossb
         super.registerGoals();
         this.goalSelector.addGoal(1, new HurtByTargetGoal(this));
         this.goalSelector.addGoal(2, new BackawayCrossbowGoal<>(this, 1.0D, 15.0F));
-        this.goalSelector.addGoal(8, new com.Polarice3.Goety.common.entities.ally.Summoned.WanderGoal<>(this, 0.6D));
+        this.goalSelector.addGoal(8, new com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadWanderGoal<>(this, 0.6D));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 15.0F, 1.0F));
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 15.0F));
     }
@@ -97,10 +97,12 @@ public class PiglinHunterServant extends AbstractPiglinServant implements Crossb
         zombified.copyTrueOwner(this);
         zombified.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
         this.copyConversionRotation(zombified);
+        this.copyLeaderBannerTo(zombified);
         zombified.setItemSlot(EquipmentSlot.MAINHAND, this.getMainHandItem().copy());
         zombified.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
         zombified.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(this.blockPosition()),
                 MobSpawnType.CONVERSION, null, null);
+        this.keepLeaderBannerDrop(zombified);
         ForgeEventFactory.onLivingConvert(this, zombified);
         this.discard();
         serverLevel.addFreshEntity(zombified);

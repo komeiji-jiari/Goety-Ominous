@@ -2,6 +2,7 @@ package com.qiuyue.goetyominous.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.client.render.layer.PiglinBannerHeadLayer;
 import com.qiuyue.goetyominous.client.render.model.PiglinForgerModel;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -21,6 +22,7 @@ public class PiglinEnchanterRenderer extends LivingEntityRenderer<Mob, PiglinFor
     public PiglinEnchanterRenderer(EntityRendererProvider.Context context) {
         super(context, new PiglinForgerModel<>(context.bakeLayer(PiglinForgerModel.LAYER_LOCATION)), 0.5F);
         this.addLayer(new PiglinEnchanterGlowLayer(this, GLOW));
+        this.addLayer(new PiglinBannerHeadLayer<>(this, context));
     }
 
     @Override

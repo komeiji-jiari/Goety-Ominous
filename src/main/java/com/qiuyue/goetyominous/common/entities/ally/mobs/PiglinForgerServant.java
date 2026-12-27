@@ -183,7 +183,7 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
         this.goalSelector.addGoal(14, new EquipWeaponGoal(this));
         this.goalSelector.addGoal(15, new LootOreGoal(this));
         this.goalSelector.addGoal(15, new LootPuttyGoal(this));
-        this.goalSelector.addGoal(16, new Summoned.WanderGoal<>(this, 0.6D));
+        this.goalSelector.addGoal(16, new com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadWanderGoal<>(this, 0.6D));
         this.goalSelector.addGoal(17, new LookAtPlayerGoal(this, Player.class, 15.0F, 1.0F));
         this.goalSelector.addGoal(18, new LookAtPlayerGoal(this, Mob.class, 15.0F));
     }
@@ -480,9 +480,11 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
         zombified.setBaby(this.isBaby());
         zombified.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
         this.copyConversionRotation(zombified);
+        this.copyLeaderBannerTo(zombified);
         zombified.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
         zombified.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(this.blockPosition()),
                 MobSpawnType.CONVERSION, null, null);
+        this.keepLeaderBannerDrop(zombified);
         ForgeEventFactory.onLivingConvert(this, zombified);
         this.discard();
         serverLevel.addFreshEntity(zombified);

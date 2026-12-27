@@ -37,5 +37,9 @@ public class ModTags {
         public static final TagKey<net.minecraft.world.level.block.Block> BLOCKS_WIND_CHARGE_EXPLOSIONS = TagKey.create(
                 Registries.BLOCK,
                 new ResourceLocation(GoetyOminous.MOD_ID, "blocks_wind_charge_explosions"));
+
+        public static final TagKey<net.minecraft.world.level.block.Block> GOLDEN_CHESTS = TagKey.create(
+                Registries.BLOCK,
+                new ResourceLocation(GoetyOminous.MOD_ID, "golden_chests"));
     }
 }

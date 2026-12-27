@@ -3,6 +3,8 @@ package com.qiuyue.goetyominous.common.init;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.blocks.PiglinMerchantSpawnerBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.CultStatueBlockEntity;
+import com.qiuyue.goetyominous.common.blocks.entities.GoldenChestBlockEntity;
+import com.qiuyue.goetyominous.common.blocks.entities.GoldenTrappedChestBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.HurricaneCoreBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.PlushieBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.WolfTotemBlockEntity;
@@ -61,6 +63,18 @@ public class ModBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             PlushieBlockEntity::new,
                             ModBlocks.plushieBlocks()).build(null));
+
+    public static final RegistryObject<BlockEntityType<GoldenChestBlockEntity>> GOLDEN_CHEST =
+            BLOCK_ENTITIES.register("golden_chest",
+                    () -> BlockEntityType.Builder.of(
+                            GoldenChestBlockEntity::new,
+                            ModBlocks.GOLDEN_CHEST.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<GoldenTrappedChestBlockEntity>> GOLDEN_TRAPPED_CHEST =
+            BLOCK_ENTITIES.register("trapped_golden_chest",
+                    () -> BlockEntityType.Builder.of(
+                            GoldenTrappedChestBlockEntity::new,
+                            ModBlocks.TRAPPED_GOLDEN_CHEST.get()).build(null));
 
     public static void register(IEventBus modEventBus) {
         BLOCK_ENTITIES.register(modEventBus);

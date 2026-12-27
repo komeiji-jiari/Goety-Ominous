@@ -6,6 +6,8 @@
   "refmap": "goetyominous.mixins.refmap.json",
   "mixins": [
     "IllagerSpawnerMixin",
+    "SummonedPiglinSquadJoinMixin",
+    "DarkWandPiglinSquadDisbandMixin",
     "MixinArrowFriendlyFire",
     "SnapFungusItemMixin",
     "BlastFungusItemMixin",

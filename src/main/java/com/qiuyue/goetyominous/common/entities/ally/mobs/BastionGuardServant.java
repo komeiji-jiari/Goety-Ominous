@@ -158,7 +158,7 @@ public class BastionGuardServant extends AbstractPiglinServant implements IShiel
     protected void registerGoals() {
         super.registerGoals();
         this.goalSelector.addGoal(1, new BastionGuardMeleeGoal(this));
-        this.goalSelector.addGoal(8, new Summoned.WanderGoal<>(this, 0.6D));
+        this.goalSelector.addGoal(8, new com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadWanderGoal<>(this, 0.6D));
     }
 
     @Override
@@ -189,9 +189,11 @@ public class BastionGuardServant extends AbstractPiglinServant implements IShiel
         zombified.copyTrueOwner(this);
         zombified.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
         this.copyConversionRotation(zombified);
+        this.copyLeaderBannerTo(zombified);
         zombified.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
         zombified.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(this.blockPosition()),
                 MobSpawnType.CONVERSION, null, null);
+        this.keepLeaderBannerDrop(zombified);
         zombified.setShield(this.hasShield());
         zombified.setShieldHealth(this.getShieldHealth());
         ForgeEventFactory.onLivingConvert(this, zombified);

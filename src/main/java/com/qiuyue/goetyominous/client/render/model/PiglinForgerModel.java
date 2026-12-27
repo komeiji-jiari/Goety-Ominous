@@ -22,7 +22,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
-public class PiglinForgerModel<T extends Entity> extends HierarchicalModel<T> {
+public class PiglinForgerModel<T extends Entity> extends HierarchicalModel<T> implements BannerHeadModel {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("goetyominous", "piglin_forger"), "main");
 	private final ModelPart root;
 	private final ModelPart Body;
@@ -36,6 +36,13 @@ public class PiglinForgerModel<T extends Entity> extends HierarchicalModel<T> {
 	private final ModelPart hammer;
 	private final ModelPart RightLeg;
 	private final ModelPart LeftLeg;
+
+	@Override
+	public void translateToBannerHead(PoseStack poseStack) {
+		this.root.translateAndRotate(poseStack);
+		this.Body.translateAndRotate(poseStack);
+		this.head.translateAndRotate(poseStack);
+	}
 
 	public PiglinForgerModel(ModelPart root) {
 		this.root = root.getChild("root");

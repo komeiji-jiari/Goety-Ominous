@@ -2,6 +2,7 @@ package com.qiuyue.goetyominous.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.client.render.layer.PiglinBannerHeadLayer;
 import com.qiuyue.goetyominous.client.render.model.EliteFungusThrowerModel;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -18,6 +19,7 @@ public class EliteFungusThrowerRenderer extends MobRenderer<Mob, EliteFungusThro
 
     public EliteFungusThrowerRenderer(EntityRendererProvider.Context context) {
         super(context, new EliteFungusThrowerModel<>(context.bakeLayer(EliteFungusThrowerModel.LAYER_LOCATION)), 0.5F);
+        this.addLayer(new PiglinBannerHeadLayer<>(this, context));
     }
 
     @Override

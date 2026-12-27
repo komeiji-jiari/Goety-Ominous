@@ -48,7 +48,7 @@ public class PiglinBruteServant extends AbstractPiglinServant {
         super.registerGoals();
         this.goalSelector.addGoal(1, new HurtByTargetGoal(this));
         this.goalSelector.addGoal(2, new com.Polarice3.Goety.common.entities.ai.ModMeleeAttackGoal(this, 1.0D, false));
-        this.goalSelector.addGoal(8, new com.Polarice3.Goety.common.entities.ally.Summoned.WanderGoal<>(this, 0.6D));
+        this.goalSelector.addGoal(8, new com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadWanderGoal<>(this, 0.6D));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 15.0F, 1.0F));
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 15.0F));
     }
@@ -103,6 +103,7 @@ public class PiglinBruteServant extends AbstractPiglinServant {
             }
             if (this.isImmuneToZombification()) stronger.setImmuneToZombification(true);
             stronger.setGuaranteedDrop(EquipmentSlot.MAINHAND);
+            stronger.setLeader(this.getLeader());
 
             this.discard();
             ((ServerLevel) this.level()).addFreshEntity(stronger);
@@ -143,9 +144,15 @@ public class PiglinBruteServant extends AbstractPiglinServant {
             }
             ItemStack stack = this.getItemBySlot(slot);
             if (!stack.isEmpty()) {
+                if (slot == EquipmentSlot.HEAD && stack.is(net.minecraft.tags.ItemTags.BANNERS)) {
+                    guard.setItemSlot(EquipmentSlot.HEAD, stack.copy());
+                    guard.setGuaranteedDrop(EquipmentSlot.HEAD);
+                    continue;
+                }
                 this.spawnAtLocation(stack.copy());
             }
         }
+        guard.setLeader(this.getLeader());
         this.discard();
         serverLevel.addFreshEntity(guard);
         serverLevel.sendParticles(ParticleTypes.FLASH,
@@ -161,9 +168,11 @@ public class PiglinBruteServant extends AbstractPiglinServant {
         zombified.copyTrueOwner(this);
         zombified.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
         this.copyConversionRotation(zombified);
+        this.copyLeaderBannerTo(zombified);
         zombified.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
         zombified.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(this.blockPosition()),
                 MobSpawnType.CONVERSION, null, null);
+        this.keepLeaderBannerDrop(zombified);
         ForgeEventFactory.onLivingConvert(this, zombified);
         this.discard();
         serverLevel.addFreshEntity(zombified);

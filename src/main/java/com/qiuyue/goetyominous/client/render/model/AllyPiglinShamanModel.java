@@ -22,12 +22,23 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
-public class AllyPiglinShamanModel<T extends AllyPiglinShaman> extends HierarchicalModel<T> {
+public class AllyPiglinShamanModel<T extends AllyPiglinShaman> extends HierarchicalModel<T> implements BannerHeadModel {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
 			new ResourceLocation(GoetyOminous.MOD_ID, "piglin_shaman"), "main");
 	private final ModelPart root;
 	private final ModelPart rootBone;
 	private final ModelPart head;
+
+	@Override
+	public void translateToBannerHead(PoseStack poseStack) {
+		this.root.translateAndRotate(poseStack);
+		this.rootBone.translateAndRotate(poseStack);
+		ModelPart bodyKnife = this.rootBone.getChild("body+knife");
+		bodyKnife.translateAndRotate(poseStack);
+		ModelPart body = bodyKnife.getChild("body");
+		body.translateAndRotate(poseStack);
+		this.head.translateAndRotate(poseStack);
+	}
 
 	public AllyPiglinShamanModel(ModelPart root) {
 		this.root = root;

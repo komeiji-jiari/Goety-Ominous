@@ -101,7 +101,7 @@ public class PiglinAlchemistServant extends AbstractPiglinServant implements Alc
         this.goalSelector.addGoal(2, new AlchemistBowAttackGoal<>(this));
         this.goalSelector.addGoal(3, new AlchemistHealArrowGoal(this));
         this.goalSelector.addGoal(3, new AlchemistPotionSupportGoal(this));
-        this.goalSelector.addGoal(8, new com.Polarice3.Goety.common.entities.ally.Summoned.WanderGoal<>(this, 0.6D));
+        this.goalSelector.addGoal(8, new com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadWanderGoal<>(this, 0.6D));
         this.goalSelector.addGoal(9, new LookAtPlayerWhenIdleGoal(this, net.minecraft.world.entity.player.Player.class, 15.0F, 1.0F));
         this.goalSelector.addGoal(10, new LookAtPlayerWhenIdleGoal(this, Mob.class, 15.0F));
     }
@@ -369,9 +369,11 @@ public class PiglinAlchemistServant extends AbstractPiglinServant implements Alc
         zombified.setBaby(this.isBaby());
         zombified.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
         this.copyConversionRotation(zombified);
+        this.copyLeaderBannerTo(zombified);
         zombified.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
         zombified.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(this.blockPosition()),
                 MobSpawnType.CONVERSION, null, null);
+        this.keepLeaderBannerDrop(zombified);
         zombified.setItemSlot(EquipmentSlot.MAINHAND, this.getMainHandItem().copy());
         zombified.copyBeltFrom(this);
         ForgeEventFactory.onLivingConvert(this, zombified);

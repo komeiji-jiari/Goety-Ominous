@@ -257,7 +257,7 @@ public class AllyPiglinShaman extends AbstractPiglinServant {
         this.goalSelector.addGoal(5, new ThrowPotionGoal());
         this.goalSelector.addGoal(6, new FelBoltRangedGoal());
         this.goalSelector.addGoal(7, new ApproachGoal());
-        this.goalSelector.addGoal(8, new com.Polarice3.Goety.common.entities.ally.Summoned.WanderGoal<>(this, 0.6D));
+        this.goalSelector.addGoal(8, new com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadWanderGoal<>(this, 0.6D));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
     }
@@ -860,7 +860,7 @@ public class AllyPiglinShaman extends AbstractPiglinServant {
 
     @Override
     public void followGoal() {
-        this.goalSelector.addGoal(5, new com.Polarice3.Goety.common.entities.ally.Summoned.FollowOwnerGoal<>(this, this.getFollowSpeed(), 10.0F, 2.0F) {
+        this.goalSelector.addGoal(5, new com.qiuyue.goetyominous.common.entities.ally.neutral.PiglinSquadFollowGoal(this, this.getFollowSpeed(), 10.0F, 2.0F) {
             @Override
             protected boolean canTeleport() {
                 return true;

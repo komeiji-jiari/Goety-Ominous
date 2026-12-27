@@ -1,6 +1,7 @@
 package com.qiuyue.goetyominous.client.render.model;
 
 import com.Polarice3.Goety.client.render.model.ZPiglinModel;
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.ZFungusThrower;
 import com.qiuyue.goetyominous.common.entities.hostile.piglin.ZHostileFungusThrower;
 import net.minecraft.client.model.geom.ModelPart;
@@ -9,12 +10,17 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
-public class ZFungusThrowerServantModel<T extends Mob> extends ZPiglinModel<T> {
+public class ZFungusThrowerServantModel<T extends Mob> extends ZPiglinModel<T> implements BannerHeadModel {
     private final FungusThrowerPiglinAnimator animator;
 
     public ZFungusThrowerServantModel(ModelPart root) {
         super(root);
         this.animator = new FungusThrowerPiglinAnimator(this);
+    }
+
+    @Override
+    public void translateToBannerHead(PoseStack poseStack) {
+        this.getHead().translateAndRotate(poseStack);
     }
 
     @Override
