@@ -142,6 +142,10 @@ public class AttributesConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> GrimMonarchDamageCap;
     public static final ForgeConfigSpec.ConfigValue<Double> GrimMonarchEchoHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> GrimMonarchEchoDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> GraveColossusHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> GraveColossusArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> GraveColossusDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> GraveColossusFollowRange;
 
     static {
         BUILDER.push("Servants Attributes");
@@ -501,6 +505,16 @@ public class AttributesConfig {
                 .defineInRange("killerBunnyServantDamage", 8.0D, 0.0D, Double.MAX_VALUE);
         KillerBunnyServantArmor = BUILDER.comment("How much natural Armor a Killer Bunny Servant has (Default: 8.0)")
                 .defineInRange("killerBunnyServantArmor", 8.0D, 0.0D, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Grave Colossus");
+        GraveColossusHealth = BUILDER.comment("How much Max Health Grave Colossi have (Default: 250.0)")
+                .defineInRange("graveColossusHealth", 250.0D, 1.0D, Double.MAX_VALUE);
+        GraveColossusArmor = BUILDER.comment("How much natural Armor Grave Colossi have (Default: 0.0)")
+                .defineInRange("graveColossusArmor", 0.0D, 0.0D, Double.MAX_VALUE);
+        GraveColossusDamage = BUILDER.comment("How much damage Grave Colossi deal (Default: 16.0)")
+                .defineInRange("graveColossusDamage", 16.0D, 1.0D, Double.MAX_VALUE);
+        GraveColossusFollowRange = BUILDER.comment("How far Grave Colossi target enemies (Default: 32.0)")
+                .defineInRange("graveColossusFollowRange", 32.0D, 0.0D, Double.MAX_VALUE);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

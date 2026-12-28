@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "goetyominous:leapkelp",
+    "goetyominous:grave_colossus",
     {
       "id": "goetyominous:overgrown_colossus_servant",
       "required": false

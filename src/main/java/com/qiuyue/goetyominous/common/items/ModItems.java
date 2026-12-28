@@ -772,6 +772,18 @@ public class ModItems {
             "killer_bunny_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.KILLER_BUNNY_SERVANT, 0xFFFFFF, 0xFF0000, egg()));
 
+    public static final RegistryObject<ServantSpawnEggItem> GRAVE_COLOSSUS_SPAWN_EGG = ITEMS.register(
+            "grave_colossus_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.GRAVE_COLOSSUS, 0x4B463F, 0xA99F8F, egg()));
+
+    public static final RegistryObject<GraveColossusSkullItem> GRAVE_COLOSSUS_SKULL = ITEMS.register(
+            "grave_colossus_skull",
+            () -> new GraveColossusSkullItem(new Item.Properties()));
+
+    public static final RegistryObject<ServantSpawnEggItem> NECRO_HAUNT_SPAWN_EGG = ITEMS.register(
+            "necro_haunt_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.NECRO_HAUNT, 0x2C4A2E, 0x6FD34A, egg()));
+
     public static Item.Properties egg() {
         return new Item.Properties();
     }

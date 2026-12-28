@@ -323,6 +323,11 @@ public class ModModelLayers {
                 com.qiuyue.goetyominous.client.render.model.KillerBunnyModel::createBodyLayer);
         event.registerLayerDefinition(KILLER_BUNNY_SERVANT_BABY,
                 com.qiuyue.goetyominous.client.render.model.KillerBunnyModel::createBabyBodyLayer);
+
+        event.registerLayerDefinition(GraveColossusModel.LAYER_LOCATION,
+                GraveColossusModel::createBodyLayer);
+        event.registerLayerDefinition(GraveColossusSkullModel.LAYER_LOCATION,
+                GraveColossusSkullModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -670,6 +675,15 @@ public class ModModelLayers {
 
         event.registerEntityRenderer(ModEntityTypes.KILLER_BUNNY_SERVANT.get(),
                 com.qiuyue.goetyominous.client.render.KillerBunnyServantRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.GRAVE_COLOSSUS.get(), GraveColossusRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.GRAVE_COLOSSUS_SOUL_BOMB.get(),
+                com.Polarice3.Goety.client.render.SoulBombRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.GRAVE_COLOSSUS_SKULL.get(), GraveColossusSkullRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.NECRO_HAUNT.get(), NecroHauntRenderer::new);
     }
 
     @SubscribeEvent

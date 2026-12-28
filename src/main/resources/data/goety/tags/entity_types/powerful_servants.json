@@ -11,6 +11,7 @@
     "goetyominous:brood_mother_web_servant",
     "goetyominous:brood_mother_bone_servant",
     "goetyominous:brood_mother_fire_servant",
+    "goetyominous:grave_colossus",
     {
       "id": "goetyominous:atlatitan_servant",
       "required": false

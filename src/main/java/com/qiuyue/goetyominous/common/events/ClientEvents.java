@@ -5,6 +5,7 @@ import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.client.particle.*;
 import com.qiuyue.goetyominous.client.render.ChasseurArrowRenderer;
 import com.qiuyue.goetyominous.client.render.block.GoldenChestRenderer;
+import com.qiuyue.goetyominous.client.render.block.GraveColossusSkullBlockEntityRenderer;
 import com.qiuyue.goetyominous.client.render.block.PlushieBlockEntityRenderer;
 import com.qiuyue.goetyominous.client.render.projectile.QuadStarRenderer;
 import com.qiuyue.goetyominous.client.render.block.TrialSpawnerRenderer;
@@ -49,6 +50,7 @@ public class ClientEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.PLUSHIE.get(), PlushieBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GOLDEN_CHEST.get(), GoldenChestRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GOLDEN_TRAPPED_CHEST.get(), GoldenChestRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.GRAVE_COLOSSUS_SKULL.get(), GraveColossusSkullBlockEntityRenderer::new);
         PlushieCurioRenderer.register();
         CuriosRendererRegistry.register(ModItems.NETHER_ETERNAL_CAULDRON.get(),
                 NetherEternalCauldronCurioRenderer::new);

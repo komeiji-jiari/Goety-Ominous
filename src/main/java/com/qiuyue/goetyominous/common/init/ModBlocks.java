@@ -82,6 +82,12 @@ public class ModBlocks {
                     .strength(3.0F, 6.0F)
                     .sound(SoundType.METAL)));
 
+    public static final RegistryObject<Block> GRAVE_COLOSSUS_SKULL_BLOCK =
+            BLOCKS.register("grave_colossus_skull_block", GraveColossusSkullBlock::new);
+
+    public static final RegistryObject<Block> WALL_GRAVE_COLOSSUS_SKULL_BLOCK =
+            BLOCKS.register("wall_grave_colossus_skull_block", WallGraveColossusSkullBlock::new);
+
     public static final List<RegistryObject<PlushieBlock>> PLUSHIES = new ArrayList<>();
 
     public static final RegistryObject<PlushieBlock> PLUSHIE_1122XIAOLD = plushie("plushie_1122xiaold", "1122xiaold");

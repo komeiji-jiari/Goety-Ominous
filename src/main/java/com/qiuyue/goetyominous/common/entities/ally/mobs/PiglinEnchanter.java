@@ -97,6 +97,14 @@ public class PiglinEnchanter extends PiglinForgerServant {
     }
 
     @Override
+    public void onConversion(Entity originalEntity) {
+        super.onConversion(originalEntity);
+        if (originalEntity instanceof AbstractPiglinServant old && old.isImmune()) {
+            this.setImmune(true);
+        }
+    }
+
+    @Override
     protected EntityType<? extends Mob> getConversionTarget() {
         return ModEntityTypes.ZPIGLIN_ENCHANTER.get();
     }

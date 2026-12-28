@@ -136,6 +136,11 @@
       "text": "Right-click a Piglin while holding a Waystone. If the coordinates stored in the Waystone point to an unregistered chest, that Piglin will register it as a valid container. They will take food from it and deposit loot they gather into it."
     },
     {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:golden_chest",
+      "text": "A Piglin can also register another chest aside from regular ones. When registered to this, Piglin will try to deposit any loot they have in this above their other chest and will not take items from it."
+    },
+    {
       "type": "patchouli:spotlight",
       "item": "goety:snap_warts",
       "title": "Stop Training",
@@ -159,11 +164,6 @@
     {
       "type": "patchouli:text",
       "text": "Give one of your personal banners to a Piglin to make them a Tribe Leader. Using a $(l:goety:focuses/command_focus)Command$() / $(l:goety:focuses/order_focus)Order$() Focus to command other Piglins to a Tribe Leader will cause them to follow the Tribe Leader instead. Certain Piglin-related creatures, like Hoglins or War Boars, can also be brought into the group this way. Changing a follower's movement stance will stop them from following the Tribe Leader. Right-clicking on the Tribe Leader with an empty hand will cause them to drop their banner."
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "goetyominous:golden_chest",
-      "text": "A Piglin can also register another chest aside from regular ones. When registered to this, Piglin will try to deposit any loot they have in this above their other chest and will not take items from it."
     },
     {
       "type": "patchouli:spotlight",

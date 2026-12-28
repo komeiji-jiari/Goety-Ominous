@@ -1,0 +1,40 @@
+{
+  "name": "Grave Colossus",
+  "icon": "goetyominous:grave_colossus_skull",
+  "category": "goety:ominous_summons",
+  "advancement": "goety:goety/read_warred_and_haunting_scroll",
+  "secret": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "After studying two lost secrets, you've created a mighty colossus by letting an ancient war machine be possessed by the undead as well, possessing the war machine's great power while being driven by the mysteries of necromancy."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:grave_colossus"
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goetyominous:grave_colossus",
+      "text": "Right-click the center Sculk Block with an Animation Core."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Crypt Stones or Shade Stones can be substituted with other similar blocks, such as Crypt Bricks. The colossus has a variety of necromantic abilities, such as summoning Grave Cubes and Haunts, or firing Soul Bombs and even Haunted Skulls. The colossus can be commanded to follow, wander or stay in position through a wand/staff. They can be repaired by right-clicking on them with Bone Blocks or Bones, but can regenerate if the summoner wears a Necro Cape."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "There's also another special ability the colossus possesses, should their Summoner die within 64 blocks near them, their items and equipment will be absorbed within the colossus. The colossus will glow reddish-orange to show that it has items contained itself. To get the items back, the Summoner simply needs to right-click on them with a Shovel. They'll also drop said items when killed. Of course, this requires the Summoner to actually drop their items upon death."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goetyominous:grave_colossus_skull",
+      "text": "Should the colossus fall in battle or by its master's command, they will drop their 'skull'. The Skull can be used to revive the Grave Colossus in a cheaper manner. However, the Skull remembers its original creator and master, and the revived Grave Colossus will only follow their commands."
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goetyominous:grave_colossus_revive",
+      "enable_visualize": false
+    }
+  ]
+}

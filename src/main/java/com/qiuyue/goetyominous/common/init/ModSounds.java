@@ -202,6 +202,8 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> GUZZLER_CHEST_BEAT = create("guzzler_chest_beat");
     public static final RegistryObject<SoundEvent> GUZZLER_SNORT = create("guzzler_snort");
 
+    public static final RegistryObject<SoundEvent> GRAVE_COLOSSUS_BLAST = create("grave_colossus_blast");
+
     private static RegistryObject<SoundEvent> create(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(GoetyOminous.MOD_ID, name)));
     }

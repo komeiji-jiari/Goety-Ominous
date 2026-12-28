@@ -136,6 +136,11 @@
       "text": "手持指路石右键一个猪灵，如果该指路石存储的坐标指定了一个未注册过的箱子，那么这名猪灵会将这个箱子注册为一个有效的容器，他们靠近会从里面拿取食物以及将猎获的战利品存入其中。"
     },
     {
+      "type": "patchouli:crafting",
+      "recipe": "goetyominous:golden_chest",
+      "text": "除了普通箱子，猪灵们还能再绑定一个黄金箱子。他们会优先把战利品存进黄金箱子，且不会从中取走任何物品。"
+    },
+    {
       "type": "patchouli:spotlight",
       "item": "goety:snap_warts",
       "title": "停止训练",
@@ -158,11 +163,6 @@
     {
       "type": "patchouli:text",
       "text": "把你的个人旗帜交给一名猪灵，让其成为一名部族首领。用$(l:goety:focuses/command_focus)命令聚晶$()或$(l:goety:focuses/order_focus)敕令聚晶$()指挥其他猪灵前往首领身边，他们便会转而跟随首领。某些与猪灵相关的生物，如疣猪兽或者战猪，也能这样编入队伍。改变队员的行为模式，即可让他停止跟随队长。空手右键队长，他便会丢下旗帜。"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "goetyominous:golden_chest",
-      "text": "除了普通箱子，猪灵们还能再绑定一个黄金箱子。他们会优先把战利品存进黄金箱子，且不会从中取走任何物品。"
     },
     {
       "type": "patchouli:spotlight",

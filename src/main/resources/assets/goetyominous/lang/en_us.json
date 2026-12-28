@@ -349,6 +349,7 @@
   "block.goetyominous.pedestal_coprolith": "Pedestal",
   "block.goetyominous.pedestal_frosted_gingerbread": "Pedestal",
   "block.goetyominous.pedestal_smooth_bone": "Pedestal",
+  "block.goetyominous.grave_colossus_skull_block": "Grave Colossus Skull",
 
   "entity.goetyominous.fire_wall": "Fire Wall",
   "entity.goetyominous.ominous_item_spawner": "Ominous Item Spawner",
@@ -411,6 +412,8 @@
   "entity.goetyominous.brood_mother_fire_servant": "Crimson Brood Mother Servant",
   "entity.goetyominous.grim_monarch": "Grim Monarch",
   "entity.goetyominous.grim_monarch_echo": "Grim Echo",
+  "entity.goetyominous.grave_colossus": "Grave Colossus",
+  "entity.goetyominous.necro_haunt": "Necro Haunt",
   "entity.goetyominous.lava_chicken": "Lava Chicken The Sanguine Raptor",
   "entity.goetyominous.mired": "Mired",
   "entity.goetyominous.mired_servant": "Mired Servant",
@@ -605,6 +608,8 @@
   "entity.goetyominous.storm_necromancer": "Storm Necromancer",
   "entity.goetyominous.storm_necromancer_servant": "Storm Necromancer",
 
+  "item.goetyominous.grave_colossus_spawn_egg": "Grave Colossus Spawn Egg",
+  "item.goetyominous.necro_haunt_spawn_egg": "Necro Haunt Spawn Egg",
   "item.goetyominous.storm_necromancer_spawn_egg": "Storm Necromancer Spawn Egg",
   "item.goetyominous.storm_necromancer_servant_spawn_egg": "Storm Necromancer Servant Spawn Egg",
   "item.goetyominous.dark_llama_servant_spawn_egg": "Twilight Llama Spawn Egg",

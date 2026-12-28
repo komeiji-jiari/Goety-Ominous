@@ -4,6 +4,7 @@ import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.blocks.PiglinMerchantSpawnerBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.CultStatueBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.GoldenChestBlockEntity;
+import com.qiuyue.goetyominous.common.blocks.entities.GraveColossusSkullBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.GoldenTrappedChestBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.HurricaneCoreBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.PlushieBlockEntity;
@@ -75,6 +76,13 @@ public class ModBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             GoldenTrappedChestBlockEntity::new,
                             ModBlocks.TRAPPED_GOLDEN_CHEST.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<GraveColossusSkullBlockEntity>> GRAVE_COLOSSUS_SKULL =
+            BLOCK_ENTITIES.register("grave_colossus_skull",
+                    () -> BlockEntityType.Builder.of(
+                            GraveColossusSkullBlockEntity::new,
+                            ModBlocks.GRAVE_COLOSSUS_SKULL_BLOCK.get(),
+                            ModBlocks.WALL_GRAVE_COLOSSUS_SKULL_BLOCK.get()).build(null));
 
     public static void register(IEventBus modEventBus) {
         BLOCK_ENTITIES.register(modEventBus);

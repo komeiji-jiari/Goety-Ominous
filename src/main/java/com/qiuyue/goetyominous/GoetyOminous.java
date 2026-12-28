@@ -76,6 +76,7 @@ import com.qiuyue.goetyominous.common.items.ModItems;
 import com.qiuyue.goetyominous.config.AttributesConfig;
 import com.qiuyue.goetyominous.config.ClientConfig;
 import com.qiuyue.goetyominous.compat.curios.CuriosIntegration;
+import com.qiuyue.goetyominous.compat.patchouli.GraveColossusMultiblocks;
 import com.qiuyue.goetyominous.config.WeaponConfig;
 import com.qiuyue.goetyominous.utils.BuiltinPacksRegistry;
 import com.qiuyue.goetyominous.client.OminousIconRotation;
@@ -261,6 +262,9 @@ public class GoetyOminous {
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         new CuriosIntegration().setup(event);
+        if (PatchouliCompat.isLoaded()) {
+            GraveColossusMultiblocks.setup();
+        }
 
         event.enqueueWork(() -> {
             net.minecraftforge.common.brewing.BrewingRecipeRegistry.addRecipe(
@@ -394,6 +398,8 @@ public class GoetyOminous {
         event.put(ModEntityTypes.ZGUZZLER_BOSS.get(), ZGuzzlerBoss.createAttributes().build());
         event.put(ModEntityTypes.WARBOAR.get(), WarBoar.createAttributes().build());
         event.put(ModEntityTypes.ZWARBOAR.get(), ZWarBoar.createAttributes().build());
+        event.put(ModEntityTypes.GRAVE_COLOSSUS.get(), GraveColossus.setCustomAttributes().build());
+        event.put(ModEntityTypes.NECRO_HAUNT.get(), NecroHaunt.setCustomAttributes().build());
         event.put(ModEntityTypes.OMINOUS_SKULL_LORD.get(), OminousSkullLord.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_BONE_LORD.get(), OminousBoneLord.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_BROOD_MOTHER.get(), OminousBroodMother.createAttributes().build());

@@ -969,6 +969,36 @@ public class ModEntityTypes {
                     .clientTrackingRange(8)
                     .build(MOD_ID + ":killer_bunny"));
 
+    public static final RegistryObject<EntityType<GraveColossus>> GRAVE_COLOSSUS = ENTITY_TYPES.register(
+            "grave_colossus",
+            () -> EntityType.Builder.<GraveColossus>of(GraveColossus::new, MobCategory.MONSTER)
+                    .sized(2.7F, 3.9F)
+                    .fireImmune()
+                    .clientTrackingRange(10)
+                    .build(MOD_ID + ":grave_colossus"));
+
+    public static final RegistryObject<EntityType<GraveColossusSoulBomb>> GRAVE_COLOSSUS_SOUL_BOMB = ENTITY_TYPES.register(
+            "grave_colossus_soul_bomb",
+            () -> EntityType.Builder.<GraveColossusSoulBomb>of(GraveColossusSoulBomb::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build(MOD_ID + ":grave_colossus_soul_bomb"));
+
+    public static final RegistryObject<EntityType<GraveColossusSkull>> GRAVE_COLOSSUS_SKULL = ENTITY_TYPES.register(
+            "grave_colossus_skull",
+            () -> EntityType.Builder.<GraveColossusSkull>of(GraveColossusSkull::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .clientTrackingRange(4)
+                    .build(MOD_ID + ":grave_colossus_skull"));
+
+    public static final RegistryObject<EntityType<NecroHaunt>> NECRO_HAUNT = ENTITY_TYPES.register(
+            "necro_haunt",
+            () -> EntityType.Builder.<NecroHaunt>of(NecroHaunt::new, MobCategory.MONSTER)
+                    .sized(0.6F, 0.8F)
+                    .clientTrackingRange(10)
+                    .build(MOD_ID + ":necro_haunt"));
+
     public static void register(IEventBus modEventBus) {
         ENTITY_TYPES.register(modEventBus);
     }

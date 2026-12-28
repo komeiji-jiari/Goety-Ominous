@@ -349,6 +349,7 @@
   "block.goetyominous.pedestal_coprolith": "祭坛基座",
   "block.goetyominous.pedestal_frosted_gingerbread": "祭坛基座",
   "block.goetyominous.pedestal_smooth_bone": "祭坛基座",
+  "block.goetyominous.grave_colossus_skull_block": "墓灵魔像头颅",
 
   "entity.goetyominous.fire_wall": "火墙",
   "entity.goetyominous.ominous_item_spawner": "不祥物品生成器",
@@ -407,6 +408,8 @@
   "entity.goetyominous.brood_mother_fire_servant": "绯红育母蜘蛛仆从",
   "entity.goetyominous.grim_monarch": "幽影君主",
   "entity.goetyominous.grim_monarch_echo": "幽影回响",
+  "entity.goetyominous.grave_colossus": "墓灵魔像",
+  "entity.goetyominous.necro_haunt": "死亡墓灵",
   "entity.goetyominous.lava_chicken": "拉瓦齐肯 熔火狱鹫",
   "entity.goetyominous.dreden": "惧灵",
   "entity.goetyominous.quad_star": "诅咒之星",
@@ -605,6 +608,8 @@
   "entity.goetyominous.storm_necromancer": "风暴死灵法师",
   "entity.goetyominous.storm_necromancer_servant": "风暴死灵法师",
 
+  "item.goetyominous.grave_colossus_spawn_egg": "墓灵魔像刷怪蛋",
+  "item.goetyominous.necro_haunt_spawn_egg": "死亡墓灵刷怪蛋",
   "item.goetyominous.storm_necromancer_spawn_egg": "风暴死灵法师刷怪蛋",
   "item.goetyominous.storm_necromancer_servant_spawn_egg": "风暴死灵法师仆从刷怪蛋",
   "item.goetyominous.dark_llama_servant_spawn_egg": "暮光羊驼刷怪蛋",

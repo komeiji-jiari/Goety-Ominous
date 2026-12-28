@@ -3,6 +3,8 @@ package com.qiuyue.goetyominous.common.mixin;
 import com.Polarice3.Goety.api.magic.GolemType;
 import com.Polarice3.Goety.api.magic.IMold;
 import com.Polarice3.Goety.common.blocks.ModBlocks;
+import com.qiuyue.goetyominous.common.magic.construct.GraveColossusMold;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.spongepowered.asm.mixin.Mixin;
@@ -37,5 +39,17 @@ public class GolemTypeMixin {
             return;
         }
         cir.getReturnValue().add(GolemType.LEAPLEAF.getMold());
+    }
+
+    @Inject(method = "getGolemList", at = @At("RETURN"), remap = false, require = 1)
+    private static void goetyominous$addGraveColossusMold(CallbackInfoReturnable<Map<BlockState, IMold>> cir) {
+        cir.getReturnValue().putIfAbsent(Blocks.SCULK.defaultBlockState(), new GraveColossusMold());
+    }
+
+    @Inject(method = "getMolds", at = @At("RETURN"), remap = false, require = 1)
+    private static void goetyominous$addGraveColossusMolds(BlockState state, CallbackInfoReturnable<List<IMold>> cir) {
+        if (state.is(Blocks.SCULK)) {
+            cir.getReturnValue().add(new GraveColossusMold());
+        }
     }
 }
