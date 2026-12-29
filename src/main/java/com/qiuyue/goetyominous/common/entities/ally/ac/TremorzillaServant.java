@@ -75,6 +75,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.PlayerRideable;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -119,7 +120,7 @@ import java.util.stream.Stream;
 import com.qiuyue.goetyominous.config.ac.AcConfig;
 
 public class TremorzillaServant extends AnimalSummon
-        implements KeybindUsingMount, IAnimatedEntity, IDancesToJukebox, ShakesScreen, KaijuMob, ActivatesSirens, ITallWalker, IAdvancedPathingMob {
+        implements KeybindUsingMount, PlayerRideable, IAnimatedEntity, IDancesToJukebox, ShakesScreen, KaijuMob, ActivatesSirens, ITallWalker, IAdvancedPathingMob {
 
     private static final EntityDataAccessor<Optional<Vec3>> BEAM_END_POSITION =
             SynchedEntityData.defineId(TremorzillaServant.class, ACEntityDataRegistry.OPTIONAL_VEC_3.get());
@@ -1550,16 +1551,6 @@ public class TremorzillaServant extends AnimalSummon
             player.setXRot(this.getXRot());
             player.startRiding(this);
         }
-    }
-
-    @Override
-    protected boolean canAddPassenger(Entity passenger) {
-        return passenger instanceof Player;
-    }
-
-    @Override
-    public boolean isAbleToRide(LivingEntity livingEntity) {
-        return false;
     }
 
     public boolean canOwnerMount(Player player) {

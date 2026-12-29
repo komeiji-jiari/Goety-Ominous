@@ -13,14 +13,23 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 @OnlyIn(Dist.CLIENT)
 public class GraveColossusModel<T extends GraveColossus> extends HierarchicalModel<T> {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
             new ResourceLocation(GoetyOminous.MOD_ID, "grave_colossus"), "main");
+    private static final float BLEND_TICKS = 4.0F;
+    private static final float WALK_MAX_SPEED = 2.5F;
     private final ModelPart root;
+    private final List<ModelPart> parts;
+    private final Map<T, PoseCache> poseCaches = new WeakHashMap<>();
     private final ModelPart golem;
     private final ModelPart head;
     private final ModelPart headTop;
@@ -45,6 +54,7 @@ public class GraveColossusModel<T extends GraveColossus> extends HierarchicalMod
 
     public GraveColossusModel(ModelPart root) {
         this.root = root;
+        this.parts = root.getAllParts().toList();
         this.golem = root.getChild("golem");
         this.upper = this.golem.getChild("upper");
         this.body = this.upper.getChild("body");
@@ -110,8 +120,8 @@ public class GraveColossusModel<T extends GraveColossus> extends HierarchicalMod
         }
         this.animate(entity.activateAnimationState, GraveColossusAnimations.ACTIVATE, ageInTicks);
         this.animate(entity.idleAnimationState, GraveColossusAnimations.IDLE, ageInTicks);
-        if (entity.canAnimateMove()) {
-            this.animateWalk(GraveColossusAnimations.WALK, limbSwing, limbSwingAmount, 6.0F, 20.0F);
+        if (entity.walkAnimationState.isStarted()) {
+            this.animateWalk(GraveColossusAnimations.WALK, limbSwing, limbSwingAmount, 6.0F, WALK_MAX_SPEED);
         }
         this.animate(entity.attackAnimationState, GraveColossusAnimations.SMASH, ageInTicks);
         this.animate(entity.summonAnimationState, GraveColossusAnimations.SUMMON, ageInTicks);
@@ -121,6 +131,110 @@ public class GraveColossusModel<T extends GraveColossus> extends HierarchicalMod
         this.animate(entity.shootAnimationState, GraveColossusAnimations.SHOOT, ageInTicks);
         this.animate(entity.belchAnimationState, GraveColossusAnimations.SPIT, ageInTicks);
         this.animate(entity.deathAnimationState, GraveColossusAnimations.DEATH, ageInTicks);
+        this.blendPose(entity, ageInTicks);
+    }
+
+    private void blendPose(T entity, float ageInTicks) {
+        PoseCache cache = this.poseCaches.get(entity);
+        if (cache == null) {
+            cache = new PoseCache(this.parts.size() * 9);
+            this.readPose(cache.rendered);
+            cache.animation = animationId(entity);
+            cache.start = ageInTicks - BLEND_TICKS;
+            this.poseCaches.put(entity, cache);
+            return;
+        }
+        int animation = animationId(entity);
+        if (animation != cache.animation) {
+            System.arraycopy(cache.rendered, 0, cache.from, 0, cache.rendered.length);
+            cache.animation = animation;
+            cache.start = ageInTicks;
+        }
+        this.readPose(cache.target);
+        float weight = Mth.clamp((ageInTicks - cache.start) / BLEND_TICKS, 0.0F, 1.0F);
+        if (weight < 1.0F) {
+            float smooth = weight * weight * (3.0F - 2.0F * weight);
+            int i = 0;
+            for (ModelPart part : this.parts) {
+                part.x = Mth.lerp(smooth, cache.from[i], cache.target[i]);
+                part.y = Mth.lerp(smooth, cache.from[i + 1], cache.target[i + 1]);
+                part.z = Mth.lerp(smooth, cache.from[i + 2], cache.target[i + 2]);
+                part.xRot = Mth.lerp(smooth, cache.from[i + 3], cache.target[i + 3]);
+                part.yRot = Mth.lerp(smooth, cache.from[i + 4], cache.target[i + 4]);
+                part.zRot = Mth.lerp(smooth, cache.from[i + 5], cache.target[i + 5]);
+                part.xScale = Mth.lerp(smooth, cache.from[i + 6], cache.target[i + 6]);
+                part.yScale = Mth.lerp(smooth, cache.from[i + 7], cache.target[i + 7]);
+                part.zScale = Mth.lerp(smooth, cache.from[i + 8], cache.target[i + 8]);
+                i += 9;
+            }
+        }
+        this.readPose(cache.rendered);
+    }
+
+    private void readPose(float[] pose) {
+        int i = 0;
+        for (ModelPart part : this.parts) {
+            pose[i++] = part.x;
+            pose[i++] = part.y;
+            pose[i++] = part.z;
+            pose[i++] = part.xRot;
+            pose[i++] = part.yRot;
+            pose[i++] = part.zRot;
+            pose[i++] = part.xScale;
+            pose[i++] = part.yScale;
+            pose[i++] = part.zScale;
+        }
+    }
+
+    private static int animationId(GraveColossus entity) {
+        if (entity.deathAnimationState.isStarted()) {
+            return 11;
+        }
+        if (entity.activateAnimationState.isStarted()) {
+            return 1;
+        }
+        if (entity.attackAnimationState.isStarted()) {
+            return 4;
+        }
+        if (entity.summonAnimationState.isStarted()) {
+            return 5;
+        }
+        if (entity.belchAnimationState.isStarted()) {
+            return 6;
+        }
+        if (entity.shootAnimationState.isStarted()) {
+            return 7;
+        }
+        if (entity.toSitAnimationState.isStarted()) {
+            return 8;
+        }
+        if (entity.sitAnimationState.isStarted()) {
+            return 9;
+        }
+        if (entity.toStandAnimationState.isStarted()) {
+            return 10;
+        }
+        if (entity.walkAnimationState.isStarted()) {
+            return 3;
+        }
+        if (entity.idleAnimationState.isStarted()) {
+            return 2;
+        }
+        return 0;
+    }
+
+    private static final class PoseCache {
+        private final float[] target;
+        private final float[] rendered;
+        private final float[] from;
+        private int animation;
+        private float start;
+
+        private PoseCache(int size) {
+            this.target = new float[size];
+            this.rendered = new float[size];
+            this.from = new float[size];
+        }
     }
 
     private void animateHeadLookTarget(float netHeadYaw, float headPitch) {

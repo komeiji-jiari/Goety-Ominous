@@ -1,5 +1,7 @@
 package com.qiuyue.goetyominous.common.entities.ally.mobs;
 
+import com.Polarice3.Goety.api.entities.IAutoRideable;
+import com.Polarice3.Goety.api.items.magic.IWand;
 import com.Polarice3.Goety.client.particles.ModParticleTypes;
 import com.Polarice3.Goety.client.particles.SlamParticleOption;
 import com.Polarice3.Goety.client.particles.SoulSummonVFX;
@@ -15,6 +17,7 @@ import com.Polarice3.Goety.utils.BlockFinder;
 import com.Polarice3.Goety.utils.ColorUtil;
 import com.Polarice3.Goety.utils.MathHelper;
 import com.Polarice3.Goety.utils.MobUtil;
+import com.qiuyue.goetyominous.common.entities.ai.SmoothBodyRotationControl;
 import com.qiuyue.goetyominous.common.entities.projectile.GraveColossusSkull;
 import com.qiuyue.goetyominous.common.entities.projectile.GraveColossusSoulBomb;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
@@ -47,11 +50,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.PlayerRideable;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -62,10 +67,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeMod;
 import org.jetbrains.annotations.Nullable;
@@ -76,8 +83,9 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
 
-public class GraveColossus extends AbstractGolemServant {
+public class GraveColossus extends AbstractGolemServant implements IAutoRideable, PlayerRideable {
     protected static final EntityDataAccessor<Byte> DATA_FLAGS_ID = SynchedEntityData.defineId(GraveColossus.class, EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<Boolean> AUTO_MODE = SynchedEntityData.defineId(GraveColossus.class, EntityDataSerializers.BOOLEAN);
     public static float SUMMON_SECONDS_TIME = 4.7F;
     public static ColorUtil SMASH_COLOR = new ColorUtil(3595275);
     private int activateTick;
@@ -112,6 +120,12 @@ public class GraveColossus extends AbstractGolemServant {
 
     public GraveColossus(EntityType<? extends Owned> type, Level worldIn) {
         super(type, worldIn);
+        this.moveControl = new MobUtil.noSpinControl(this);
+    }
+
+    @Override
+    protected BodyRotationControl createBodyControl() {
+        return new SmoothBodyRotationControl(this);
     }
 
     @Override
@@ -120,9 +134,10 @@ public class GraveColossus extends AbstractGolemServant {
         this.goalSelector.addGoal(1, new SummonGoal());
         this.goalSelector.addGoal(2, new MeleeGoal());
         this.goalSelector.addGoal(3, new GolemRangedGoal(this, 1.0D, 32.0F));
+        this.goalSelector.addGoal(4, new DirectFollowGoal());
         this.goalSelector.addGoal(4, new BelchGoal(this));
         this.goalSelector.addGoal(5, new AttackGoal(1.0D));
-        this.goalSelector.addGoal(8, new Summoned.WanderGoal<>(this, 1.0D, 10.0F));
+        this.goalSelector.addGoal(8, new FollowWanderGoal());
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 3.0F, 1.0F));
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 8.0F));
     }
@@ -151,6 +166,7 @@ public class GraveColossus extends AbstractGolemServant {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(DATA_FLAGS_ID, (byte) 0);
+        this.entityData.define(AUTO_MODE, false);
     }
 
     @Override
@@ -180,8 +196,13 @@ public class GraveColossus extends AbstractGolemServant {
         compound.putInt("ActivateTick", this.activateTick);
         compound.putInt("SummonTick", this.summonTick);
         compound.putInt("SummonCount", this.summonCount);
+        compound.putInt("SummonCool", this.summonCool);
+        compound.putInt("SummonMax", this.summonMax);
+        compound.putInt("HauntSummonCount", this.hauntSummonCount);
+        compound.putInt("HauntSummonMax", this.hauntSummonMax);
         compound.putInt("BelchCool", this.belchCool);
         compound.putInt("ShootCool", this.shootCool);
+        compound.putBoolean("AutoMode", this.isAutonomous());
         ListTag listnbt = new ListTag();
         for (int i = 0; i < this.inventory.getContainerSize(); ++i) {
             ItemStack itemstack = this.inventory.getItem(i);
@@ -203,11 +224,26 @@ public class GraveColossus extends AbstractGolemServant {
         if (compound.contains("SummonCount")) {
             this.summonCount = compound.getInt("SummonCount");
         }
+        if (compound.contains("SummonCool")) {
+            this.summonCool = compound.getInt("SummonCool");
+        }
+        if (compound.contains("SummonMax")) {
+            this.summonMax = compound.getInt("SummonMax");
+        }
+        if (compound.contains("HauntSummonCount")) {
+            this.hauntSummonCount = compound.getInt("HauntSummonCount");
+        }
+        if (compound.contains("HauntSummonMax")) {
+            this.hauntSummonMax = compound.getInt("HauntSummonMax");
+        }
         if (compound.contains("BelchCool")) {
             this.belchCool = compound.getInt("BelchCool");
         }
         if (compound.contains("ShootCool")) {
             this.shootCool = compound.getInt("ShootCool");
+        }
+        if (compound.contains("AutoMode")) {
+            this.setAutonomous(compound.getBoolean("AutoMode"));
         }
         if (compound.contains("Inventory")) {
             ListTag listnbt = compound.getList("Inventory", 10);
@@ -277,7 +313,6 @@ public class GraveColossus extends AbstractGolemServant {
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
         this.playSound(ModSounds.GRAVE_GOLEM_STEP.get());
-        CameraShake.cameraShake(this.level(), this.position(), 10.0F, 0.01F, 5, 0);
     }
 
     @Nullable
@@ -341,12 +376,106 @@ public class GraveColossus extends AbstractGolemServant {
 
     @Override
     public void setStaying(boolean staying) {
+        boolean wasStaying = this.isStaying();
         super.setStaying(staying);
         if (staying) {
-            this.level().broadcastEntityEvent(this, (byte) 22);
-        } else if (this.isFollowing()) {
+            if (!wasStaying) {
+                this.level().broadcastEntityEvent(this, (byte) 22);
+            }
+        } else if (wasStaying) {
             this.level().broadcastEntityEvent(this, (byte) 23);
         }
+    }
+
+    @Override
+    public void setAutonomous(boolean autonomous) {
+        this.entityData.set(AUTO_MODE, autonomous);
+        if (autonomous) {
+            this.playSound(SoundEvents.ARROW_HIT_PLAYER);
+            if (!this.isWandering()) {
+                this.setWandering(true);
+                this.setStaying(false);
+            }
+        }
+    }
+
+    @Override
+    public boolean isAutonomous() {
+        return this.entityData.get(AUTO_MODE);
+    }
+
+    @Nullable
+    @Override
+    public LivingEntity getControllingPassenger() {
+        if (!this.isNoAi()) {
+            Entity entity = this.getFirstPassenger();
+            if (entity instanceof Mob) {
+                return null;
+            }
+            if (entity instanceof LivingEntity livingEntity && !this.isAutonomous()) {
+                return livingEntity;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public boolean isControlledByLocalInstance() {
+        return this.isEffectiveAi();
+    }
+
+    @Override
+    public double getPassengersRidingOffset() {
+        return 3.54D;
+    }
+
+    @Override
+    public void positionRider(Entity passenger, Entity.MoveFunction callback) {
+        if (this.hasPassenger(passenger)) {
+            Vec3 offset = new Vec3(0.0D, 0.0D, 0.6D).yRot(-this.getYRot() * ((float) Math.PI / 180.0F));
+            double y = this.getY() + this.getPassengersRidingOffset() + passenger.getMyRidingOffset();
+            callback.accept(passenger, this.getX() + offset.x, y, this.getZ() + offset.z);
+        }
+    }
+
+    protected void doPlayerRide(Player player) {
+        if (!this.level().isClientSide) {
+            player.setYRot(this.getYRot());
+            player.setXRot(this.getXRot());
+            player.startRiding(this);
+        }
+    }
+
+    public boolean clientStopMoving() {
+        return this.isMeleeAttacking() || this.isBelching() || this.isSummoning();
+    }
+
+    @Override
+    protected Vec3 getRiddenInput(Player player, Vec3 vec3) {
+        if (this.clientStopMoving()) {
+            return Vec3.ZERO;
+        }
+        float f = this.getRiddenSpeed(player);
+        float sideways = player.xxa * f;
+        float forward = player.zza * f;
+        if (forward <= 0.0F) {
+            forward *= 0.25F;
+        }
+        return new Vec3(sideways, 0.0D, forward);
+    }
+
+    @Override
+    protected void tickRidden(Player player, Vec3 vec3) {
+        super.tickRidden(player, vec3);
+        if (!this.clientStopMoving()) {
+            this.setRot(player.getYRot(), player.getXRot() * 0.5F);
+            this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
+        }
+    }
+
+    @Override
+    protected float getRiddenSpeed(Player player) {
+        return (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED);
     }
 
     @Override
@@ -466,6 +595,7 @@ public class GraveColossus extends AbstractGolemServant {
             }
             if (!(this.isMeleeAttacking() || this.isShooting() || this.isBelching() || this.isSummoning())) {
                 if (this.isMoving()) {
+                    this.isStandingUp = 0;
                     this.stopMostAnimations(this.walkAnimationState);
                     this.walkAnimationState.startIfStopped(this.tickCount);
                 } else if (this.isStaying()) {
@@ -551,9 +681,8 @@ public class GraveColossus extends AbstractGolemServant {
                             int cubeCount = level.getEntitiesOfClass(GraveCube.class, this.getBoundingBox().inflate(32.0D), cube -> cube.getTrueOwner() == this || this.getTrueOwner() != null && cube.getTrueOwner() == this.getTrueOwner()).size();
                             if (cubeCount < 8) {
                                 GraveCube summoned = new GraveCube(ModEntityType.GRAVE_CUBE.get(), this.level());
-                                BlockPos blockPos = this.blockPosition();
                                 for (int i = 0; i < 16; ++i) {
-                                    blockPos = blockPos.offset(-16 + this.level().getRandom().nextInt(32), 0, -16 + this.level().getRandom().nextInt(32));
+                                    BlockPos blockPos = this.blockPosition().offset(-16 + this.level().getRandom().nextInt(32), 0, -16 + this.level().getRandom().nextInt(32));
                                     Vec3 vec3 = Vec3.atBottomCenterOf(blockPos);
                                     if (!this.level().noCollision(summoned, summoned.getBoundingBox().move(vec3)) || !BlockFinder.canSeeBlock(this, vec3)) continue;
                                     summoned.setTrueOwner(this);
@@ -605,7 +734,6 @@ public class GraveColossus extends AbstractGolemServant {
             this.stopAnimations();
             this.deathAnimationState.start(this.tickCount);
             this.deathRotation = this.getYRot();
-            this.playSound(ModSounds.GRAVE_GOLEM_DEATH.get(), 1.0F, 1.0F);
             super.handleEntityEvent(id);
         } else if (id == 4) {
             this.stopAnimations();
@@ -748,6 +876,16 @@ public class GraveColossus extends AbstractGolemServant {
                     this.dropInventory(pPlayer.blockPosition());
                     return InteractionResult.SUCCESS;
                 }
+                if (pPlayer.getMainHandItem().isEmpty()) {
+                    if (this.getFirstPassenger() != null && this.getFirstPassenger() != pPlayer) {
+                        this.getFirstPassenger().stopRiding();
+                        return InteractionResult.SUCCESS;
+                    }
+                    if (!(pPlayer.getItemInHand(p_230254_2_).getItem() instanceof IWand)) {
+                        this.doPlayerRide(pPlayer);
+                        return InteractionResult.SUCCESS;
+                    }
+                }
             }
         }
         return InteractionResult.PASS;
@@ -780,6 +918,169 @@ public class GraveColossus extends AbstractGolemServant {
             this.level().addFreshEntity(soulSkull);
         }
         this.playSound(com.qiuyue.goetyominous.common.init.ModSounds.GRAVE_COLOSSUS_BLAST.get(), 1.0F, 1.0F);
+    }
+
+    class DirectFollowGoal extends Summoned.FollowOwnerGoal<GraveColossus> {
+        private boolean direct;
+        private int directFailTicks;
+        private int directOkTicks;
+
+        public DirectFollowGoal() {
+            super(GraveColossus.this, GraveColossus.this.getFollowSpeed(), 10.0F, 2.0F);
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void start() {
+            super.start();
+            this.direct = this.canWalkStraight();
+            this.directFailTicks = 0;
+            this.directOkTicks = 0;
+        }
+
+        @Override
+        public void stop() {
+            super.stop();
+            this.direct = false;
+            this.directFailTicks = 0;
+            this.directOkTicks = 0;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            if (!this.summonedEntity.isFollowing() || this.summonedEntity.isCommanded()) {
+                return false;
+            }
+            if (this.owner == null || this.summonedEntity.getTarget() != null) {
+                return false;
+            }
+            return this.summonedEntity.distanceToSqr(this.owner) > (double) Mth.square(this.stopDistance);
+        }
+
+        @Override
+        public void tick() {
+            if (this.owner == null) {
+                return;
+            }
+            if (this.summonedEntity.getControlledVehicle() != null) {
+                this.direct = false;
+                this.directFailTicks = 0;
+                this.directOkTicks = 0;
+                super.tick();
+                return;
+            }
+            if (this.summonedEntity.isLeashed() || this.summonedEntity.isPassenger()) {
+                return;
+            }
+            boolean straight = this.canWalkStraight();
+            if (this.direct) {
+                if (straight) {
+                    this.directFailTicks = 0;
+                } else if (++this.directFailTicks >= 4) {
+                    this.direct = false;
+                    this.directFailTicks = 0;
+                    this.directOkTicks = 0;
+                    this.timeToRecalcPath = 0;
+                }
+            } else if (straight) {
+                if (++this.directOkTicks >= 4) {
+                    this.direct = true;
+                    this.directFailTicks = 0;
+                    this.directOkTicks = 0;
+                    this.navigation.stop();
+                }
+            } else {
+                this.directOkTicks = 0;
+            }
+            if (this.direct) {
+                this.navigation.stop();
+                this.summonedEntity.getLookControl().setLookAt(this.owner, 10.0F, (float) this.summonedEntity.getMaxHeadXRot());
+                this.summonedEntity.getMoveControl().setWantedPosition(this.owner.getX(), this.owner.getY(), this.owner.getZ(), this.followSpeed);
+            } else {
+                super.tick();
+            }
+        }
+
+        private boolean canWalkStraight() {
+            if (this.owner == null || this.owner.level() != this.summonedEntity.level()) {
+                return false;
+            }
+            double range = this.owner instanceof Mob ? 32.0D : 16.0D;
+            if (this.summonedEntity.distanceToSqr(this.owner) >= range * range) {
+                return false;
+            }
+            if (Math.abs(this.owner.getY() - this.summonedEntity.getY()) > 1.5D) {
+                return false;
+            }
+            if (!this.summonedEntity.hasLineOfSight(this.owner)) {
+                return false;
+            }
+            Level level = this.summonedEntity.level();
+            if (!level.getFluidState(this.summonedEntity.blockPosition()).isEmpty()) {
+                return false;
+            }
+            double dx = this.owner.getX() - this.summonedEntity.getX();
+            double dz = this.owner.getZ() - this.summonedEntity.getZ();
+            double dist = Math.sqrt(dx * dx + dz * dz);
+            if (dist < 1.0E-4D) {
+                return true;
+            }
+            double nx = -dz / dist;
+            double nz = dx / dist;
+            float half = Math.max(0.0F, this.summonedEntity.getBbWidth() * 0.5F - 0.2F);
+            double[] offsets = {0.0D, half, -half};
+            double[] heights = {0.5D, Math.min(2.0D, this.summonedEntity.getBbHeight() * 0.5D)};
+            for (double offset : offsets) {
+                for (double height : heights) {
+                    Vec3 from = new Vec3(this.summonedEntity.getX() + nx * offset, this.summonedEntity.getY() + height, this.summonedEntity.getZ() + nz * offset);
+                    Vec3 to = new Vec3(this.owner.getX() + nx * offset, this.owner.getY() + height, this.owner.getZ() + nz * offset);
+                    if (level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this.summonedEntity)).getType() != HitResult.Type.MISS) {
+                        return false;
+                    }
+                }
+            }
+            for (double t = 1.5D; t < dist - 1.0D; t += 1.0D) {
+                double x = this.summonedEntity.getX() + dx / dist * t;
+                double z = this.summonedEntity.getZ() + dz / dist * t;
+                BlockPos pos = BlockPos.containing(x, Math.min(this.summonedEntity.getY(), this.owner.getY()), z);
+                if (!level.getFluidState(pos).isEmpty()) {
+                    return false;
+                }
+                BlockPos below = pos.below();
+                if (level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+
+    class FollowWanderGoal extends Summoned.WanderGoal<GraveColossus> {
+        public FollowWanderGoal() {
+            super(GraveColossus.this, 1.0D);
+        }
+
+        @Override
+        protected Vec3 getPosition() {
+            LivingEntity owner = GraveColossus.this.getTrueOwner();
+            if (owner != null && GraveColossus.this.isFollowing()) {
+                double distSqr = GraveColossus.this.distanceToSqr(owner);
+                if (distSqr <= 36.0D) {
+                    return null;
+                }
+                if (distSqr < 100.0D) {
+                    Vec3 vec3 = this.landRandomPos(3, 2);
+                    if (vec3 != null) {
+                        return vec3;
+                    }
+                }
+            }
+            return super.getPosition();
+        }
     }
 
     public class SummonGoal extends Goal {
@@ -822,7 +1123,7 @@ public class GraveColossus extends AbstractGolemServant {
 
         @Override
         public boolean canContinueToUse() {
-            return GraveColossus.this.attackTick < MathHelper.secondsToTicks(3.0417F) && !GraveColossus.this.isShooting() && !GraveColossus.this.isBelching();
+            return GraveColossus.this.attackTick < MathHelper.secondsToTicks(3.0417F) + 2 && !GraveColossus.this.isShooting() && !GraveColossus.this.isBelching();
         }
 
         @Override
@@ -964,7 +1265,7 @@ public class GraveColossus extends AbstractGolemServant {
                     }
                     this.mob.level().broadcastEntityEvent(this.mob, (byte) 15);
                     this.mob.shootProjectile(this.target);
-                } else if (this.attackTime >= 23) {
+                } else if (this.attackTime >= 24) {
                     this.mob.setShooting(false);
                     this.mob.level().broadcastEntityEvent(this.mob, (byte) 14);
                     this.attackTime = 0;
@@ -1129,7 +1430,7 @@ public class GraveColossus extends AbstractGolemServant {
                         this.mob.level().addFreshEntity(snowball);
                     }
                     this.mob.playSound(com.qiuyue.goetyominous.common.init.ModSounds.GRAVE_COLOSSUS_BLAST.get());
-                } else if (this.attackTime >= 37) {
+                } else if (this.attackTime >= 38) {
                     this.mob.setBelching(false);
                     this.mob.level().broadcastEntityEvent(this.mob, (byte) 16);
                     this.attackTime = 0;

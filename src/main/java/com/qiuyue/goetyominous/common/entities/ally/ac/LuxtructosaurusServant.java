@@ -312,11 +312,6 @@ public class LuxtructosaurusServant extends Summoned
     }
 
     @Override
-    public boolean isAbleToRide(LivingEntity livingEntity) {
-        return false;
-    }
-
-    @Override
     public void tryKill(Player player) {
         if (this.killChance <= 0) {
             this.warnKill(player);
@@ -398,11 +393,6 @@ public class LuxtructosaurusServant extends Summoned
 
     public boolean isSteeredByPlayer() {
         return this.getControllingPassenger() instanceof Player;
-    }
-
-    @Override
-    protected boolean canAddPassenger(Entity passenger) {
-        return passenger instanceof Player;
     }
 
     @Override
