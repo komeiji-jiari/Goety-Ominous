@@ -18,6 +18,7 @@ import com.qiuyue.goetyominous.common.entities.hostile.piglin.HostileFungusThrow
 import com.qiuyue.goetyominous.common.entities.hostile.piglin.PiglinShaman;
 import com.qiuyue.goetyominous.common.entities.hostile.piglin.ZHostileFungusThrower;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.*;
+import com.qiuyue.goetyominous.common.entities.util.NecroSummonCircle;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.StormNecromancerServant;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.CrimsonSpiderServant;
 import com.qiuyue.goetyominous.common.entities.hostile.*;
@@ -998,6 +999,16 @@ public class ModEntityTypes {
                     .sized(0.6F, 0.8F)
                     .clientTrackingRange(10)
                     .build(MOD_ID + ":necro_haunt"));
+
+    public static final RegistryObject<EntityType<NecroSummonCircle>> NECRO_SUMMON_CIRCLE = ENTITY_TYPES.register(
+            "necro_summon_circle",
+            () -> EntityType.Builder.<NecroSummonCircle>of(NecroSummonCircle::new, MobCategory.MISC)
+                    .fireImmune()
+                    .noSummon()
+                    .sized(2.0F, 0.5F)
+                    .clientTrackingRange(10)
+                    .updateInterval(1)
+                    .build(MOD_ID + ":necro_summon_circle"));
 
     public static void register(IEventBus modEventBus) {
         ENTITY_TYPES.register(modEventBus);

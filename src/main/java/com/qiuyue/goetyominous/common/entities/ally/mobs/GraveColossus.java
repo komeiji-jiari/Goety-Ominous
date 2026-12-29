@@ -11,7 +11,6 @@ import com.Polarice3.Goety.common.entities.ally.golem.AbstractGolemServant;
 import com.Polarice3.Goety.common.entities.ally.undead.GraveCube;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.common.entities.util.CameraShake;
-import com.Polarice3.Goety.common.entities.util.SummonCircle;
 import com.Polarice3.Goety.init.ModSounds;
 import com.Polarice3.Goety.utils.BlockFinder;
 import com.Polarice3.Goety.utils.ColorUtil;
@@ -20,6 +19,7 @@ import com.Polarice3.Goety.utils.MobUtil;
 import com.qiuyue.goetyominous.common.entities.ai.SmoothBodyRotationControl;
 import com.qiuyue.goetyominous.common.entities.projectile.GraveColossusSkull;
 import com.qiuyue.goetyominous.common.entities.projectile.GraveColossusSoulBomb;
+import com.qiuyue.goetyominous.common.entities.util.NecroSummonCircle;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.config.AttributesConfig;
 import com.qiuyue.goetyominous.common.items.GraveColossusSkullItem;
@@ -104,7 +104,7 @@ public class GraveColossus extends AbstractGolemServant implements IAutoRideable
     public float getGlow;
     public float deathRotation = 0.0F;
     public int deathTime = 0;
-    public final SimpleContainer inventory = new SimpleContainer(50);
+    public final SimpleContainer inventory = new SimpleContainer(64);
     public boolean hasInventory;
     public AnimationState activateAnimationState = new AnimationState();
     public AnimationState idleAnimationState = new AnimationState();
@@ -510,6 +510,15 @@ public class GraveColossus extends AbstractGolemServant implements IAutoRideable
         super.die(cause);
     }
 
+    public boolean isInventoryFull() {
+        for (int i = 0; i < this.inventory.getContainerSize(); ++i) {
+            if (this.inventory.getItem(i).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public void addDrops(Collection<ItemEntity> items) {
         List<ItemStack> drops = items.stream().filter(Objects::nonNull).map(ItemEntity::getItem).filter(itemStack -> !itemStack.isEmpty()).toList();
         for (ItemStack itemStack : drops) {
@@ -661,7 +670,7 @@ public class GraveColossus extends AbstractGolemServant implements IAutoRideable
             if (this.shootCool > 0) {
                 --this.shootCool;
             }
-            if (!this.inventory.isEmpty()) {
+            if (this.isInventoryFull()) {
                 this.level().broadcastEntityEvent(this, (byte) 19);
             } else {
                 this.level().broadcastEntityEvent(this, (byte) 24);
@@ -711,7 +720,7 @@ public class GraveColossus extends AbstractGolemServant implements IAutoRideable
                                     if (!level.noCollision(haunt, haunt.getBoundingBox().move(vec3))) continue;
                                     haunt.setPersistenceRequired();
                                     haunt.setLimitedLife(MathHelper.secondsToTicks(20));
-                                    SummonCircle circle = new SummonCircle(level, blockPos, haunt, true, true, this);
+                                    NecroSummonCircle circle = new NecroSummonCircle(level, blockPos, haunt, this);
                                     circle.noParticles = true;
                                     if (!level.addFreshEntity(circle)) continue;
                                     ++this.hauntSummonCount;

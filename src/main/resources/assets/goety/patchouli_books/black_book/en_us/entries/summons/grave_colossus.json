@@ -24,7 +24,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "There's also another special ability the colossus possesses, should their Summoner die within 64 blocks near them, their items and equipment will be absorbed within the colossus. The colossus will glow reddish-orange to show that it has items contained itself. To get the items back, the Summoner simply needs to right-click on them with a Shovel. They'll also drop said items when killed. Of course, this requires the Summoner to actually drop their items upon death."
+      "text": "The colossus also has another special ability: if it kills a creature, that creature's drops will be absorbed by the colossus. The colossus can store up to 64 different items, and when its inventory is full, it will glow reddish-orange. To get the items back, the Summoner simply needs to right-click on it with a Shovel. The colossus will also drop all its stored items when killed. Right-click to ride your Grave Colossus."
     },
     {
       "type": "patchouli:spotlight",

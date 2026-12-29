@@ -684,6 +684,8 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.GRAVE_COLOSSUS_SKULL.get(), GraveColossusSkullRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.NECRO_HAUNT.get(), NecroHauntRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.NECRO_SUMMON_CIRCLE.get(), NecroSummonCircleRenderer::new);
     }
 
     @SubscribeEvent

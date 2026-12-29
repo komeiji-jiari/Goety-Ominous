@@ -709,6 +709,11 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     }
 
     @Override
+    protected void playStepSound(BlockPos pos, BlockState state) {
+        this.playSound(SoundEvents.HOGLIN_STEP, 0.15F, 1.0F);
+    }
+
+    @Override
     protected SoundEvent getAmbientSound() {
         return SoundEvents.HOGLIN_AMBIENT;
     }
