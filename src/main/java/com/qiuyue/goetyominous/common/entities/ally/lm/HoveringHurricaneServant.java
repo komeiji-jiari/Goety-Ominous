@@ -18,6 +18,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -34,6 +35,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.lm.LmConfig;
 
 public class HoveringHurricaneServant extends IAnimatedMonsterServant {
@@ -49,6 +51,11 @@ public class HoveringHurricaneServant extends IAnimatedMonsterServant {
         this.xpReward = 5;
         this.setNoAi(false);
         this.setPersistenceRequired();
+    }
+
+    @Override
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof HoveringHurricaneServant;
     }
 
     @Override

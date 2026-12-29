@@ -1,10 +1,7 @@
 package com.qiuyue.goetyominous.compat.curios;
 
 import com.qiuyue.goetyominous.common.items.ModItems;
-import com.qiuyue.goetyominous.common.items.curios.DarkAnkh;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.fml.InterModComms;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
@@ -28,7 +25,7 @@ public class CuriosIntegration {
 
     public void setup(FMLCommonSetupEvent event) {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::enqueueIMC);
-        MinecraftForge.EVENT_BUS.addListener(this::registerCapabilities);
+        event.enqueueWork(CuriosIntegration::registerCurios);
     }
 
     private void enqueueIMC(InterModEnqueueEvent event) {
@@ -39,8 +36,8 @@ public class CuriosIntegration {
                 () -> new SlotTypeMessage.Builder("back").build());
     }
 
-    private void registerCapabilities(RegisterCapabilitiesEvent event) {
-        CuriosApi.registerCurio(ModItems.DARK_ANKH.get(), new DarkAnkh());
+    public static void registerCurios() {
+        CuriosApi.registerCurio(ModItems.DARK_ANKH.get(), (ICurioItem) ModItems.DARK_ANKH.get());
         CuriosApi.registerCurio(ModItems.NETHER_ETERNAL_CAULDRON.get(),
                 (ICurioItem) ModItems.NETHER_ETERNAL_CAULDRON.get());
         CuriosApi.registerCurio(ModItems.FUNGUS_PACK.get(), (ICurioItem) ModItems.FUNGUS_PACK.get());

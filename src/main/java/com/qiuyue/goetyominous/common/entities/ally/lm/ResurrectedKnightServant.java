@@ -11,6 +11,7 @@ import com.qiuyue.goetyominous.common.entities.ally.lm.goals.knight.RSStabGoal;
 import com.qiuyue.goetyominous.common.entities.ally.lm.goals.knight.RSStateGoal;
 import com.qiuyue.goetyominous.common.entities.ally.lm.goals.knight.RSSynergyGoal;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.SoulJavelin;
+import com.qiuyue.goetyominous.utils.ModMobType;
 import com.qiuyue.goetyominous.utils.ServantAllyUtil;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -30,7 +31,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -39,9 +39,9 @@ import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.OwnableEntity;
-import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -53,7 +53,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -61,9 +60,15 @@ import net.minecraft.world.phys.Vec3;
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Random;
+import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.lm.LmConfig;
 
 public class ResurrectedKnightServant extends IAnimatedMiniBossServant {
+
+    @Override
+    public MobType getMobType() {
+        return ModMobType.SOULGATHER;
+    }
 
     private static final EntityDataAccessor<Integer> TEXTURE_VARIANT =
             SynchedEntityData.defineId(ResurrectedKnightServant.class, EntityDataSerializers.INT);
@@ -154,28 +159,19 @@ public class ResurrectedKnightServant extends IAnimatedMiniBossServant {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, DifficultyInstance pDifficulty,
-                                        MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData,
-                                        @Nullable CompoundTag pDataTag) {
-        if (pReason == MobSpawnType.MOB_SUMMONED && this.getTrueOwner() instanceof Player player) {
-            if (countServants(player) >= LmConfig.ResurrectedKnightServantLimit.get()) {
-                return null;
-            }
-        }
-        return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);
+    public void updateWalkAnimation(float pPartialTick) {
+        float f = this.getPose() == Pose.STANDING ? Math.min(pPartialTick * 6.0F, 1.0F) : 0.0F;
+        this.walkAnimation.update(f, 0.2F);
     }
 
-    private int countServants(Player player) {
-        int count = 0;
-        if (player.level() instanceof ServerLevel serverLevel) {
-            for (Entity entity : serverLevel.getAllEntities()) {
-                if (entity instanceof ResurrectedKnightServant servant
-                        && servant.getTrueOwner() == player) {
-                    count++;
-                }
-            }
-        }
-        return count;
+    @Override
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof ResurrectedKnightServant;
+    }
+
+    @Override
+    public int getSummonLimit(LivingEntity owner) {
+        return LmConfig.ResurrectedKnightServantLimit.get();
     }
 
     @Override

@@ -99,7 +99,7 @@ public class MutantHoglinKickAttackGoal extends Goal {
                         entity.addEffect(new MobEffectInstance((MobEffect)EffectInit.JUMPING_FATIGUE.get(), (Integer)MutantHoglinCommonConfig.kick_slowness_length.get(), 0));
                     }
 
-                    MiscUtils.disableShield(this.target, (Integer)MutantHoglinCommonConfig.kick_disable_shield_length.get());
+                    MiscUtils.disableShield(entity, (Integer)MutantHoglinCommonConfig.kick_disable_shield_length.get());
                 }
             }
         }

@@ -3,6 +3,7 @@ package com.qiuyue.goetyominous.common.entities.ally.mm;
 import com.Polarice3.Goety.api.entities.IOwned;
 import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.utils.MobUtil;
+import com.Polarice3.Goety.utils.ModDamageSource;
 import com.Polarice3.Goety.utils.SEHelper;
 import com.alexander.mutantmore.config.mutant_shulker.MutantShulkerRewardsCommonConfig;
 import com.qiuyue.goetyominous.compat.mm.MmScreenShake;
@@ -306,6 +307,9 @@ public class MutantShulkerServantTrap extends Summoned {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        if (source.is(ModDamageSource.DISMISSED)) {
+            return super.hurt(source, amount);
+        }
         if (!this.onGround() || this.activateAnimationTick > 0 || this.vanishAnimationTick > 0) {
             return false;
         }

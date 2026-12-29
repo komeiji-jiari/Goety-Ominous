@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#goety:witch_set_neutral",
+    {
+      "id": "alexsmobs:bone_serpent",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:lava_eater",
+      "required": false
+    }
+  ]
+}

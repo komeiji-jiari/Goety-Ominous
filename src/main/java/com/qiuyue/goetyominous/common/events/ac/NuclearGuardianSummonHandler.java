@@ -64,15 +64,14 @@ public class NuclearGuardianSummonHandler {
             return;
         }
 
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.FAIL);
-
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
         if (!underLimit(serverLevel, player)) {
             return;
         }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.FAIL);
         summon(serverLevel, level, center, stack, player, event);
     }
 
@@ -119,11 +118,13 @@ public class NuclearGuardianSummonHandler {
 
     private static boolean underLimit(ServerLevel level, Player player) {
         int count = 0;
-        for (Entity entity : level.getAllEntities()) {
-            if (entity instanceof NuclearGuardianServant servant
-                    && servant.isAlive()
-                    && servant.getTrueOwner() == player) {
-                count++;
+        for (ServerLevel serverLevel : level.getServer().getAllLevels()) {
+            for (Entity entity : serverLevel.getAllEntities()) {
+                if (entity instanceof NuclearGuardianServant servant
+                        && servant.isAlive()
+                        && servant.getTrueOwner() == player) {
+                    count++;
+                }
             }
         }
         return count < AcConfig.NuclearGuardianServantLimit.get();
@@ -144,9 +145,8 @@ public class NuclearGuardianSummonHandler {
         servant.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(servant.blockPosition()),
                 MobSpawnType.MOB_SUMMONED, null, null);
 
-        removeStructure(level, center);
-
         if (serverLevel.addFreshEntity(servant)) {
+            removeStructure(level, center);
             stack.shrink(1);
             level.playSound(null, center, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (player instanceof ServerPlayer serverPlayer) {

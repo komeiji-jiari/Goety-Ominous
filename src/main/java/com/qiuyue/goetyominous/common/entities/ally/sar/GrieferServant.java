@@ -292,16 +292,17 @@ public class GrieferServant extends AbstractIllagerServant implements RangedAtta
                 switch (i) {
                     case 0:
                         this.griefer.swing(InteractionHand.MAIN_HAND);
+                        this.griefer.doHurtTarget(enemy);
                         break;
                     case 1:
                         this.griefer.swing(InteractionHand.OFF_HAND);
+                        this.griefer.doHurtTarget(enemy);
                         break;
                     case 2:
                         this.griefer.kick(enemy);
                         break;
                 }
                 this.griefer.lookAt(enemy, 30.0F, 30.0F);
-                this.griefer.doHurtTarget(enemy);
                 enemy.knockback(1.5F, Mth.sin(griefer.getYRot() * ((float) Math.PI / 180F)), -Mth.cos(griefer.getYRot() * ((float) Math.PI / 180F)));
             }
         }

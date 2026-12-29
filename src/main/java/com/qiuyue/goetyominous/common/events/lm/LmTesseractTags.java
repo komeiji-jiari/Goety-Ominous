@@ -26,12 +26,18 @@ public class LmTesseractTags {
         addToTag(TESSERACT_SMALL, LmEntityRegistry.FRACTURED_APOSTLE_SERVANT);
         addToTag(TESSERACT_SMALL, LmEntityRegistry.HAUNTED_KNIGHT_SERVANT);
         addToTag(TESSERACT_SMALL, LmEntityRegistry.HAUNTED_GUARD_SERVANT);
+        addToTag(TESSERACT_SMALL, LmEntityRegistry.AMBUSHER_SERVANT);
+        addToTag(TESSERACT_SMALL, LmEntityRegistry.SPIKY_BUG_SERVANT);
+        addToTag(TESSERACT_SMALL, LmEntityRegistry.BOMBER_SERVANT);
 
         addToTag(TESSERACT_MEDIUM, LmEntityRegistry.OVERGROWN_COLOSSUS_SERVANT);
         addToTag(TESSERACT_MEDIUM, LmEntityRegistry.FROSTBITTEN_GOLEM_SERVANT);
         addToTag(TESSERACT_MEDIUM, LmEntityRegistry.ANCIENT_GUARDIAN_SERVANT);
         addToTag(TESSERACT_MEDIUM, LmEntityRegistry.ANNIHILATION_PURSUER_SERVANT);
         addToTag(TESSERACT_MEDIUM, LmEntityRegistry.SHULKER_MIMIC_SERVANT);
+        addToTag(TESSERACT_MEDIUM, LmEntityRegistry.BEHEADED_KNIGHT_SERVANT);
+        addToTag(TESSERACT_MEDIUM, LmEntityRegistry.RESURRECTED_KNIGHT_SERVANT);
+        addToTag(TESSERACT_MEDIUM, LmEntityRegistry.ENDERSENT_SERVANT);
 
         addToTag(TESSERACT_LARGE, LmEntityRegistry.CLOUD_GOLEM_SERVANT);
         addToTag(TESSERACT_LARGE, LmEntityRegistry.THE_OBLITERATOR_SERVANT);

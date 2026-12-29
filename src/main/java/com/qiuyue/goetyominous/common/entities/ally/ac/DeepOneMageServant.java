@@ -355,7 +355,7 @@ public class DeepOneMageServant extends Summoned implements IDeepOneBarterer, IA
                     this.setDeltaMovement(this.getDeltaMovement().add(away.normalize().scale(0.12)));
                 }
             }
-            if (this.getAnimationTick() % 6 == 0) {
+            if (!this.level().isClientSide && this.getAnimationTick() % 6 == 0) {
                 AABB bashBox = this.getBoundingBox().inflate(2.0D, 0, 2.0D);
                 for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, bashBox)) {
                     if (entity != this && !this.isAlliedTo(entity) && !entity.isAlliedTo(this)
@@ -369,7 +369,9 @@ public class DeepOneMageServant extends Summoned implements IDeepOneBarterer, IA
             LivingEntity target = this.getTarget();
             if (target != null && target.isAlive()) {
                 if (this.getAnimationTick() == 16) {
-                    useMagicAttack(target);
+                    if (!this.level().isClientSide) {
+                        useMagicAttack(target);
+                    }
                 } else if (this.getAnimationTick() < 16) {
                     this.level().broadcastEntityEvent(this, (byte) 68);
                 }

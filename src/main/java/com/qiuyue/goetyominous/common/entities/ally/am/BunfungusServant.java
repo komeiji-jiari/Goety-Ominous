@@ -48,6 +48,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import com.qiuyue.goetyominous.config.am.AmConfig;
+import com.qiuyue.goetyominous.utils.ServantAllyUtil;
 
 public class BunfungusServant extends Summoned implements IAnimatedEntity {
 
@@ -241,7 +242,7 @@ public class BunfungusServant extends Summoned implements IAnimatedEntity {
                 if (this.getAnimationTick() == 5) {
                     if (dist < 3.5D && this.getAnimation() == ANIMATION_BELLY) {
                         for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(2.0D))) {
-                            if ((entity == target || entity instanceof Monster) && !entity.getType().is(AMTagRegistry.BUNFUNGUS_IGNORE_AOE_ATTACKS)) {
+                            if ((entity == target || entity instanceof Monster) && !ServantAllyUtil.areAllied(this, entity) && !entity.getType().is(AMTagRegistry.BUNFUNGUS_IGNORE_AOE_ATTACKS)) {
                                 hit = true;
                                 this.launch(entity);
                                 entity.hurt(this.getServantAttack(), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
@@ -250,7 +251,7 @@ public class BunfungusServant extends Summoned implements IAnimatedEntity {
                     }
                     if (dist < 2.5D && this.getAnimation() == ANIMATION_SLAM) {
                         for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(2.0D))) {
-                            if ((entity == target || entity instanceof Monster) && !entity.getType().is(AMTagRegistry.BUNFUNGUS_IGNORE_AOE_ATTACKS)) {
+                            if ((entity == target || entity instanceof Monster) && !ServantAllyUtil.areAllied(this, entity) && !entity.getType().is(AMTagRegistry.BUNFUNGUS_IGNORE_AOE_ATTACKS)) {
                                 hit = true;
                                 entity.knockback(0.2D, entity.getX() - this.getX(), entity.getZ() - this.getZ());
                                 entity.hurt(this.getServantAttack(), (float) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());

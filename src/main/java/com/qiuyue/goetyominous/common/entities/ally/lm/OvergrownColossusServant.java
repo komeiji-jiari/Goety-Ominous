@@ -55,6 +55,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.lm.LmConfig;
 
 public class OvergrownColossusServant extends IAnimatedMiniBossServant {
@@ -86,6 +87,11 @@ public class OvergrownColossusServant extends IAnimatedMiniBossServant {
             this.setPersistenceRequired();
         }
     }
+    @Override
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof OvergrownColossusServant;
+    }
+
     @Override
     public int getSummonLimit(LivingEntity owner) {
         return LmConfig.OvergrownColossusServantLimit.get();
@@ -377,7 +383,7 @@ public class OvergrownColossusServant extends IAnimatedMiniBossServant {
     @Override
     public void die(DamageSource source) {
         if (!this.level().isClientSide && this.getTrueOwner() != null) {
-            ItemStack itemStack = new ItemStack(ModItems.LIVING_STONE.get());
+            ItemStack itemStack = new ItemStack(ModItems.NATURE_CRYSTAL.get());
             FlyingItem flyingItem = new FlyingItem(
                     com.Polarice3.Goety.common.entities.ModEntityType.FLYING_ITEM.get(),
                     this.level(),

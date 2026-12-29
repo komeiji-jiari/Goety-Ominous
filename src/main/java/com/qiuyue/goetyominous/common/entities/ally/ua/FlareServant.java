@@ -66,7 +66,6 @@ public class FlareServant extends SummonedFlying {
         this.goalSelector.addGoal(1, new PickAttackGoal());
         this.goalSelector.addGoal(2, new SweepAttackGoal());
         this.goalSelector.addGoal(3, new OrbitPointGoal());
-        this.targetSelector.addGoal(1, new AttackLivingEntityGoal());
     }
 
     @Override

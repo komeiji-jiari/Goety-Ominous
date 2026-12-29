@@ -1,5 +1,7 @@
 package com.qiuyue.goetyominous.common.entities.ally.lm;
 
+import com.Polarice3.Goety.api.entities.ally.IServant;
+import com.Polarice3.Goety.api.items.magic.IWand;
 import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.entities.projectiles.FlyingItem;
 import com.Polarice3.Goety.utils.MobUtil;
@@ -27,14 +29,18 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PlayerRideable;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -42,6 +48,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -53,9 +60,10 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
+import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.lm.LmConfig;
 
-public class AncientGuardianServant extends IAnimatedMiniBossServant {
+public class AncientGuardianServant extends IAnimatedMiniBossServant implements PlayerRideable {
     private static final int AWAKE_TICKS = 20;
     private static final int SMASH_COOLDOWN = 100;
     private static final int SMASH_ANCHOR_COOLDOWN = 60;
@@ -101,6 +109,11 @@ public class AncientGuardianServant extends IAnimatedMiniBossServant {
     }
 
     @Override
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof AncientGuardianServant;
+    }
+
+    @Override
     public int getSummonLimit(LivingEntity owner) {
         return LmConfig.AncientGuardianServantLimit.get();
     }
@@ -108,6 +121,113 @@ public class AncientGuardianServant extends IAnimatedMiniBossServant {
     @Override
     public double damageMultiplier() {
         return LmConfig.AncientGuardianServantDamageMultiplier.get();
+    }
+
+    @Override
+    public boolean isControlledByLocalInstance() {
+        return this.isEffectiveAi();
+    }
+
+    @Nullable
+    @Override
+    public LivingEntity getControllingPassenger() {
+        Entity entity = this.getFirstPassenger();
+        if (entity instanceof Player player) {
+            return player;
+        }
+        return null;
+    }
+
+    @Override
+    public boolean isStaying() {
+        return super.isStaying() && !this.isVehicle();
+    }
+
+    @Override
+    protected boolean canAddPassenger(Entity passenger) {
+        if (!this.getPassengers().isEmpty()) {
+            return false;
+        }
+        if (passenger instanceof Player) {
+            return true;
+        }
+        return passenger instanceof IServant servant
+                && (this.getTrueOwner() == null || this.getTrueOwner() == servant.getTrueOwner());
+    }
+
+    @Override
+    public boolean canBeRidden(LivingEntity livingEntity) {
+        return livingEntity instanceof IServant servant
+                && (this.getTrueOwner() == null || this.getTrueOwner() == servant.getTrueOwner());
+    }
+
+    @Override
+    public double getPassengersRidingOffset() {
+        return 2.54D;
+    }
+
+    @Override
+    protected void updateControlFlags() {
+        super.updateControlFlags();
+        boolean steering = this.getControllingPassenger() instanceof Player player && (player.zza != 0.0F || player.xxa != 0.0F);
+        boolean notInBoat = !(this.getVehicle() instanceof Boat);
+        this.goalSelector.setControlFlag(Goal.Flag.MOVE, !steering);
+        this.goalSelector.setControlFlag(Goal.Flag.JUMP, !steering && notInBoat);
+        this.goalSelector.setControlFlag(Goal.Flag.LOOK, !steering);
+        this.goalSelector.setControlFlag(Goal.Flag.TARGET, !steering);
+    }
+
+    protected void doPlayerRide(Player player) {
+        if (!this.level().isClientSide) {
+            player.setYRot(this.getYRot());
+            player.setXRot(this.getXRot());
+            player.startRiding(this);
+        }
+    }
+
+    @Override
+    protected Vec3 getRiddenInput(Player player, Vec3 vec3) {
+        float f = player.zza < 0.0F ? 0.5F : 1.0F;
+        return new Vec3(player.xxa * 0.35F, 0.0D, player.zza * 0.8F * f);
+    }
+
+    @Override
+    protected void tickRidden(Player player, Vec3 vec3) {
+        super.tickRidden(player, vec3);
+        if (player.zza != 0.0F || player.xxa != 0.0F) {
+            this.setRot(player.getYRot(), player.getXRot() * 0.25F);
+            this.yBodyRot = this.yHeadRot = this.getYRot();
+            this.yRotO = this.yHeadRot;
+            this.getNavigation().stop();
+            this.setTarget(null);
+        }
+    }
+
+    @Override
+    protected float getRiddenSpeed(Player rider) {
+        return (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED);
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (!this.level().isClientSide) {
+            ItemStack mainHand = player.getMainHandItem();
+            ItemStack offHand = player.getOffhandItem();
+            if (this.getTrueOwner() != null && player == this.getTrueOwner()
+                    && !player.isCrouching()
+                    && !(mainHand.getItem() instanceof IWand) && !(offHand.getItem() instanceof IWand)) {
+                Entity passenger = this.getFirstPassenger();
+                if (passenger != null && passenger != player) {
+                    passenger.stopRiding();
+                    return InteractionResult.SUCCESS;
+                }
+                if (this.getPassengers().isEmpty()) {
+                    this.doPlayerRide(player);
+                    return InteractionResult.SUCCESS;
+                }
+            }
+        }
+        return super.mobInteract(player, hand);
     }
 
     @Override
@@ -175,7 +295,8 @@ public class AncientGuardianServant extends IAnimatedMiniBossServant {
         if (this.horizontalCollision && this.isInWall()) {
             this.setDeltaMovement(this.getDeltaMovement().add(0.1D, 0.0D, 0.1D));
         }
-        if (!this.level().isClientSide && !this.isDeadOrDying() && this.getTarget() != null) {
+        if (!this.level().isClientSide && !this.isDeadOrDying() && this.getTarget() != null
+                && !(this.getControllingPassenger() instanceof Player)) {
             this.updateFacing();
         }
         if (!this.level().isClientSide) {

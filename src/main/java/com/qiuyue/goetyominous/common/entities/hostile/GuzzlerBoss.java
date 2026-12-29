@@ -107,6 +107,7 @@ public class GuzzlerBoss extends Monster {
     private int restSoundTicks = 120;
     protected int timeInOverworld;
     private boolean playerNearby;
+    private boolean threatNearby;
     private boolean nearbyKnown;
     private boolean leaping;
     private int leapTicks;
@@ -378,8 +379,9 @@ public class GuzzlerBoss extends Monster {
             boolean nearby = this.hasNearbyPlayer();
             boolean approached = this.nearbyKnown && nearby && !this.playerNearby;
             this.playerNearby = nearby;
+            this.threatNearby = this.hasNearbyThreat();
             this.nearbyKnown = true;
-            if (approached && this.isHostileToPlayers()) {
+            if (this.threatNearby || (approached && this.isHostileToPlayers())) {
                 this.beginStandUp();
             }
         }
@@ -396,9 +398,10 @@ public class GuzzlerBoss extends Monster {
         } else {
             this.nearbyCheckTicks = NEARBY_CHECK_INTERVAL;
             this.playerNearby = this.hasNearbyPlayer();
+            this.threatNearby = this.hasNearbyThreat();
             this.nearbyKnown = true;
         }
-        if (this.playerNearby) {
+        if (this.playerNearby || this.threatNearby) {
             this.calmTicks = 0;
             return;
         }
@@ -427,6 +430,12 @@ public class GuzzlerBoss extends Monster {
         AABB area = this.getBoundingBox().inflate(NEARBY_RANGE, 8.0D, NEARBY_RANGE);
         return !this.level().getEntitiesOfClass(Player.class, area,
                 player -> EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(player) && this.hasLineOfSight(player)).isEmpty();
+    }
+
+    private boolean hasNearbyThreat() {
+        AABB area = this.getBoundingBox().inflate(NEARBY_RANGE, 8.0D, NEARBY_RANGE);
+        return !this.level().getEntitiesOfClass(Mob.class, area,
+                mob -> mob != this && mob.isAlive() && mob.getTarget() == this && this.hasLineOfSight(mob)).isEmpty();
     }
 
     @Override

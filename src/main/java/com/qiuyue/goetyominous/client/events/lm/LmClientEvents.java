@@ -82,6 +82,15 @@ public class LmClientEvents {
         event.registerLayerDefinition(ModEntityLayers.HAUNTED_GUARD_SERVANT_LAYER,
                 com.qiuyue.goetyominous.client.render.model.lm.HauntedGuardServantModel::createBodyLayer);
 
+        event.registerLayerDefinition(ModEntityLayers.AMBUSHER_SERVANT_LAYER,
+                com.qiuyue.goetyominous.client.render.model.lm.AmbusherServantModel::createBodyLayer);
+
+        event.registerLayerDefinition(ModEntityLayers.SPIKY_BUG_SERVANT_LAYER,
+                com.qiuyue.goetyominous.client.render.model.lm.SpikebugServantModel::createBodyLayer);
+
+        event.registerLayerDefinition(ModEntityLayers.BOMBER_SERVANT_LAYER,
+                com.qiuyue.goetyominous.client.render.model.lm.BomberServantModel::createBodyLayer);
+
         event.registerLayerDefinition(ModEntityLayers.FLAMEBORN_WARRIOR_SERVANT_LAYER,
                 com.qiuyue.goetyominous.client.render.model.lm.FlamebornWarriorServantModel::createBodyLayer);
 
@@ -331,6 +340,18 @@ public class LmClientEvents {
         event.registerEntityRenderer(
                 com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.HAUNTED_GUARD_SERVANT.get(),
                 com.qiuyue.goetyominous.client.render.lm.HauntedGuardServantRenderer::new);
+
+        event.registerEntityRenderer(
+                com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.AMBUSHER_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.lm.AmbusherServantRenderer::new);
+
+        event.registerEntityRenderer(
+                com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.SPIKY_BUG_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.lm.SpikebugServantRenderer::new);
+
+        event.registerEntityRenderer(
+                com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.BOMBER_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.lm.BomberServantRenderer::new);
     }
 
     @SubscribeEvent

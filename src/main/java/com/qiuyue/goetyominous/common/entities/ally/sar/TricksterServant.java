@@ -126,17 +126,20 @@ public class TricksterServant extends SpellcasterIllagerServant {
         this.entityData.get(PRISON_POS).ifPresent(pos -> {
             int time = this.entityData.get(PRISON_CHARGING_TIME);
             if (time > 0) {
-                int loops = 10 * (CHARGE_TIME - time) + 1;
-                for (int i = 0; i < loops; i++) {
-                    double progress = ((double) time / CHARGE_TIME) - ((1.0 / CHARGE_TIME) * ((double) i / loops));
-                    double coefficient = 0.65625D - (0.34375D * progress);
-                    double adjustment = 0.34375D - (0.34375D * progress);
-                    double x = pos.x + (this.random.nextInt(2) == 0 ? 1 : -1) * 0.65625D * this.random.nextDouble();
-                    double z = pos.z + (this.random.nextInt(2) == 0 ? 1 : -1) * (Math.abs(pos.x - x) < 0.34375 ? ((coefficient * this.random.nextDouble()) + adjustment) : 0.65625D * this.random.nextDouble());
-                    this.level().addParticle(SRParticleTypes.RUNE.get(), x, pos.y + 0.8125D, z, 0.0, 0.0, 0.0);
+                if (this.level().isClientSide) {
+                    int loops = 10 * (CHARGE_TIME - time) + 1;
+                    for (int i = 0; i < loops; i++) {
+                        double progress = ((double) time / CHARGE_TIME) - ((1.0 / CHARGE_TIME) * ((double) i / loops));
+                        double coefficient = 0.65625D - (0.34375D * progress);
+                        double adjustment = 0.34375D - (0.34375D * progress);
+                        double x = pos.x + (this.random.nextInt(2) == 0 ? 1 : -1) * 0.65625D * this.random.nextDouble();
+                        double z = pos.z + (this.random.nextInt(2) == 0 ? 1 : -1) * (Math.abs(pos.x - x) < 0.34375 ? ((coefficient * this.random.nextDouble()) + adjustment) : 0.65625D * this.random.nextDouble());
+                        this.level().addParticle(SRParticleTypes.RUNE.get(), x, pos.y + 0.8125D, z, 0.0, 0.0, 0.0);
+                    }
+                } else {
+                    this.entityData.set(PRISON_CHARGING_TIME, time - 1);
                 }
-                this.entityData.set(PRISON_CHARGING_TIME, time - 1);
-            } else if (time == 0) {
+            } else if (time == 0 && !this.level().isClientSide) {
                 com.qiuyue.goetyominous.common.entities.ally.sar.RunePrison runePrison = new com.qiuyue.goetyominous.common.entities.ally.sar.RunePrison(this.level(), null, PRISON_TIME, false, this);
                 runePrison.moveTo(pos.x, pos.y + 0.5, pos.z, 0.0F, 0.0F);
                 this.level().addFreshEntity(runePrison);

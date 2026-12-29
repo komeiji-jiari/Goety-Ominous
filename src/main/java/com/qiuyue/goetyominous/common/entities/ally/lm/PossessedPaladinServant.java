@@ -30,6 +30,7 @@ import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.SoulTrident;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.ThrownPhantomDagger;
 import com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry;
 import com.qiuyue.goetyominous.compat.lm.LmScreenShake;
+import com.qiuyue.goetyominous.utils.ModMobType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -46,7 +47,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -87,9 +90,15 @@ import net.miauczel.legendary_monsters.util.EntityUtil;
 import net.miauczel.legendary_monsters.util.MathUtils;
 import net.miauczel.legendary_monsters.util.ParticleUtils;
 import org.jetbrains.annotations.Nullable;
+import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.lm.LmConfig;
 
 public class PossessedPaladinServant extends IAnimatedBossServant {
+
+    @Override
+    public MobType getMobType() {
+        return ModMobType.SOULGATHER;
+    }
 
     private static final EntityDataAccessor<Integer> PHASE =
             SynchedEntityData.defineId(PossessedPaladinServant.class, EntityDataSerializers.INT);
@@ -1202,12 +1211,6 @@ public class PossessedPaladinServant extends IAnimatedBossServant {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, DifficultyInstance pDifficulty,
                                         MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData,
                                         @Nullable CompoundTag pDataTag) {
-        if (pReason == MobSpawnType.MOB_SUMMONED && this.getTrueOwner() instanceof Player player) {
-            if (countServants(player) >= LmConfig.PossessedPaladinServantLimit.get()) {
-                return null;
-            }
-        }
-
         SpawnGroupData spawnData = super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData, pDataTag);
 
         if (pReason == MobSpawnType.MOB_SUMMONED) {
@@ -1219,17 +1222,20 @@ public class PossessedPaladinServant extends IAnimatedBossServant {
         return spawnData;
     }
 
-    private int countServants(Player player) {
-        int count = 0;
-        if (player.level() instanceof ServerLevel serverLevel) {
-            for (Entity entity : serverLevel.getAllEntities()) {
-                if (entity instanceof PossessedPaladinServant servant
-                        && servant.getTrueOwner() == player) {
-                    count++;
-                }
-            }
-        }
-        return count;
+    @Override
+    public void updateWalkAnimation(float pPartialTick) {
+        float f = this.getPose() == Pose.STANDING ? Math.min(pPartialTick * 6.0F, 1.0F) : 0.0F;
+        this.walkAnimation.update(f, 0.2F);
+    }
+
+    @Override
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof PossessedPaladinServant;
+    }
+
+    @Override
+    public int getSummonLimit(LivingEntity owner) {
+        return LmConfig.PossessedPaladinServantLimit.get();
     }
 
     @Override
@@ -2768,6 +2774,10 @@ public class PossessedPaladinServant extends IAnimatedBossServant {
                     EntityUtil.cancelBuffs(entityHit);
                     entityHit.invulnerableTime = 0;
                     this.shouldAttackMore = true;
+                    if (LmConfig.SoulFractureOnServantHit.get()) {
+                        EntityUtil.applyStackingEffect(entityHit, ModEffects.SOUL_FRACTURE.get(), 1, 4,
+                                MathUtils.toTicks(10.0F));
+                    }
                 }
                 if (flag && launch) {
                     this.launch(entityHit, true);
@@ -3098,6 +3108,10 @@ public class PossessedPaladinServant extends IAnimatedBossServant {
                 boolean flag = entityHit.hurt(this.damageSources().mobAttack(this),
                         (float) ((double) damage + (double) MathUtils.entityBasedHpDamage(entityHit, 3.0F)));
                 if (flag) {
+                    if (LmConfig.SoulFractureOnServantHit.get()) {
+                        EntityUtil.applyStackingEffect(entityHit, ModEffects.SOUL_FRACTURE.get(), 1, 4,
+                                MathUtils.toTicks(10.0F));
+                    }
                     EntityUtil.cancelBuffs(entityHit);
                     boolean mounted = entityHit.startRiding(this, true);
                     if (mounted) {
@@ -3333,6 +3347,10 @@ public class PossessedPaladinServant extends IAnimatedBossServant {
                     if (this.getAttackState() == 5) {
                         entityHit.addEffect(new MobEffectInstance(ModEffects.STUN.get(),
                                 this.getStunDuration(), 0));
+                    }
+                    if (LmConfig.SoulFractureOnServantHit.get()) {
+                        EntityUtil.applyStackingEffect(entityHit, ModEffects.SOUL_FRACTURE.get(), 1, 4,
+                                MathUtils.toTicks(10.0F));
                     }
                     this.playSound(soundEvent, 1.0F, pitch);
                 }

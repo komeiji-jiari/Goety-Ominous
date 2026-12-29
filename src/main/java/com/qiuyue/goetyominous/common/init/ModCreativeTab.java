@@ -5,12 +5,13 @@ import com.Polarice3.Goety.common.items.magic.DarkStaff;
 import com.Polarice3.Goety.common.items.magic.MagicFocus;
 import com.Polarice3.Goety.common.items.revive.ReviveServantItem;
 import com.qiuyue.goetyominous.GoetyOminous;
-import com.qiuyue.goetyominous.common.blocks.PlushieBlock;
 import com.qiuyue.goetyominous.common.blocks.trial.TrialBlocks;
+import com.qiuyue.goetyominous.common.items.HurricaneCoreItem;
 import com.qiuyue.goetyominous.common.items.ModItems;
 import com.qiuyue.goetyominous.common.items.OminousIconItem;
 import com.qiuyue.goetyominous.common.items.PlushieBlockItem;
 import com.qiuyue.goetyominous.common.items.WargSpawnEggItem;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
@@ -74,15 +75,17 @@ public class ModCreativeTab {
                     .title(Component.translatable("itemGroup.goetyominous.blocks"))
                     .withTabsBefore(MAIN_TAB.getKey())
                     .withSearchBar()
-                    .displayItems((parameters, output) ->
-                            Buckets.collect().blocks.forEach(output::accept)).build());
+                    .displayItems((parameters, output) -> {
+                        Buckets buckets = Buckets.collect();
+                        buckets.blocks.forEach(output::accept);
+                        buckets.plushies.forEach(output::accept);
+                    }).build());
 
     public static final RegistryObject<CreativeModeTab> FOCUS_TAB = CREATIVE_MODE_TABS
             .register("goetyominous_focuses", () -> CreativeModeTab.builder()
                     .icon(() -> ModItems.SPIDER_FOCUS.get().getDefaultInstance())
                     .title(Component.translatable("itemGroup.goetyominous.focuses"))
                     .withTabsBefore(BLOCKS_TAB.getKey())
-                    .withSearchBar()
                     .displayItems((parameters, output) ->
                             Buckets.collect().foci.forEach(output::accept)).build());
 
@@ -95,26 +98,11 @@ public class ModCreativeTab {
                     .displayItems((parameters, output) ->
                             Buckets.collect().servantEggs.forEach(output::accept)).build());
 
-    public static final RegistryObject<CreativeModeTab> PLUSHIE_TAB = CREATIVE_MODE_TABS
-            .register("goetyominous_plushies", () -> CreativeModeTab.builder()
-                    .icon(() -> ModBlocks.PLUSHIE_APOSTLE.get().asItem().getDefaultInstance())
-                    .title(Component.translatable("itemGroup.goetyominous.plushies"))
-                    .withTabsBefore(SERVANT_TAB.getKey())
-                    .withSearchBar()
-                    .displayItems((parameters, output) -> {
-                        ModBlocks.PLUSHIES.stream()
-                                .sorted(Comparator
-                                        .comparingInt((RegistryObject<PlushieBlock> obj) -> PlushieOrder.INDEX.getOrDefault(obj.get(), -1) + 1)
-                                        .thenComparing(obj -> obj.getId().getPath()))
-                                .forEach(block -> output.accept(block.get()));
-                    }).build());
-
     public static final RegistryObject<CreativeModeTab> COMPAT_TAB = CREATIVE_MODE_TABS
             .register("goetyominous_compat", () -> CreativeModeTab.builder()
                     .icon(() -> com.Polarice3.Goety.common.items.ModItems.HUNGER_CORE.get().getDefaultInstance())
                     .title(Component.translatable("itemGroup.goetyominous.compat"))
-                    .withTabsBefore(PLUSHIE_TAB.getKey())
-                    .withSearchBar()
+                    .withTabsBefore(SERVANT_TAB.getKey())
                     .displayItems((parameters, output) -> {
                         CompatBuckets buckets = CompatBuckets.collect();
                         buckets.staves.forEach(output::accept);
@@ -145,6 +133,7 @@ public class ModCreativeTab {
         final List<Item> other = new ArrayList<>();
         final List<Item> discs = new ArrayList<>();
         final List<Item> blocks = new ArrayList<>();
+        final List<Item> plushies = new ArrayList<>();
 
         static Buckets collect() {
             Buckets buckets = new Buckets();
@@ -154,6 +143,10 @@ public class ModCreativeTab {
             sortByOrder(buckets.materials, MaterialOrder.INDEX, MaterialOrder.LIST.size());
             sortByOrder(buckets.keys, KeyOrder.INDEX, KeyOrder.LIST.size());
             sortByOrder(buckets.consumables, ConsumableOrder.INDEX, ConsumableOrder.LIST.size());
+            sortByOrder(buckets.blocks, BlockOrder.INDEX, BlockOrder.LIST.size());
+            buckets.plushies.sort(Comparator
+                    .comparingInt((Item item) -> PlushieOrder.INDEX.getOrDefault(item, -1))
+                    .thenComparing(item -> BuiltInRegistries.ITEM.getKey(item).getPath()));
             sortByOrder(buckets.curios, CurioOrder.INDEX, CurioOrder.LIST.size());
             return buckets;
         }
@@ -217,7 +210,6 @@ public class ModCreativeTab {
             if (entry.isPresent()) {
                 Item item = entry.get();
                 if (isVanillaTabbed(item)
-                        || item instanceof PlushieBlockItem
                         || item instanceof OminousIconItem) {
                     return;
                 }
@@ -229,6 +221,8 @@ public class ModCreativeTab {
                     buckets.materials.add(item);
                 } else if (ConsumableOrder.SET.contains(item)) {
                     buckets.consumables.add(item);
+                } else if (item instanceof PlushieBlockItem) {
+                    buckets.plushies.add(item);
                 } else if (item instanceof SpawnEggItem) {
                     if (isServantEgg(item)) {
                         buckets.servantEggs.add(item);
@@ -247,6 +241,8 @@ public class ModCreativeTab {
                     buckets.mobArmor.add(item);
                 } else if (isArmor(item)) {
                     buckets.armor.add(item);
+                } else if (item instanceof HurricaneCoreItem) {
+                    buckets.blocks.add(item);
                 } else if (item instanceof ReviveServantItem) {
                     buckets.revive.add(item);
                 } else if (item instanceof BlockItem) {
@@ -337,21 +333,36 @@ public class ModCreativeTab {
         static final Map<Item, Integer> INDEX = index(LIST);
     }
 
+    private static final class BlockOrder {
+        static final List<Item> LIST = List.of(
+                ModItems.WOLF_TOTEM.get(),
+                ModItems.CULT_STATUE.get(),
+                ModItems.GOLDEN_PIGLIN_STATUE.get(),
+                ModItems.GOLDEN_CHEST.get(),
+                ModItems.TRAPPED_GOLDEN_CHEST.get(),
+                ModItems.WHIRLING_CAGE.get(),
+                ModItems.HURRICANE_CORE.get(),
+                ModItems.POLAR_CRYSTAL.get(),
+                ModItems.CURSED_METAL_GRATE.get(),
+                ModItems.GRAVE_COLOSSUS_SKULL.get());
+        static final Map<Item, Integer> INDEX = index(LIST);
+    }
+
     private static final class PlushieOrder {
-        static final List<PlushieBlock> LIST = List.of(
-                ModBlocks.PLUSHIE_HEAVY_SILT_MARBLE.get(),
-                ModBlocks.PLUSHIE_GREEN_SMITH.get(),
-                ModBlocks.PLUSHIE_NAMELESS_ONE.get(),
-                ModBlocks.PLUSHIE_OLDAZHAI_PLUS.get(),
-                ModBlocks.PLUSHIE_OLDAZHAI_PLUS_VARIANT.get(),
-                ModBlocks.PLUSHIE_ALASJ_XIAONIAO.get(),
-                ModBlocks.PLUSHIE_APOSTLE.get(),
-                ModBlocks.PLUSHIE_APOSTLE_SECOND.get(),
-                ModBlocks.PLUSHIE_APOLLYON.get(),
-                ModBlocks.PLUSHIE_APOLLYON_SECOND.get(),
-                ModBlocks.PLUSHIE_NETHER_APOLLYON.get(),
-                ModBlocks.PLUSHIE_NETHER_APOLLYON_SECOND.get());
-        static final Map<PlushieBlock, Integer> INDEX = index(LIST);
+        static final List<Item> LIST = List.of(
+                ModBlocks.PLUSHIE_HEAVY_SILT_MARBLE.get().asItem(),
+                ModBlocks.PLUSHIE_GREEN_SMITH.get().asItem(),
+                ModBlocks.PLUSHIE_NAMELESS_ONE.get().asItem(),
+                ModBlocks.PLUSHIE_OLDAZHAI_PLUS.get().asItem(),
+                ModBlocks.PLUSHIE_OLDAZHAI_PLUS_VARIANT.get().asItem(),
+                ModBlocks.PLUSHIE_ALASJ_XIAONIAO.get().asItem(),
+                ModBlocks.PLUSHIE_APOSTLE.get().asItem(),
+                ModBlocks.PLUSHIE_APOSTLE_SECOND.get().asItem(),
+                ModBlocks.PLUSHIE_APOLLYON.get().asItem(),
+                ModBlocks.PLUSHIE_APOLLYON_SECOND.get().asItem(),
+                ModBlocks.PLUSHIE_NETHER_APOLLYON.get().asItem(),
+                ModBlocks.PLUSHIE_NETHER_APOLLYON_SECOND.get().asItem());
+        static final Map<Item, Integer> INDEX = index(LIST);
     }
 
     private static boolean isWeapon(Item item) {

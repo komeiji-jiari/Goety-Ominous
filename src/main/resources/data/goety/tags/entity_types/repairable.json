@@ -33,6 +33,10 @@
     {
       "id": "goetyominous:dicer_servant",
       "required": false
+    },
+    {
+      "id": "goetyominous:flame_drifter_servant",
+      "required": false
     }
   ]
 }

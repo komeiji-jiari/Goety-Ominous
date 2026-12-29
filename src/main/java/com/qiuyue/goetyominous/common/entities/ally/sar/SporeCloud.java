@@ -127,32 +127,32 @@ public class SporeCloud extends SpellThrowableProjectile {
                 return;
             }
 
-            CreepieServant creepie = new CreepieServant(
-                    com.qiuyue.goetyominous.common.init.sar.SarEntityRegistry.CREEPIE_SERVANT.get(),
-                    this.level()
-            );
-
-            LivingEntity owner = this.getOwner();
-            if (owner != null) {
-                creepie.setTrueOwner(owner);
-            }
-
-            if (this.charged) {
-                creepie.setCharged(true);
-            }
-
-            if (this.potencyLevel > 0) {
-                creepie.addEffect(new MobEffectInstance(GoetyEffects.BUFF.get(), -1, this.potencyLevel - 1, false, false));
-                creepie.setExplosionDamageBonus(this.potencyLevel);
-            }
-
-            int baseLifespan = 1200;
-            int finalLifespan = baseLifespan * (1 + this.durationLevel);
-            creepie.setLifespan(finalLifespan);
-            creepie.setHasLifespan(true);
-
             BlockPos nextPosition = null;
             if (this.cloudEntity.tickCount % 20 == 0) {
+                CreepieServant creepie = new CreepieServant(
+                        com.qiuyue.goetyominous.common.init.sar.SarEntityRegistry.CREEPIE_SERVANT.get(),
+                        this.level()
+                );
+
+                LivingEntity owner = this.getOwner();
+                if (owner != null) {
+                    creepie.setTrueOwner(owner);
+                }
+
+                if (this.charged) {
+                    creepie.setCharged(true);
+                }
+
+                if (this.potencyLevel > 0) {
+                    creepie.addEffect(new MobEffectInstance(GoetyEffects.BUFF.get(), -1, this.potencyLevel - 1, false, false));
+                    creepie.setExplosionDamageBonus(this.potencyLevel);
+                }
+
+                int baseLifespan = 1200;
+                int finalLifespan = baseLifespan * (1 + this.durationLevel);
+                creepie.setLifespan(finalLifespan);
+                creepie.setHasLifespan(true);
+
                 for (int i = 0; i < 10; i++) {
                     double xPos = this.cloudEntity.getRandomX(0.1D);
                     double zPos = this.cloudEntity.getRandomZ(0.2D);

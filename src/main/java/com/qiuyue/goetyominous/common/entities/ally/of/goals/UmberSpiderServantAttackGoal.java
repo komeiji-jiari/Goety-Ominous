@@ -57,7 +57,7 @@ public class UmberSpiderServantAttackGoal extends RamblerServantAttackGoal {
             this.umberSpider.getNavigation().moveTo(target, 1.2D);
             if (attackState == 1) {
                 ++this.timer;
-                if (this.timer == 4 && this.umberSpider.distanceTo(target) < this.getAttackReachSqr(target)) {
+                if (this.timer == 4 && distanceSqr <= this.getAttackReachSqr(target)) {
                     this.umberSpider.doHurtTarget(target);
                     this.umberSpider.swing(InteractionHand.MAIN_HAND);
                 }

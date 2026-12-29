@@ -118,6 +118,7 @@ public class LmConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> WanderingEyeServantDamageMultiplier;
     public static final ForgeConfigSpec.ConfigValue<Integer> TheObliteratorCloneBurstHpDamage;
     public static final ForgeConfigSpec.ConfigValue<Boolean> TheObliteratorServantFirstPhaseProjectileImmunity;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> SoulFractureOnServantHit;
     public static final ForgeConfigSpec.ConfigValue<Boolean> LmServantScreenShake;
     public static final ForgeConfigSpec.ConfigValue<Double> FracturedServantHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> FracturedServantArmor;
@@ -144,6 +145,22 @@ public class LmConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> HauntedGuardServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Double> HauntedGuardServantDamageMultiplier;
     public static final ForgeConfigSpec.ConfigValue<Boolean> HauntedGuardServantProjectileImmunity;
+    public static final ForgeConfigSpec.ConfigValue<Double> AmbusherServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> AmbusherServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> AmbusherServantDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> AmbusherServantLimit;
+    public static final ForgeConfigSpec.ConfigValue<Double> AmbusherServantDamageMultiplier;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> AmbusherServantProjectileImmunity;
+    public static final ForgeConfigSpec.ConfigValue<Double> SpikyBugServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> SpikyBugServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> SpikyBugServantDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> SpikyBugServantLimit;
+    public static final ForgeConfigSpec.ConfigValue<Double> SpikyBugServantDamageMultiplier;
+    public static final ForgeConfigSpec.ConfigValue<Double> BomberServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> BomberServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> BomberServantDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> BomberServantLimit;
+    public static final ForgeConfigSpec.ConfigValue<Double> BomberServantDamageMultiplier;
 
     static {
         BUILDER.push("Servants Attributes");
@@ -410,6 +427,39 @@ public class LmConfig {
                 .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
                 .defineInRange("hauntedGuardServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
         BUILDER.pop();
+        BUILDER.push("Ambusher Servant");
+        AmbusherServantHealth = BUILDER.comment("How much Max Health Ambusher Servants have, Default: 50.0 (Legendary Monsters' value)")
+                .defineInRange("ambusherServantHealth", 50.0, 1.0, Double.MAX_VALUE);
+        AmbusherServantArmor = BUILDER.comment("How much natural Armor Ambusher Servants have, Default: 6.0 (Legendary Monsters' value)")
+                .defineInRange("ambusherServantArmor", 6.0, 0.0, Double.MAX_VALUE);
+        AmbusherServantDamage = BUILDER.comment("How much damage Ambusher Servants deal, Default: 8.0 (Legendary Monsters' value)")
+                .defineInRange("ambusherServantDamage", 8.0, 0.0, Double.MAX_VALUE);
+        AmbusherServantDamageMultiplier = BUILDER
+                .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
+                .defineInRange("ambusherServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Spiky Bug Servant");
+        SpikyBugServantHealth = BUILDER.comment("How much Max Health Spiky Bug Servants have, Default: 7.0 (Legendary Monsters' value)")
+                .defineInRange("spikyBugServantHealth", 7.0, 1.0, Double.MAX_VALUE);
+        SpikyBugServantArmor = BUILDER.comment("How much natural Armor Spiky Bug Servants have, Default: 6.0 (Legendary Monsters' value)")
+                .defineInRange("spikyBugServantArmor", 6.0, 0.0, Double.MAX_VALUE);
+        SpikyBugServantDamage = BUILDER.comment("How much damage Spiky Bug Servants deal, Default: 3.0 (Legendary Monsters' value)")
+                .defineInRange("spikyBugServantDamage", 3.0, 0.0, Double.MAX_VALUE);
+        SpikyBugServantDamageMultiplier = BUILDER
+                .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
+                .defineInRange("spikyBugServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Bomber Servant");
+        BomberServantHealth = BUILDER.comment("How much Max Health Bomber Servants have, Default: 20.0 (Legendary Monsters' value)")
+                .defineInRange("bomberServantHealth", 20.0, 1.0, Double.MAX_VALUE);
+        BomberServantArmor = BUILDER.comment("How much natural Armor Bomber Servants have, Default: 0.0 (Legendary Monsters' value)")
+                .defineInRange("bomberServantArmor", 0.0, 0.0, Double.MAX_VALUE);
+        BomberServantDamage = BUILDER.comment("How much damage Bomber Servants deal, Default: 2.0 (Legendary Monsters' value)")
+                .defineInRange("bomberServantDamage", 2.0, 0.0, Double.MAX_VALUE);
+        BomberServantDamageMultiplier = BUILDER
+                .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
+                .defineInRange("bomberServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
+        BUILDER.pop();
         BUILDER.pop();
         BUILDER.push("Servants Behavior");
         BUILDER.push("Overgrown Colossus Servant");
@@ -458,6 +508,11 @@ public class LmConfig {
         HauntedGuardServantProjectileImmunity = BUILDER
                 .comment("Whether Haunted Guard Servants are immune to arrows (Default: true; Legendary Monsters' Guardprojectile)")
                 .define("hauntedGuardServantProjectileImmunity", true);
+        BUILDER.pop();
+        BUILDER.push("Ambusher Servant");
+        AmbusherServantProjectileImmunity = BUILDER
+                .comment("Whether Ambusher Servants are immune to arrows (Default: true; Legendary Monsters' Ambushprojectile)")
+                .define("ambusherServantProjectileImmunity", true);
         BUILDER.pop();
         BUILDER.pop();
         BUILDER.push("Servant Limits");
@@ -512,10 +567,24 @@ public class LmConfig {
         HauntedGuardServantLimit = BUILDER
                 .comment("Maximum number of Haunted Guard Servants that can be summoned (Default: 2)")
                 .defineInRange("hauntedGuardServantLimit", 2, 1, 100);
+        AmbusherServantLimit = BUILDER
+                .comment("Maximum number of Ambusher Servants that can be summoned (Default: 2)")
+                .defineInRange("ambusherServantLimit", 2, 1, 100);
+        SpikyBugServantLimit = BUILDER
+                .comment("Maximum number of Spiky Bug Servants that can be summoned (Default: 4)")
+                .defineInRange("spikyBugServantLimit", 4, 1, 100);
+        BomberServantLimit = BUILDER
+                .comment("Maximum number of Bomber Servants that can be summoned (Default: 4)")
+                .defineInRange("bomberServantLimit", 4, 1, 100);
         BUILDER.pop();
         BUILDER.push("Mechanics");
         LmServantScreenShake = BUILDER.comment("Whether Legendary Monsters Servants' attacks and abilities shake nearby players' cameras (Default: false)")
                 .define("lmServantScreenShake", false);
+        SoulFractureOnServantHit = BUILDER
+                .comment("Whether Beheaded Knight, Resurrected Knight, Possessed Paladin and Fractured Apostle Servants apply Soul Fracture to the enemies they hit (Default: false)",
+                "Soul Fracture is Legendary Monsters' stacking -20% max health debuff; only the attacks of these four servants ever apply it",
+                "This never touches the original Legendary Monsters bosses")
+                .define("soulFractureOnServantHit", false);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

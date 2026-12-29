@@ -55,6 +55,7 @@ import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.entity.EntityTeleportEvent;
 
 import javax.annotation.Nullable;
+import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.lm.LmConfig;
 
 public class AnnihilationPursuerServant extends IAnimatedMiniBossServant {
@@ -105,6 +106,11 @@ public class AnnihilationPursuerServant extends IAnimatedMiniBossServant {
         super(entityType, level);
         this.xpReward = 15;
         this.setPersistenceRequired();
+    }
+
+    @Override
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof AnnihilationPursuerServant;
     }
 
     @Override

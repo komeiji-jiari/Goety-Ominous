@@ -59,7 +59,7 @@ public class TremorzillaServantPartEntity extends PartEntity<TremorzillaServant>
 
     @Override
     public boolean isInvulnerableTo(DamageSource damageSource) {
-        return super.isInvulnerableTo(damageSource) || damageSource.is(ACDamageTypes.ACID) || damageSource.getEntity() != null && this.getParent().isPassengerOfSameVehicle(damageSource.getEntity());
+        return super.isInvulnerableTo(damageSource) || damageSource.is(ACDamageTypes.ACID) || damageSource.getEntity() != null && this.getParent() != null && this.getParent().isPassengerOfSameVehicle(damageSource.getEntity());
     }
 
     @Override

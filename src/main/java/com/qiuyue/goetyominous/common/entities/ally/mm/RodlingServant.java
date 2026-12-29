@@ -3,6 +3,7 @@ package com.qiuyue.goetyominous.common.entities.ally.mm;
 import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.init.ModMobType;
+import com.Polarice3.Goety.utils.ModDamageSource;
 import com.alexander.mutantmore.config.mutant_blaze.RodlingCommonConfig;
 import com.alexander.mutantmore.init.ParticleTypeInit;
 import com.alexander.mutantmore.init.SoundEventInit;
@@ -129,6 +130,7 @@ public class RodlingServant extends Summoned {
     @Override
     public void die(DamageSource p_21014_) {
         if (!this.level().isClientSide
+                && !p_21014_.is(ModDamageSource.DISMISSED)
                 && !this.summonedByMutantBlaze()
                 && !this.hasLifespan()
                 && this.getTrueOwner() instanceof Player) {

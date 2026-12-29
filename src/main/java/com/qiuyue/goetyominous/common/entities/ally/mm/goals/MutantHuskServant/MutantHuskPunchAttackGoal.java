@@ -95,7 +95,7 @@ public class MutantHuskPunchAttackGoal extends Goal {
                 if (flag = entity.hurt(this.mob.damageSources().mobAttack(this.mob), ((Double) MutantHuskCommonConfig.punch_attack_damage.get()).floatValue())) {
                     entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, (Integer) MutantHuskCommonConfig.punch_attack_hunger_length.get(), (Integer) MutantHuskCommonConfig.punch_attack_hunger_level.get()), this.mob);
                 }
-                MiscUtils.disableShield(this.target, (Integer) MutantHuskCommonConfig.punch_attack_disable_shield_length.get());
+                MiscUtils.disableShield(entity, (Integer) MutantHuskCommonConfig.punch_attack_disable_shield_length.get());
             }
         }
     }

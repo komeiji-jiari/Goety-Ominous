@@ -55,9 +55,6 @@ public class NucleeperSummonHandler {
             return;
         }
         
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.FAIL);
-
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
@@ -67,6 +64,8 @@ public class NucleeperSummonHandler {
         if (!checkStructure(level, pos)) {
             return;
         }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.FAIL);
         summon(serverLevel, level, pos, stack, player, event);
     }
 
@@ -80,11 +79,13 @@ public class NucleeperSummonHandler {
 
     private static boolean underLimit(ServerLevel level, Player player) {
         int count = 0;
-        for (Entity entity : level.getAllEntities()) {
-            if (entity instanceof NucleeperServant servant
-                    && servant.isAlive()
-                    && servant.getTrueOwner() == player) {
-                count++;
+        for (ServerLevel serverLevel : level.getServer().getAllLevels()) {
+            for (Entity entity : serverLevel.getAllEntities()) {
+                if (entity instanceof NucleeperServant servant
+                        && servant.isAlive()
+                        && servant.getTrueOwner() == player) {
+                    count++;
+                }
             }
         }
         return count < AcConfig.NucleeperServantLimit.get();

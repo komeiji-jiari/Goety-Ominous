@@ -51,9 +51,6 @@ public class MineGuardianSummonHandler {
             return;
         }
 
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.FAIL);
-
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
@@ -61,16 +58,20 @@ public class MineGuardianSummonHandler {
         if (!underLimit(serverLevel, player)) {
             return;
         }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.FAIL);
         summon(serverLevel, stack, pos, player, event);
     }
 
     private static boolean underLimit(ServerLevel level, Player player) {
         int count = 0;
-        for (Entity entity : level.getAllEntities()) {
-            if (entity instanceof MineGuardianServant servant
-                    && servant.isAlive()
-                    && servant.getTrueOwner() == player) {
-                count++;
+        for (ServerLevel serverLevel : level.getServer().getAllLevels()) {
+            for (Entity entity : serverLevel.getAllEntities()) {
+                if (entity instanceof MineGuardianServant servant
+                        && servant.isAlive()
+                        && servant.getTrueOwner() == player) {
+                    count++;
+                }
             }
         }
         return count < AcConfig.MineGuardianServantLimit.get();

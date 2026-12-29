@@ -58,6 +58,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -106,6 +107,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Random;
+import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.lm.LmConfig;
 
 public class TheObliteratorServant extends IAnimatedBossServant {
@@ -1899,26 +1901,25 @@ public class TheObliteratorServant extends IAnimatedBossServant {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
                                         MobSpawnType reason, @Nullable SpawnGroupData spawnData,
                                         @Nullable CompoundTag dataTag) {
-        if (reason == MobSpawnType.MOB_SUMMONED && this.getTrueOwner() instanceof Player player) {
-            if (countServants(player) >= LmConfig.TheObliteratorServantLimit.get()) {
-                return null;
-            }
-        }
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData, dataTag);
         this.setAttackState(1);
         return data;
     }
 
-    private int countServants(Player player) {
-        int count = 0;
-        if (player.level() instanceof ServerLevel serverLevel) {
-            for (Entity entity : serverLevel.getAllEntities()) {
-                if (entity instanceof TheObliteratorServant servant && servant.getTrueOwner() == player) {
-                    count++;
-                }
-            }
-        }
-        return count;
+    @Override
+    public void updateWalkAnimation(float pPartialTick) {
+        float f = this.getPose() == Pose.STANDING ? Math.min(pPartialTick * 6.0F, 1.0F) : 0.0F;
+        this.walkAnimation.update(f, 0.2F);
+    }
+
+    @Override
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof TheObliteratorServant;
+    }
+
+    @Override
+    public int getSummonLimit(LivingEntity owner) {
+        return LmConfig.TheObliteratorServantLimit.get();
     }
 
     @Override

@@ -9,6 +9,7 @@ import com.Polarice3.Goety.common.entities.projectiles.FlyingItem;
 import com.Polarice3.Goety.common.entities.util.CameraShake;
 import com.Polarice3.Goety.init.ModMobType;
 import com.Polarice3.Goety.utils.SEHelper;
+import com.Polarice3.Goety.utils.ModDamageSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
@@ -122,6 +123,8 @@ import com.qiuyue.goetyominous.config.ac.AcConfig;
 public class TremorzillaServant extends AnimalSummon
         implements KeybindUsingMount, PlayerRideable, IAnimatedEntity, IDancesToJukebox, ShakesScreen, KaijuMob, ActivatesSirens, ITallWalker, IAdvancedPathingMob {
 
+    private boolean dismissed;
+
     private static final EntityDataAccessor<Optional<Vec3>> BEAM_END_POSITION =
             SynchedEntityData.defineId(TremorzillaServant.class, ACEntityDataRegistry.OPTIONAL_VEC_3.get());
     private static final EntityDataAccessor<Boolean> SWIMMING =
@@ -182,6 +185,10 @@ public class TremorzillaServant extends AnimalSummon
     private boolean emergenceRoarPlayed;
 
     public boolean tryPlayEmergenceRoar() {
+        if (!this.isEmerging()) {
+            this.emergenceRoarPlayed = false;
+            return false;
+        }
         if (!this.emergenceRoarPlayed) {
             this.emergenceRoarPlayed = true;
             return true;
@@ -760,9 +767,15 @@ public class TremorzillaServant extends AnimalSummon
     }
 
     @Override
+    public void die(DamageSource source) {
+        this.dismissed = source.is(ModDamageSource.DISMISSED);
+        super.die(source);
+    }
+
+    @Override
     protected void dropEquipment() {
         super.dropEquipment();
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide || this.dismissed) {
             return;
         }
         ItemStack stack = new ItemStack(AcItems.TITAN_BOMB.get());

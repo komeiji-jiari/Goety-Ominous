@@ -177,7 +177,7 @@ public class BrainiacServant extends Summoned implements IAnimatedEntity {
                 this.setTongueTargetId(-1);
             }
         }
-        if (tongueTarget instanceof LivingEntity living) {
+        if (!level().isClientSide && tongueTarget instanceof LivingEntity living) {
             if (this.shootTongueAmount >= 5F) {
                 tongueTarget.hurt(damageSources().mobAttack(this), 4);
                 living.knockback(0.3D, living.getX() - this.getX(), tongueTarget.getZ() - this.getZ());

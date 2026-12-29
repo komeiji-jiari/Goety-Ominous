@@ -20,6 +20,18 @@
     {
       "id": "goetyominous:ancient_guardian_servant",
       "required": false
+    },
+    {
+      "id": "goetyominous:ambusher_servant",
+      "required": false
+    },
+    {
+      "id": "goetyominous:spiky_bug_servant",
+      "required": false
+    },
+    {
+      "id": "goetyominous:bomber_servant",
+      "required": false
     }
   ]
 }

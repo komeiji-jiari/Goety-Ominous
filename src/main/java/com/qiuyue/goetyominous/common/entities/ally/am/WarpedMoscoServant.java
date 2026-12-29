@@ -811,7 +811,7 @@ public class WarpedMoscoServant extends Summoned implements IAnimatedEntity {
             double extraZ = radius * Mth.cos(angle);
             double extraY = tick < 10 ? 0 : 0.15F * Mth.clamp(tick - 10, 0, 15);
             passenger.setPos(this.getX() + extraX, this.getY() + extraY + 0.1F, this.getZ() + extraZ);
-            if (!this.level().isClientSide && (tick - 10) % 4 == 0) {
+            if (!this.level().isClientSide && tick >= 10 && (tick - 10) % 4 == 0) {
                 this.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1));
                 passenger.hurt(this.getServantAttack(), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
             }

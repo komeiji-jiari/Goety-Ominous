@@ -338,6 +338,15 @@ public class ModEntityLayers {
     public static final ModelLayerLocation HAUNTED_GUARD_SERVANT_LAYER = new ModelLayerLocation(
             new ResourceLocation(GoetyOminous.MOD_ID, "haunted_guard_servant"), "main");
 
+    public static final ModelLayerLocation AMBUSHER_SERVANT_LAYER = new ModelLayerLocation(
+            new ResourceLocation(GoetyOminous.MOD_ID, "ambusher_servant"), "main");
+
+    public static final ModelLayerLocation SPIKY_BUG_SERVANT_LAYER = new ModelLayerLocation(
+            new ResourceLocation(GoetyOminous.MOD_ID, "spiky_bug_servant"), "main");
+
+    public static final ModelLayerLocation BOMBER_SERVANT_LAYER = new ModelLayerLocation(
+            new ResourceLocation(GoetyOminous.MOD_ID, "bomber_servant"), "main");
+
     public static final ModelLayerLocation PIGLIN_ALCHEMIST_SERVANT_LAYER = new ModelLayerLocation(
             new ResourceLocation(GoetyOminous.MOD_ID, "piglin_alchemist_servant"), "main");
 

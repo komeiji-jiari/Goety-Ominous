@@ -4,6 +4,7 @@ import com.Polarice3.Goety.common.entities.ModEntityType;
 import com.Polarice3.Goety.common.entities.ai.SummonTargetGoal;
 import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.entities.projectiles.FlyingItem;
+import com.Polarice3.Goety.utils.ModDamageSource;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ai.GroundPathNavigatorNoSpin;
 import com.github.alexmodguy.alexscaves.server.entity.util.KaijuMob;
@@ -63,6 +64,8 @@ import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.ac.AcConfig;
 
 public class GumWormServant extends Summoned implements KaijuMob {
+
+    private boolean dismissed;
 
     private static final EntityDataAccessor<Boolean> Z_ROT_DIRECTION = SynchedEntityData.defineId(GumWormServant.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> LEAPING = SynchedEntityData.defineId(GumWormServant.class, EntityDataSerializers.BOOLEAN);
@@ -382,9 +385,15 @@ public class GumWormServant extends Summoned implements KaijuMob {
     }
 
     @Override
+    public void die(DamageSource source) {
+        this.dismissed = source.is(ModDamageSource.DISMISSED);
+        super.die(source);
+    }
+
+    @Override
     protected void dropEquipment() {
         super.dropEquipment();
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide || this.dismissed) {
             return;
         }
         ItemStack stack = new ItemStack(ACItemRegistry.SWEET_TOOTH.get());

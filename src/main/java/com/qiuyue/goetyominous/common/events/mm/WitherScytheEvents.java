@@ -23,6 +23,9 @@ public class WitherScytheEvents {
 
     @SubscribeEvent
     public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
+        if (!event.getLevel().isClientSide) {
+            return;
+        }
         var stack = event.getItemStack();
         if (!stack.isEmpty() && stack.getItem() instanceof WitherScytheItem) {
             var level = event.getLevel();

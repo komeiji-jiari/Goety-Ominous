@@ -52,6 +52,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
+import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.lm.LmConfig;
 
 public class FrostbittenGolemServant extends IAnimatedMiniBossServant {
@@ -85,6 +86,11 @@ public class FrostbittenGolemServant extends IAnimatedMiniBossServant {
         this.xpReward = 100;
         this.setNoAi(false);
         this.setPersistenceRequired();
+    }
+
+    @Override
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof FrostbittenGolemServant;
     }
 
     @Override

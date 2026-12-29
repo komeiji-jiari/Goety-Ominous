@@ -70,8 +70,8 @@ public class MutantFrozenZombieRoarGoal extends Goal {
                 resurrection.setYRot(this.mob.getRandom().nextFloat() * 360.0F);
                 PositionUtils.moveToCorrectHeight(resurrection, true);
                 ((ServerLevel) this.mob.level()).addFreshEntityWithPassengers(resurrection);
-                MmScreenShake.shake(this.mob.level(), 66, 0.025F, this.mob.blockPosition(), 25);
             }
+            MmScreenShake.shake(this.mob.level(), 66, 0.025F, this.mob.blockPosition(), 25);
         }
     }
 

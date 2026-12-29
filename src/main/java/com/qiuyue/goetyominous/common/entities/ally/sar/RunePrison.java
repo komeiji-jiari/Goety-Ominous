@@ -30,7 +30,7 @@ import java.util.Optional;
 public class RunePrison extends Owned {
     private static final EntityDataAccessor<Integer> TICKS_TILL_REMOVE = SynchedEntityData.defineId(RunePrison.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Optional<BlockPos>> BLOCK_POS = SynchedEntityData.defineId(RunePrison.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
-    private final boolean fromTrap;
+    private boolean fromTrap;
     private int currentFrame = 0;
     private boolean isBackwardsFrameCycle = false;
 
@@ -68,6 +68,9 @@ public class RunePrison extends Owned {
         this.setTicksTillRemove(compound.getInt("TicksTillRemove"));
         if (compound.contains("GloomyTilePosition", 10))
             this.setBlockPos(NbtUtils.readBlockPos(compound.getCompound("GloomyTilePosition")));
+        if (compound.contains("FromTrap")) {
+            this.fromTrap = compound.getBoolean("FromTrap");
+        }
     }
 
     @Override
@@ -76,6 +79,7 @@ public class RunePrison extends Owned {
         compound.putInt("TicksTillRemove", this.getTicksTillRemove());
         if (this.getBlockPos() != null)
             compound.put("GloomyTilePosition", NbtUtils.writeBlockPos(this.getBlockPos()));
+        compound.putBoolean("FromTrap", this.fromTrap);
     }
 
     public int getTicksTillRemove() {
@@ -126,26 +130,28 @@ public class RunePrison extends Owned {
             }
         }
 
-        if (getTicksTillRemove() > 0)
-            setTicksTillRemove(getTicksTillRemove() - 1);
+        if (!this.level().isClientSide()) {
+            if (getTicksTillRemove() > 0)
+                setTicksTillRemove(getTicksTillRemove() - 1);
 
-        LivingEntity owner = this.getTrueOwner();
-        for (LivingEntity livingEntity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox())) {
-            if (livingEntity.isAffectedByPotions()) {
-                if (owner != null && ServantAllyUtil.areAllied(owner, livingEntity)) {
-                    continue;
+            LivingEntity owner = this.getTrueOwner();
+            for (LivingEntity livingEntity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox())) {
+                if (livingEntity.isAffectedByPotions()) {
+                    if (owner != null && ServantAllyUtil.areAllied(owner, livingEntity)) {
+                        continue;
+                    }
+                    livingEntity.addEffect(new MobEffectInstance(SRMobEffects.WEIGHT.get(), 60, 2));
                 }
-                livingEntity.addEffect(new MobEffectInstance(SRMobEffects.WEIGHT.get(), 60, 2));
             }
-        }
 
-        if (this.getTicksTillRemove() == 0) {
-            this.discard();
+            if (this.getTicksTillRemove() == 0) {
+                this.discard();
 
-            BlockPos pos = this.getBlockPos();
-            if (pos != null && this.fromTrap) {
-                if (this.level().getBlockState(pos).getBlock() instanceof RunedGloomyTilesBlock)
-                    this.level().setBlockAndUpdate(pos, SRBlocks.GLOOMY_TILES.get().defaultBlockState());
+                BlockPos pos = this.getBlockPos();
+                if (pos != null && this.fromTrap) {
+                    if (this.level().getBlockState(pos).getBlock() instanceof RunedGloomyTilesBlock)
+                        this.level().setBlockAndUpdate(pos, SRBlocks.GLOOMY_TILES.get().defaultBlockState());
+                }
             }
         }
     }

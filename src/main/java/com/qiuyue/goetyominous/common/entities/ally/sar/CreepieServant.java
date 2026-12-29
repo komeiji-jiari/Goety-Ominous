@@ -35,6 +35,7 @@ import java.lang.reflect.Method;
 import java.util.Collection;
 import java.util.EnumSet;
 import com.qiuyue.goetyominous.config.sar.SarConfig;
+import com.qiuyue.goetyominous.utils.ServantAllyUtil;
 
 public class CreepieServant extends Summoned implements PowerableMob {
     private static final EntityDataAccessor<Integer> DATA_SWELL_DIR = SynchedEntityData.defineId(CreepieServant.class, EntityDataSerializers.INT);
@@ -291,8 +292,7 @@ public class CreepieServant extends Summoned implements PowerableMob {
                 AABB aabb = this.getBoundingBox().inflate(radius);
                 for (Entity entity : this.level().getEntities(this, aabb)) {
                     if (entity instanceof LivingEntity living
-                            && living != this.getOwner()
-                            && !living.isAlliedTo(this.getOwner())) {
+                            && !ServantAllyUtil.areAllied(this, living)) {
                         double distance = this.distanceTo(living);
                         if (distance <= radius) {
                             living.hurt(this.damageSources().explosion(explosion), this.explosionDamageBonus);

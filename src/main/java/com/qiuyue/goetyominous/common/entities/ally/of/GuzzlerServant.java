@@ -121,6 +121,9 @@ public class GuzzlerServant extends Summoned implements AttackState {
                     }
                 }
             }
+            if (!player.getAbilities().instabuild) {
+                itemstack.shrink(1);
+            }
             player.swing(hand);
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }

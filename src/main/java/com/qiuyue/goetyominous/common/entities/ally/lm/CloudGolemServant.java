@@ -70,6 +70,7 @@ import javax.annotation.Nullable;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
+import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.lm.LmConfig;
 
 public class CloudGolemServant extends IAnimatedBossServant {
@@ -154,6 +155,11 @@ public class CloudGolemServant extends IAnimatedBossServant {
         this.xpReward = 100;
         this.setNoAi(false);
         this.setPersistenceRequired();
+    }
+
+    @Override
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof CloudGolemServant;
     }
 
     @Override

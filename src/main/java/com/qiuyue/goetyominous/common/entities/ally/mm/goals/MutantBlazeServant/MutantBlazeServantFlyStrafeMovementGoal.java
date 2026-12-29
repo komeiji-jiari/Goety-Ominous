@@ -46,7 +46,7 @@ public class MutantBlazeServantFlyStrafeMovementGoal extends Goal {
 
     public boolean canUse() {
         this.target = this.mob.getTarget();
-        return !this.mob.shouldBeStationary() && this.target != null && !this.target.isRemoved() && !this.target.isDeadOrDying() && (this.mob.hasLineOfSight(this.target) && this.mob.tickCount >= this.nextUseTime && this.mob.getHealth() <= this.mob.getMaxHealth() * (((Integer)MutantBlazeCommonConfig.fly_health_threshold.get()).floatValue() / 100.0F) || this.mob.getY() <= this.target.getY() - (Double)MutantBlazeCommonConfig.fly_below_target_start_distance.get());
+        return !this.mob.shouldBeStationary() && this.target != null && !this.target.isRemoved() && !this.target.isDeadOrDying() && ((this.mob.hasLineOfSight(this.target) && this.mob.tickCount >= this.nextUseTime && this.mob.getHealth() <= this.mob.getMaxHealth() * (((Integer)MutantBlazeCommonConfig.fly_health_threshold.get()).floatValue() / 100.0F)) || this.mob.getY() <= this.target.getY() - (Double)MutantBlazeCommonConfig.fly_below_target_start_distance.get());
     }
 
     public boolean canContinueToUse() {

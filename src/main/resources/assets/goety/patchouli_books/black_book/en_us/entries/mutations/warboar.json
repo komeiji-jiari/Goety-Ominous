@@ -26,7 +26,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Sneak-right-click your Warboar with Crimson Fungus to heal it, or wear Nether Robe to grant it passive healing. However, as a Hoglin variant, the Warboar will still transform into a Zogboar outside the Nether. A Zogboar no longer recognizes you as its owner and indiscriminately attacks nearby creatures. To prevent them from turning into Zogboars, feed them a Potion of Nether Wart or equip them with Nether Robes."
+      "text": "Sneak-right-click your Warboar with Crimson Fungus to heal it, or wear Nether Robe to grant it passive healing. However, as a Hoglin variant, the Warboar will still transform into a Zogboar outside the Nether. A Zogboar no longer recognizes you as its owner and indiscriminately attacks nearby creatures. To prevent them from turning into Zogboars, feed them a Potion of Nether Wart or equip them with Nether Robes. Additionally, like ordinary Hoglins, Warboars avoid Warped Fungi."
     }
   ]
 }

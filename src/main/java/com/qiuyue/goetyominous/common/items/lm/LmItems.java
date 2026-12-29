@@ -100,6 +100,18 @@ public class LmItems {
             "haunted_guard_servant_spawn_egg",
             () -> new ServantSpawnEggItem(LmEntityRegistry.HAUNTED_GUARD_SERVANT, 0x666666, 0xFFCC33, egg()));
 
+    public static final RegistryObject<ServantSpawnEggItem> AMBUSHER_SPAWN_EGG = LM_ITEMS.register(
+            "ambusher_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(LmEntityRegistry.AMBUSHER_SERVANT, 0x584848, 0x786868, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> SPIKY_BUG_SPAWN_EGG = LM_ITEMS.register(
+            "spiky_bug_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(LmEntityRegistry.SPIKY_BUG_SERVANT, 0x584848, 0x685858, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> BOMBER_SPAWN_EGG = LM_ITEMS.register(
+            "bomber_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(LmEntityRegistry.BOMBER_SERVANT, 0xC8A868, 0xE8E8B8, egg()));
+
     public static void register(IEventBus modEventBus) {
         LM_ITEMS.register(modEventBus);
     }

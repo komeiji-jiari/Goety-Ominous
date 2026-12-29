@@ -1,7 +1,9 @@
 package com.qiuyue.goetyominous.compat.lm;
 
+import com.qiuyue.goetyominous.common.entities.ally.lm.AmbusherServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.AnnihilationPursuerServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.BeheadedKnightServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.BomberServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ChoruslingServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.CloudGolemServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.EndersentServant;
@@ -19,6 +21,7 @@ import com.qiuyue.goetyominous.common.entities.ally.lm.OvergrownColossusServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.PossessedPaladinServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ResurrectedKnightServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ShulkerMimicServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.SpikebugServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.TheObliteratorServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.WanderingEyeServant;
 import com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry;
@@ -116,5 +119,14 @@ public class LmCompatManager {
 
         event.put(LmEntityRegistry.HAUNTED_GUARD_SERVANT.get(),
                 HauntedGuardServant.createAttributes().build());
+
+        event.put(LmEntityRegistry.AMBUSHER_SERVANT.get(),
+                AmbusherServant.createAttributes().build());
+
+        event.put(LmEntityRegistry.SPIKY_BUG_SERVANT.get(),
+                SpikebugServant.createAttributes().build());
+
+        event.put(LmEntityRegistry.BOMBER_SERVANT.get(),
+                BomberServant.createAttributes().build());
     }
 }

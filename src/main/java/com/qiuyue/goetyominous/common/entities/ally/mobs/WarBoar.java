@@ -31,6 +31,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -55,6 +56,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.monster.hoglin.HoglinBase;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -369,6 +371,7 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         this.goalSelector.addGoal(1, new WarBoarChargeGoal());
         this.goalSelector.addGoal(2, new WarBoarStompGoal());
         this.goalSelector.addGoal(3, new WarBoarMeleeGoal());
+        this.goalSelector.addGoal(4, new WarBoarAvoidRepellentGoal());
         this.goalSelector.addGoal(8, new PiglinSquadWanderGoal<>(this, 0.6D));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 8.0F));
@@ -1514,6 +1517,64 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
         @Override
         public void start() {
             WarBoar.this.startCharge();
+        }
+    }
+
+    class WarBoarAvoidRepellentGoal extends Goal {
+        private static final double AVOID_DISTANCE = 8.0D;
+        private static final int SEARCH_RANGE = 8;
+        private static final int VERTICAL_SEARCH_RANGE = 4;
+        @Nullable
+        private BlockPos repellent;
+        private int scanCooldown;
+
+        WarBoarAvoidRepellentGoal() {
+            this.setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (this.scanCooldown > 0) {
+                --this.scanCooldown;
+            } else {
+                this.scanCooldown = 20;
+                this.repellent = BlockPos.findClosestMatch(WarBoar.this.blockPosition(),
+                        SEARCH_RANGE, VERTICAL_SEARCH_RANGE,
+                        pos -> WarBoar.this.level().getBlockState(pos).is(BlockTags.HOGLIN_REPELLENTS)).orElse(null);
+                if (this.repellent != null
+                        && !WarBoar.this.position().closerThan(Vec3.atBottomCenterOf(this.repellent), AVOID_DISTANCE)) {
+                    this.repellent = null;
+                }
+            }
+            return this.repellent != null;
+        }
+
+        @Override
+        public void start() {
+            this.scanCooldown = 0;
+        }
+
+        @Override
+        public void tick() {
+            if (this.repellent == null) {
+                return;
+            }
+            if (!WarBoar.this.getNavigation().isDone()) {
+                return;
+            }
+            Vec3 repellentPos = Vec3.atBottomCenterOf(this.repellent);
+            for (int i = 0; i < 10; ++i) {
+                Vec3 pos = LandRandomPos.getPosAway(WarBoar.this, 16, 7, repellentPos);
+                if (pos != null) {
+                    WarBoar.this.getNavigation().moveTo(pos.x, pos.y, pos.z, 1.0D);
+                    break;
+                }
+            }
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
         }
     }
 }

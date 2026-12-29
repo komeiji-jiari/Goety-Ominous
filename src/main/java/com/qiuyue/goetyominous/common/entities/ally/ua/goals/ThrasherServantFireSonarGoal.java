@@ -101,7 +101,7 @@ public class ThrasherServantFireSonarGoal extends Goal {
 
                 float motionSqrt = Mth.sqrt((float) motion.horizontalDistanceSqr());
                 sonarWave.setYRot((float)(Mth.atan2(motion.x, motion.z) * (180F / Math.PI)));
-                sonarWave.setYRot((float)(Mth.atan2(motion.y, motionSqrt) * (180F / Math.PI)));
+                sonarWave.setXRot((float)(Mth.atan2(motion.y, motionSqrt) * (180F / Math.PI)));
 
                 this.thrasher.level().addFreshEntity(sonarWave);
             }

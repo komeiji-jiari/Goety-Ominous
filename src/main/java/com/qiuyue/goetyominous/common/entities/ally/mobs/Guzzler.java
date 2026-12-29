@@ -224,7 +224,7 @@ public class Guzzler extends AbstractPiglinServant {
     }
 
     private static boolean isSpecialFood(ItemStack stack) {
-        return stack.is(Items.CRIMSON_FUNGUS) || stack.is(Items.WARPED_FUNGUS) || stack.is(Items.NETHER_WART);
+        return stack.is(Items.CRIMSON_FUNGUS) || stack.is(Items.NETHER_WART);
     }
 
     private int getFoodNutrition(ItemStack stack) {

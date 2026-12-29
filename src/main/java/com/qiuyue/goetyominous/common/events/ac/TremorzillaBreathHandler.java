@@ -122,6 +122,13 @@ public class TremorzillaBreathHandler {
     private static boolean tickBeam(Beam beam) {
         Entity entity = beam.level.getEntity(beam.casterId);
         if (!(entity instanceof LivingEntity caster) || !caster.isAlive()) {
+            if (entity instanceof LivingEntity caster) {
+                Vec3 eye = new Vec3(caster.getX(), caster.getEyeY() - 0.2D, caster.getZ());
+                Vec3 to = eye.add(caster.getViewVector(1.0F).scale(beam.range));
+                Vec3 end = beam.level.clip(new ClipContext(eye, to,
+                        ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, caster)).getLocation();
+                syncBeam(beam, caster, end, 0.0F);
+            }
             return false;
         }
 
@@ -158,9 +165,13 @@ public class TremorzillaBreathHandler {
         boolean broken = false;
         float furthest = 10.0F;
         float walked = 0.0F;
+        double endDistance = end.distanceTo(from);
 
-        while ((double) walked < beam.breakLength) {
-            cursor = cursor.add(viewVec.scale(BEAM_STEP * 1.5F));
+        while ((double) walked < beam.breakLength && (double) walked < endDistance) {
+            cursor = cursor.add(viewVec.scale(BEAM_STEP));
+            if (cursor.distanceTo(from) > endDistance) {
+                cursor = end;
+            }
             if (!broken) {
                 broken = breakBlocksAround(beam, caster, cursor, BEAM_STEP);
                 furthest = (float) cursor.distanceTo(from);

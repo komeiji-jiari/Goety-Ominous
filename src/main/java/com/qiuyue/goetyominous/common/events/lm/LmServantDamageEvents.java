@@ -1,11 +1,13 @@
 package com.qiuyue.goetyominous.common.events.lm;
 
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.common.entities.ally.lm.BomberServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.LmServantDamageMultiplier;
 import com.qiuyue.goetyominous.utils.ServantAllyUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -39,5 +41,13 @@ public class LmServantDamageEvents {
             return;
         }
         event.setAmount((float) (event.getAmount() * multiplier));
+    }
+
+    @SubscribeEvent
+    public static void onExplosionDetonate(ExplosionEvent.Detonate event) {
+        if (!(event.getExplosion().getDirectSourceEntity() instanceof BomberServant bomber)) {
+            return;
+        }
+        event.getAffectedEntities().removeIf(entity -> ServantAllyUtil.areAllied(bomber, entity));
     }
 }

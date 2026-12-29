@@ -1,9 +1,11 @@
 package com.qiuyue.goetyominous.common.init.lm;
 
 import com.qiuyue.goetyominous.GoetyOminous;
+import com.qiuyue.goetyominous.common.entities.ally.lm.AmbusherServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.AncientGuardianServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.AnnihilationPursuerServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.BeheadedKnightServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.BomberServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ChoruslingServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.CloudGolemServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.EndersentServant;
@@ -20,6 +22,7 @@ import com.qiuyue.goetyominous.common.entities.ally.lm.OvergrownColossusServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.PossessedPaladinServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ResurrectedKnightServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ShulkerMimicServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.SpikebugServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.TheObliteratorServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.WanderingEyeServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.obliterator.TheObliteratorClone;
@@ -320,6 +323,24 @@ public class LmEntityRegistry {
                     () -> EntityType.Builder.of(HauntedGuardServant::new, MobCategory.MONSTER)
                             .sized(1.0F, 2.5F)
                             .build(GoetyOminous.MOD_ID + ":haunted_guard_servant"));
+
+    public static final RegistryObject<EntityType<AmbusherServant>> AMBUSHER_SERVANT =
+            LM_ENTITIES.register("ambusher_servant",
+                    () -> EntityType.Builder.of(AmbusherServant::new, MobCategory.MONSTER)
+                            .sized(1.5F, 1.5F)
+                            .build(GoetyOminous.MOD_ID + ":ambusher_servant"));
+
+    public static final RegistryObject<EntityType<SpikebugServant>> SPIKY_BUG_SERVANT =
+            LM_ENTITIES.register("spiky_bug_servant",
+                    () -> EntityType.Builder.of(SpikebugServant::new, MobCategory.MONSTER)
+                            .sized(0.7F, 0.5F)
+                            .build(GoetyOminous.MOD_ID + ":spiky_bug_servant"));
+
+    public static final RegistryObject<EntityType<BomberServant>> BOMBER_SERVANT =
+            LM_ENTITIES.register("bomber_servant",
+                    () -> EntityType.Builder.of(BomberServant::new, MobCategory.MONSTER)
+                            .sized(0.5F, 1.0F)
+                            .build(GoetyOminous.MOD_ID + ":bomber_servant"));
 
     public static final RegistryObject<EntityType<ThrownKnight>> THROWN_KNIGHT =
             LM_ENTITIES.register("thrown_knight",
