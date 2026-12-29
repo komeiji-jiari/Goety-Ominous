@@ -9,7 +9,6 @@ import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.entities.ai.SummonTargetGoal;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.common.entities.util.CameraShake;
-import com.Polarice3.Goety.utils.ModDamageSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ai.AdvancedPathNavigateNoTeleport;
@@ -103,8 +102,6 @@ import com.qiuyue.goetyominous.config.ac.AcConfig;
 public class LuxtructosaurusServant extends Summoned
         implements IAnimatedEntity, ShakesScreen, KaijuMob, ITallWalker, IAdvancedPathingMob,
         PlayerRideable, KeybindUsingMount {
-
-    private boolean dismissed;
 
     protected static final EntityDataAccessor<Boolean> WALKING =
             SynchedEntityData.defineId(LuxtructosaurusServant.class, EntityDataSerializers.BOOLEAN);
@@ -1417,12 +1414,6 @@ public class LuxtructosaurusServant extends Summoned
     }
 
     @Override
-    public void die(DamageSource source) {
-        this.dismissed = source.is(ModDamageSource.DISMISSED);
-        super.die(source);
-    }
-
-    @Override
     protected void tickDeath() {
         ++this.deathTime;
         this.setAnimation(ANIMATION_EPIC_DEATH);
@@ -1438,7 +1429,7 @@ public class LuxtructosaurusServant extends Summoned
                 }
             }
             if (this.getAnimationTick() > 110 && !this.level().isClientSide && !this.isRemoved()) {
-                if (!this.dismissed && this.getTrueOwner() != null && AcConfig.LuxtructosaurusServantExtinctionCatalyst.get()) {
+                if (this.getTrueOwner() != null && AcConfig.LuxtructosaurusServantExtinctionCatalyst.get()) {
                     ItemStack itemStack = new ItemStack(AcItems.EXTINCTION_CATALYST.get());
                     ReviveServantItem.setOwnerName(this.getTrueOwner(), itemStack);
                     ReviveServantItem.setSummon(this, itemStack);

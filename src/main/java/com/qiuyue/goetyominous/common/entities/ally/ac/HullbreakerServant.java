@@ -8,7 +8,6 @@ import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.common.entities.projectiles.FlyingItem;
 import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.utils.MobUtil;
-import com.Polarice3.Goety.utils.ModDamageSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.ai.AnimalRandomlySwimGoal;
 import com.github.alexmodguy.alexscaves.server.entity.item.SubmarineEntity;
@@ -76,8 +75,6 @@ import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.ac.AcConfig;
 
 public class HullbreakerServant extends Summoned implements IAnimatedEntity, KaijuMob, InventoryCarrier {
-
-    private boolean dismissed;
 
     public static final Animation ANIMATION_PUZZLE = Animation.create(60);
     public static final Animation ANIMATION_BITE = Animation.create(20);
@@ -261,18 +258,12 @@ public class HullbreakerServant extends Summoned implements IAnimatedEntity, Kai
         }
     }
 
-    @Override
-    public void die(DamageSource source) {
-        this.dismissed = source.is(ModDamageSource.DISMISSED);
-        super.die(source);
-    }
-
     protected void tickDeath() {
         this.deathTime++;
         this.setAnimation(ANIMATION_DIE);
         this.setXRot(0.0F);
         this.setYHeadRot(this.getYRot());
-        if (!this.dismissed && !this.level().isClientSide && this.getAnimation() == ANIMATION_DIE
+        if (!this.level().isClientSide && this.getAnimation() == ANIMATION_DIE
                 && this.getAnimationTick() > 10 && this.getAnimationTick() % 7 == 0) {
             int beatsLeft = (42 - this.getAnimationTick()) / 7 + 1;
             int batch = (this.lootCount() + beatsLeft - 1) / beatsLeft;
@@ -282,7 +273,7 @@ public class HullbreakerServant extends Summoned implements IAnimatedEntity, Kai
         }
         if (this.getAnimation() == ANIMATION_DIE && this.getAnimationTick() > 45 && !this.level().isClientSide() && !this.isRemoved()) {
 
-            if (!this.dismissed && this.getTrueOwner() != null && AcConfig.HullbreakerServantReturnEmbryo.get()) {
+            if (this.getTrueOwner() != null && AcConfig.HullbreakerServantReturnEmbryo.get()) {
                 FlyingItem flyingItem = new FlyingItem(ModEntityType.FLYING_ITEM.get(), this.level(), this.getX(), this.getY(), this.getZ());
                 flyingItem.setOwner(this.getTrueOwner());
                 flyingItem.setItem(new ItemStack(ACItemRegistry.IMMORTAL_EMBRYO.get()));
@@ -415,7 +406,7 @@ public class HullbreakerServant extends Summoned implements IAnimatedEntity, Kai
     }
 
     public void remove(Entity.RemovalReason removalReason) {
-        if (!this.dismissed && !this.level().isClientSide
+        if (!this.level().isClientSide
                 && (removalReason == Entity.RemovalReason.KILLED || removalReason == Entity.RemovalReason.DISCARDED)) {
             this.spitRemainingLoot();
         }

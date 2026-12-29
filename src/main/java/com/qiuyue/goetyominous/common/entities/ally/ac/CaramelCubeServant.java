@@ -2,7 +2,6 @@ package com.qiuyue.goetyominous.common.entities.ally.ac;
 
 import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.utils.ServerParticleUtil;
-import com.Polarice3.Goety.utils.ModDamageSource;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.misc.ACMath;
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
@@ -45,8 +44,6 @@ import java.util.function.Predicate;
 import com.qiuyue.goetyominous.config.ac.AcConfig;
 
 public class CaramelCubeServant extends Summoned {
-
-    private boolean dismissed;
 
     @Override
     public MobType getMobType() {
@@ -306,15 +303,9 @@ public class CaramelCubeServant extends Summoned {
     }
 
     @Override
-    public void die(DamageSource source) {
-        this.dismissed = source.is(ModDamageSource.DISMISSED);
-        super.die(source);
-    }
-
-    @Override
     public void remove(Entity.RemovalReason reason) {
         int ourSize = this.getSlimeSize();
-        if (!this.level().isClientSide && ourSize > 0 && this.isDeadOrDying() && !this.dismissed) {
+        if (!this.level().isClientSide && ourSize > 0 && this.isDeadOrDying()) {
             Component component = this.getCustomName();
             boolean flag = this.isNoAi();
             float f = (float) ourSize / 4.0F;
@@ -373,9 +364,6 @@ public class CaramelCubeServant extends Summoned {
 
     @Override
     protected void dropFromLootTable(DamageSource source, boolean b) {
-        if (this.dismissed) {
-            return;
-        }
         if (this.getSlimeSize() == 0) {
             super.dropFromLootTable(source, b);
         }

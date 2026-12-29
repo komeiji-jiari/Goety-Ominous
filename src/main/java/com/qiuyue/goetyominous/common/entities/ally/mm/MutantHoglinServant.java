@@ -3,7 +3,6 @@ package com.qiuyue.goetyominous.common.entities.ally.mm;
 import com.Polarice3.Goety.api.items.magic.IWand;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.init.ModMobType;
-import com.Polarice3.Goety.utils.ModDamageSource;
 import com.alexander.mutantmore.ai.goals.ApproachTargetGoal;
 import com.alexander.mutantmore.ai.goals.GroundPullAntiCheeseGoal;
 import com.alexander.mutantmore.ai.goals.LookAtTargetGoal;
@@ -691,9 +690,6 @@ public class MutantHoglinServant extends AbstractMutantServant implements Player
     }
 
     public boolean hurt(DamageSource p_21016_, float p_21017_) {
-        if (p_21016_.is(ModDamageSource.DISMISSED)) {
-            return super.hurt(p_21016_, p_21017_);
-        }
         if (this.hasUnholyBlood()) {
             if (this.unholyBloodInvulnTime > 0) {
                 return false;
@@ -800,7 +796,7 @@ public class MutantHoglinServant extends AbstractMutantServant implements Player
 
     protected void tickDeath() {
         ++this.deathTime;
-        if (this.getLastDamageSource() == null || !this.getLastDamageSource().is(DamageTypes.GENERIC_KILL) && !this.getLastDamageSource().is(DamageTypes.FELL_OUT_OF_WORLD) && !this.getLastDamageSource().is(ModDamageSource.DISMISSED)) {
+        if (this.getLastDamageSource() == null || !this.getLastDamageSource().is(DamageTypes.GENERIC_KILL) && !this.getLastDamageSource().is(DamageTypes.FELL_OUT_OF_WORLD)) {
             if (!this.level().isClientSide) {
                 if (this.dancing) {
                     if (this.deathTime == 140) {

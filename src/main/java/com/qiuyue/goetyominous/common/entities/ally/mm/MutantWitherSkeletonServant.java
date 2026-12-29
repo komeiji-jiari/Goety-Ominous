@@ -3,7 +3,6 @@ package com.qiuyue.goetyominous.common.entities.ally.mm;
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.common.items.equipment.PhilosophersMaceItem;
 import com.Polarice3.Goety.utils.MobUtil;
-import com.Polarice3.Goety.utils.ModDamageSource;
 import com.Polarice3.Goety.utils.ServantUtil;
 import com.alexander.mutantmore.advanced_animation_utils.animation_utils.animation_trackers.AbstractAdvancedAnimation;
 import com.alexander.mutantmore.advanced_animation_utils.animation_utils.animation_trackers.AdvancedAnimation;
@@ -361,9 +360,6 @@ public class MutantWitherSkeletonServant extends AbstractMutantServant implement
     }
 
     public boolean hurt(DamageSource p_21016_, float p_21017_) {
-        if (p_21016_.is(ModDamageSource.DISMISSED)) {
-            return super.hurt(p_21016_, p_21017_);
-        }
         if (this.isSoulShieldActive()) {
             if (p_21016_.getDirectEntity() instanceof AbstractArrow arrow && arrow.getOwner() != this) {
                 if (arrow.getOwner() instanceof LivingEntity shooter && shooter != this) {
@@ -441,7 +437,7 @@ public class MutantWitherSkeletonServant extends AbstractMutantServant implement
         if (!this.level().isClientSide) {
             super.die(source);
 
-            if (!source.is(DamageTypes.GENERIC_KILL) && !source.is(DamageTypes.FELL_OUT_OF_WORLD) && !source.is(ModDamageSource.DISMISSED)) {
+            if (!source.is(DamageTypes.GENERIC_KILL) && !source.is(DamageTypes.FELL_OUT_OF_WORLD)) {
                 this.playSound((SoundEvent)SoundEventInit.MUTANT_WITHER_SKELETON_DEATH.get(), this.getSoundVolume(), 1.0F);
                 this.stopAndLockAllAnimations(2, List.of("death", "offset_legs"));
                 this.getAnimation("death").start(0.25F, 2, () -> {
@@ -634,9 +630,6 @@ public class MutantWitherSkeletonServant extends AbstractMutantServant implement
     }
 
     protected void dropAllDeathLoot(DamageSource source) {
-        if (source.is(ModDamageSource.DISMISSED)) {
-            return;
-        }
         if (!this.level().isClientSide) {
             for (EquipmentSlot equipmentslot : EquipmentSlot.values()) {
                 ItemStack itemstack = this.getItemBySlot(equipmentslot);

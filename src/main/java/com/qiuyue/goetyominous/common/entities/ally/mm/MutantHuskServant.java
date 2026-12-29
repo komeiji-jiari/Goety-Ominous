@@ -222,6 +222,15 @@ public class MutantHuskServant extends AbstractMutantServant {
     }
 
     @Override
+    public void tryKill(Player player) {
+        if (this.killChance <= 0) {
+            this.warnKill(player);
+        } else {
+            super.tryKill(player);
+        }
+    }
+
+    @Override
     public boolean hurt(DamageSource pSource, float pAmount) {
         if (this.isDeadOrDying() && (pSource.is(ModDamageSource.DISMISSED) || pSource.is(DamageTypes.STARVE))) {
             this.deathDamageSource = pSource;

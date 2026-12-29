@@ -2,7 +2,6 @@ package com.qiuyue.goetyominous.common.entities.ally.mm;
 
 import com.Polarice3.Goety.common.entities.neutral.Owned;
 import com.Polarice3.Goety.utils.MobUtil;
-import com.Polarice3.Goety.utils.ModDamageSource;
 import com.alexander.mutantmore.ai.goals.ApproachTargetGoal;
 import com.alexander.mutantmore.ai.goals.GroundPullAntiCheeseGoal;
 import com.alexander.mutantmore.ai.goals.LookAtTargetGoal;
@@ -331,7 +330,7 @@ public class MutantShulkerServant extends AbstractMutantServant implements IHasC
 
     public void die(DamageSource source) {
         super.die(source);
-        if (source != null && (source.is(DamageTypes.GENERIC_KILL) || source.is(DamageTypes.FELL_OUT_OF_WORLD) || source.is(ModDamageSource.DISMISSED))) {
+        if (source != null && (source.is(DamageTypes.GENERIC_KILL) || source.is(DamageTypes.FELL_OUT_OF_WORLD))) {
             this.playSound(SoundEvents.HOSTILE_DEATH, this.getSoundVolume(), this.getVoicePitch());
         } else {
             this.playSound(SoundEventInit.MUTANT_SHULKER_DEATH.get(), this.getSoundVolume(), 1.0F);
@@ -342,7 +341,7 @@ public class MutantShulkerServant extends AbstractMutantServant implements IHasC
     @Override
     protected void tickDeath() {
         ++this.deathTime;
-        if (this.getLastDamageSource() != null && (this.getLastDamageSource().is(DamageTypes.GENERIC_KILL) || this.getLastDamageSource().is(DamageTypes.FELL_OUT_OF_WORLD) || this.getLastDamageSource().is(ModDamageSource.DISMISSED))) {
+        if (this.getLastDamageSource() != null && (this.getLastDamageSource().is(DamageTypes.GENERIC_KILL) || this.getLastDamageSource().is(DamageTypes.FELL_OUT_OF_WORLD))) {
             if (this.deathTime == 20 && !this.level().isClientSide()) {
                 this.level().broadcastEntityEvent(this, (byte) 60);
                 this.remove(Entity.RemovalReason.KILLED);
@@ -417,9 +416,6 @@ public class MutantShulkerServant extends AbstractMutantServant implements IHasC
 
     @Override
     public boolean hurt(DamageSource p_21016_, float p_21017_) {
-        if (p_21016_.is(ModDamageSource.DISMISSED)) {
-            return super.hurt(p_21016_, p_21017_);
-        }
         if (this.hasVoidEcho()) {
             if (this.voidEchoInvulnTime > 0) {
                 --this.voidEchoInvulnTime;
