@@ -1,0 +1,398 @@
+package com.qiuyue.goetyominous.common.entities.ally.mobs;
+
+import com.Polarice3.Goety.common.entities.ally.Summoned;
+import com.Polarice3.Goety.init.ModMobType;
+import com.Polarice3.Goety.utils.MobUtil;
+import com.qiuyue.goetyominous.config.AttributesConfig;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.AreaEffectCloud;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.PowerableMob;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.animal.Ocelot;
+import net.minecraft.world.entity.animal.goat.Goat;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.gameevent.GameEvent;
+
+import javax.annotation.Nullable;
+import java.util.Collection;
+import java.util.EnumSet;
+
+public class CreeperServant extends Summoned implements PowerableMob {
+
+    private static final EntityDataAccessor<Integer> DATA_SWELL_DIR = SynchedEntityData.defineId(CreeperServant.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_IS_POWERED = SynchedEntityData.defineId(CreeperServant.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_IS_IGNITED = SynchedEntityData.defineId(CreeperServant.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_PLAY_SPAWN = SynchedEntityData.defineId(CreeperServant.class, EntityDataSerializers.BOOLEAN);
+    private int oldSwell;
+    private int swell;
+    private int maxSwell = 30;
+    private int explosionRadius = 3;
+    public final AnimationState idleAnimationState = new AnimationState();
+    public final AnimationState idleSpecialAnimationState = new AnimationState();
+    public final AnimationState walkAnimationState = new AnimationState();
+    public final AnimationState walkAggroAnimationState = new AnimationState();
+    public final AnimationState spawnAnimationState = new AnimationState();
+    private int idleSpecialCooldown = 200 + this.random.nextInt(201);
+    public boolean deflating;
+    private int idleSpecialStartTick;
+
+    public CreeperServant(EntityType<? extends CreeperServant> type, Level level) {
+        super(type, level);
+        this.xpReward = 0;
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return Monster.createMonsterAttributes()
+                .add(Attributes.MAX_HEALTH, AttributesConfig.CreeperServantHealth.get())
+                .add(Attributes.ARMOR, AttributesConfig.CreeperServantArmor.get())
+                .add(Attributes.MOVEMENT_SPEED, 0.25D);
+    }
+
+    @Override
+    public void setConfigurableAttributes() {
+        MobUtil.setBaseAttributes(this.getAttribute(Attributes.MAX_HEALTH), AttributesConfig.CreeperServantHealth.get());
+        MobUtil.setBaseAttributes(this.getAttribute(Attributes.ARMOR), AttributesConfig.CreeperServantArmor.get());
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(DATA_SWELL_DIR, -1);
+        this.entityData.define(DATA_IS_POWERED, false);
+        this.entityData.define(DATA_IS_IGNITED, false);
+        this.entityData.define(DATA_PLAY_SPAWN, false);
+    }
+
+    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new CreeperSwellGoal(this));
+        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, false));
+        this.goalSelector.addGoal(3, new Summoned.WanderGoal<>(this, 0.8D));
+        this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(5, new AvoidEntityGoal<>(this, Ocelot.class, 6.0F, 1.0D, 1.2D));
+        this.goalSelector.addGoal(5, new AvoidEntityGoal<>(this, Cat.class, 6.0F, 1.0D, 1.2D));
+        this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
+        super.registerGoals();
+    }
+
+    @Override
+    public MobType getMobType() {
+        return ModMobType.NATURAL;
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag dataTag) {
+        SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, spawnData, dataTag);
+        this.setConfigurableAttributes();
+        this.setHealth(this.getMaxHealth());
+        this.entityData.set(DATA_PLAY_SPAWN, true);
+        return result;
+    }
+
+    @Override
+    public int getMaxFallDistance() {
+        return this.getTarget() == null ? 3 : 3 + (int) (this.getHealth() - 1.0F);
+    }
+
+    @Override
+    public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+        boolean flag = super.causeFallDamage(fallDistance, multiplier, source);
+        this.swell += (int) (fallDistance * 1.5F);
+        if (this.swell > this.maxSwell - 5) {
+            this.swell = this.maxSwell - 5;
+        }
+        return flag;
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag compound) {
+        super.addAdditionalSaveData(compound);
+        if (this.isPowered()) {
+            compound.putBoolean("powered", true);
+        }
+        compound.putShort("Fuse", (short) this.maxSwell);
+        compound.putByte("ExplosionRadius", (byte) this.explosionRadius);
+        compound.putBoolean("ignited", this.isIgnited());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag compound) {
+        super.readAdditionalSaveData(compound);
+        this.entityData.set(DATA_IS_POWERED, compound.getBoolean("powered"));
+        if (compound.contains("Fuse", 99)) {
+            this.maxSwell = compound.getShort("Fuse");
+        }
+        if (compound.contains("ExplosionRadius", 99)) {
+            this.explosionRadius = compound.getByte("ExplosionRadius");
+        }
+        if (compound.getBoolean("ignited")) {
+            this.ignite();
+        }
+    }
+
+    @Override
+    public void tick() {
+        if (!this.level().isClientSide && this.tickCount >= 5 && this.entityData.get(DATA_PLAY_SPAWN)) {
+            this.entityData.set(DATA_PLAY_SPAWN, false);
+        }
+        if (this.isAlive()) {
+            this.oldSwell = this.swell;
+            if (this.isIgnited()) {
+                this.setSwellDir(1);
+            }
+            int i = this.getSwellDir();
+            if (i > 0 && this.swell == 0) {
+                this.playSound(SoundEvents.CREEPER_PRIMED, 1.0F, 0.5F);
+                this.gameEvent(GameEvent.PRIME_FUSE);
+            }
+            this.swell += i;
+            if (this.swell < 0) {
+                this.swell = 0;
+            }
+            if (this.swell >= this.maxSwell) {
+                this.swell = this.maxSwell;
+                this.explodeCreeper();
+            }
+        }
+        super.tick();
+    }
+
+    @Override
+    public void baseTick() {
+        super.baseTick();
+        if (this.level().isClientSide) {
+            this.setupAnimationStates();
+        }
+    }
+
+    private void setupAnimationStates() {
+        if (this.tickCount == 1) {
+            if (this.entityData.get(DATA_PLAY_SPAWN)) {
+                this.spawnAnimationState.start(this.tickCount);
+            }
+        } else if (this.tickCount >= 21) {
+            this.spawnAnimationState.stop();
+        }
+        boolean walking = this.walkAnimationState.isStarted() || this.walkAggroAnimationState.isStarted();
+        boolean moving = this.walkAnimation.speed() > (walking ? 0.03F : 0.1F);
+        boolean swelling = this.getSwellDir() > 0;
+        this.idleAnimationState.animateWhen(!moving && !swelling && this.tickCount > 20, this.tickCount);
+        if (moving && this.getTarget() != null) {
+            this.walkAggroAnimationState.startIfStopped(this.tickCount);
+            this.walkAnimationState.stop();
+        } else if (moving) {
+            this.walkAnimationState.startIfStopped(this.tickCount);
+            this.walkAggroAnimationState.stop();
+        } else {
+            this.walkAnimationState.stop();
+            this.walkAggroAnimationState.stop();
+        }
+        this.deflating = !swelling && this.swell > 0;
+        if (moving || this.getTarget() != null || swelling) {
+            this.idleSpecialAnimationState.stop();
+        } else {
+            if (this.idleSpecialAnimationState.isStarted() && this.tickCount - this.idleSpecialStartTick >= 72) {
+                this.idleSpecialAnimationState.stop();
+            }
+            if (this.idleSpecialCooldown > 0) {
+                --this.idleSpecialCooldown;
+            } else if (this.tickCount > 20) {
+                this.idleSpecialAnimationState.start(this.tickCount);
+                this.idleSpecialStartTick = this.tickCount;
+                this.idleSpecialCooldown = 200 + this.random.nextInt(201);
+            }
+        }
+    }
+
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (!(target instanceof Goat)) {
+            super.setTarget(target);
+        }
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return SoundEvents.CREEPER_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.CREEPER_DEATH;
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity entity) {
+        return true;
+    }
+
+    @Override
+    public boolean isPowered() {
+        return this.entityData.get(DATA_IS_POWERED);
+    }
+
+    public float getSwelling(float partialTick) {
+        return Mth.lerp(partialTick, this.oldSwell, this.swell) / (float) (this.maxSwell - 2);
+    }
+
+    public float getSwellFraction(float partialTick) {
+        return Mth.lerp(partialTick, this.oldSwell, this.swell) / (float) this.maxSwell;
+    }
+
+    public int getSwellDir() {
+        return this.entityData.get(DATA_SWELL_DIR);
+    }
+
+    public void setSwellDir(int state) {
+        this.entityData.set(DATA_SWELL_DIR, state);
+    }
+
+    @Override
+    public void thunderHit(ServerLevel level, LightningBolt lightning) {
+        super.thunderHit(level, lightning);
+        this.entityData.set(DATA_IS_POWERED, true);
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack itemstack = player.getItemInHand(hand);
+        if (itemstack.is(ItemTags.CREEPER_IGNITERS)) {
+            if (this.getOwnerId() == null || !player.getUUID().equals(this.getOwnerId())) {
+                return InteractionResult.PASS;
+            }
+            SoundEvent soundevent = itemstack.is(Items.FIRE_CHARGE) ? SoundEvents.FIRECHARGE_USE : SoundEvents.FLINTANDSTEEL_USE;
+            this.level().playSound(player, this.getX(), this.getY(), this.getZ(), soundevent, this.getSoundSource(), 1.0F, this.random.nextFloat() * 0.4F + 0.8F);
+            if (!this.level().isClientSide) {
+                this.ignite();
+                if (!itemstack.isDamageableItem()) {
+                    itemstack.shrink(1);
+                } else {
+                    itemstack.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(hand));
+                }
+            }
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        }
+        return super.mobInteract(player, hand);
+    }
+
+    public boolean isIgnited() {
+        return this.entityData.get(DATA_IS_IGNITED);
+    }
+
+    public void ignite() {
+        this.entityData.set(DATA_IS_IGNITED, true);
+    }
+
+    private void explodeCreeper() {
+        if (!this.level().isClientSide) {
+            float f = this.isPowered() ? 2.0F : 1.0F;
+            this.dead = true;
+            this.level().explode(this, this.getX(), this.getY(), this.getZ(), (float) this.explosionRadius * f, Level.ExplosionInteraction.NONE);
+            if (this.level() instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY(), this.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            }
+            this.discard();
+            this.spawnLingeringCloud();
+        }
+    }
+
+    private void spawnLingeringCloud() {
+        Collection<MobEffectInstance> collection = this.getActiveEffects();
+        if (!collection.isEmpty()) {
+            AreaEffectCloud areaeffectcloud = new AreaEffectCloud(this.level(), this.getX(), this.getY(), this.getZ());
+            areaeffectcloud.setRadius(2.5F);
+            areaeffectcloud.setRadiusOnUse(-0.5F);
+            areaeffectcloud.setWaitTime(10);
+            areaeffectcloud.setDuration(areaeffectcloud.getDuration() / 2);
+            areaeffectcloud.setRadiusPerTick(-areaeffectcloud.getRadius() / (float) areaeffectcloud.getDuration());
+            for (MobEffectInstance effectinstance : collection) {
+                areaeffectcloud.addEffect(new MobEffectInstance(effectinstance));
+            }
+            this.level().addFreshEntity(areaeffectcloud);
+        }
+    }
+
+    public static class CreeperSwellGoal extends Goal {
+        private final CreeperServant creeper;
+        @Nullable
+        private LivingEntity target;
+
+        public CreeperSwellGoal(CreeperServant creeper) {
+            this.creeper = creeper;
+            this.setFlags(EnumSet.of(Goal.Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            LivingEntity livingentity = this.creeper.getTarget();
+            return this.creeper.getSwellDir() > 0 || livingentity != null && this.creeper.distanceToSqr(livingentity) < 9.0D;
+        }
+
+        @Override
+        public void start() {
+            this.creeper.getNavigation().stop();
+            this.target = this.creeper.getTarget();
+        }
+
+        @Override
+        public void stop() {
+            this.target = null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            if (this.target == null) {
+                this.creeper.setSwellDir(-1);
+            } else if (this.creeper.distanceToSqr(this.target) > 49.0D) {
+                this.creeper.setSwellDir(-1);
+            } else if (!this.creeper.getSensing().hasLineOfSight(this.target)) {
+                this.creeper.setSwellDir(-1);
+            } else {
+                this.creeper.setSwellDir(1);
+            }
+        }
+    }
+}

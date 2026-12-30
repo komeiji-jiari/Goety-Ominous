@@ -146,6 +146,8 @@ public class AttributesConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> GraveColossusArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> GraveColossusDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> GraveColossusFollowRange;
+    public static final ForgeConfigSpec.ConfigValue<Double> CreeperServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> CreeperServantArmor;
 
     static {
         BUILDER.push("Servants Attributes");
@@ -515,6 +517,12 @@ public class AttributesConfig {
                 .defineInRange("graveColossusDamage", 16.0D, 1.0D, Double.MAX_VALUE);
         GraveColossusFollowRange = BUILDER.comment("How far Grave Colossi target enemies (Default: 32.0)")
                 .defineInRange("graveColossusFollowRange", 32.0D, 0.0D, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Creeper Servant");
+        CreeperServantHealth = BUILDER.comment("How much Max Health Creeper Servants have (Default: 20.0)")
+                .defineInRange("creeperServantHealth", 20.0D, 1.0D, Double.MAX_VALUE);
+        CreeperServantArmor = BUILDER.comment("How much natural Armor Creeper Servants have (Default: 0.0)")
+                .defineInRange("creeperServantArmor", 0.0D, 0.0D, Double.MAX_VALUE);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

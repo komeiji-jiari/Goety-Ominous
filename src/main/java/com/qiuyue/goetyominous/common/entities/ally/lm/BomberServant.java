@@ -299,7 +299,7 @@ public class BomberServant extends Summoned implements LmServantDamageMultiplier
             float f = this.isPowered() ? 2.0F : 1.0F;
             this.dead = true;
             this.playSound(ModSounds.CANNON_SHOOT_1.get(), 5.0F, 1.0F);
-            this.level().explode(this, this.getX(), this.getY(), this.getZ(), (float) this.explosionRadius * f, Level.ExplosionInteraction.MOB);
+            this.level().explode(this, this.getX(), this.getY(), this.getZ(), (float) this.explosionRadius * f, Level.ExplosionInteraction.NONE);
             this.discard();
         }
     }

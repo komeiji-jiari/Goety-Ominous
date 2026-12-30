@@ -772,6 +772,10 @@ public class ModItems {
             "killer_bunny_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.KILLER_BUNNY_SERVANT, 0xFFFFFF, 0xFF0000, egg()));
 
+    public static final RegistryObject<ServantSpawnEggItem> CREEPER_SERVANT_SPAWN_EGG = ITEMS.register(
+            "creeper_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.CREEPER_SERVANT, 0x677925, 0x0C1307, egg()));
+
     public static final RegistryObject<ServantSpawnEggItem> GRAVE_COLOSSUS_SPAWN_EGG = ITEMS.register(
             "grave_colossus_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.GRAVE_COLOSSUS, 0x4B463F, 0xA99F8F, egg()));

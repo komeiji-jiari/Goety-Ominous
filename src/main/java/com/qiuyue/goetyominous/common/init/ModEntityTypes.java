@@ -970,6 +970,13 @@ public class ModEntityTypes {
                     .clientTrackingRange(8)
                     .build(MOD_ID + ":killer_bunny"));
 
+    public static final RegistryObject<EntityType<CreeperServant>> CREEPER_SERVANT = ENTITY_TYPES.register(
+            "creeper_servant",
+            () -> EntityType.Builder.<CreeperServant>of(CreeperServant::new, MobCategory.MISC)
+                    .sized(0.6F, 1.7F)
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":creeper_servant"));
+
     public static final RegistryObject<EntityType<GraveColossus>> GRAVE_COLOSSUS = ENTITY_TYPES.register(
             "grave_colossus",
             () -> EntityType.Builder.<GraveColossus>of(GraveColossus::new, MobCategory.MONSTER)

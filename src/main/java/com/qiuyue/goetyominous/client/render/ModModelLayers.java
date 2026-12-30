@@ -103,6 +103,16 @@ public class ModModelLayers {
                     new net.minecraft.resources.ResourceLocation(
                             com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "killer_bunny_servant"), "baby");
 
+    public static final net.minecraft.client.model.geom.ModelLayerLocation CREEPER_SERVANT =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "creeper_servant"), "main");
+
+    public static final net.minecraft.client.model.geom.ModelLayerLocation CREEPER_SERVANT_CHARGED =
+            new net.minecraft.client.model.geom.ModelLayerLocation(
+                    new net.minecraft.resources.ResourceLocation(
+                            com.qiuyue.goetyominous.GoetyOminous.MOD_ID, "creeper_servant"), "charged");
+
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ModEntityLayers.CONQUILLAGER_SERVANT_LAYER,
@@ -323,6 +333,10 @@ public class ModModelLayers {
                 com.qiuyue.goetyominous.client.render.model.KillerBunnyModel::createBodyLayer);
         event.registerLayerDefinition(KILLER_BUNNY_SERVANT_BABY,
                 com.qiuyue.goetyominous.client.render.model.KillerBunnyModel::createBabyBodyLayer);
+        event.registerLayerDefinition(CREEPER_SERVANT,
+                com.qiuyue.goetyominous.client.render.model.CreeperServantModel::createBodyLayer);
+        event.registerLayerDefinition(CREEPER_SERVANT_CHARGED,
+                com.qiuyue.goetyominous.client.render.model.CreeperServantModel::createChargedBodyLayer);
 
         event.registerLayerDefinition(GraveColossusModel.LAYER_LOCATION,
                 GraveColossusModel::createBodyLayer);
@@ -686,6 +700,8 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.NECRO_HAUNT.get(), NecroHauntRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.NECRO_SUMMON_CIRCLE.get(), NecroSummonCircleRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.CREEPER_SERVANT.get(), CreeperServantRenderer::new);
     }
 
     @SubscribeEvent
