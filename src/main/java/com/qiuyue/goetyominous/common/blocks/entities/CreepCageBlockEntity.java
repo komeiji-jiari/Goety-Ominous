@@ -91,6 +91,6 @@ public class CreepCageBlockEntity extends TrainingBlockEntity {
 
     @Override
     public boolean isFuel(ItemStack itemStack) {
-        return itemStack.is(Items.MOSS_BLOCK);
+        return itemStack.is(Items.MOSS_BLOCK) || CreeperServant.isLeaf(itemStack);
     }
 }

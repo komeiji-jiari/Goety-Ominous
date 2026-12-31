@@ -377,7 +377,7 @@ public class CreeperServant extends Summoned implements PowerableMob {
         return super.mobInteract(player, hand);
     }
 
-    private static boolean isLeaf(ItemStack stack) {
+    public static boolean isLeaf(ItemStack stack) {
         if (stack.getTags().anyMatch(tag -> tag.location().getPath().contains("leaves"))) {
             return true;
         }

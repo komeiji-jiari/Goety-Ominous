@@ -28,6 +28,10 @@ public class CreepCageRenderer extends TrainingBlockRenderer<CreepCageBlockEntit
         if (!blockEntity.getBlockState().getValue(CreepCageBlock.POWERED)) {
             return;
         }
+        poseStack.pushPose();
+        poseStack.translate(0.5F, 0.5F, 0.5F);
+        poseStack.scale(1.01F, 1.01F, 1.01F);
+        poseStack.translate(-0.5F, -0.5F, -0.5F);
         VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucentEmissive(GLOW));
         PoseStack.Pose pose = poseStack.last();
         quad(consumer, pose,
@@ -54,6 +58,7 @@ public class CreepCageRenderer extends TrainingBlockRenderer<CreepCageBlockEntit
                 1.0F, 0.0F, 0.0F, 1.0F, 1.0F,
                 1.0F, 1.0F, 0.0F, 1.0F, 0.0F,
                 1.0F, 0.0F, 0.0F);
+        poseStack.popPose();
     }
 
     private static void quad(VertexConsumer consumer, PoseStack.Pose pose,
