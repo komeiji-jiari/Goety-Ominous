@@ -1,0 +1,19 @@
+{
+  "name": "Creep Cage",
+  "icon": "goetyominous:creep_cage",
+  "category": "goety:ominous_crafts/artifice",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Though you cannot craft a true Spawner, you have learned how to make a simplified version to produce loyal Creeper Servants."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:creep_cage"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The cage requires a Moss Block to be added, in order to call forth a Creeper Servant. Much like the Spider Nest, right-clicking the nest with a Wand or Staff will make it so that it will only spawn a servant if a valid target is near it. While crouching, however, it will change whether the servant will spawn guarding the block or following the owner."
+    }
+  ]
+}

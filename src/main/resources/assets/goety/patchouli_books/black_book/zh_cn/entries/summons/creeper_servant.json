@@ -1,0 +1,27 @@
+{
+  "name": "苦力怕仆从",
+  "icon": "minecraft:moss_block",
+  "category": "goety:ominous_summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "和野外的亲戚们一样，这些由苔藓和树叶类似的物质组成的奇特生物在接近生物后便会产生一场自爆，炸飞周围的生物。幸运的是，他们不会伤害你的盟友，也不会炸毁方块或者掉落物。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:creeper_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "你可以通过爬行聚晶来召唤它们，或者通过一个仪式来召唤一只没有寿命限制的苦力怕仆从。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:creeper_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "如果主人穿戴了荒野长袍，那么苦力怕仆从将获得被动治疗。用苔藓块或者树叶右键也可以治愈它们。"
+    }
+  ]
+}

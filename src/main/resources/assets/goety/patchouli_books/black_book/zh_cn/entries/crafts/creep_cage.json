@@ -1,0 +1,19 @@
+{
+  "name": "爬行之笼",
+  "icon": "goetyominous:creep_cage",
+  "category": "goety:ominous_crafts/artifice",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "虽然你没法制作一个真正的刷怪笼，但你已经学习到如何制作一个简易版本，用来生产忠诚的苦力怕仆从。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:creep_cage"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "你需要给予笼子一个苔藓块，它才能召唤出一个苦力怕仆从。就像蜘蛛巢一样，用魔杖或法杖右键点击爬行之笼，那么它只会在附近存在有效目标的情况下才会生成仆从，如果手持魔杖或法杖潜行右键，则可以改变仆从的初始行为（在该方块附近巡逻或跟随玩家）。"
+    }
+  ]
+}

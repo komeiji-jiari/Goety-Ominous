@@ -48,10 +48,12 @@ import net.minecraft.world.entity.animal.Ocelot;
 import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
@@ -351,7 +353,42 @@ public class CreeperServant extends Summoned implements PowerableMob {
             }
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
+        if ((itemstack.is(Items.MOSS_BLOCK) || isLeaf(itemstack))
+                && player == this.getTrueOwner() && this.getHealth() < this.getMaxHealth()) {
+            if (!this.level().isClientSide) {
+                this.heal(5.0F);
+                if (!player.getAbilities().instabuild) {
+                    itemstack.shrink(1);
+                }
+                this.playSound(SoundEvents.BONE_MEAL_USE, 1.0F, 1.0F);
+                if (this.level() instanceof ServerLevel serverLevel) {
+                    for (int i = 0; i < 7; ++i) {
+                        double d0 = this.random.nextGaussian() * 0.02D;
+                        double d1 = this.random.nextGaussian() * 0.02D;
+                        double d2 = this.random.nextGaussian() * 0.02D;
+                        serverLevel.sendParticles(ModParticleTypes.HEAL_EFFECT.get(), this.getRandomX(1.0D),
+                                this.getRandomY() + 0.5D, this.getRandomZ(1.0D), 0, d0, d1, d2, 0.5D);
+                    }
+                }
+                player.swing(hand);
+            }
+            return InteractionResult.sidedSuccess(this.level().isClientSide);
+        }
         return super.mobInteract(player, hand);
+    }
+
+    private static boolean isLeaf(ItemStack stack) {
+        if (stack.getTags().anyMatch(tag -> tag.location().getPath().contains("leaves"))) {
+            return true;
+        }
+        if (stack.getItem() instanceof BlockItem blockItem) {
+            if (blockItem.getBlock() instanceof LeavesBlock) {
+                return true;
+            }
+            return blockItem.getBlock().defaultBlockState().getTags()
+                    .anyMatch(tag -> tag.location().getPath().contains("leaves"));
+        }
+        return false;
     }
 
     public boolean isIgnited() {

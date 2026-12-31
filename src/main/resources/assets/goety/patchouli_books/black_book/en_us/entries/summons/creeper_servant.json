@@ -1,0 +1,27 @@
+{
+  "name": "Creeper Servant",
+  "icon": "minecraft:moss_block",
+  "category": "goety:ominous_summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Like their wild kin, these peculiar creatures composed of moss and leaf-like matter self-destruct when they get close to a creature, blasting nearby creatures away. Fortunately, they do not harm your allies, nor do they destroy blocks or dropped items."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:creeper_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "You can summon them with a Creeping Focus, or through a ritual that summons a Creeper Servant with no limited lifespan."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:creeper_servant"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "If the owner wears a Wild Robe, the Creeper Servant gains passive healing. Right-clicking them with Moss Blocks or Leaves also heals them."
+    }
+  ]
+}

@@ -242,14 +242,14 @@ public class SpellConfig {
                 .defineInRange("killerMaxCastTime", 200, 40, 72000);
         BUILDER.pop();
         BUILDER.push("Creeper Spell");
-        CreeperSoulCost = BUILDER.comment("Soul cost of Creeper Servant spell (Default: 24)")
-                .defineInRange("creeperSoulCost", 24, 1, 100);
-        CreeperCastDuration = BUILDER.comment("Cast duration of Creeper Servant spell in ticks (Default: 80)")
-                .defineInRange("creeperCastDuration", 80, 0, 500);
-        CreeperSummonDown = BUILDER.comment("Summon down duration of Creeper Servant spell in ticks (Default: 300)")
-                .defineInRange("creeperSummonDown", 300, 0, 5000);
-        CreeperCoolDown = BUILDER.comment("Cooldown of Creeper Servant spell in ticks (Default: 120)")
-                .defineInRange("creeperCoolDown", 120, 0, 5000);
+        CreeperSoulCost = BUILDER.comment("Soul cost of Creeper Servant spell (Default: 10)")
+                .defineInRange("creeperSoulCost", 10, 1, 100);
+        CreeperCastDuration = BUILDER.comment("Cast duration of Creeper Servant spell in ticks (Default: 60)")
+                .defineInRange("creeperCastDuration", 60, 0, 500);
+        CreeperSummonDown = BUILDER.comment("Summon down duration of Creeper Servant spell in ticks (Default: 100)")
+                .defineInRange("creeperSummonDown", 100, 0, 5000);
+        CreeperCoolDown = BUILDER.comment("Cooldown of Creeper Servant spell in ticks (Default: 200)")
+                .defineInRange("creeperCoolDown", 200, 0, 5000);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }
