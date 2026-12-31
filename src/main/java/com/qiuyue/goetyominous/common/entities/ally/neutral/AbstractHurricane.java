@@ -1080,9 +1080,6 @@ public abstract class AbstractHurricane extends Summoned implements ProjectileDe
         if (MobUtil.areAllies(this, entity)) {
             return false;
         }
-        if (!this.isHostile() && !(entity instanceof Enemy) && entity != this.getTarget()) {
-            return false;
-        }
         return !(entity instanceof Enemy) || entity == this.getTarget();
     }
 
@@ -1577,7 +1574,7 @@ public abstract class AbstractHurricane extends Summoned implements ProjectileDe
         private static final int LAUNCH_TICK = 30;
         private static final int DURATION = 37;
         private static final double MIN_RANGE_SQR = 5.0D * 5.0D;
-        private static final double MAX_RANGE_SQR = 12.0D * 12.0D;
+        private static final double MAX_RANGE_SQR = 16.0D * 16.0D;
         private static final float CYCLONE_SIZE = 2.0F;
         private static final int CYCLONE_LIFE = 150;
         private int timer;
