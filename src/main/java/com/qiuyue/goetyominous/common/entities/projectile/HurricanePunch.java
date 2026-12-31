@@ -162,32 +162,6 @@ public class HurricanePunch extends Projectile {
     }
 
     @Override
-    public boolean isPickable() {
-        return true;
-    }
-
-    @Override
-    public float getPickRadius() {
-        return 1.0F;
-    }
-
-    @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
-            return false;
-        }
-        if (source.getEntity() == null && source.getDirectEntity() == null) {
-            return false;
-        }
-        if (!this.level().isClientSide) {
-            this.markHurt();
-            this.burst();
-            this.discard();
-        }
-        return true;
-    }
-
-    @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putFloat("Damage", this.damage);
