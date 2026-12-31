@@ -1,6 +1,7 @@
 package com.qiuyue.goetyominous.common.magic.spells;
 
 import com.Polarice3.Goety.api.magic.SpellType;
+import com.Polarice3.Goety.api.items.magic.IWand;
 import com.Polarice3.Goety.common.enchantments.ModEnchantments;
 import com.Polarice3.Goety.common.entities.ModEntityType;
 import com.Polarice3.Goety.common.entities.ally.Summoned;
@@ -18,6 +19,8 @@ import java.util.List;
 import java.util.function.Predicate;
 
 import com.qiuyue.goetyominous.config.SpellConfig;
+import com.qiuyue.goetyominous.common.entities.ally.mobs.GaleCube;
+import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -30,6 +33,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraftforge.common.Tags;
 import org.jetbrains.annotations.Nullable;
 
 public class RedstoneSpell extends SummonSpell {
@@ -68,7 +72,7 @@ public class RedstoneSpell extends SummonSpell {
     }
 
     public Predicate<LivingEntity> summonPredicate() {
-        return livingEntity -> livingEntity instanceof RedstoneCube || livingEntity instanceof GraveCube;
+        return livingEntity -> livingEntity instanceof RedstoneCube || livingEntity instanceof GraveCube || livingEntity instanceof GaleCube;
     }
 
     public int summonLimit() {
@@ -94,6 +98,7 @@ public class RedstoneSpell extends SummonSpell {
         if (!this.isShifting(caster)) {
             boolean namelessStaff = staff.is(ModItems.NAMELESS_STAFF.get());
             boolean graveCube = namelessStaff || staff.is(ModItems.NECRO_STAFF.get());
+            boolean galeCube = isWindStaff(staff) || worldIn.getBiome(caster.blockPosition()).is(Tags.Biomes.IS_MOUNTAIN);
 
             int i = 1;
             if (this.rightStaff(staff)) {
@@ -102,9 +107,14 @@ public class RedstoneSpell extends SummonSpell {
             if (namelessStaff) {
                 i += 2;
             }
+            if (isWindStaff(staff)) {
+                i = 2;
+            }
 
             for(int i1 = 0; i1 < i; ++i1) {
-                Summoned summonedentity = graveCube
+                Summoned summonedentity = galeCube
+                        ? new GaleCube(ModEntityTypes.GALE_CUBE.get(), worldIn)
+                        : graveCube
                         ? new GraveCube(ModEntityType.GRAVE_CUBE.get(), worldIn)
                         : new RedstoneCube((EntityType) ModEntityType.REDSTONE_CUBE.get(), worldIn);
 
@@ -138,6 +148,11 @@ public class RedstoneSpell extends SummonSpell {
             this.playSound(worldIn, caster, (SoundEvent)ModSounds.SUMMON_SPELL.get());
         }
 
+    }
+
+    private static boolean isWindStaff(ItemStack stack) {
+        return !stack.isEmpty() && stack.getItem() instanceof IWand wand
+                && wand.getSpellTypes().contains(SpellType.WIND);
     }
 
 }

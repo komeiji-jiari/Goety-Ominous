@@ -41,6 +41,12 @@ public class WindChargeExplosion extends Explosion {
     private final ParticleOptions goetyominous$largeParticle;
     private final SoundEvent goetyominous$sound;
     private Entity goetyominous$allyOwner;
+    private boolean goetyominous$triggerBlocks = true;
+
+    public WindChargeExplosion setTriggerBlocks(boolean triggerBlocks) {
+        this.goetyominous$triggerBlocks = triggerBlocks;
+        return this;
+    }
 
     public WindChargeExplosion setAllyOwner(Entity owner) {
         this.goetyominous$allyOwner = owner;
@@ -192,6 +198,9 @@ public class WindChargeExplosion extends Explosion {
         if (this.goetyominous$level.isClientSide) {
             return false;
         }
+        if (!this.goetyominous$triggerBlocks) {
+            return false;
+        }
         Entity source = ((ExplosionAccessor) this).getSource();
         if (source != null && source.getType() == ModEntityTypes.BREEZE_WIND_CHARGE.get()) {
             return this.goetyominous$level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
@@ -199,10 +208,6 @@ public class WindChargeExplosion extends Explosion {
         return true;
     }
 
-    // 1.21 风弹爆炸是 Level.ExplosionInteraction.TRIGGER：interactsWithBlocks() == true，
-    // radius>=2 时选 largeExplosionParticles（GUST_EMITTER_LARGE）。1.20.1 枚举没有 TRIGGER，
-    // 构造时只能用 KEEP（触发方块由本类自己走 WindChargeBlockTrigger），但 KEEP 会让基类
-    // interactsWithBlocks() 返回 false，粒子会被误选成 small —— 这里显式还原 1.21 语义。
     @Override
     public boolean interactsWithBlocks() {
         return true;

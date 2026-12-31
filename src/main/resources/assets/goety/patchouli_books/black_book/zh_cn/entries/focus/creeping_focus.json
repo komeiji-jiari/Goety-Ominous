@@ -1,0 +1,19 @@
+{
+  "name": "爬行聚晶",
+  "icon": "goetyominous:creeping_focus",
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "当你施展这个简单的荒野法术，你呼唤来出忠诚的苦力怕，它们会自爆并炸飞你面前的生物，和野外常见的近亲们一样。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:creeping_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "使用荒野魔杖允许你召唤更多苦力怕。风暴魔杖则可以让你固定召唤出带有闪电的高压变体。"
+    }
+  ]
+}

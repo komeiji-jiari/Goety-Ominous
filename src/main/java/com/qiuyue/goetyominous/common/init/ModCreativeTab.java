@@ -336,6 +336,7 @@ public class ModCreativeTab {
     private static final class BlockOrder {
         static final List<Item> LIST = List.of(
                 ModItems.WOLF_TOTEM.get(),
+                ModItems.CREEP_CAGE.get(),
                 ModItems.CULT_STATUE.get(),
                 ModItems.GOLDEN_PIGLIN_STATUE.get(),
                 ModItems.GOLDEN_CHEST.get(),

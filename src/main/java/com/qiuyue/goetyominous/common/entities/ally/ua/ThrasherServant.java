@@ -214,10 +214,15 @@ public class ThrasherServant extends Summoned implements Endimatable {
     @Override
     public LivingEntity getControllingPassenger() {
         Entity first = this.getFirstPassenger();
-        if (first instanceof Player player && player == this.getTrueOwner()) {
+        if (first instanceof Player player && this.isOwnedByPlayer(player)) {
             return player;
         }
         return null;
+    }
+
+    private boolean isOwnedByPlayer(Player player) {
+        UUID owner = this.getOwnerId();
+        return owner != null && owner.equals(player.getUUID());
     }
 
     @Override
@@ -594,6 +599,10 @@ public class ThrasherServant extends Summoned implements Endimatable {
     public void aiStep() {
         if (this.isAlive()) {
             if (!this.level().isClientSide) {
+                LivingEntity owner = this.getTrueOwner();
+                if (owner != null && this.getOwnerClientId() != owner.getId()) {
+                    this.setOwnerClientId(owner.getId());
+                }
                 this.updateRiddenSwimSpeed();
             }
             if (this.level().isClientSide) {

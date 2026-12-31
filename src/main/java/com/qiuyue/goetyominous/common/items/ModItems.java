@@ -274,6 +274,9 @@ public class ModItems {
     public static final RegistryObject<MagicFocus> KILLER_FOCUS = ITEMS.register("killer_focus",
             () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.KillerSpell()));
 
+    public static final RegistryObject<MagicFocus> CREEPING_FOCUS = ITEMS.register("creeping_focus",
+            () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.CreeperSpell()));
+
     public static final RegistryObject<Item> BREEZE_FOCUS = ITEMS.register("breeze_focus",
             () -> new com.Polarice3.Goety.common.items.magic.MagicFocus(new com.qiuyue.goetyominous.common.magic.spells.BreezeSpell()));
 
@@ -318,6 +321,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> WOLF_TOTEM = ITEMS.register("wolf_totem",
             () -> new BlockItemBase(ModBlocks.WOLF_TOTEM.get()));
+
+    public static final RegistryObject<Item> CREEP_CAGE = ITEMS.register("creep_cage",
+            () -> new BlockItemBase(ModBlocks.CREEP_CAGE.get()));
 
     public static final RegistryObject<Item> CULT_STATUE = ITEMS.register("cult_statue",
             () -> new CultStatueBlockItem());
@@ -787,6 +793,18 @@ public class ModItems {
     public static final RegistryObject<ServantSpawnEggItem> NECRO_HAUNT_SPAWN_EGG = ITEMS.register(
             "necro_haunt_spawn_egg",
             () -> new ServantSpawnEggItem(ModEntityTypes.NECRO_HAUNT, 0x2C4A2E, 0x6FD34A, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> GALE_MINISTROSITY_SPAWN_EGG = ITEMS.register(
+            "gale_ministrosity_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.GALE_MINISTROSITY, 0x5E656F, 0x20B6AD, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> GALE_CUBE_SPAWN_EGG = ITEMS.register(
+            "gale_cube_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.GALE_CUBE, 0x5E656F, 0x20B6AD, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> GALE_MONSTROSITY_SPAWN_EGG = ITEMS.register(
+            "gale_monstrosity_spawn_egg",
+            () -> new ServantSpawnEggItem(ModEntityTypes.GALE_MONSTROSITY, 0x5E656F, 0x20B6AD, egg()));
 
     public static Item.Properties egg() {
         return new Item.Properties();

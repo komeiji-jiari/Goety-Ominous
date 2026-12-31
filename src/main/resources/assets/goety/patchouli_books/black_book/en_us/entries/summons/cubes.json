@@ -1,0 +1,25 @@
+{
+  "name": "Redstone Cube Variants",
+  "icon": "minecraft:redstone_block",
+  "category": "goety:ominous_summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "You have discovered more Redstone Cube variants that can be activated with a Animation Core. These blocks roll toward creatures and damage them."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:gale_cube",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Using a $(l:crafts/cores)Animation Core$() on this pile of blocks creates 9 Gale Cubes. They roll rapidly and charge at creatures, releasing a gust of wind upon death. Right-clicking them with Jade Tiles heals your Gale Cubes, or the summoner wearing a Wind Robe will also heal them."
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goetyominous:gale_cube",
+      "enable_visualize": false
+    }
+  ]
+}

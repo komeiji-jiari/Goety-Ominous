@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "goetyominous:block/creep_cage_top",
+    "bottom": "goetyominous:block/creep_cage_bottom",
+    "side": "goetyominous:block/creep_cage_active"
+  },
+  "render_type": "cutout"
+}

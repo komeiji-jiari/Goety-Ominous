@@ -46,6 +46,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.entity.EntityInLevelCallback;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -601,7 +602,20 @@ public class LavaChickenEntity extends Monster {
     }
 
     @Override
+    public boolean isNoAi() {
+        return false;
+    }
+
+    @Override
+    public void setLevelCallback(EntityInLevelCallback callback) {
+        super.setLevelCallback(callback instanceof DiscardGuard ? callback : new DiscardGuard(callback));
+    }
+
+    @Override
     public void remove(Entity.RemovalReason reason) {
+        if (reason == Entity.RemovalReason.DISCARDED && this.discardImmune()) {
+            return;
+        }
         if (!this.level().isClientSide && this.fight != null) {
             this.fight.release();
             if (reason.shouldDestroy() && !this.finished) {
@@ -610,6 +624,36 @@ public class LavaChickenEntity extends Monster {
             this.bossInfo.removeAllPlayers();
         }
         super.remove(reason);
+    }
+
+    private boolean discardImmune() {
+        return !this.finished && !this.level().isClientSide;
+    }
+
+    private void clearRemoval() {
+        this.unsetRemoved();
+    }
+
+    private final class DiscardGuard implements EntityInLevelCallback {
+        private final EntityInLevelCallback delegate;
+
+        private DiscardGuard(EntityInLevelCallback delegate) {
+            this.delegate = delegate;
+        }
+
+        @Override
+        public void onMove() {
+            this.delegate.onMove();
+        }
+
+        @Override
+        public void onRemove(Entity.RemovalReason reason) {
+            if (reason == Entity.RemovalReason.DISCARDED && LavaChickenEntity.this.discardImmune()) {
+                LavaChickenEntity.this.clearRemoval();
+                return;
+            }
+            this.delegate.onRemove(reason);
+        }
     }
 
     @Override

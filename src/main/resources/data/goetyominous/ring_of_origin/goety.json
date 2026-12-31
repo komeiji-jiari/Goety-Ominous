@@ -49,6 +49,8 @@
   "goety:quick_growing_kelp": "goety:quick_growing_vine",
 
   "goety:redstone_ministrosity": "goety:stone_ministrosity",
+  "goetyominous:gale_ministrosity": "goety:stone_ministrosity",
+  "goetyominous:gale_cube": "goety:redstone_cube",
 
   "goety:grave_cube": "goety:redstone_cube"
 }

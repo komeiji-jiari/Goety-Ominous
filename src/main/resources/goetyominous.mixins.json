@@ -41,6 +41,7 @@
     "SkeletonSpellBoggedMixin",
     "AbstractSkeletonServantBoggedMixin",
     "HuntingSpellSwampWolfMixin",
+    "MinistrousSpellGaleMixin",
     "BlackWolfSwampWolfMixin",
     "ac.abyss.TidalSpellKeyOfRlyehMixin",
     "ac.abyss.ZombieSpellKeyOfRlyehMixin",

@@ -8,6 +8,7 @@ import com.qiuyue.goetyominous.client.render.model.*;
 import com.qiuyue.goetyominous.client.render.model.block.AlasjXiaoniaoPlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.ApostlePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.GoldenChestModel;
+import com.qiuyue.goetyominous.client.render.model.GaleCubeModel;
 import com.qiuyue.goetyominous.client.render.model.block.GreenSmithPlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.HeavySiltMarblePlushieModel;
 import com.qiuyue.goetyominous.client.render.model.block.NamelessOnePlushieModel;
@@ -145,6 +146,10 @@ public class ModModelLayers {
         event.registerLayerDefinition(BoneCudgelModel.LAYER_LOCATION, BoneCudgelModel::createBodyLayer);
 
         event.registerLayerDefinition(GoldenChestModel.LAYER_LOCATION, GoldenChestModel::createBodyLayer);
+
+        event.registerLayerDefinition(GaleCubeModel.LAYER_LOCATION, GaleCubeModel::createBodyLayer);
+
+        event.registerLayerDefinition(GaleMonstrosityModel.LAYER_LOCATION, GaleMonstrosityModel::createBodyLayer);
 
         event.registerLayerDefinition(ModEntityLayers.ACID_FUNGUS_LAYER,
                 AcidFungus::createBodyLayer);
@@ -702,6 +707,12 @@ public class ModModelLayers {
         event.registerEntityRenderer(ModEntityTypes.NECRO_SUMMON_CIRCLE.get(), NecroSummonCircleRenderer::new);
 
         event.registerEntityRenderer(ModEntityTypes.CREEPER_SERVANT.get(), CreeperServantRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.GALE_MINISTROSITY.get(), GaleMinistrosityRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.GALE_CUBE.get(), GaleCubeRenderer::new);
+
+        event.registerEntityRenderer(ModEntityTypes.GALE_MONSTROSITY.get(), GaleMonstrosityRenderer::new);
     }
 
     @SubscribeEvent

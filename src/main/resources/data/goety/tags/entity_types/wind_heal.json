@@ -5,6 +5,10 @@
     "goetyominous:dark_llama_servant",
     "goetyominous:breeze_servant",
     "goetyominous:hurricane_servant",
+    "goetyominous:hurricane_servant",
+    "goetyominous:gale_ministrosity",
+    "goetyominous:gale_cube",
+    "goetyominous:gale_monstrosity",
     {
       "id": "goetyominous:guster_servant",
       "required": false

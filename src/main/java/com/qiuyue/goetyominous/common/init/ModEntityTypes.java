@@ -822,14 +822,14 @@ public class ModEntityTypes {
 
     public static final RegistryObject<EntityType<GuzzlerBoss>> GUZZLER_BOSS = ENTITY_TYPES.register(
             "guzzler_boss",
-            () -> EntityType.Builder.of(GuzzlerBoss::new, MobCategory.MISC)
+            () -> EntityType.Builder.of(GuzzlerBoss::new, MobCategory.MONSTER)
                     .sized(2.25F, 3.75F)
                     .clientTrackingRange(10)
                     .build(MOD_ID + ":guzzler_boss"));
 
     public static final RegistryObject<EntityType<ZGuzzlerBoss>> ZGUZZLER_BOSS = ENTITY_TYPES.register(
             "zguzzler_boss",
-            () -> EntityType.Builder.of(ZGuzzlerBoss::new, MobCategory.MISC)
+            () -> EntityType.Builder.of(ZGuzzlerBoss::new, MobCategory.MONSTER)
                     .sized(2.25F, 3.75F)
                     .clientTrackingRange(10)
                     .build(MOD_ID + ":zguzzler_boss"));
@@ -979,7 +979,7 @@ public class ModEntityTypes {
 
     public static final RegistryObject<EntityType<GraveColossus>> GRAVE_COLOSSUS = ENTITY_TYPES.register(
             "grave_colossus",
-            () -> EntityType.Builder.<GraveColossus>of(GraveColossus::new, MobCategory.MONSTER)
+            () -> EntityType.Builder.<GraveColossus>of(GraveColossus::new, MobCategory.MISC)
                     .sized(2.7F, 3.9F)
                     .fireImmune()
                     .clientTrackingRange(10)
@@ -1002,7 +1002,7 @@ public class ModEntityTypes {
 
     public static final RegistryObject<EntityType<NecroHaunt>> NECRO_HAUNT = ENTITY_TYPES.register(
             "necro_haunt",
-            () -> EntityType.Builder.<NecroHaunt>of(NecroHaunt::new, MobCategory.MONSTER)
+            () -> EntityType.Builder.<NecroHaunt>of(NecroHaunt::new, MobCategory.MISC)
                     .sized(0.6F, 0.8F)
                     .clientTrackingRange(10)
                     .build(MOD_ID + ":necro_haunt"));
@@ -1016,6 +1016,29 @@ public class ModEntityTypes {
                     .clientTrackingRange(10)
                     .updateInterval(1)
                     .build(MOD_ID + ":necro_summon_circle"));
+
+    public static final RegistryObject<EntityType<GaleMinistrosity>> GALE_MINISTROSITY = ENTITY_TYPES.register(
+            "gale_ministrosity",
+            () -> EntityType.Builder.of(GaleMinistrosity::new, MobCategory.MISC)
+                    .sized(0.5F, 1.0F)
+                    .clientTrackingRange(10)
+                    .build(MOD_ID + ":gale_ministrosity"));
+
+    public static final RegistryObject<EntityType<GaleCube>> GALE_CUBE = ENTITY_TYPES.register(
+            "gale_cube",
+            () -> EntityType.Builder.of(GaleCube::new, MobCategory.MISC)
+                    .fireImmune()
+                    .sized(1.0F, 1.0F)
+                    .clientTrackingRange(10)
+                    .build(MOD_ID + ":gale_cube"));
+
+    public static final RegistryObject<EntityType<GaleMonstrosity>> GALE_MONSTROSITY = ENTITY_TYPES.register(
+            "gale_monstrosity",
+            () -> EntityType.Builder.of(GaleMonstrosity::new, MobCategory.MONSTER)
+                    .fireImmune()
+                    .sized(4.0F, 5.4F)
+                    .clientTrackingRange(10)
+                    .build(MOD_ID + ":gale_monstrosity"));
 
     public static void register(IEventBus modEventBus) {
         ENTITY_TYPES.register(modEventBus);

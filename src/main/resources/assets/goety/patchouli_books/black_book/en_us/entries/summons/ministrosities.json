@@ -1,0 +1,23 @@
+{
+  "name": "Ministrosity Variants",
+  "icon": "minecraft:stone",
+  "category": "goety:ominous_summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "You have discovered more variants of the Ministrosity. Through different rituals, you can construct little golems of various materials."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:summon_gale_ministrosity"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:gale_ministrosity"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Gale variant Ministrosities can be summoned through a ritual, or by using a Ministrous Focus in mountain biomes. They are slightly faster than ordinary Ministrosities, and upon death they release a gust of wind that knocks nearby creatures off their feet. Healing them requires Jade Tiles, or the summoner wearing a Wind Robe."
+    }
+  ]
+}

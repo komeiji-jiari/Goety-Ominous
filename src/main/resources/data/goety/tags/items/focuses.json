@@ -14,6 +14,7 @@
     "goetyominous:poison_ball_focus",
     "goetyominous:acid_pool_focus",
     "goetyominous:killer_focus",
+    "goetyominous:creeping_focus",
     {
       "id": "goetyominous:extinction_breath_focus",
       "required": false

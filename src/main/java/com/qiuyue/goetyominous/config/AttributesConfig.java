@@ -148,6 +148,13 @@ public class AttributesConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> GraveColossusFollowRange;
     public static final ForgeConfigSpec.ConfigValue<Double> CreeperServantHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> CreeperServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> GaleMonstrosityHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> GaleMonstrosityArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> GaleMonstrosityDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> GaleMonstrosityFollowRange;
+    public static final ForgeConfigSpec.ConfigValue<Double> GaleMonstrosityHPPercentDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> GaleMonstrosityHurtRange;
+    public static final ForgeConfigSpec.ConfigValue<Double> GaleMonstrosityDamageCap;
 
     static {
         BUILDER.push("Servants Attributes");
@@ -457,6 +464,22 @@ public class AttributesConfig {
                 .defineInRange("warBoarSpeed", 0.32D, 0.0D, Double.MAX_VALUE);
         WarBoarDamage = BUILDER.comment("How much damage War Boars deal (Default: 9.0)")
                 .defineInRange("warBoarDamage", 9.0D, 1.0D, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Gale Monstrosity");
+        GaleMonstrosityHealth = BUILDER.comment("How much Max Health Gale Monstrosities have (Default: 600.0)")
+                .defineInRange("galeMonstrosityHealth", 600.0D, 1.0D, Double.MAX_VALUE);
+        GaleMonstrosityArmor = BUILDER.comment("How much natural Armor Gale Monstrosities have (Default: 0.0)")
+                .defineInRange("galeMonstrosityArmor", 0.0D, 0.0D, Double.MAX_VALUE);
+        GaleMonstrosityDamage = BUILDER.comment("How much damage Gale Monstrosities deal (Default: 16.0)")
+                .defineInRange("galeMonstrosityDamage", 16.0D, 1.0D, Double.MAX_VALUE);
+        GaleMonstrosityFollowRange = BUILDER.comment("How far Gale Monstrosities follow targets (Default: 50.0)")
+                .defineInRange("galeMonstrosityFollowRange", 50.0D, 0.0D, Double.MAX_VALUE);
+        GaleMonstrosityHPPercentDamage = BUILDER.comment("Extra attack damage equal to this fraction of the target's max health (Default: 0.08 = 8%)")
+                .defineInRange("galeMonstrosityHPPercentDamage", 0.08D, 0.0D, 1.0D);
+        GaleMonstrosityHurtRange = BUILDER.comment("How far away an attack can be from Gale Monstrosities to damage them (Default: 20.0)")
+                .defineInRange("galeMonstrosityHurtRange", 20.0D, 0.0D, Double.MAX_VALUE);
+        GaleMonstrosityDamageCap = BUILDER.comment("Maximum health Gale Monstrosities can lose from a single hit (Default: 25.0)")
+                .defineInRange("galeMonstrosityDamageCap", 25.0D, 1.0D, Double.MAX_VALUE);
         BUILDER.pop();
         BUILDER.pop();
         BUILDER.push("Grim Monarch");

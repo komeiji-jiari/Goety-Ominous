@@ -7,7 +7,7 @@
   "craftType": "expert_nether",
   "soulCost": 5,
   "duration": 30,
-  "research": "terminus",
+  "research": "bygone",
   "ingredients": [
     {
       "item": "alexscaves:tectonic_shard"

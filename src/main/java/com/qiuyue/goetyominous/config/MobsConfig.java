@@ -23,6 +23,7 @@ public class MobsConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> UrbhadhachServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> HeresiarchServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Integer> GraveColossusLimit;
+    public static final ForgeConfigSpec.ConfigValue<Integer> CreeperServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Boolean> LeapkelpMoistness;
     public static final ForgeConfigSpec.ConfigValue<Boolean> ApostleSpawnDisciple;
     public static final ForgeConfigSpec.ConfigValue<Boolean> HeresiarchHysteriaEnabled;
@@ -106,6 +107,9 @@ public class MobsConfig {
         GraveColossusLimit = BUILDER
                 .comment("Maximum number of Grave Colossi that an individual player can have in total (Default: 2)")
                 .defineInRange("graveColossusLimit", 2, 0, 100);
+        CreeperServantLimit = BUILDER
+                .comment("Maximum number of Creeper Servants that an individual player can have in total (Default: 16)")
+                .defineInRange("creeperServantLimit", 16, 1, 100);
         BUILDER.pop();
         BUILDER.push("Servants");
         HeresiarchHysteriaEnabled = BUILDER

@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "powered=true": { "model": "goetyominous:block/creep_cage_active" },
+    "powered=false": { "model": "goetyominous:block/creep_cage" }
+  }
+}

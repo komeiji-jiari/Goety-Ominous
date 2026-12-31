@@ -3,6 +3,7 @@ package com.qiuyue.goetyominous.common.mixin;
 import com.Polarice3.Goety.api.magic.GolemType;
 import com.Polarice3.Goety.api.magic.IMold;
 import com.Polarice3.Goety.common.blocks.ModBlocks;
+import com.qiuyue.goetyominous.common.magic.construct.GaleCubeMold;
 import com.qiuyue.goetyominous.common.magic.construct.GraveColossusMold;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,6 +51,18 @@ public class GolemTypeMixin {
     private static void goetyominous$addGraveColossusMolds(BlockState state, CallbackInfoReturnable<List<IMold>> cir) {
         if (state.is(Blocks.SCULK)) {
             cir.getReturnValue().add(new GraveColossusMold());
+        }
+    }
+
+    @Inject(method = "getGolemList", at = @At("RETURN"), remap = false, require = 1)
+    private static void goetyominous$addGaleCubeMold(CallbackInfoReturnable<Map<BlockState, IMold>> cir) {
+        cir.getReturnValue().putIfAbsent(ModBlocks.MARBLE_BLOCK.get().defaultBlockState(), new GaleCubeMold());
+    }
+
+    @Inject(method = "getMolds", at = @At("RETURN"), remap = false, require = 1)
+    private static void goetyominous$addGaleCubeMolds(BlockState state, CallbackInfoReturnable<List<IMold>> cir) {
+        if (state.is(ModBlocks.MARBLE_BLOCK.get())) {
+            cir.getReturnValue().add(new GaleCubeMold());
         }
     }
 }

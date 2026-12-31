@@ -95,6 +95,13 @@ _strip_comments.tmp.js
 /tmp_aaacat*/
 # GrimMonarch 反编译研究参照（不入库）
 /tmp_grimmonarch_research/
+# Zaevorath（TravelOptics）反编译参照（不入库）
+/tmp_zaevorath_src/
+# Goety 2.5.62 反编译/数据参照（不入库）
+/tmp_goety_62*/
+# GoetyAwaken / Iron's Spellbooks 反编译参照（不入库）
+/tmp_awaken_src/
+/tmp_iss_*/
 
 # 运行时日志目录（不入库）
 /logs/

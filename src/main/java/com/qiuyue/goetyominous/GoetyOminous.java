@@ -76,6 +76,7 @@ import com.qiuyue.goetyominous.common.items.ModItems;
 import com.qiuyue.goetyominous.config.AttributesConfig;
 import com.qiuyue.goetyominous.config.ClientConfig;
 import com.qiuyue.goetyominous.compat.curios.CuriosIntegration;
+import com.qiuyue.goetyominous.compat.patchouli.GaleCubeMultiblocks;
 import com.qiuyue.goetyominous.compat.patchouli.GraveColossusMultiblocks;
 import com.qiuyue.goetyominous.config.WeaponConfig;
 import com.qiuyue.goetyominous.utils.BuiltinPacksRegistry;
@@ -264,6 +265,7 @@ public class GoetyOminous {
         new CuriosIntegration().setup(event);
         if (PatchouliCompat.isLoaded()) {
             GraveColossusMultiblocks.setup();
+            GaleCubeMultiblocks.setup();
         }
 
         event.enqueueWork(() -> {
@@ -401,6 +403,9 @@ public class GoetyOminous {
         event.put(ModEntityTypes.ZWARBOAR.get(), ZWarBoar.createAttributes().build());
         event.put(ModEntityTypes.GRAVE_COLOSSUS.get(), GraveColossus.setCustomAttributes().build());
         event.put(ModEntityTypes.NECRO_HAUNT.get(), NecroHaunt.setCustomAttributes().build());
+        event.put(ModEntityTypes.GALE_MINISTROSITY.get(), GaleMinistrosity.setCustomAttributes().build());
+        event.put(ModEntityTypes.GALE_CUBE.get(), GaleCube.setCustomAttributes().build());
+        event.put(ModEntityTypes.GALE_MONSTROSITY.get(), GaleMonstrosity.setCustomAttributes().build());
         event.put(ModEntityTypes.OMINOUS_SKULL_LORD.get(), OminousSkullLord.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_BONE_LORD.get(), OminousBoneLord.createAttributes().build());
         event.put(ModEntityTypes.OMINOUS_BROOD_MOTHER.get(), OminousBroodMother.createAttributes().build());

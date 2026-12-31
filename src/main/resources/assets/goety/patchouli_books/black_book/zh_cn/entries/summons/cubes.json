@@ -1,0 +1,25 @@
+{
+  "name": "红石怪变体",
+  "icon": "minecraft:redstone_block",
+  "category": "goety:ominous_summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "你发现了更多可以被活力核心激活的红石怪变种，这些方块会朝着生物滚动并伤害它们。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:gale_cube",
+      "scale": 0.5
+    },
+    {
+      "type": "patchouli:text",
+      "text": "对这堆方块使用$(l:crafts/cores)活力核心$()，会创造出9个烈风怪，它们会快速滚动朝着生物冲刺，并在死亡时产生一个风爆。用玉瓦右键可以治愈你的烈风怪，或者召唤者穿着一件烈风长袍。。"
+    },
+    {
+      "type": "multiblock",
+      "multiblock_id": "goetyominous:gale_cube",
+      "enable_visualize": false
+    }
+  ]
+}

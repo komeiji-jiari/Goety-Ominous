@@ -15,6 +15,8 @@ import com.Polarice3.Goety.utils.BlockFinder;
 import com.Polarice3.Goety.utils.MobUtil;
 import com.Polarice3.Goety.utils.SoundUtil;
 import com.Polarice3.Goety.utils.WandUtil;
+import com.qiuyue.goetyominous.common.entities.ally.mobs.NecroHaunt;
+import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.config.SpellConfig;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -113,13 +115,16 @@ public class HauntSpell extends SummonSpell implements IChargingSpell {
         }
         if (!this.isShifting(caster)) {
             int count = 2;
-            if (staff.is(ModItems.NAMELESS_STAFF.get())) {
+            boolean nameless = staff.is(ModItems.NAMELESS_STAFF.get());
+            if (nameless) {
                 count = 4;
             } else if (this.rightStaff(staff)) {
                 count = 3;
             }
             for (int i = 0; i < count; ++i) {
-                Haunt summoned = new Haunt(ModEntityType.HAUNT.get(), worldIn);
+                Haunt summoned = nameless
+                        ? new NecroHaunt(ModEntityTypes.NECRO_HAUNT.get(), worldIn)
+                        : new Haunt(ModEntityType.HAUNT.get(), worldIn);
                 summoned.setTrueOwner(caster);
                 summoned.moveTo(BlockFinder.SummonRadius(caster.blockPosition(), summoned, worldIn), 0.0F, 0.0F);
                 MobUtil.moveDownToGround(summoned);

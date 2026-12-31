@@ -1,9 +1,13 @@
 package com.qiuyue.goetyominous.common.entities.ally.mobs;
 
+import com.Polarice3.Goety.client.particles.*;
 import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.init.ModMobType;
+import com.Polarice3.Goety.utils.ColorUtil;
 import com.Polarice3.Goety.utils.MobUtil;
+import com.Polarice3.Goety.utils.ServerParticleUtil;
 import com.qiuyue.goetyominous.config.AttributesConfig;
+import com.qiuyue.goetyominous.config.MobsConfig;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -12,6 +16,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
@@ -45,9 +50,13 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.ForgeEventFactory;
+import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
 import java.util.Collection;
@@ -63,6 +72,7 @@ public class CreeperServant extends Summoned implements PowerableMob {
     private int swell;
     private int maxSwell = 30;
     private int explosionRadius = 3;
+    private float explosionBonus;
     public final AnimationState idleAnimationState = new AnimationState();
     public final AnimationState idleSpecialAnimationState = new AnimationState();
     public final AnimationState walkAnimationState = new AnimationState();
@@ -119,6 +129,11 @@ public class CreeperServant extends Summoned implements PowerableMob {
     }
 
     @Override
+    public int getSummonLimit(LivingEntity owner) {
+        return MobsConfig.CreeperServantLimit.get();
+    }
+
+    @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag dataTag) {
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, spawnData, dataTag);
         this.setConfigurableAttributes();
@@ -150,6 +165,9 @@ public class CreeperServant extends Summoned implements PowerableMob {
         }
         compound.putShort("Fuse", (short) this.maxSwell);
         compound.putByte("ExplosionRadius", (byte) this.explosionRadius);
+        if (this.explosionBonus != 0.0F) {
+            compound.putFloat("ExplosionBonus", this.explosionBonus);
+        }
         compound.putBoolean("ignited", this.isIgnited());
     }
 
@@ -162,6 +180,9 @@ public class CreeperServant extends Summoned implements PowerableMob {
         }
         if (compound.contains("ExplosionRadius", 99)) {
             this.explosionRadius = compound.getByte("ExplosionRadius");
+        }
+        if (compound.contains("ExplosionBonus", 99)) {
+            this.explosionBonus = compound.getFloat("ExplosionBonus");
         }
         if (compound.getBoolean("ignited")) {
             this.ignite();
@@ -203,10 +224,18 @@ public class CreeperServant extends Summoned implements PowerableMob {
         }
     }
 
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
+        if (this.level().isClientSide && DATA_PLAY_SPAWN.equals(accessor) && this.entityData.get(DATA_PLAY_SPAWN)) {
+            this.spawnAnimationState.startIfStopped(this.tickCount);
+        }
+        super.onSyncedDataUpdated(accessor);
+    }
+
     private void setupAnimationStates() {
         if (this.tickCount == 1) {
             if (this.entityData.get(DATA_PLAY_SPAWN)) {
-                this.spawnAnimationState.start(this.tickCount);
+                this.spawnAnimationState.startIfStopped(this.tickCount);
             }
         } else if (this.tickCount >= 21) {
             this.spawnAnimationState.stop();
@@ -269,6 +298,18 @@ public class CreeperServant extends Summoned implements PowerableMob {
         return this.entityData.get(DATA_IS_POWERED);
     }
 
+    public void setPowered(boolean powered) {
+        this.entityData.set(DATA_IS_POWERED, powered);
+    }
+
+    public float getExplosionBonus() {
+        return this.explosionBonus;
+    }
+
+    public void setExplosionBonus(float bonus) {
+        this.explosionBonus = bonus;
+    }
+
     public float getSwelling(float partialTick) {
         return Mth.lerp(partialTick, this.oldSwell, this.swell) / (float) (this.maxSwell - 2);
     }
@@ -324,10 +365,55 @@ public class CreeperServant extends Summoned implements PowerableMob {
     private void explodeCreeper() {
         if (!this.level().isClientSide) {
             float f = this.isPowered() ? 2.0F : 1.0F;
+            float radius = ((float) this.explosionRadius + this.explosionBonus) * f;
             this.dead = true;
-            this.level().explode(this, this.getX(), this.getY(), this.getZ(), (float) this.explosionRadius * f, Level.ExplosionInteraction.NONE);
+            Explosion explosion = new Explosion(this.level(), this, this.getX(), this.getY(), this.getZ(),
+                    radius, false, Explosion.BlockInteraction.KEEP);
+            if (!ForgeEventFactory.onExplosionStart(this.level(), explosion)) {
+                explosion.explode();
+                explosion.finalizeExplosion(false);
+            }
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE,
+                    SoundSource.NEUTRAL, 4.0F, (1.0F + (this.level().random.nextFloat() - this.level().random.nextFloat()) * 0.2F) * 0.7F);
             if (this.level() instanceof ServerLevel serverLevel) {
-                serverLevel.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY(), this.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                double x = this.getX();
+                double y = this.getY();
+                double z = this.getZ();
+                ColorUtil color = new ColorUtil(0xFF0000);
+                serverLevel.sendParticles(new CircleExplodeParticleOption(color.red(), color.green(), color.blue(), radius * 2.0F, 1),
+                        x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                serverLevel.sendParticles(new CircleExplodeParticleOption(color.red(), color.green(), color.blue(), radius, 1),
+                        x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                serverLevel.sendParticles(new VerticalCircleExplodeParticleOption(color.red(), color.green(), color.blue(), radius * 2.0F, 1),
+                        x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                serverLevel.sendParticles(new SphereExplodeParticleOption(color.red(), color.green(), color.blue(), radius * 2.0F, 1),
+                        x, y + 0.5D, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                serverLevel.sendParticles(new ShockwaveParticleOption(1.0F, 0.55F, 0.2F, 1.8F, 3.6F, 1, true),
+                        x, y + 0.05D, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                serverLevel.sendParticles(new CircleExplodeParticleOption(1.0F, 0.55F, 0.2F, 4.0F, 1),
+                        x, y + 0.05D, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                serverLevel.sendParticles(new CircleExplodeParticleOption(1.0F, 0.75F, 0.35F, 5.5F, 2),
+                        x, y + 0.05D, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+                serverLevel.sendParticles(ParticleTypes.SMOKE, x, y + 0.5D, z, 100, 1.6D, 1.0D, 1.6D, 0.08D);
+                serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, x, y + 0.5D, z, 50, 1.4D, 0.8D, 1.4D, 0.04D);
+                DustCloudParticleOption darkCloud = new DustCloudParticleOption(
+                        new Vector3f(Vec3.fromRGB24(8021604).toVector3f()), 1.2F);
+                DustCloudParticleOption warmCloud = new DustCloudParticleOption(
+                        new Vector3f(Vec3.fromRGB24(15508116).toVector3f()), 1.2F);
+                for (int i = 0; i < 2; i++) {
+                    ServerParticleUtil.circularParticles(serverLevel, darkCloud, x, y + 0.25D, z,
+                            0.0D, 0.14D, 0.0D, radius / 2.0F);
+                }
+                ServerParticleUtil.circularParticles(serverLevel, warmCloud, x, y + 0.25D, z,
+                        0.0D, 0.14D, 0.0D, radius / 2.0F);
+                ServerParticleUtil.circularParticles(serverLevel, darkCloud, x, y + 1.0D, z,
+                        0.0D, 0.12D, 0.0D, radius / 4.0F);
+                ServerParticleUtil.circularParticles(serverLevel, warmCloud, x, y + 1.0D, z,
+                        0.0D, 0.12D, 0.0D, radius / 4.0F);
+                serverLevel.sendParticles(com.qiuyue.goetyominous.common.init.ModParticleTypes.BOUNCING_SPARK.get(),
+                        x, y + 0.5D, z, 100, 1.2D, 0.7D, 1.2D, 0.55D);
+                serverLevel.sendParticles(com.qiuyue.goetyominous.common.init.ModParticleTypes.BOUNCING_SPARK.get(),
+                        x, y + 0.3D, z, 80, 1.8D, 0.4D, 1.8D, 0.95D);
             }
             this.discard();
             this.spawnLingeringCloud();

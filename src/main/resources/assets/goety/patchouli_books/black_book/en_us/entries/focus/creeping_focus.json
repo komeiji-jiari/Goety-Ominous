@@ -1,0 +1,19 @@
+{
+  "name": "Creeping Focus",
+  "icon": "goetyominous:creeping_focus",
+  "category": "goety:ominous_focuses",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "When you cast this simple Wild spell, you call forth loyal Creepers that self-destruct and blast creatures in front of you, just like their common wild kin."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:creeping_focus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Using a Wild Staff allows you to summon more Creepers. A Storm Staff instead always summons Charged variants imbued with lightning."
+    }
+  ]
+}

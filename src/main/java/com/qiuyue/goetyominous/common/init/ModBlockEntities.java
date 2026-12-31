@@ -2,6 +2,7 @@ package com.qiuyue.goetyominous.common.init;
 
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.blocks.PiglinMerchantSpawnerBlockEntity;
+import com.qiuyue.goetyominous.common.blocks.entities.CreepCageBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.CultStatueBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.GoldenChestBlockEntity;
 import com.qiuyue.goetyominous.common.blocks.entities.GraveColossusSkullBlockEntity;
@@ -51,6 +52,12 @@ public class ModBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             WolfTotemBlockEntity::new,
                             ModBlocks.WOLF_TOTEM.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<CreepCageBlockEntity>> CREEP_CAGE =
+            BLOCK_ENTITIES.register("creep_cage",
+                    () -> BlockEntityType.Builder.of(
+                            CreepCageBlockEntity::new,
+                            ModBlocks.CREEP_CAGE.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<CultStatueBlockEntity>> CULT_STATUE =
             BLOCK_ENTITIES.register("cult_statue",

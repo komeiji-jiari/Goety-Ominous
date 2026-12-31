@@ -74,6 +74,10 @@ public class SpellConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> KillerCoolDown;
     public static final ForgeConfigSpec.ConfigValue<Integer> KillerSummonDown;
     public static final ForgeConfigSpec.ConfigValue<Integer> KillerMaxCastTime;
+    public static final ForgeConfigSpec.ConfigValue<Integer> CreeperSoulCost;
+    public static final ForgeConfigSpec.ConfigValue<Integer> CreeperCastDuration;
+    public static final ForgeConfigSpec.ConfigValue<Integer> CreeperSummonDown;
+    public static final ForgeConfigSpec.ConfigValue<Integer> CreeperCoolDown;
 
     static {
         BUILDER.push("Spells");
@@ -236,6 +240,16 @@ public class SpellConfig {
                 .defineInRange("killerSummonDown", 200, 0, 72000);
         KillerMaxCastTime = BUILDER.comment("Maximum channel time of Killer spell in ticks (Default: 200, five summons at 2s intervals)")
                 .defineInRange("killerMaxCastTime", 200, 40, 72000);
+        BUILDER.pop();
+        BUILDER.push("Creeper Spell");
+        CreeperSoulCost = BUILDER.comment("Soul cost of Creeper Servant spell (Default: 24)")
+                .defineInRange("creeperSoulCost", 24, 1, 100);
+        CreeperCastDuration = BUILDER.comment("Cast duration of Creeper Servant spell in ticks (Default: 80)")
+                .defineInRange("creeperCastDuration", 80, 0, 500);
+        CreeperSummonDown = BUILDER.comment("Summon down duration of Creeper Servant spell in ticks (Default: 300)")
+                .defineInRange("creeperSummonDown", 300, 0, 5000);
+        CreeperCoolDown = BUILDER.comment("Cooldown of Creeper Servant spell in ticks (Default: 120)")
+                .defineInRange("creeperCoolDown", 120, 0, 5000);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

@@ -490,10 +490,15 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
             return null;
         }
         Entity first = this.getFirstPassenger();
-        if (first instanceof Player player && this.hasSaddle() && player == this.getTrueOwner()) {
+        if (first instanceof Player player && this.hasSaddle() && this.isOwnedByPlayer(player)) {
             return player;
         }
         return null;
+    }
+
+    private boolean isOwnedByPlayer(Player player) {
+        UUID owner = this.getOwnerId();
+        return owner != null && owner.equals(player.getUUID());
     }
 
     @Override
@@ -807,6 +812,10 @@ public class WarBoar extends Summoned implements PlayerRideable, HoglinBase {
     public void aiStep() {
         super.aiStep();
         if (!this.level().isClientSide) {
+            LivingEntity owner = this.getTrueOwner();
+            if (owner != null && this.getOwnerClientId() != owner.getId()) {
+                this.setOwnerClientId(owner.getId());
+            }
             this.tickActions();
             this.breakLeaves();
             this.tickConversion();

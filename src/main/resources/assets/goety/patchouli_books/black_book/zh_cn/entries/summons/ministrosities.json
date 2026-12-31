@@ -1,0 +1,23 @@
+{
+  "name": "小兽变体",
+  "icon": "minecraft:stone",
+  "category": "goety:ominous_summons",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "你发现了更多小兽的变体。通过不同的仪式，你可以搭建出各种材质的小小傀儡。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyominous:summon_gale_ministrosity"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetyominous:gale_ministrosity"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "烈风变体的小兽可以通过仪式，或者在高山群系使用小兽聚晶来召唤。他们的速度比一般小兽稍微快一点，死亡后会产生一场风爆掀翻周围的生物。治愈他们需要用到玉瓦，或者召唤者穿着一件烈风长袍。"
+    }
+  ]
+}

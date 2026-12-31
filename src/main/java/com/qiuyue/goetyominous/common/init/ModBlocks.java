@@ -60,6 +60,9 @@ public class ModBlocks {
     public static final RegistryObject<WolfTotemBlock> WOLF_TOTEM =
             BLOCKS.register("wolf_totem", WolfTotemBlock::new);
 
+    public static final RegistryObject<CreepCageBlock> CREEP_CAGE =
+            BLOCKS.register("creep_cage", CreepCageBlock::new);
+
     public static final RegistryObject<Block> CULT_STATUE =
             BLOCKS.register("cult_statue", CultStatueBlock::new);
 

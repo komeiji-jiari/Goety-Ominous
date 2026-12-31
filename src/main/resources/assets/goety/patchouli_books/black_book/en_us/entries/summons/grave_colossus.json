@@ -23,6 +23,11 @@
       "text": "Crypt Stones or Shade Stones can be substituted with other similar blocks, such as Crypt Bricks. The colossus has a variety of necromantic abilities, such as summoning Grave Cubes and Haunts, or firing Soul Bombs and even Haunted Skulls. The colossus can be commanded to follow, wander or stay in position through a wand/staff. They can be repaired by right-clicking on them with Bone Blocks or Bones, but can regenerate if the summoner wears a Necro Cape."
     },
     {
+      "type": "patchouli:crafting",
+      "recipe": "goety:dark_mold_block",
+      "text": "Dark Alloy and Crypt Stones are used to create a powerful mold."
+    },
+    {
       "type": "patchouli:text",
       "text": "The colossus also has another special ability: if it kills a creature, that creature's drops will be absorbed by the colossus. The colossus can store up to 64 different items, and when its inventory is full, it will glow reddish-orange. To get the items back, the Summoner simply needs to right-click on it with a Shovel. The colossus will also drop all its stored items when killed. Right-click to ride your Grave Colossus."
     },
