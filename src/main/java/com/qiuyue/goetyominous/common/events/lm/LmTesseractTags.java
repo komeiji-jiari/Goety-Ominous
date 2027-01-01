@@ -29,6 +29,7 @@ public class LmTesseractTags {
         addToTag(TESSERACT_SMALL, LmEntityRegistry.AMBUSHER_SERVANT);
         addToTag(TESSERACT_SMALL, LmEntityRegistry.SPIKY_BUG_SERVANT);
         addToTag(TESSERACT_SMALL, LmEntityRegistry.BOMBER_SERVANT);
+        addToTag(TESSERACT_SMALL, LmEntityRegistry.WARPED_FUNGUSSUS_SERVANT);
 
         addToTag(TESSERACT_MEDIUM, LmEntityRegistry.OVERGROWN_COLOSSUS_SERVANT);
         addToTag(TESSERACT_MEDIUM, LmEntityRegistry.FROSTBITTEN_GOLEM_SERVANT);
@@ -38,6 +39,10 @@ public class LmTesseractTags {
         addToTag(TESSERACT_MEDIUM, LmEntityRegistry.BEHEADED_KNIGHT_SERVANT);
         addToTag(TESSERACT_MEDIUM, LmEntityRegistry.RESURRECTED_KNIGHT_SERVANT);
         addToTag(TESSERACT_MEDIUM, LmEntityRegistry.ENDERSENT_SERVANT);
+        addToTag(TESSERACT_MEDIUM, LmEntityRegistry.LAVA_EATER_SERVANT);
+        addToTag(TESSERACT_MEDIUM, LmEntityRegistry.SKELETOSAURUS_SERVANT);
+        addToTag(TESSERACT_MEDIUM, LmEntityRegistry.WITHERED_ABOMINATION_SERVANT);
+        addToTag(TESSERACT_MEDIUM, LmEntityRegistry.DUNE_SENTINEL_SERVANT);
 
         addToTag(TESSERACT_LARGE, LmEntityRegistry.CLOUD_GOLEM_SERVANT);
         addToTag(TESSERACT_LARGE, LmEntityRegistry.THE_OBLITERATOR_SERVANT);
