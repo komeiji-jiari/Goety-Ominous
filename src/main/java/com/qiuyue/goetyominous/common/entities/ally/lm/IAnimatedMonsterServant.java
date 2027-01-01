@@ -59,6 +59,14 @@ public class IAnimatedMonsterServant extends Summoned implements LmServantDamage
         return new EntityRotationPatcher(this);
     }
 
+    @Override
+    protected float tickHeadTurn(float pYRot, float pAnimHeight) {
+        if (this.isDeadOrDying()) {
+            return pAnimHeight;
+        }
+        return super.tickHeadTurn(pYRot, pAnimHeight);
+    }
+
     public boolean targetIsNotNull() {
         return this.getTarget() != null;
     }

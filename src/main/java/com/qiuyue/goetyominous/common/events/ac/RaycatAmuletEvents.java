@@ -102,6 +102,9 @@ public class RaycatAmuletEvents {
             return;
         }
         Player player = event.player;
+        if (player.level().isClientSide) {
+            return;
+        }
         if (!RaycatAmuletItem.hasAmulet(player)) {
             return;
         }

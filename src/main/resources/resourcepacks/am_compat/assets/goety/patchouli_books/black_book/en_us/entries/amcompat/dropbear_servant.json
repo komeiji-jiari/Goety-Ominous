@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "These Nether-dwelling bears are loyal and ferocious, attacking enemies viciously with claws and bites. They tend to hang from high places, but will descend when their owner sneaks."
+      "text": "These Nether-dwelling bears are loyal and ferocious, attacking enemies viciously with claws and bites. They tend to hang from high places, but will descend when their owner presses the special ability key."
     },
     {
       "type": "patchouli:entity",

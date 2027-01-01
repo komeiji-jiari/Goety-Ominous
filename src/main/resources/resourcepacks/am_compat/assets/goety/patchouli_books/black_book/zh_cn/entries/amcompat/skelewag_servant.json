@@ -45,6 +45,10 @@
       "type": "patchouli:entity",
       "entity": "goetyominous:wither_skelewag_servant",
       "text": "你觉得这很火辣吗？！"
+    },
+    {
+      "type": "text",
+      "text": "用骨头喂食你的骷髅剑鱼可以为它们治疗，这一方法对所有的变种都有效。"
     }
   ]
 }

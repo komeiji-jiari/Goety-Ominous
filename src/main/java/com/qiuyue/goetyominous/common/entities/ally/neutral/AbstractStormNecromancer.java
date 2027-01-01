@@ -676,6 +676,7 @@ public class AbstractStormNecromancer extends AbstractNecromancer {
         public void tick() {
             --this.spellTime;
             if (this.spellTime == this.timeToCast()) {
+                SoundUtil.playNecromancerSummon(AbstractStormNecromancer.this);
                 AbstractStormNecromancer.this.playSound(ModSounds.NECROMANCER_LAUGH.get(), 2.0F, 0.05F);
                 this.castSpell();
                 AbstractStormNecromancer.this.setNecromancerSpellType(NecromancerSpellType.NONE);

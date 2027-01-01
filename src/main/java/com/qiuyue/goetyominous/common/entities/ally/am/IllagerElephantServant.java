@@ -420,7 +420,7 @@ public class IllagerElephantServant extends RaiderServant implements ITargetsDro
             maxAttackMod = 4.0;
         }
         if (!this.level().isClientSide && target != null) {
-            if (!this.isActivelySteering() && this.isTargetReachable(target) && this.hasLineOfSight(target) && this.getAnimation() == NO_ANIMATION && !this.isCharging() && this.getChargeCooldown() == 0 && !this.isStaying()) {
+            if (!this.isActivelySteering() && this.getAnimation() == NO_ANIMATION && !this.isCharging() && this.getChargeCooldown() == 0 && !this.isStaying() && this.isTargetReachable(target) && this.hasLineOfSight(target)) {
                 this.setAnimation(ANIMATION_CHARGE_PREPARE);
             }
             if (this.getAnimation() == ANIMATION_CHARGE_PREPARE && !this.isActivelySteering() && !this.isDeadOrDying()) {

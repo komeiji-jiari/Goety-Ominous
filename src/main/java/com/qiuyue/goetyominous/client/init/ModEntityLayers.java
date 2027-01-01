@@ -347,6 +347,24 @@ public class ModEntityLayers {
     public static final ModelLayerLocation BOMBER_SERVANT_LAYER = new ModelLayerLocation(
             new ResourceLocation(GoetyOminous.MOD_ID, "bomber_servant"), "main");
 
+    public static final ModelLayerLocation WARPED_FUNGUSSUS_SERVANT_LAYER = new ModelLayerLocation(
+            new ResourceLocation(GoetyOminous.MOD_ID, "warped_fungussus_servant"), "main");
+
+    public static final ModelLayerLocation LAVA_EATER_SERVANT_LAYER = new ModelLayerLocation(
+            new ResourceLocation(GoetyOminous.MOD_ID, "lava_eater_servant"), "main");
+
+    public static final ModelLayerLocation SKELETOSAURUS_SERVANT_LAYER = new ModelLayerLocation(
+            new ResourceLocation(GoetyOminous.MOD_ID, "skeletosaurus_servant"), "main");
+
+    public static final ModelLayerLocation WITHERED_ABOMINATION_SERVANT_LAYER = new ModelLayerLocation(
+            new ResourceLocation(GoetyOminous.MOD_ID, "withered_abomination_servant"), "main");
+
+    public static final ModelLayerLocation DUNE_SENTINEL_SERVANT_LAYER = new ModelLayerLocation(
+            new ResourceLocation(GoetyOminous.MOD_ID, "dune_sentinel_servant"), "main");
+
+    public static final ModelLayerLocation DUNE_SENTINEL_BOMB_LAYER = new ModelLayerLocation(
+            new ResourceLocation(GoetyOminous.MOD_ID, "dune_sentinel_bomb"), "main");
+
     public static final ModelLayerLocation PIGLIN_ALCHEMIST_SERVANT_LAYER = new ModelLayerLocation(
             new ResourceLocation(GoetyOminous.MOD_ID, "piglin_alchemist_servant"), "main");
 

@@ -350,14 +350,14 @@ public class SkelewagServant extends Summoned implements IAnimatedEntity, ISemiA
         if (item == Items.NAME_TAG) {
             return super.mobInteract(player, hand);
         }
-        if (item.isEdible() && item.getFoodProperties() != null && item.getFoodProperties().isMeat() && this.getTrueOwner() == player && this.getHealth() < this.getMaxHealth()) {
-            if (!player.getAbilities().instabuild) {
-                itemstack.shrink(1);
-            }
-            this.heal(10);
-            this.gameEvent(GameEvent.EAT);
-            this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
+        if (item == Items.BONE && this.getTrueOwner() == player && this.getHealth() < this.getMaxHealth()) {
             if (!this.level().isClientSide) {
+                if (!player.getAbilities().instabuild) {
+                    itemstack.shrink(1);
+                }
+                this.heal(5.0F);
+                this.gameEvent(GameEvent.EAT);
+                this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
                 ((ServerLevel) this.level()).sendParticles(ParticleTypes.HEART,
                         this.getX(), this.getY() + this.getBbHeight() + 0.4D, this.getZ(),
                         6, 0.5D, 0.2D, 0.5D, 0.0D);

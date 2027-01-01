@@ -403,7 +403,7 @@ public class TusklinServant extends AnimalSummon implements IAnimatedEntity {
             }else{
                 this.setMaxUpStep(1.1F);
             }
-            if (this.getTarget() != null && this.hasLineOfSight(this.getTarget()) && distanceTo(this.getTarget()) < this.getTarget().getBbWidth() + this.getBbWidth() + 1.8F) {
+            if (this.getTarget() != null && distanceTo(this.getTarget()) < this.getTarget().getBbWidth() + this.getBbWidth() + 1.8F && this.hasLineOfSight(this.getTarget())) {
                 if (this.getAnimation() == ANIMATION_FLING && this.getAnimationTick() == 6) {
                     this.getTarget().hurt(this.getServantAttack(), (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
                     knockbackTarget(this.getTarget(), 0.9F, 0F);

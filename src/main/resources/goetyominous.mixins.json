@@ -123,7 +123,10 @@
     "crypt.SkullLordOminousBodyMixin",
     "ee.PuffBugStingDamageMixin",
     "CuriosFinderMixin",
-    "VoidRiftMixin"
+    "VoidRiftMixin",
+    "lm.SummonedDuneSentinelRiderMixin",
+    "lm.SummonedFlagInvoker",
+    "lm.RandomStrollGoalDuneSentinelRideMixin"
   ],
   "client": [],
   "server": [],

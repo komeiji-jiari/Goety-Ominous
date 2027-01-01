@@ -8,6 +8,7 @@ import com.qiuyue.goetyominous.common.entities.ally.lm.BeheadedKnightServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.BomberServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ChoruslingServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.CloudGolemServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.DuneSentinelServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.EndersentServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.FlameDrifterServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.FlamebornGuardServant;
@@ -18,13 +19,17 @@ import com.qiuyue.goetyominous.common.entities.ally.lm.FrostbittenGolemServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.HauntedGuardServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.HauntedKnightServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.HoveringHurricaneServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.LavaEaterServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.OvergrownColossusServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.PossessedPaladinServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ResurrectedKnightServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ShulkerMimicServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.SkeletosaurusServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.SpikebugServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.TheObliteratorServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.WanderingEyeServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.WarpedFungussusServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.WitheredAbominationServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.obliterator.TheObliteratorClone;
 import com.qiuyue.goetyominous.common.entities.ally.lm.obliterator.TheObliteratorCloneArmed;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.AnnihilationBomb;
@@ -37,6 +42,7 @@ import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.FireColumnEnti
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.IceShockwaveEntity;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.IceShockwaveSpawner;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.IceSpikeEntity;
+import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.ShockwaveEntity;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.SoulBlade;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.SoulPillar;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.SoulPillarExplosionEntity;
@@ -47,6 +53,7 @@ import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.SoulTrident;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.ThrownKnight;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.ThrownPhantomDagger;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.CloudEntity;
+import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.DuneSentinelBomb;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.EntityThrown;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.GravityBigShulkerBullet;
 import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.ElectricityEntity;
@@ -289,10 +296,10 @@ public class LmEntityRegistry {
                             .build(GoetyOminous.MOD_ID + ":resurrected_knight_servant"));
 
     public static final RegistryObject<EntityType<EndersentServant>> ENDERSENT_SERVANT =
-            LM_ENTITIES.register("endersent_servant",
+            LM_ENTITIES.register("chorusent",
                     () -> EntityType.Builder.of(EndersentServant::new, MobCategory.MONSTER)
                             .sized(1.0F, 6.0F)
-                            .build(GoetyOminous.MOD_ID + ":endersent_servant"));
+                            .build(GoetyOminous.MOD_ID + ":chorusent"));
 
     public static final RegistryObject<EntityType<ChoruslingServant>> CHORUSLING_SERVANT =
             LM_ENTITIES.register("chorusling_servant",
@@ -341,6 +348,48 @@ public class LmEntityRegistry {
                     () -> EntityType.Builder.of(BomberServant::new, MobCategory.MONSTER)
                             .sized(0.5F, 1.0F)
                             .build(GoetyOminous.MOD_ID + ":bomber_servant"));
+
+    public static final RegistryObject<EntityType<WarpedFungussusServant>> WARPED_FUNGUSSUS_SERVANT =
+            LM_ENTITIES.register("warped_fungussus_servant",
+                    () -> EntityType.Builder.of(WarpedFungussusServant::new, MobCategory.MONSTER)
+                            .sized(1.0F, 2.5F).fireImmune()
+                            .build(GoetyOminous.MOD_ID + ":warped_fungussus_servant"));
+
+    public static final RegistryObject<EntityType<LavaEaterServant>> LAVA_EATER_SERVANT =
+            LM_ENTITIES.register("lava_eater_servant",
+                    () -> EntityType.Builder.of(LavaEaterServant::new, MobCategory.MONSTER)
+                            .sized(2.0F, 1.75F).fireImmune()
+                            .build(GoetyOminous.MOD_ID + ":lava_eater_servant"));
+
+    public static final RegistryObject<EntityType<SkeletosaurusServant>> SKELETOSAURUS_SERVANT =
+            LM_ENTITIES.register("skeletosaurus_servant",
+                    () -> EntityType.Builder.of(SkeletosaurusServant::new, MobCategory.MONSTER)
+                            .sized(3.0F, 3.5F).fireImmune()
+                            .build(GoetyOminous.MOD_ID + ":skeletosaurus_servant"));
+
+    public static final RegistryObject<EntityType<WitheredAbominationServant>> WITHERED_ABOMINATION_SERVANT =
+            LM_ENTITIES.register("withered_abomination_servant",
+                    () -> EntityType.Builder.of(WitheredAbominationServant::new, MobCategory.MONSTER)
+                            .sized(3.0F, 2.5F).fireImmune()
+                            .build(GoetyOminous.MOD_ID + ":withered_abomination_servant"));
+
+    public static final RegistryObject<EntityType<DuneSentinelServant>> DUNE_SENTINEL_SERVANT =
+            LM_ENTITIES.register("dune_sentinel_servant",
+                    () -> EntityType.Builder.of(DuneSentinelServant::new, MobCategory.MONSTER)
+                            .sized(1.25F, 4.0F)
+                            .build(GoetyOminous.MOD_ID + ":dune_sentinel_servant"));
+
+    public static final RegistryObject<EntityType<DuneSentinelBomb>> DUNE_SENTINEL_BOMB =
+            LM_ENTITIES.register("dune_sentinel_bomb",
+                    () -> EntityType.Builder.<DuneSentinelBomb>of(DuneSentinelBomb::new, MobCategory.MISC)
+                            .sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20)
+                            .build(GoetyOminous.MOD_ID + ":dune_sentinel_bomb"));
+
+    public static final RegistryObject<EntityType<ShockwaveEntity>> SHOCKWAVE =
+            LM_ENTITIES.register("shockwave",
+                    () -> EntityType.Builder.<ShockwaveEntity>of(ShockwaveEntity::new, MobCategory.MISC)
+                            .sized(1.0F, 1.0F).clientTrackingRange(6).updateInterval(2).fireImmune()
+                            .build(GoetyOminous.MOD_ID + ":shockwave"));
 
     public static final RegistryObject<EntityType<ThrownKnight>> THROWN_KNIGHT =
             LM_ENTITIES.register("thrown_knight",

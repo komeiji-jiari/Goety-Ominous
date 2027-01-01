@@ -148,7 +148,7 @@ public class TremorsaurusSpiritEntity extends Entity {
             }
             this.setUsingAbility(true);
             if (inRange && this.abilityProgress >= MAX_ABILITY) {
-                if (!this.dealtDamage) {
+                if (!this.dealtDamage && !this.level().isClientSide) {
                     int prevInvulnerableTime = target.invulnerableTime;
                     target.invulnerableTime = 0;
                     if (target.hurt(

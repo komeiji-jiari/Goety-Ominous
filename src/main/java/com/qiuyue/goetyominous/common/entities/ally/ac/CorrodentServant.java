@@ -41,12 +41,14 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
@@ -71,7 +73,6 @@ public class CorrodentServant extends Summoned implements IAnimatedEntity, ICust
     public static final int EMERGE_LIGHT_THRESHOLD = 4;
     public static final int LIGHT_DIRECTION_MARGIN = 2;
     public static final int DIG_SEEK_DEPTH = 3;
-    public static final int PANIC_DIG_TIME = 60;
     public static final int EMERGE_REQUEST_WINDOW = 100;
     public static final Animation ANIMATION_BITE = Animation.create(15);
 
@@ -103,6 +104,7 @@ public class CorrodentServant extends Summoned implements IAnimatedEntity, ICust
     private int emergeRequestTicks = 0;
     private Vec3 surfacePosition;
     private Vec3 prevSurfacePosition;
+    private double[] partCoords = new double[0];
     private Animation currentAnimation;
     private int animationTick;
 
@@ -480,18 +482,23 @@ public class CorrodentServant extends Summoned implements IAnimatedEntity, ICust
         this.trailTransformations[this.trailPointer][0] = this.fakeDigPitch;
         this.trailTransformations[this.trailPointer][1] = this.fakeYRot;
 
-        Vec3[] avector3d = new Vec3[this.allParts.length];
+        if (this.partCoords.length != this.allParts.length * 3) {
+            this.partCoords = new double[this.allParts.length * 3];
+        }
+        double[] partCoords = this.partCoords;
         for (int j = 0; j < this.allParts.length; ++j) {
-            avector3d[j] = new Vec3(this.allParts[j].getX(), this.allParts[j].getY(), this.allParts[j].getZ());
+            partCoords[j * 3] = this.allParts[j].getX();
+            partCoords[j * 3 + 1] = this.allParts[j].getY();
+            partCoords[j * 3 + 2] = this.allParts[j].getZ();
         }
         this.tailPart.setToTransformation(new Vec3(0.0, 0.0, -1.0), this.getTrailTransformation(5, 0, 1.0F), this.getTrailTransformation(5, 1, 1.0F));
         for (int l = 0; l < this.allParts.length; ++l) {
-            this.allParts[l].xo = avector3d[l].x;
-            this.allParts[l].yo = avector3d[l].y;
-            this.allParts[l].zo = avector3d[l].z;
-            this.allParts[l].xOld = avector3d[l].x;
-            this.allParts[l].yOld = avector3d[l].y;
-            this.allParts[l].zOld = avector3d[l].z;
+            this.allParts[l].xo = partCoords[l * 3];
+            this.allParts[l].yo = partCoords[l * 3 + 1];
+            this.allParts[l].zo = partCoords[l * 3 + 2];
+            this.allParts[l].xOld = partCoords[l * 3];
+            this.allParts[l].yOld = partCoords[l * 3 + 1];
+            this.allParts[l].zOld = partCoords[l * 3 + 2];
         }
     }
 
@@ -636,7 +643,7 @@ public class CorrodentServant extends Summoned implements IAnimatedEntity, ICust
     }
 
     public static int lightAt(LevelReader level, BlockPos pos) {
-        return level.getMaxLocalRawBrightness(pos);
+        return level.getBrightness(LightLayer.BLOCK, pos);
     }
 
     private boolean isInLight() {
@@ -1008,12 +1015,12 @@ public class CorrodentServant extends Summoned implements IAnimatedEntity, ICust
                     --this.evadeFor;
                     this.burrowing = true;
                     CorrodentServant.this.setDigging(true);
-                    Vec3 vec3 = this.generateEvadePosition(target.blockPosition());
-                    if (vec3 != null) {
-                        vec3 = CorrodentServant.this.clampToGuardRange(vec3);
-                    }
-                    if (CorrodentServant.this.getNavigation().isDone() && vec3 != null) {
-                        CorrodentServant.this.getNavigation().moveTo(vec3.x, vec3.y, vec3.z, 1.0);
+                    if (CorrodentServant.this.getNavigation().isDone()) {
+                        Vec3 vec3 = this.generateEvadePosition(target.blockPosition());
+                        if (vec3 != null) {
+                            vec3 = CorrodentServant.this.clampToGuardRange(vec3);
+                            CorrodentServant.this.getNavigation().moveTo(vec3.x, vec3.y, vec3.z, 1.0);
+                        }
                     }
                 } else if (this.burrowing) {
                     if (CorrodentServant.this.onGround() || CorrodentServant.this.isInWall()) {
@@ -1113,10 +1120,12 @@ public class CorrodentServant extends Summoned implements IAnimatedEntity, ICust
     }
 
     private class CorrodentFearLightGoal extends Goal {
-        private int panicTime = 0;
+        private Vec3 retreatTo = null;
+        private int tryDigTime = 0;
+        private BlockPos tryDigPos = null;
 
         public CorrodentFearLightGoal() {
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+            this.setFlags(EnumSet.of(Goal.Flag.MOVE));
         }
 
         @Override
@@ -1128,35 +1137,36 @@ public class CorrodentServant extends Summoned implements IAnimatedEntity, ICust
         }
 
         @Override
-        public void start() {
-            if (CorrodentServant.this.fleeLightFor <= 0) {
-                this.panicTime = 0;
-            }
-        }
-
-        @Override
         public void tick() {
             CorrodentServant.this.fleeLightFor = 50;
             CorrodentServant.this.lightAvoidFor = 50;
-            if (++this.panicTime >= PANIC_DIG_TIME
-                    && (CorrodentServant.this.isInWall()
-                    || canDigBlock(CorrodentServant.this.level().getBlockState(CorrodentServant.this.blockPosition().below())))) {
-                this.panicTime = 0;
+            if (this.retreatTo == null || CorrodentServant.this.distanceToSqr(this.retreatTo) < 6.0D) {
+                for (int i = 0; i < 15; ++i) {
+                    Vec3 vec3 = DefaultRandomPos.getPosAway(CorrodentServant.this, 30, 15, CorrodentServant.this.position());
+                    if (vec3 == null || lightAt(CorrodentServant.this.level(), BlockPos.containing(vec3)) >= LIGHT_THRESHOLD) {
+                        continue;
+                    }
+                    this.retreatTo = vec3;
+                    break;
+                }
+            } else {
+                CorrodentServant.this.setAfraid(true);
+                CorrodentServant.this.getNavigation().stop();
+                Vec3 flip = this.retreatTo.subtract(CorrodentServant.this.position()).yRot((float) (Math.PI / 2.0D)).add(CorrodentServant.this.position());
+                CorrodentServant.this.lookAt(EntityAnchorArgument.Anchor.EYES, flip);
+                CorrodentServant.this.faceLightSource();
                 LandMoveControl moveControl = CorrodentServant.this.landMoveControl();
                 if (moveControl != null) {
-                    moveControl.clearStrafe();
+                    moveControl.setFearStrafe(true);
                 }
-                CorrodentServant.this.getNavigation().stop();
-                CorrodentServant.this.panicHide = true;
-                CorrodentServant.this.setDigging(true);
-                return;
-            }
-            CorrodentServant.this.setAfraid(true);
-            CorrodentServant.this.getNavigation().stop();
-            CorrodentServant.this.faceLightSource();
-            LandMoveControl moveControl = CorrodentServant.this.landMoveControl();
-            if (moveControl != null) {
-                moveControl.setFearStrafe(true);
+                if (CorrodentServant.this.onGround() && this.tryDigTime++ > 20) {
+                    this.tryDigTime = 0;
+                    if (this.tryDigPos != null && this.tryDigPos.distSqr(CorrodentServant.this.blockPosition()) < 2.25D) {
+                        CorrodentServant.this.panicHide = true;
+                        CorrodentServant.this.setDigging(true);
+                    }
+                    this.tryDigPos = CorrodentServant.this.blockPosition();
+                }
             }
         }
 
@@ -1166,12 +1176,15 @@ public class CorrodentServant extends Summoned implements IAnimatedEntity, ICust
             if (CorrodentServant.this.onGround() && !CorrodentServant.this.hasOwnerEmergeRequest()
                     && canDigBlock(CorrodentServant.this.level().getBlockState(CorrodentServant.this.blockPosition().below()))) {
                 CorrodentServant.this.fleeLightFor = 50;
+                CorrodentServant.this.panicHide = true;
                 CorrodentServant.this.setDigging(true);
             }
             LandMoveControl moveControl = CorrodentServant.this.landMoveControl();
             if (moveControl != null) {
                 moveControl.clearStrafe();
             }
+            this.tryDigPos = null;
+            this.tryDigTime = 0;
         }
     }
 
@@ -1196,7 +1209,7 @@ public class CorrodentServant extends Summoned implements IAnimatedEntity, ICust
                     || CorrodentServant.this.surfaceCooldown > 0) {
                 return false;
             }
-            if (!CorrodentServant.this.isDigging() && !CorrodentServant.this.isInWall() && CorrodentServant.this.getRandom().nextInt(20) != 0) {
+            if (CorrodentServant.this.getRandom().nextInt(CorrodentServant.this.isDigging() || CorrodentServant.this.isInWall() ? 5 : 20) != 0) {
                 return false;
             }
             if (CorrodentServant.this.isDigging() && CorrodentServant.this.timeDigging > 300) {

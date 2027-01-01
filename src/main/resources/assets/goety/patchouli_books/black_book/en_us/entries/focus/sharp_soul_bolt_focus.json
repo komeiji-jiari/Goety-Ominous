@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "You have learned to compress souls into highly dense arrows, and from that inspiration you designed a spell equipped with a scope. This spell allows multiple shots, press the reload key (default: R) to reload before your shots are depleted."
+      "text": "You have learned to compress souls into highly dense arrows, and from that inspiration you designed a spell equipped with a scope. This spell allows multiple shots, press the reload key (Default: R) to reload before your shots are depleted."
     },
     {
       "type": "goety:ritual",

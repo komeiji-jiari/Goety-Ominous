@@ -6,6 +6,7 @@ import com.qiuyue.goetyominous.common.entities.ally.lm.BeheadedKnightServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.BomberServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ChoruslingServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.CloudGolemServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.DuneSentinelServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.EndersentServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.FlameDrifterServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.FlamebornGuardServant;
@@ -17,13 +18,17 @@ import com.qiuyue.goetyominous.common.entities.ally.lm.FlamebornWarriorServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.AncientGuardianServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.FrostbittenGolemServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.HoveringHurricaneServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.LavaEaterServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.OvergrownColossusServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.PossessedPaladinServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ResurrectedKnightServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.ShulkerMimicServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.SkeletosaurusServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.SpikebugServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.TheObliteratorServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.WanderingEyeServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.WarpedFungussusServant;
+import com.qiuyue.goetyominous.common.entities.ally.lm.WitheredAbominationServant;
 import com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry;
 import com.qiuyue.goetyominous.common.init.lm.LmParticles;
 import com.qiuyue.goetyominous.common.init.lm.LmSounds;
@@ -128,5 +133,20 @@ public class LmCompatManager {
 
         event.put(LmEntityRegistry.BOMBER_SERVANT.get(),
                 BomberServant.createAttributes().build());
+
+        event.put(LmEntityRegistry.WARPED_FUNGUSSUS_SERVANT.get(),
+                WarpedFungussusServant.createAttributes().build());
+
+        event.put(LmEntityRegistry.LAVA_EATER_SERVANT.get(),
+                LavaEaterServant.createAttributes().build());
+
+        event.put(LmEntityRegistry.SKELETOSAURUS_SERVANT.get(),
+                SkeletosaurusServant.createAttributes().build());
+
+        event.put(LmEntityRegistry.WITHERED_ABOMINATION_SERVANT.get(),
+                WitheredAbominationServant.createAttributes().build());
+
+        event.put(LmEntityRegistry.DUNE_SENTINEL_SERVANT.get(),
+                DuneSentinelServant.createAttributes().build());
     }
 }

@@ -7,9 +7,8 @@ import com.qiuyue.goetyominous.common.entities.ai.pp.TravelerKickGoal;
 import com.qiuyue.goetyominous.common.entities.ai.pp.TravelerSitGoal;
 import com.qiuyue.goetyominous.common.entities.ai.pp.LookAtPlayerWhenIdleGoal;
 import com.qiuyue.goetyominous.common.entities.ally.neutral.AbstractPiglinServant;
-import com.qiuyue.goetyominous.common.explore.ExpeditionData;
+import com.qiuyue.goetyominous.common.explore.ExpeditionLootCarrier;
 import com.qiuyue.goetyominous.common.explore.ExpeditionLootStorage;
-import com.qiuyue.goetyominous.common.explore.ExpeditionManager;
 import com.qiuyue.goetyominous.common.explore.IExpeditionLootHolder;
 import com.qiuyue.goetyominous.common.init.pp.PpEntityRegistry;
 import com.qiuyue.goetyominous.common.items.pp.PpItems;
@@ -24,7 +23,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -34,7 +32,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.monster.CrossbowAttackMob;
 import net.minecraft.world.entity.monster.piglin.PiglinArmPose;
@@ -64,7 +61,6 @@ import tallestred.piglinproliferation.common.loot.PPLoot;
 import tallestred.piglinproliferation.common.tags.EitherTag;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -84,7 +80,7 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
     public Map<EitherTag.Location, Integer> alreadyLocatedObjects = new HashMap<>();
     @Nullable
     public Map.Entry<EitherTag.Location, BlockPos> currentlyLocatedObject;
-    private final List<ItemStack> expeditionLoot = new ArrayList<>();
+    private final ExpeditionLootCarrier expeditionLoot = new ExpeditionLootCarrier();
 
     private ModMeleeAttackGoal meleeGoal;
     private BackawayCrossbowGoal<PiglinTravelerServant> crossbowGoal;
@@ -129,14 +125,12 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
 
     @Override
     public List<ItemStack> getExpeditionLoot() {
-        return this.expeditionLoot;
+        return this.expeditionLoot.getLoot();
     }
 
     @Override
     public void addExpeditionLoot(ItemStack stack) {
-        if (!stack.isEmpty()) {
-            this.expeditionLoot.add(stack.copy());
-        }
+        this.expeditionLoot.add(stack);
     }
 
     @Override
@@ -147,12 +141,7 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
     @Override
     public void dropAllInventory() {
         super.dropAllInventory();
-        for (ItemStack stack : this.expeditionLoot) {
-            if (!stack.isEmpty()) {
-                this.spawnAtLocation(stack.copy());
-            }
-        }
-        this.expeditionLoot.clear();
+        this.expeditionLoot.dropAll(this);
     }
 
     @Override
@@ -160,17 +149,7 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
         ItemStack held = player.getItemInHand(hand);
         if (!this.level().isClientSide && held.isEmpty() && player.getUUID().equals(this.getOwnerId())
                 && this.hasExpeditionLoot() && !this.canAutoStoreExpeditionLoot()) {
-            int count = 0;
-            for (ItemStack stack : this.expeditionLoot) {
-                if (!stack.isEmpty()) {
-                    BehaviorUtils.throwItem(this, stack.copy(), player.position());
-                    count++;
-                }
-            }
-            this.expeditionLoot.clear();
-            if (count > 0) {
-                player.displayClientMessage(Component.translatable("message.goetyominous.expedition.lootHanded", count), true);
-            }
+            this.expeditionLoot.handOver(this, player);
             return InteractionResult.SUCCESS;
         }
         return super.mobInteract(player, hand);
@@ -184,7 +163,7 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
         if (chestPos == null) {
             return false;
         }
-        return ExpeditionLootStorage.hasRoom(this.level(), chestPos, this.expeditionLoot);
+        return ExpeditionLootStorage.hasRoom(this.level(), chestPos, this.expeditionLoot.getLoot());
     }
 
     @Override
@@ -271,9 +250,7 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
     @Override
     protected void afterZombieConversion(Mob zombie) {
         if (zombie instanceof ZPiglinTravelerServant zombified) {
-            if (this.level() instanceof ServerLevel serverLevel) {
-                this.markExpeditionBindingDead(serverLevel);
-            }
+            ExpeditionLootCarrier.markBindingDead(this);
             zombified.setItemSlot(EquipmentSlot.MAINHAND, this.getMainHandItem().copy());
         }
     }
@@ -286,7 +263,7 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
     @Override
     protected void finishConversion(ServerLevel serverLevel) {
         this.dropAllInventory();
-        this.markExpeditionBindingDead(serverLevel);
+        ExpeditionLootCarrier.markBindingDead(this);
         ZPiglinTravelerServant zombified = new ZPiglinTravelerServant(
                 PpEntityRegistry.ZPIGLIN_TRAVELER_SERVANT.get(), serverLevel);
         zombified.copyTrueOwner(this);
@@ -302,11 +279,6 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
         ForgeEventFactory.onLivingConvert(this, zombified);
         this.discard();
         serverLevel.addFreshEntity(zombified);
-    }
-
-    private void markExpeditionBindingDead(ServerLevel serverLevel) {
-        ExpeditionData.get(serverLevel.getServer()).markDeadBinding(this.getUUID());
-        ExpeditionManager.flush(serverLevel.getServer());
     }
 
     @Override
@@ -370,7 +342,7 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
         CompoundTag map = new CompoundTag();
         this.alreadyLocatedObjects.forEach((key, value) -> map.putInt(key.serialise(), value));
         compound.put("AlreadyLocatedObjects", map);
-        ExpeditionLootStorage.write(compound, this.expeditionLoot);
+        this.expeditionLoot.write(compound);
     }
 
     @Override
@@ -381,8 +353,7 @@ public class PiglinTravelerServant extends AbstractPiglinServant implements Cros
         for (String key : map.getAllKeys()) {
             this.alreadyLocatedObjects.put(EitherTag.Location.deserialise(key), map.getInt(key));
         }
-        this.expeditionLoot.clear();
-        this.expeditionLoot.addAll(ExpeditionLootStorage.read(compound));
+        this.expeditionLoot.read(compound);
         this.reassessWeaponGoal();
     }
 

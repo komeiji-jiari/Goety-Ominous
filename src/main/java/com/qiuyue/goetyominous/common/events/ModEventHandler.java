@@ -9,14 +9,11 @@ import com.Polarice3.Goety.utils.SEHelper;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.blocks.HimPlushieRitual;
 import com.qiuyue.goetyominous.common.blocks.PlushieBlock;
-import com.qiuyue.goetyominous.common.entities.ally.mobs.HeresiarchServant;
 import com.qiuyue.goetyominous.common.entities.hostile.lavachicken.LavaChickenEntity;
 import com.qiuyue.goetyominous.common.init.ModBlocks;
-import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.common.items.ModItems;
 import com.qiuyue.goetyominous.common.items.curios.ScreamingSkullJar;
 import com.qiuyue.goetyominous.common.magic.spells.SoulStarSpell;
-import com.qiuyue.goetyominous.compat.mod.GoetyAwakenCompat;
 import com.qiuyue.goetyominous.compat.mod.GoetyRevelationCompat;
 import com.qiuyue.goetyominous.config.MobsConfig;
 import com.qiuyue.goetyominous.config.SpellConfig;
@@ -33,7 +30,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
@@ -85,61 +81,6 @@ public class ModEventHandler {
 
         if (entity instanceof LightningBolt bolt) {
             HimPlushieRitual.onLightningStrike((ServerLevel) event.getLevel(), bolt.blockPosition());
-            return;
-        }
-
-        if (!(entity instanceof LivingEntity livingEntity)) {
-            return;
-        }
-
-        if (!GoetyAwakenCompat.isLoaded()) {
-            return;
-        }
-
-        if (!GoetyAwakenCompat.isGoetyAwakenHeresiarchServant(livingEntity)) {
-            return;
-        }
-
-        try {
-            ServerLevel serverLevel = (ServerLevel) event.getLevel();
-
-            HeresiarchServant newServant = ModEntityTypes.HERESIARCH_SERVANT.get().create(serverLevel);
-
-            if (newServant != null) {
-                newServant.copyPosition(livingEntity);
-                newServant.setYRot(livingEntity.getYRot());
-                newServant.setXRot(livingEntity.getXRot());
-                newServant.setYHeadRot(livingEntity.getYHeadRot());
-
-                if (livingEntity.hasCustomName()) {
-                    newServant.setCustomName(livingEntity.getCustomName());
-                    newServant.setCustomNameVisible(livingEntity.isCustomNameVisible());
-                }
-
-                if (livingEntity instanceof net.minecraft.world.entity.Mob mob && mob.isPersistenceRequired()) {
-                    newServant.setPersistenceRequired();
-                }
-
-                if (livingEntity instanceof com.Polarice3.Goety.common.entities.neutral.Owned ownedOriginal) {
-                    LivingEntity originalOwner = ownedOriginal.getTrueOwner();
-                    if (originalOwner != null) {
-                        newServant.setTrueOwner(originalOwner);
-                    }
-                }
-
-                newServant.setInvulnerable(livingEntity.isInvulnerable());
-
-                serverLevel.addFreshEntity(newServant);
-
-                livingEntity.discard();
-
-                serverLevel.gameEvent(GameEvent.ENTITY_PLACE, newServant.blockPosition(),
-                        GameEvent.Context.of(newServant));
-
-                event.setCanceled(true);
-            }
-        } catch (Exception e) {
-            GoetyOminous.LOGGER.error("Failed to convert GoetyAwaken HeresiarchServant", e);
         }
     }
 

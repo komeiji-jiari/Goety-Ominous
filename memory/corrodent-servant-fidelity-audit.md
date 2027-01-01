@@ -10,6 +10,8 @@ metadata:
 
 蚀牙兽仆从（`CorrodentServant`）对 AC `CorrodentEntity`（gradle 缓存 alexs-caves-924854 反编译）的核对结论。
 
+**⚠️ 2026-12-31 用户要求整体还原 AC 原版（以下 10-08 各条"别再照 AC 改回去"作废，以本段为准）**：`lightAt() = getBrightness(LightLayer.BLOCK, pos)`（只算方块光、不含天光——白天露天不再怕阳光躲地）；`CorrodentFearLightGoal` = AC 原版（`retreatTo` + 15× `DefaultRandomPos.getPosAway`、`tryDigTime > 20` 原地钻、无 `panicTime`/`PANIC_DIG_TIME`、flags 仅 MOVE）+ 保留 `faceLightSource()`（用户 12-31 指定留作优化，调在侧看之后）；40t 钻地保留死区 + `digSinkBelow`/`digRiseAbove`（用户指定留作优化）；`CorrodentDigRandomlyGoal` 掷骰 `nextInt(isDigging()||isInWall() ? 5 : 20)`；保留墙内保持钻地 / 墙内上顶 / 墙内咬不清 digging / 咬击 `hasLineOfSight` 门（12-31 实测后用户要求恢复）；`lightHide`/`panicHide`/`surfaceCooldown`/能力键冒头等 Goety 侧状态保留。**别再按下面 10-08 的旧口径把它们改回去。**
+
 **别当"移植漏抄"去改的有意偏差**（用户明确只补原版行为，其余保留）：
 
 - ~~自我治疗（`isRegenerating()`/`regenTimer`/`regenBurrow`）~~ **2026-10-08 已按用户要求整套删除**（`CorrodentDarkBurrowGoal` + 每 20t 回 1 血的 tick 块 + `regenBurrow`/`regenTimer`/`isRegenerating()`/`canBurrowHere()` 及它们在 AttackGoal/DigRandomly/Stroll/DigFollowOwner 里的门）。**删干净了：现在任何形式的钻地都不回血**，别因为"AC 没有自愈"就以为这段还在。`surfaceCooldown`（冒头后 80t 内不再埋）保留——服务于 lightHide 与潜行逃生。

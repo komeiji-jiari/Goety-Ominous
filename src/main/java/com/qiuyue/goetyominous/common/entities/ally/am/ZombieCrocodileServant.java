@@ -47,6 +47,7 @@ import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -520,14 +521,15 @@ public class ZombieCrocodileServant extends Summoned implements IAnimatedEntity,
         if (item == Items.NAME_TAG) {
             return super.mobInteract(player, hand);
         }
-        if (item.isEdible() && item.getFoodProperties() != null && item.getFoodProperties().isMeat() && this.getTrueOwner() == player && this.getHealth() < this.getMaxHealth()) {
-            if (!player.getAbilities().instabuild) {
-                itemstack.shrink(1);
-            }
-            this.heal(10);
-            this.gameEvent(GameEvent.EAT);
-            this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
+        FoodProperties food = item.getFoodProperties();
+        if (item.isEdible() && food != null && food.isMeat() && this.getTrueOwner() == player && this.getHealth() < this.getMaxHealth()) {
             if (!this.level().isClientSide) {
+                if (!player.getAbilities().instabuild) {
+                    itemstack.shrink(1);
+                }
+                this.heal(food.getNutrition() * food.getSaturationModifier() * 2.0F);
+                this.gameEvent(GameEvent.EAT);
+                this.playSound(SoundEvents.GENERIC_EAT, this.getSoundVolume(), this.getVoicePitch());
                 ((ServerLevel) this.level()).sendParticles(ParticleTypes.HEART,
                         this.getX(), this.getY() + this.getBbHeight() + 0.4D, this.getZ(),
                         6, 0.5D, 0.2D, 0.5D, 0.0D);

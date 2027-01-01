@@ -5,6 +5,7 @@ import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.init.ModMobType;
 import com.Polarice3.Goety.utils.CuriosFinder;
 import com.Polarice3.Goety.utils.MathHelper;
+import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexthe666.alexsmobs.entity.ai.DirectPathNavigator;
 import com.github.alexthe666.alexsmobs.entity.ai.FlightMoveController;
 import com.github.alexthe666.alexsmobs.entity.ai.GroundPathNavigatorWide;
@@ -56,6 +57,9 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
+import com.qiuyue.goetyominous.common.network.ModNetwork;
+import com.qiuyue.goetyominous.common.network.ac.ServantAbilityKeyPacket;
+import com.qiuyue.goetyominous.compat.mod.AlexCavesCompat;
 import com.qiuyue.goetyominous.config.am.AmConfig;
 
 public class DropBearServant extends Summoned implements IAnimatedEntity {
@@ -102,6 +106,9 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
     private BlockPos idleWanderTarget;
 
     private int idleWanderTicks;
+
+    private int landRequestTicks;
+    private boolean prevAbilityKeyDown;
 
     public DropBearServant(EntityType type, Level world) {
         super(type, world);
@@ -296,6 +303,9 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
             upsideDownProgress--;
         }
         if (!this.level().isClientSide) {
+            if (this.landRequestTicks > 0) {
+                --this.landRequestTicks;
+            }
             if (this.getTrueOwner() != null && CuriosFinder.hasNetherCrown(this.getTrueOwner())) {
                 this.setHasLifespan(false);
             } else if (this.getLifespan() > 0) {
@@ -386,12 +396,23 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
                 if (this.isUpsideDownNavigator)
                     switchNavigator(true);
             }
+        } else if (AlexCavesCompat.isAlexCavesLoaded()) {
+            Player localPlayer = AlexsCaves.PROXY.getClientSidePlayer();
+            boolean abilityKeyDown = localPlayer != null && localPlayer.getUUID().equals(this.getOwnerId())
+                    && AlexsCaves.PROXY.isKeyDown(2);
+            if (abilityKeyDown && !this.prevAbilityKeyDown) {
+                ModNetwork.CHANNEL.sendToServer(new ServantAbilityKeyPacket(this.getId()));
+            }
+            this.prevAbilityKeyDown = abilityKeyDown;
         }
     }
 
-    private boolean isOwnerSneaking() {
-        LivingEntity owner = this.getTrueOwner();
-        return owner != null && owner.isShiftKeyDown();
+    public boolean hasOwnerLandRequest() {
+        return this.landRequestTicks > 0;
+    }
+
+    public void requestLand() {
+        this.landRequestTicks = 100;
     }
 
     private void updateAmbushState() {
@@ -421,7 +442,7 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
             return;
         }
 
-        if (this.isOwnerSneaking()) {
+        if (this.hasOwnerLandRequest()) {
             if (this.isUpsideDown()) {
                 this.startLanding();
             } else {
@@ -479,7 +500,7 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
     }
 
     private boolean isCeilingTravelEligible() {
-        if (this.isOwnerSneaking()) {
+        if (this.hasOwnerLandRequest()) {
             return false;
         }
         if (this.ceilingTravelCooldown > 0) {
@@ -918,7 +939,6 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
     }
 
     private class AIDropMelee extends Goal {
-
         public AIDropMelee() {
             this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
         }
@@ -968,7 +988,7 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
             if (owner == null || owner.isSpectator()) {
                 return false;
             }
-            if (this.servant.isOwnerSneaking()) {
+            if (this.servant.hasOwnerLandRequest()) {
                 return false;
             }
             if (!this.servant.isFollowing() || this.servant.isCommanded()) {
@@ -1005,7 +1025,7 @@ public class DropBearServant extends Summoned implements IAnimatedEntity {
             if (owner == null) {
                 return false;
             }
-            if (this.servant.isOwnerSneaking()) {
+            if (this.servant.hasOwnerLandRequest()) {
                 return false;
             }
             if (this.servant.isUpsideDown() || this.servant.ceilingTraveling || this.servant.jumpingUp) {

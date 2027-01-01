@@ -91,6 +91,18 @@ public class LmClientEvents {
         event.registerLayerDefinition(ModEntityLayers.BOMBER_SERVANT_LAYER,
                 com.qiuyue.goetyominous.client.render.model.lm.BomberServantModel::createBodyLayer);
 
+        event.registerLayerDefinition(ModEntityLayers.WARPED_FUNGUSSUS_SERVANT_LAYER,
+                com.qiuyue.goetyominous.client.render.model.lm.WarpedFungussusServantModel::createBodyLayer);
+
+        event.registerLayerDefinition(ModEntityLayers.LAVA_EATER_SERVANT_LAYER,
+                com.qiuyue.goetyominous.client.render.model.lm.LavaEaterServantModel::createBodyLayer);
+
+        event.registerLayerDefinition(ModEntityLayers.SKELETOSAURUS_SERVANT_LAYER,
+                com.qiuyue.goetyominous.client.render.model.lm.SkeletosaurusServantModel::createBodyLayer);
+
+        event.registerLayerDefinition(ModEntityLayers.WITHERED_ABOMINATION_SERVANT_LAYER,
+                com.qiuyue.goetyominous.client.render.model.lm.WitheredAbominationServantModel::createBodyLayer);
+
         event.registerLayerDefinition(ModEntityLayers.FLAMEBORN_WARRIOR_SERVANT_LAYER,
                 com.qiuyue.goetyominous.client.render.model.lm.FlamebornWarriorServantModel::createBodyLayer);
 
@@ -123,6 +135,12 @@ public class LmClientEvents {
 
         event.registerLayerDefinition(ModEntityLayers.THE_OBLITERATOR_ARMED_CLONE_LAYER,
                 com.qiuyue.goetyominous.client.render.model.lm.TheObliteratorArmedCloneModel::createBodyLayer);
+
+        event.registerLayerDefinition(ModEntityLayers.DUNE_SENTINEL_SERVANT_LAYER,
+                com.qiuyue.goetyominous.client.render.model.lm.DuneSentinelServantModel::createBodyLayer);
+
+        event.registerLayerDefinition(ModEntityLayers.DUNE_SENTINEL_BOMB_LAYER,
+                net.miauczel.legendary_monsters.entity.ProjectileEntityRenderer.BombModel::createLayer);
     }
 
     @SubscribeEvent
@@ -185,6 +203,10 @@ public class LmClientEvents {
 
         event.registerEntityRenderer(
                 com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.POISONOUS_SHOCKWAVE.get(),
+                EmptyRenderer::new);
+
+        event.registerEntityRenderer(
+                com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.SHOCKWAVE.get(),
                 EmptyRenderer::new);
 
         event.registerEntityRenderer(
@@ -352,6 +374,30 @@ public class LmClientEvents {
         event.registerEntityRenderer(
                 com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.BOMBER_SERVANT.get(),
                 com.qiuyue.goetyominous.client.render.lm.BomberServantRenderer::new);
+
+        event.registerEntityRenderer(
+                com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.WARPED_FUNGUSSUS_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.lm.WarpedFungussusServantRenderer::new);
+
+        event.registerEntityRenderer(
+                com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.LAVA_EATER_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.lm.LavaEaterServantRenderer::new);
+
+        event.registerEntityRenderer(
+                com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.SKELETOSAURUS_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.lm.SkeletosaurusServantRenderer::new);
+
+        event.registerEntityRenderer(
+                com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.WITHERED_ABOMINATION_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.lm.WitheredAbominationServantRenderer::new);
+
+        event.registerEntityRenderer(
+                com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.DUNE_SENTINEL_SERVANT.get(),
+                com.qiuyue.goetyominous.client.render.lm.DuneSentinelServantRenderer::new);
+
+        event.registerEntityRenderer(
+                com.qiuyue.goetyominous.common.init.lm.LmEntityRegistry.DUNE_SENTINEL_BOMB.get(),
+                com.qiuyue.goetyominous.client.render.lm.DuneSentinelBombRenderer::new);
     }
 
     @SubscribeEvent

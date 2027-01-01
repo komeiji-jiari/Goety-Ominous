@@ -1265,20 +1265,13 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
     }
 
     public static class ForgeArmorGoal<T extends PiglinForgerServant> extends MobCraftingGoal<T> {
-        private List<AbstractPiglinServant> cachedAllies = List.of();
-        private int allyCheckCooldown = 0;
-
         public ForgeArmorGoal(T mob) {
             super(mob, 60, 0.75F);
         }
 
         private List<AbstractPiglinServant> getAllies() {
-            if (--this.allyCheckCooldown <= 0) {
-                this.cachedAllies = this.mob.level().getEntitiesOfClass(AbstractPiglinServant.class, this.mob.getBoundingBox().inflate(16.0D),
-                        ally -> ally != this.mob && ally.getTrueOwner() == this.mob.getTrueOwner() && ally.canWearArmor());
-                this.allyCheckCooldown = 60;
-            }
-            return this.cachedAllies;
+            return this.mob.level().getEntitiesOfClass(AbstractPiglinServant.class, this.mob.getBoundingBox().inflate(16.0D),
+                    ally -> ally != this.mob && ally.getTrueOwner() == this.mob.getTrueOwner() && ally.canWearArmor());
         }
 
         @Override
@@ -1293,6 +1286,7 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
         @Nullable
         public ItemStack findCraftableStack(ServerLevel level) {
             SimpleContainer inv = this.mob.getInventory();
+            List<AbstractPiglinServant> allies = this.getAllies();
             for (EquipmentSlot slot : armorSlots()) {
                 boolean forgerNeeds = this.mob.getItemBySlot(slot).isEmpty() && this.mob.itemsInInv(s -> {
                     if (s.getItem() instanceof ArmorItem a) {
@@ -1300,7 +1294,7 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
                     }
                     return false;
                 }).isEmpty();
-                boolean allyNeeds = this.getAllies().stream().anyMatch(ally -> ally.getItemBySlot(slot).isEmpty() && this.mob.itemsInInv(s -> {
+                boolean allyNeeds = allies.stream().anyMatch(ally -> ally.getItemBySlot(slot).isEmpty() && this.mob.itemsInInv(s -> {
                     if (s.getItem() instanceof ArmorItem a) {
                         return a.getEquipmentSlot() == slot;
                     }
@@ -1367,20 +1361,13 @@ public class PiglinForgerServant extends AbstractPiglinServant implements IMobCr
     }
 
     public static class ForgeWeaponGoal<T extends PiglinForgerServant> extends MobCraftingGoal<T> {
-        private List<AbstractPiglinServant> cachedAllies = List.of();
-        private int allyCheckCooldown = 0;
-
         public ForgeWeaponGoal(T mob) {
             super(mob, 60, 0.75F);
         }
 
         private List<AbstractPiglinServant> getAllies() {
-            if (--this.allyCheckCooldown <= 0) {
-                this.cachedAllies = this.mob.level().getEntitiesOfClass(AbstractPiglinServant.class, this.mob.getBoundingBox().inflate(16.0D),
-                        ally -> ally != this.mob && ally.getTrueOwner() == this.mob.getTrueOwner() && ally.canHaveWeapon());
-                this.allyCheckCooldown = 60;
-            }
-            return this.cachedAllies;
+            return this.mob.level().getEntitiesOfClass(AbstractPiglinServant.class, this.mob.getBoundingBox().inflate(16.0D),
+                    ally -> ally != this.mob && ally.getTrueOwner() == this.mob.getTrueOwner() && ally.canHaveWeapon());
         }
 
         @Override

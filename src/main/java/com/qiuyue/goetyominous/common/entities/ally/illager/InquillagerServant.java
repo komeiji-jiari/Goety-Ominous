@@ -106,8 +106,8 @@ public class InquillagerServant extends SpellcasterIllagerServant {
             if (!(pPlayer.getOffhandItem().getItem() instanceof IWand)) {
                 if (this.isMainWeapon(itemstack)) {
                     this.playSound(SoundEvents.ARMOR_EQUIP_GENERIC, 1.0F, 1.0F);
-                    this.setItemSlot(EquipmentSlot.MAINHAND, itemstack.copy());
-                    this.dropEquipment(EquipmentSlot.MAINHAND, itemstack2);
+                    this.dropEquipment(EquipmentSlot.MAINHAND, itemstack2.copyAndClear());
+                    this.setItemSlot(EquipmentSlot.MAINHAND, itemstack.copyWithCount(1));
                     this.setGuaranteedDrop(EquipmentSlot.MAINHAND);
                     for (int i = 0; i < 7; ++i) {
                         double d0 = this.random.nextGaussian() * 0.02D;

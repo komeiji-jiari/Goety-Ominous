@@ -968,6 +968,10 @@ public class DeepOneMageServant extends Summoned implements IDeepOneBarterer, IA
             if (this.operation == MoveControl.Operation.MOVE_TO) {
                 Vec3 vector3d = new Vec3(this.wantedX - parentEntity.getX(), this.wantedY - parentEntity.getY(), this.wantedZ - parentEntity.getZ());
                 double d0 = vector3d.length();
+                if (d0 < 1.0E-4D) {
+                    this.operation = Operation.WAIT;
+                    return;
+                }
                 double width = parentEntity.getBoundingBox().getSize();
                 LivingEntity attackTarget = parentEntity.getTarget();
                 Vec3 vector3d1 = vector3d.scale(this.speedModifier * 0.025D / d0);

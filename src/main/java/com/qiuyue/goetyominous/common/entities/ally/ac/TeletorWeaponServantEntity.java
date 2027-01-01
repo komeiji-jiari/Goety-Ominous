@@ -106,9 +106,11 @@ public class TeletorWeaponServantEntity extends Entity {
                     if (this.strikeProgress < 1.0F) {
                         this.strikeProgress = Math.max(0.0F, this.strikeProgress + 0.35F);
                     } else {
-                        this.hurtEntity(teletor, target);
-                        if (this.isRemoved()) {
-                            return;
+                        if (!this.level().isClientSide) {
+                            this.hurtEntity(teletor, target);
+                            if (this.isRemoved()) {
+                                return;
+                            }
                         }
                         this.comingBack = true;
                     }

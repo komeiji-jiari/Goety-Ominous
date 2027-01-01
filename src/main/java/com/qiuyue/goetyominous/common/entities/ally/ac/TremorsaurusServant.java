@@ -236,13 +236,15 @@ public class TremorsaurusServant extends AnimalSummon implements LaysEggs, Keybi
         if (this.tickCount % 100 == 0 && this.getHealth() < this.getMaxHealth() && !this.level().isClientSide) {
             this.heal(2);
         }
-        if (isRunning() && !hasRunningAttributes) {
-            hasRunningAttributes = true;
-            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(getRunningSpeed());
-        }
-        if (!isRunning() && hasRunningAttributes) {
-            hasRunningAttributes = false;
-            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.2);
+        if (!this.level().isClientSide) {
+            if (isRunning() && !hasRunningAttributes) {
+                hasRunningAttributes = true;
+                this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(getRunningSpeed());
+            }
+            if (!isRunning() && hasRunningAttributes) {
+                hasRunningAttributes = false;
+                this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.2);
+            }
         }
         if (this.getAnimation() == ANIMATION_ROAR && this.getAnimationTick() == 5 && !this.level().isClientSide) {
             this.playRoarSound();
@@ -257,7 +259,9 @@ public class TremorsaurusServant extends AnimalSummon implements LaysEggs, Keybi
         }
         if (roarScatterTime > 0) {
             roarScatterTime--;
-            scareMobs();
+            if (!this.level().isClientSide) {
+                scareMobs();
+            }
         }
         if (this.getAnimation() == ANIMATION_SPEAK && this.getAnimationTick() == 5 && !this.level().isClientSide) {
             actuallyPlayAmbientSound();

@@ -70,11 +70,9 @@ public class LmConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> ResurrectedKnightServantArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> ResurrectedKnightServantArmorToughness;
     public static final ForgeConfigSpec.ConfigValue<Double> ResurrectedKnightServantDamage;
-    public static final ForgeConfigSpec.ConfigValue<Double> EndersentServantHealth;
-    public static final ForgeConfigSpec.ConfigValue<Double> EndersentServantArmor;
-    public static final ForgeConfigSpec.ConfigValue<Double> EndersentServantArmorToughness;
-    public static final ForgeConfigSpec.ConfigValue<Double> EndersentServantDamage;
-    public static final ForgeConfigSpec.ConfigValue<Double> EndersentServantTeleportSmashDamage;
+    public static final ForgeConfigSpec.ConfigValue<Double> ChorusentServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> ChorusentServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> ChorusentServantDamage;
     public static final ForgeConfigSpec.ConfigValue<Double> ChoruslingServantHealth;
     public static final ForgeConfigSpec.ConfigValue<Double> ChoruslingServantArmor;
     public static final ForgeConfigSpec.ConfigValue<Double> ChoruslingServantDamage;
@@ -106,8 +104,8 @@ public class LmConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> BeheadedKnightServantDamageMultiplier;
     public static final ForgeConfigSpec.ConfigValue<Integer> ResurrectedKnightServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Double> ResurrectedKnightServantDamageMultiplier;
-    public static final ForgeConfigSpec.ConfigValue<Integer> EndersentServantLimit;
-    public static final ForgeConfigSpec.ConfigValue<Double> EndersentServantDamageMultiplier;
+    public static final ForgeConfigSpec.ConfigValue<Integer> ChorusentServantLimit;
+    public static final ForgeConfigSpec.ConfigValue<Double> ChorusentServantDamageMultiplier;
     public static final ForgeConfigSpec.ConfigValue<Integer> ChoruslingServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Double> ChoruslingServantDamageMultiplier;
     public static final ForgeConfigSpec.ConfigValue<Integer> TheObliteratorServantLimit;
@@ -161,6 +159,33 @@ public class LmConfig {
     public static final ForgeConfigSpec.ConfigValue<Double> BomberServantDamage;
     public static final ForgeConfigSpec.ConfigValue<Integer> BomberServantLimit;
     public static final ForgeConfigSpec.ConfigValue<Double> BomberServantDamageMultiplier;
+    public static final ForgeConfigSpec.ConfigValue<Double> WarpedFungussusServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> WarpedFungussusServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> WarpedFungussusServantDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> WarpedFungussusServantLimit;
+    public static final ForgeConfigSpec.ConfigValue<Double> WarpedFungussusServantDamageMultiplier;
+    public static final ForgeConfigSpec.ConfigValue<Double> LavaEaterServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> LavaEaterServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> LavaEaterServantDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> LavaEaterServantLimit;
+    public static final ForgeConfigSpec.ConfigValue<Double> LavaEaterServantDamageMultiplier;
+    public static final ForgeConfigSpec.ConfigValue<Double> SkeletosaurusServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> SkeletosaurusServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> SkeletosaurusServantDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> SkeletosaurusServantLimit;
+    public static final ForgeConfigSpec.ConfigValue<Double> SkeletosaurusServantDamageMultiplier;
+    public static final ForgeConfigSpec.ConfigValue<Double> WitheredAbominationServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> WitheredAbominationServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> WitheredAbominationServantDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> WitheredAbominationServantLimit;
+    public static final ForgeConfigSpec.ConfigValue<Double> WitheredAbominationServantDamageMultiplier;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> LavaEaterServantProjectileImmunity;
+    public static final ForgeConfigSpec.ConfigValue<Double> DuneSentinelServantHealth;
+    public static final ForgeConfigSpec.ConfigValue<Double> DuneSentinelServantArmor;
+    public static final ForgeConfigSpec.ConfigValue<Double> DuneSentinelServantDamage;
+    public static final ForgeConfigSpec.ConfigValue<Integer> DuneSentinelServantLimit;
+    public static final ForgeConfigSpec.ConfigValue<Double> DuneSentinelServantDamageMultiplier;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> DuneSentinelServantProjectileImmunity;
 
     static {
         BUILDER.push("Servants Attributes");
@@ -349,20 +374,16 @@ public class LmConfig {
                 .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
                 .defineInRange("resurrectedKnightServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
         BUILDER.pop();
-        BUILDER.push("Endersent Servant");
-        EndersentServantHealth = BUILDER.comment("How much Max Health Endersent Servants have, Default: 200.0 (Goety's value)")
-                .defineInRange("endersentServantHealth", 200.0, 1.0, Double.MAX_VALUE);
-        EndersentServantArmor = BUILDER.comment("How much natural Armor Endersent Servants have, Default: 0.0 (Goety's value)")
-                .defineInRange("endersentServantArmor", 0.0, 0.0, Double.MAX_VALUE);
-        EndersentServantArmorToughness = BUILDER.comment("How much Armor Toughness Endersent Servants have, Default: 0.0")
-                .defineInRange("endersentServantArmorToughness", 0.0, 0.0, Double.MAX_VALUE);
-        EndersentServantDamage = BUILDER.comment("How much damage Endersent Servants deal, Default: 14.0 (Goety's value)")
-                .defineInRange("endersentServantDamage", 14.0, 0.0, Double.MAX_VALUE);
-        EndersentServantTeleportSmashDamage = BUILDER.comment("How much damage the Endersent Servant's teleport smash deals, Default: 39.9")
-                .defineInRange("endersentServantTeleportSmashDamage", 39.9, 0.0, Double.MAX_VALUE);
-        EndersentServantDamageMultiplier = BUILDER
+        BUILDER.push("Chorusent Servant");
+        ChorusentServantHealth = BUILDER.comment("How much Max Health Chorusent Servants have, Default: 200.0 (Legendary Monsters' value)")
+                .defineInRange("chorusentServantHealth", 200.0, 1.0, Double.MAX_VALUE);
+        ChorusentServantArmor = BUILDER.comment("How much natural Armor Chorusent Servants have, Default: 10.0 (Legendary Monsters' value)")
+                .defineInRange("chorusentServantArmor", 10.0, 0.0, Double.MAX_VALUE);
+        ChorusentServantDamage = BUILDER.comment("How much damage Chorusent Servants deal, Default: 16.0 (Legendary Monsters' value)")
+                .defineInRange("chorusentServantDamage", 16.0, 0.0, Double.MAX_VALUE);
+        ChorusentServantDamageMultiplier = BUILDER
                 .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
-                .defineInRange("endersentServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
+                .defineInRange("chorusentServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
         BUILDER.pop();
         BUILDER.push("Chorusling Servant");
         ChoruslingServantHealth = BUILDER.comment("How much Max Health Chorusling Servants have, Default: 70.0 (Legendary Monsters' value)")
@@ -460,6 +481,61 @@ public class LmConfig {
                 .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
                 .defineInRange("bomberServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
         BUILDER.pop();
+        BUILDER.push("Warped Fungussus Servant");
+        WarpedFungussusServantHealth = BUILDER.comment("How much Max Health Warped Fungussus Servants have, Default: 100.0 (Legendary Monsters' value)")
+                .defineInRange("warpedFungussusServantHealth", 100.0, 1.0, Double.MAX_VALUE);
+        WarpedFungussusServantArmor = BUILDER.comment("How much natural Armor Warped Fungussus Servants have, Default: 10.0 (Legendary Monsters' value)")
+                .defineInRange("warpedFungussusServantArmor", 10.0, 0.0, Double.MAX_VALUE);
+        WarpedFungussusServantDamage = BUILDER.comment("How much damage Warped Fungussus Servants deal, Default: 7.0 (Legendary Monsters' value)")
+                .defineInRange("warpedFungussusServantDamage", 7.0, 1.0, Double.MAX_VALUE);
+        WarpedFungussusServantDamageMultiplier = BUILDER
+                .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
+                .defineInRange("warpedFungussusServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Lava Eater Servant");
+        LavaEaterServantHealth = BUILDER.comment("How much Max Health Lava Eater Servants have, Default: 170.0 (Legendary Monsters' value)")
+                .defineInRange("lavaEaterServantHealth", 170.0, 1.0, Double.MAX_VALUE);
+        LavaEaterServantArmor = BUILDER.comment("How much natural Armor Lava Eater Servants have, Default: 15.0 (Legendary Monsters' value)")
+                .defineInRange("lavaEaterServantArmor", 15.0, 0.0, Double.MAX_VALUE);
+        LavaEaterServantDamage = BUILDER.comment("How much damage Lava Eater Servants deal, Default: 11.0 (Legendary Monsters' value)")
+                .defineInRange("lavaEaterServantDamage", 11.0, 1.0, Double.MAX_VALUE);
+        LavaEaterServantDamageMultiplier = BUILDER
+                .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
+                .defineInRange("lavaEaterServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Skeletosaurus Servant");
+        SkeletosaurusServantHealth = BUILDER.comment("How much Max Health Skeletosaurus Servants have, Default: 150.0 (Legendary Monsters' value)")
+                .defineInRange("skeletosaurusServantHealth", 150.0, 1.0, Double.MAX_VALUE);
+        SkeletosaurusServantArmor = BUILDER.comment("How much natural Armor Skeletosaurus Servants have, Default: 15.0 (Legendary Monsters' value)")
+                .defineInRange("skeletosaurusServantArmor", 15.0, 0.0, Double.MAX_VALUE);
+        SkeletosaurusServantDamage = BUILDER.comment("How much damage Skeletosaurus Servants deal, Default: 13.0 (Legendary Monsters' value)")
+                .defineInRange("skeletosaurusServantDamage", 13.0, 1.0, Double.MAX_VALUE);
+        SkeletosaurusServantDamageMultiplier = BUILDER
+                .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
+                .defineInRange("skeletosaurusServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Withered Abomination Servant");
+        WitheredAbominationServantHealth = BUILDER.comment("How much Max Health Withered Abomination Servants have, Default: 190.0 (Legendary Monsters' value)")
+                .defineInRange("witheredAbominationServantHealth", 190.0, 1.0, Double.MAX_VALUE);
+        WitheredAbominationServantArmor = BUILDER.comment("How much natural Armor Withered Abomination Servants have, Default: 12.0 (Legendary Monsters' value)")
+                .defineInRange("witheredAbominationServantArmor", 12.0, 0.0, Double.MAX_VALUE);
+        WitheredAbominationServantDamage = BUILDER.comment("How much damage Withered Abomination Servants deal, Default: 15.0 (Legendary Monsters' value)")
+                .defineInRange("witheredAbominationServantDamage", 15.0, 1.0, Double.MAX_VALUE);
+        WitheredAbominationServantDamageMultiplier = BUILDER
+                .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
+                .defineInRange("witheredAbominationServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
+        BUILDER.pop();
+        BUILDER.push("Dune Sentinel Servant");
+        DuneSentinelServantHealth = BUILDER.comment("How much Max Health Dune Sentinel Servants have, Default: 170.0 (Legendary Monsters' value)")
+                .defineInRange("duneSentinelServantHealth", 170.0, 1.0, Double.MAX_VALUE);
+        DuneSentinelServantArmor = BUILDER.comment("How much natural Armor Dune Sentinel Servants have, Default: 16.0 (Legendary Monsters' value)")
+                .defineInRange("duneSentinelServantArmor", 16.0, 0.0, Double.MAX_VALUE);
+        DuneSentinelServantDamage = BUILDER.comment("How much damage Dune Sentinel Servants deal, Default: 16.0 (Legendary Monsters' value)")
+                .defineInRange("duneSentinelServantDamage", 16.0, 1.0, Double.MAX_VALUE);
+        DuneSentinelServantDamageMultiplier = BUILDER
+                .comment(LM_DAMAGE_MULTIPLIER_COMMENT)
+                .defineInRange("duneSentinelServantDamageMultiplier", 1.0, 0.0, Double.MAX_VALUE);
+        BUILDER.pop();
         BUILDER.pop();
         BUILDER.push("Servants Behavior");
         BUILDER.push("Overgrown Colossus Servant");
@@ -514,6 +590,16 @@ public class LmConfig {
                 .comment("Whether Ambusher Servants are immune to arrows (Default: true; Legendary Monsters' Ambushprojectile)")
                 .define("ambusherServantProjectileImmunity", true);
         BUILDER.pop();
+        BUILDER.push("Lava Eater Servant");
+        LavaEaterServantProjectileImmunity = BUILDER
+                .comment("Whether Lava Eater Servants are immune to arrows (Default: true; Legendary Monsters' Lavaprojectile)")
+                .define("lavaEaterServantProjectileImmunity", true);
+        BUILDER.pop();
+        BUILDER.push("Dune Sentinel Servant");
+        DuneSentinelServantProjectileImmunity = BUILDER
+                .comment("Whether Dune Sentinel Servants are immune to arrows (Default: true; Legendary Monsters' Duneprojectile)")
+                .define("duneSentinelServantProjectileImmunity", true);
+        BUILDER.pop();
         BUILDER.pop();
         BUILDER.push("Servant Limits");
         OvergrownColossusServantLimit = BUILDER
@@ -546,9 +632,9 @@ public class LmConfig {
         ResurrectedKnightServantLimit = BUILDER
                 .comment("Maximum number of Resurrected Knight Servants that can be summoned (Default: 2)")
                 .defineInRange("resurrectedKnightServantLimit", 2, 1, 100);
-        EndersentServantLimit = BUILDER
-                .comment("Maximum number of Endersent Servants that can be summoned (Default: 2)")
-                .defineInRange("endersentServantLimit", 2, 1, 100);
+        ChorusentServantLimit = BUILDER
+                .comment("Maximum number of Chorusent Servants that can be summoned (Default: 2)")
+                .defineInRange("chorusentServantLimit", 2, 1, 100);
         ChoruslingServantLimit = BUILDER
                 .comment("Maximum number of Chorusling Servants that can be summoned (Default: 4)")
                 .defineInRange("choruslingServantLimit", 4, 1, 100);
@@ -576,6 +662,21 @@ public class LmConfig {
         BomberServantLimit = BUILDER
                 .comment("Maximum number of Bomber Servants that can be summoned (Default: 4)")
                 .defineInRange("bomberServantLimit", 4, 1, 100);
+        WarpedFungussusServantLimit = BUILDER
+                .comment("Maximum number of Warped Fungussus Servants that can be summoned (Default: 4)")
+                .defineInRange("warpedFungussusServantLimit", 4, 1, 100);
+        LavaEaterServantLimit = BUILDER
+                .comment("Maximum number of Lava Eater Servants that can be summoned (Default: 2)")
+                .defineInRange("lavaEaterServantLimit", 2, 1, 100);
+        SkeletosaurusServantLimit = BUILDER
+                .comment("Maximum number of Skeletosaurus Servants that can be summoned (Default: 2)")
+                .defineInRange("skeletosaurusServantLimit", 2, 1, 100);
+        WitheredAbominationServantLimit = BUILDER
+                .comment("Maximum number of Withered Abomination Servants that can be summoned (Default: 2)")
+                .defineInRange("witheredAbominationServantLimit", 2, 1, 100);
+        DuneSentinelServantLimit = BUILDER
+                .comment("Maximum number of Dune Sentinel Servants that can be summoned (Default: 2)")
+                .defineInRange("duneSentinelServantLimit", 2, 1, 100);
         BUILDER.pop();
         BUILDER.push("Mechanics");
         LmServantScreenShake = BUILDER.comment("Whether Legendary Monsters Servants' attacks and abilities shake nearby players' cameras (Default: false)")

@@ -93,7 +93,7 @@
       "required": false
     },
     {
-      "id":"goetyominous:endersent_servant",
+      "id":"goetyominous:chorusent",
       "required": false
     },
     {
@@ -102,6 +102,22 @@
     },
     {
       "id":"goetyominous:cloud_golem_servant",
+      "required": false
+    },
+    {
+      "id":"goetyominous:lava_eater_servant",
+      "required": false
+    },
+    {
+      "id":"goetyominous:skeletosaurus_servant",
+      "required": false
+    },
+    {
+      "id":"goetyominous:withered_abomination_servant",
+      "required": false
+    },
+    {
+      "id":"goetyominous:dune_sentinel_servant",
       "required": false
     }
   ]

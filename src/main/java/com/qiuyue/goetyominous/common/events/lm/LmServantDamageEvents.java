@@ -3,6 +3,7 @@ package com.qiuyue.goetyominous.common.events.lm;
 import com.qiuyue.goetyominous.GoetyOminous;
 import com.qiuyue.goetyominous.common.entities.ally.lm.BomberServant;
 import com.qiuyue.goetyominous.common.entities.ally.lm.LmServantDamageMultiplier;
+import com.qiuyue.goetyominous.common.entities.ally.lm.projectile.DuneSentinelBomb;
 import com.qiuyue.goetyominous.utils.ServantAllyUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
@@ -45,9 +46,14 @@ public class LmServantDamageEvents {
 
     @SubscribeEvent
     public static void onExplosionDetonate(ExplosionEvent.Detonate event) {
-        if (!(event.getExplosion().getDirectSourceEntity() instanceof BomberServant bomber)) {
-            return;
+        Entity source = event.getExplosion().getDirectSourceEntity();
+        if (source instanceof BomberServant bomber) {
+            event.getAffectedEntities().removeIf(entity -> ServantAllyUtil.areAllied(bomber, entity));
+        } else if (source instanceof DuneSentinelBomb bomb) {
+            Entity owner = bomb.getOwner();
+            if (owner != null) {
+                event.getAffectedEntities().removeIf(entity -> ServantAllyUtil.areAllied(owner, entity));
+            }
         }
-        event.getAffectedEntities().removeIf(entity -> ServantAllyUtil.areAllied(bomber, entity));
     }
 }

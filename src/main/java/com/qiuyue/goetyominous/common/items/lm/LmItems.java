@@ -77,7 +77,7 @@ public class LmItems {
             () -> new ServantSpawnEggItem(LmEntityRegistry.RESURRECTED_KNIGHT_SERVANT, 0x758085, 0x349E9C, egg()));
 
     public static final RegistryObject<ServantSpawnEggItem> ENDERSENT_SPAWN_EGG = LM_ITEMS.register(
-            "endersent_servant_spawn_egg",
+            "chorusent_spawn_egg",
             () -> new ServantSpawnEggItem(LmEntityRegistry.ENDERSENT_SERVANT, 0x000000, 0x990099, egg()));
 
     public static final RegistryObject<ServantSpawnEggItem> CHORUSLING_SPAWN_EGG = LM_ITEMS.register(
@@ -111,6 +111,26 @@ public class LmItems {
     public static final RegistryObject<ServantSpawnEggItem> BOMBER_SPAWN_EGG = LM_ITEMS.register(
             "bomber_servant_spawn_egg",
             () -> new ServantSpawnEggItem(LmEntityRegistry.BOMBER_SERVANT, 0xC8A868, 0xE8E8B8, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> WARPED_FUNGUSSUS_SPAWN_EGG = LM_ITEMS.register(
+            "warped_fungussus_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(LmEntityRegistry.WARPED_FUNGUSSUS_SERVANT, 0x009999, 0xFF9933, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> LAVA_EATER_SPAWN_EGG = LM_ITEMS.register(
+            "lava_eater_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(LmEntityRegistry.LAVA_EATER_SERVANT, 0x333333, 0xCC6600, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> SKELETOSAURUS_SPAWN_EGG = LM_ITEMS.register(
+            "skeletosaurus_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(LmEntityRegistry.SKELETOSAURUS_SERVANT, 0xCCCCCC, 0x999999, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> WITHERED_ABOMINATION_SPAWN_EGG = LM_ITEMS.register(
+            "withered_abomination_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(LmEntityRegistry.WITHERED_ABOMINATION_SERVANT, 0x121212, 0x000000, egg()));
+
+    public static final RegistryObject<ServantSpawnEggItem> DUNE_SENTINEL_SPAWN_EGG = LM_ITEMS.register(
+            "dune_sentinel_servant_spawn_egg",
+            () -> new ServantSpawnEggItem(LmEntityRegistry.DUNE_SENTINEL_SERVANT, 0xE8D8A0, 0xC8B070, egg()));
 
     public static void register(IEventBus modEventBus) {
         LM_ITEMS.register(modEventBus);

@@ -568,10 +568,15 @@ public class AtlatitanServant extends AnimalSummon
             ArrayList<MovingBlockData> dataPerYLevel = new ArrayList<>();
             int currentBlocksInChunk = 0;
             for (int i = -width - 1; i <= width + 1; ++i) {
-                for (int j = -width - 1; j <= width + 1; ++j) {
+                int dxi = this.getBlockX() - ringStartX + i;
+                int span = width * width - dxi * dxi - y * y;
+                if (span < 0) {
+                    continue;
+                }
+                int maxJ = (int) Math.sqrt((double) span);
+                for (int j = ringStartZ - this.getBlockZ() - maxJ; j <= ringStartZ - this.getBlockZ() + maxJ; ++j) {
                     mutableBlockPos.set(this.getBlockX() + i, feetY + y, this.getBlockZ() + j);
-                    double dist = Math.sqrt(mutableBlockPos.distSqr(center));
-                    if (dist > (double) width || !this.level().isLoaded(mutableBlockPos)) {
+                    if (!this.level().isLoaded(mutableBlockPos)) {
                         continue;
                     }
                     BlockState state = this.level().getBlockState(mutableBlockPos);

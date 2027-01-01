@@ -33,7 +33,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -42,15 +41,12 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
-import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -66,7 +62,6 @@ public class DiscipleServant extends CultistServant {
     public int spellCooldown;
     public int fireBlastCooldown;
     public int meteorCooldown;
-    public int zombieVillagerCount;
     public int coolDown = 0;
 
     public AnimationState idleAnimationState = new AnimationState();
@@ -93,7 +88,6 @@ public class DiscipleServant extends CultistServant {
         this.goalSelector.addGoal(2, new FireBlastDefenseGoal(this));
         this.goalSelector.addGoal(3, new SpellGoal());
         this.goalSelector.addGoal(4, new SurroundGoal<>(this, 0.5F, 8.0F));
-        this.goalSelector.addGoal(6, new DiscipleFollowOwnerGoal(this, 1.0D, 10.0F, 2.0F));
     }
 
     public static AttributeSupplier.Builder setCustomAttributes() {
@@ -125,7 +119,6 @@ public class DiscipleServant extends CultistServant {
         pCompound.putInt("SpellCooldown", this.spellCooldown);
         pCompound.putInt("FireBlastCooldown", this.fireBlastCooldown);
         pCompound.putInt("MeteorCooldown", this.meteorCooldown);
-        pCompound.putInt("ZombieVillagerCount", this.zombieVillagerCount);
         pCompound.putInt("CoolDown", this.coolDown);
     }
 
@@ -169,9 +162,6 @@ public class DiscipleServant extends CultistServant {
         }
         if (pCompound.contains("MeteorCooldown")) {
             this.meteorCooldown = pCompound.getInt("MeteorCooldown");
-        }
-        if (pCompound.contains("ZombieVillagerCount")) {
-            this.zombieVillagerCount = pCompound.getInt("ZombieVillagerCount");
         }
         if (pCompound.contains("CoolDown")) {
             this.coolDown = pCompound.getInt("CoolDown");
@@ -271,12 +261,6 @@ public class DiscipleServant extends CultistServant {
         }
         if (this.coolDown > 0) {
             --this.coolDown;
-        }
-
-        if (!this.level().isClientSide) {
-            List<ZombieVillagerServant> list = this.level().getEntitiesOfClass(ZombieVillagerServant.class, this.getBoundingBox().inflate(64.0D),
-                    entity -> entity instanceof IOwned && ((IOwned) entity).getTrueOwner() == this.getTrueOwner());
-            this.zombieVillagerCount = list.size();
         }
     }
 
@@ -411,9 +395,12 @@ public class DiscipleServant extends CultistServant {
 
         private void selectSpell() {
             List<DiscipleSpell> spells = new ArrayList<>();
+            int zombieVillagerCount = DiscipleServant.this.level().getEntitiesOfClass(ZombieVillagerServant.class,
+                    DiscipleServant.this.getBoundingBox().inflate(64.0D),
+                    entity -> entity instanceof IOwned && ((IOwned) entity).getTrueOwner() == DiscipleServant.this).size();
 
             for (DiscipleSpell spell : DiscipleSpell.values()) {
-                if (spell == DiscipleSpell.ZOMBIE_VILLAGER && DiscipleServant.this.zombieVillagerCount >= 8) {
+                if (spell == DiscipleSpell.ZOMBIE_VILLAGER && zombieVillagerCount >= 8) {
                     continue;
                 }
                 if (spell == DiscipleSpell.METEOR && DiscipleServant.this.meteorCooldown > 0) {
@@ -1025,121 +1012,6 @@ public class DiscipleServant extends CultistServant {
         @Override
         public int defaultSoulCost() {
             return 0;
-        }
-    }
-    class DiscipleFollowOwnerGoal extends Goal {
-        private final DiscipleServant disciple;
-        private final Level level;
-        private final PathNavigation navigation;
-        private LivingEntity owner;
-        private final double speed;
-        private final float startDistance;
-        private final float stopDistance;
-        private int timeToRecalcPath;
-        private float oldWaterCost;
-
-        public DiscipleFollowOwnerGoal(DiscipleServant pDisciple, double pSpeed, float pStartDistance, float pStopDistance) {
-            this.disciple = pDisciple;
-            this.level = pDisciple.level();
-            this.speed = pSpeed;
-            this.navigation = pDisciple.getNavigation();
-            this.startDistance = pStartDistance;
-            this.stopDistance = pStopDistance;
-            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
-        }
-
-        public boolean canUse() {
-            LivingEntity livingentity = this.disciple.getTrueOwner();
-            if (livingentity == null) {
-                return false;
-            } else if (livingentity.isSpectator()) {
-                return false;
-            } else if (this.disciple.distanceToSqr(livingentity) < (double)(Mth.square(this.startDistance))) {
-                return false;
-            } else if (!this.disciple.isFollowing() || this.disciple.isCommanded()) {
-                return false;
-            } else if (this.disciple.getTarget() != null) {
-                return false;
-            } else {
-                this.owner = livingentity;
-                return true;
-            }
-        }
-
-        public boolean canContinueToUse() {
-            if (this.navigation.isDone()) {
-                return false;
-            } else if (this.disciple.getTarget() != null) {
-                return false;
-            } else {
-                return !(this.disciple.distanceToSqr(this.owner) <= (double)(Mth.square(this.stopDistance)));
-            }
-        }
-
-        public void start() {
-            this.timeToRecalcPath = 0;
-            this.oldWaterCost = this.disciple.getPathfindingMalus(BlockPathTypes.WATER);
-            this.disciple.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
-        }
-
-        public void stop() {
-            this.owner = null;
-            this.navigation.stop();
-            this.disciple.setPathfindingMalus(BlockPathTypes.WATER, this.oldWaterCost);
-        }
-
-        public void tick() {
-            if (this.owner != null) {
-                this.disciple.getLookControl().setLookAt(this.owner, 10.0F, (float)this.disciple.getMaxHeadXRot());
-                if (--this.timeToRecalcPath <= 0) {
-                    this.timeToRecalcPath = 10;
-                    if (!this.disciple.isLeashed() && !this.disciple.isPassenger()) {
-                        double range = this.owner instanceof Mob ? 32.0D : 16.0D;
-                        boolean flag = this.disciple.distanceToSqr(this.owner) >= Mth.square(range);
-                        if (this.owner instanceof Mob) {
-                            flag |= !this.disciple.hasLineOfSight(this.owner) && this.disciple.distanceToSqr(this.owner) >= Mth.square(8.0D);
-                        }
-                        if (flag) {
-                            this.tryToTeleportNearEntity();
-                        } else {
-                            this.navigation.moveTo(this.owner, this.speed);
-                        }
-                    }
-                }
-            }
-        }
-
-        protected void tryToTeleportNearEntity() {
-            BlockPos blockpos = this.owner.blockPosition();
-
-            for (int i = 0; i < 10; ++i) {
-                int j = this.getRandomNumber(-3, 3);
-                int k = this.getRandomNumber(-1, 1);
-                int l = this.getRandomNumber(-3, 3);
-                boolean flag = this.tryToTeleportToLocation(blockpos.getX() + j, blockpos.getY() + k, blockpos.getZ() + l);
-                if (flag) {
-                    return;
-                }
-            }
-        }
-
-        protected boolean tryToTeleportToLocation(int x, int y, int z) {
-            if (Math.abs((double)x - this.owner.getX()) < 2.0D && Math.abs((double)z - this.owner.getZ()) < 2.0D) {
-                return false;
-            } else {
-                BlockPos pos = new BlockPos(x, y, z);
-                BlockPathTypes pathnodetype = WalkNodeEvaluator.getBlockPathTypeStatic(this.level, pos.mutable());
-                if (pathnodetype != BlockPathTypes.WALKABLE) {
-                    return false;
-                } else {
-                    BlockPos blockpos = pos.subtract(this.disciple.blockPosition());
-                    return this.level.noCollision(this.disciple, this.disciple.getBoundingBox().move(blockpos));
-                }
-            }
-        }
-
-        protected int getRandomNumber(int min, int max) {
-            return this.disciple.getRandom().nextInt(max - min + 1) + min;
         }
     }
 }

@@ -230,7 +230,6 @@ dependencies {
 
     // 仅编译时使用，运行时可选
     compileOnly fg.deobf("curse.maven:goety-cataclysm-1224214:8645833")
-    compileOnly fg.deobf("curse.maven:goetyawaken-1412569:8880533")
     compileOnly fg.deobf("curse.maven:goety-revelation-1236817:8311906")
     compileOnly fg.deobf("curse.maven:assault-expansion-1748170:9469237")
     compileOnly fg.deobf("curse.maven:goety-supreme-1788618:9522131")

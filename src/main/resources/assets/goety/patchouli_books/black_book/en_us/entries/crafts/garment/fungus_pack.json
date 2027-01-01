@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The true use of the Fungus Pack is its ability to hold a fungal cluster (default key: num0). By opening its internal storage, you can place one type of fungal cluster inside. The pack enhances your thrown fungi and reduces their consumption cost. For example, Snap Fungus and Blast Fungus gain increased explosive power, while Berserk Fungus no longer inflicts nausea on you."
+      "text": "The true use of the Fungus Pack is its ability to hold a fungal cluster. Pressing the Open Fungus Pack key (Default: num0) opens its internal storage, where you can place one type of fungal cluster inside. The pack enhances your thrown fungi and reduces their consumption cost. For example, Snap Fungus and Blast Fungus gain increased explosive power, while Berserk Fungus no longer inflicts nausea on you."
     },
     {
       "type": "patchouli:text",

@@ -40,7 +40,7 @@ public class CreeperServantModel extends HierarchicalModel<CreeperServant> {
     private final Vector3f animCache = new Vector3f();
 
     public CreeperServantModel(ModelPart root) {
-        super(RenderType::entityCutoutNoCull);
+        super(RenderType::entityTranslucent);
         this.root = root;
         this.head = root.getChild("body_main").getChild("body").getChild("head_ext").getChild("head");
         this.parts = root.getAllParts().collect(Collectors.toList());

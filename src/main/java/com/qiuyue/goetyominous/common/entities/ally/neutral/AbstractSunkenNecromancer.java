@@ -32,6 +32,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -105,6 +106,17 @@ public class AbstractSunkenNecromancer extends AbstractNecromancer {
         MobUtil.setBaseAttributes(this.getAttribute(Attributes.ARMOR), AttributesConfig.SunkenNecromancerArmor.get());
         MobUtil.setBaseAttributes(this.getAttribute(Attributes.FOLLOW_RANGE), 16.0);
         MobUtil.setBaseAttributes(this.getAttribute(Attributes.ATTACK_DAMAGE), AttributesConfig.SunkenNecromancerDamage.get());
+    }
+
+    public void setNecroLevel(int shot) {
+        int i = Mth.clamp(shot, 0, 2);
+        this.entityData.set(LEVEL, i);
+        AttributeInstance attributeInstance = this.getAttribute(Attributes.MAX_HEALTH);
+        if (attributeInstance != null) {
+            attributeInstance.setBaseValue(AttributesConfig.SunkenNecromancerHealth.get() * (double) Math.max((float) i * 1.25F, 1.0F));
+        }
+        this.reapplyPosition();
+        this.refreshDimensions();
     }
 
     protected SoundEvent getAmbientSound() {
@@ -207,7 +219,9 @@ public class AbstractSunkenNecromancer extends AbstractNecromancer {
 
     public Summoned getSummon() {
         Summoned summoned = getDefaultSummon();
-        boolean hasWaterNearby = this.hasWaterInArea(5);
+        boolean hasWaterNearby = (this.getSummonList().contains(ModEntityType.SNAPPER.get())
+                || this.getSummonList().contains(ModEntityType.GUARDIAN_SERVANT.get())
+                || this.getSummonList().contains(ModEntityType.GNASHER.get())) && this.hasWaterInArea(5);
 
         if (this.getSummonList().stream().anyMatch(entityType -> entityType == ModEntityType.DROWNED_SERVANT.get())) {
             if (this.level().random.nextBoolean()) {

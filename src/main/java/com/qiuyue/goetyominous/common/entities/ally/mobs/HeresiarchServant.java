@@ -29,7 +29,6 @@ import com.Polarice3.Goety.utils.ServantUtil;
 import com.google.common.collect.Maps;
 import com.mojang.datafixers.util.Pair;
 import com.qiuyue.goetyominous.GoetyOminous;
-import com.qiuyue.goetyominous.compat.mod.GoetyAwakenCompat;
 import com.qiuyue.goetyominous.compat.mod.GoetyRevelationCompat;
 import com.qiuyue.goetyominous.config.AttributesConfig;
 import com.qiuyue.goetyominous.config.MobsConfig;
@@ -65,12 +64,14 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -112,7 +113,6 @@ public class HeresiarchServant extends CultistServant {
         map.put(1, new ResourceLocation(GoetyOminous.MOD_ID, "textures/entity/heresiarch_servant_alt.png"));
     });
     private AbstractObsidianMonolith monolith;
-    private LivingEntity goetyAwakenMonolith;
     public double prevX;
     public double prevY;
     public double prevZ;
@@ -138,6 +138,7 @@ public class HeresiarchServant extends CultistServant {
     public HeresiarchServant(EntityType<? extends Owned> type, Level worldIn) {
         super(type, worldIn);
         this.xpReward = 40;
+        this.noCulling = true;
     }
 
     @Override
@@ -244,6 +245,39 @@ public class HeresiarchServant extends CultistServant {
         return ModSounds.HERESIARCH_AMBIENT.get();
     }
 
+    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
+        return 2.25F;
+    }
+
+    public void setTarget(@Nullable LivingEntity target) {
+        if (this.isCurrentAnimation(CHANT)) {
+            if (target == null || target.distanceTo(this) <= 6.0F && this.hasLineOfSight(target)) {
+                super.setTarget(target);
+            }
+        } else {
+            super.setTarget(target);
+        }
+    }
+
+    public void push(Entity entity) {
+        if (!this.level().isClientSide && !this.isCurrentAnimation(CHANT) && this.tickCount >= 20) {
+            super.push(entity);
+        }
+    }
+
+    protected void doPush(Entity entity) {
+        if (!this.level().isClientSide && !this.isCurrentAnimation(CHANT) && this.tickCount >= 20) {
+            super.doPush(entity);
+        }
+    }
+
+    public boolean canCollideWith(Entity entity) {
+        if (!this.isCurrentAnimation(CHANT) && this.tickCount >= 20) {
+            return super.canCollideWith(entity);
+        }
+        return false;
+    }
+
     public void die(DamageSource source) {
         this.playSound(ModSounds.DEAD_MOAN.get(), 2.0F, this.getVoicePitch() * 0.75F);
         this.deathRotation = this.getYRot();
@@ -263,7 +297,7 @@ public class HeresiarchServant extends CultistServant {
             this.level().addFreshEntity(flyingItem);
         }
 
-        if (source.getEntity() != null) {
+        if (source.getEntity() != null && MobsConfig.HeresiarchHysteriaEnabled.get()) {
             Entity entity = source.getEntity();
             LivingEntity target = null;
             if (entity instanceof LivingEntity livingEntity) {
@@ -276,6 +310,9 @@ public class HeresiarchServant extends CultistServant {
             }
             LivingEntity finalTarget = target;
             for (LivingEntity cultist : this.getAlliedCultistServants()) {
+                if (cultist instanceof HeresiarchServant) {
+                    continue;
+                }
                 Level var7 = this.level();
                 if (var7 instanceof ServerLevel serverLevel) {
                     cultist.addEffect(new MobEffectInstance((MobEffect) GoetyEffects.HYSTERIA.get(), MathHelper.secondsToTicks(45), 0, false, false));
@@ -302,46 +339,16 @@ public class HeresiarchServant extends CultistServant {
 
     public void setMonolith(@Nullable AbstractObsidianMonolith monolith) {
         this.monolith = monolith;
-        this.goetyAwakenMonolith = null;
-    }
-
-    public void setGoetyAwakenMonolith(@Nullable LivingEntity monolith) {
-        this.goetyAwakenMonolith = monolith;
-        this.monolith = null;
     }
 
     public @Nullable AbstractObsidianMonolith getMonolith() {
         return this.monolith;
     }
 
-    public @Nullable LivingEntity getGoetyAwakenMonolith() {
-        return this.goetyAwakenMonolith;
-    }
-
-    private void setGoetyAwakenEmpowered() {
-        if (this.goetyAwakenMonolith == null) {
-            return;
-        }
-        try {
-            java.lang.reflect.Field empoweredField = this.goetyAwakenMonolith.getClass().getField("empowered");
-            empoweredField.setInt(this.goetyAwakenMonolith, 10);
-        } catch (Exception e) {
-            GoetyOminous.LOGGER.error("Failed to set GoetyAwaken monolith empowered", e);
-        }
-    }
-
-    private Vec3 getGoetyAwakenMonolithPosition() {
-        if (this.goetyAwakenMonolith == null) {
-            return this.position();
-        }
-        return this.goetyAwakenMonolith.position();
-    }
     @Override
     public void setCommandPosEntityOrder(LivingEntity living) {
         if (living instanceof AbstractObsidianMonolith monolith1 && MobUtil.areAllies(this, monolith1)) {
             this.setMonolith(monolith1);
-        } else if (GoetyAwakenCompat.isObsidianMonolithServant(living) && MobUtil.areAllies(this, living)) {
-            this.setGoetyAwakenMonolith(living);
         }
         super.setCommandPosEntityOrder(living);
     }
@@ -350,8 +357,6 @@ public class HeresiarchServant extends CultistServant {
     public void setCommandPosEntity(LivingEntity living) {
         if (living instanceof AbstractObsidianMonolith monolith1 && MobUtil.areAllies(this, monolith1)) {
             this.setMonolith(monolith1);
-        } else if (GoetyAwakenCompat.isObsidianMonolithServant(living) && MobUtil.areAllies(this, living)) {
-            this.setGoetyAwakenMonolith(living);
         }
         super.setCommandPosEntity(living);
     }
@@ -468,7 +473,7 @@ public class HeresiarchServant extends CultistServant {
     }
 
     public void setOutfitType(int pType) {
-        if (pType < 0 || pType >= this.OutfitTypeNumber() + 1) {
+        if (pType < 0 || pType >= this.OutfitTypeNumber()) {
             pType = this.random.nextInt(this.OutfitTypeNumber());
         }
         this.entityData.set(DATA_TYPE_ID, pType);
@@ -522,8 +527,6 @@ public class HeresiarchServant extends CultistServant {
             Component component = Component.translatable("title.goetyominous.heresiarch_servant." + random);
             Component component1 = Component.translatable("name.goetyominous.heresiarch_servant." + random2);
             this.setCustomName(Component.translatable(component.getString() + component1.getString()));
-        }
-        if (this.getOutfitType() == 0 && this.random.nextInt(this.OutfitTypeNumber()) > 0) {
             this.setOutfitType(this.random.nextInt(this.OutfitTypeNumber()));
         }
     }
@@ -541,7 +544,6 @@ public class HeresiarchServant extends CultistServant {
             }
 
             AbstractObsidianMonolith goetyMonolith = this.getMonolith();
-            LivingEntity goetyAwakenMonolithEntity = this.getGoetyAwakenMonolith();
 
             if (goetyMonolith != null && goetyMonolith.isAlive()) {
                 boolean shouldHeal = false;
@@ -552,25 +554,6 @@ public class HeresiarchServant extends CultistServant {
                     Entity subOwner = owned.getTrueOwner();
                     if (subOwner instanceof net.minecraft.world.entity.player.Player) {
                         shouldHeal = true;
-                    }
-                }
-
-                if (shouldHeal && this.tickCount % 40 == 0) {
-                    this.heal(1.0F);
-                }
-            }
-
-            if (goetyAwakenMonolithEntity != null && goetyAwakenMonolithEntity.isAlive()) {
-                boolean shouldHeal = false;
-                if (goetyAwakenMonolithEntity instanceof Owned owned) {
-                    Entity monolithOwner = owned.getTrueOwner();
-                    if (monolithOwner instanceof net.minecraft.world.entity.player.Player) {
-                        shouldHeal = true;
-                    } else if (monolithOwner instanceof Owned subOwned) {
-                        Entity subOwner = subOwned.getTrueOwner();
-                        if (subOwner instanceof net.minecraft.world.entity.player.Player) {
-                            shouldHeal = true;
-                        }
                     }
                 }
 
@@ -621,19 +604,10 @@ public class HeresiarchServant extends CultistServant {
                 } else {
                     this.getMonolith().empowered = 10;
                 }
-            } else if (this.getGoetyAwakenMonolith() != null) {
-                if (!this.getGoetyAwakenMonolith().isAlive()) {
-                    this.setGoetyAwakenMonolith(null);
-                } else {
-                    this.setGoetyAwakenEmpowered();
-                }
             } else {
-                for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(64.0D, 8.0D, 64.0D))) {
-                    if (entity instanceof AbstractObsidianMonolith && MobUtil.areAllies(this, entity)) {
-                        this.setMonolith((AbstractObsidianMonolith) entity);
-                        break;
-                    } else if (GoetyAwakenCompat.isObsidianMonolithServant(entity) && MobUtil.areAllies(this, entity)) {
-                        this.setGoetyAwakenMonolith(entity);
+                for (AbstractObsidianMonolith monolith : this.level().getEntitiesOfClass(AbstractObsidianMonolith.class, this.getBoundingBox().inflate(64.0D, 8.0D, 64.0D))) {
+                    if (MobUtil.areAllies(this, monolith)) {
+                        this.setMonolith(monolith);
                         break;
                     }
                 }
@@ -732,8 +706,6 @@ public class HeresiarchServant extends CultistServant {
             Vec3 vec3 = this.position();
             if (this.getMonolith() != null) {
                 vec3 = this.getMonolith().position();
-            } else if (this.getGoetyAwakenMonolith() != null) {
-                vec3 = this.getGoetyAwakenMonolithPosition();
             }
             for (int i = 0; i < 128; ++i) {
                 double d3 = vec3.x + (this.level().getRandom().nextDouble() - 0.5) * 32.0;
@@ -851,8 +823,7 @@ public class HeresiarchServant extends CultistServant {
         }
 
         public boolean canUse() {
-            return (this.heresiarch.getMonolith() != null && this.heresiarch.getMonolith().isAlive()
-                    || this.heresiarch.getGoetyAwakenMonolith() != null && this.heresiarch.getGoetyAwakenMonolith().isAlive())
+            return (this.heresiarch.getMonolith() != null && this.heresiarch.getMonolith().isAlive())
                     && (this.heresiarch.getTarget() == null
                     || this.heresiarch.getTarget().distanceTo(this.heresiarch) > 6.0
                     || !this.heresiarch.hasLineOfSight(this.heresiarch.getTarget()))
@@ -874,9 +845,6 @@ public class HeresiarchServant extends CultistServant {
 
         public void tick() {
             LivingEntity targetMonolith = this.heresiarch.getMonolith();
-            if (targetMonolith == null) {
-                targetMonolith = this.heresiarch.getGoetyAwakenMonolith();
-            }
 
             if (targetMonolith != null) {
                 if (this.heresiarch.distanceTo(targetMonolith) <= 8.0
@@ -889,11 +857,7 @@ public class HeresiarchServant extends CultistServant {
                     if (this.heresiarch.tickCount % 20 == 0) {
                         targetMonolith.heal(1.0F);
                     }
-                    if (this.heresiarch.getMonolith() != null) {
-                        this.heresiarch.getMonolith().empowered = 10;
-                    } else {
-                        this.heresiarch.setGoetyAwakenEmpowered();
-                    }
+                    this.heresiarch.getMonolith().empowered = 10;
                     this.heresiarch.getNavigation().stop();
                     this.heresiarch.getMoveControl().strafe(0.0F, 0.0F);
                     this.heresiarch.noActionTime = 0;
@@ -1537,6 +1501,7 @@ public class HeresiarchServant extends CultistServant {
         private final HeresiarchServant heresiarch;
         private LivingEntity victim;
         private int convertTick;
+        private boolean castDone;
         private int coolDown;
 
         public ConvertVillagerGoal(HeresiarchServant heresiarch) {
@@ -1572,6 +1537,7 @@ public class HeresiarchServant extends CultistServant {
         @Override
         public void start() {
             this.convertTick = this.getCastWarmupTime();
+            this.castDone = false;
             this.heresiarch.getLookControl().setLookAt(this.victim);
             this.heresiarch.setAnimationState(HeresiarchServant.CHANT);
         }
@@ -1579,6 +1545,9 @@ public class HeresiarchServant extends CultistServant {
         @Override
         public void tick() {
             --this.convertTick;
+            if (this.convertTick <= 0) {
+                this.castDone = true;
+            }
 
             if (this.victim != null && this.victim.isAlive()) {
                 if (this.victim instanceof Mob mobVictim) {
@@ -1613,8 +1582,8 @@ public class HeresiarchServant extends CultistServant {
             this.convertTick = 0;
             this.heresiarch.setAnimationState(HeresiarchServant.IDLE);
 
-            LivingEntity victim = this.heresiarch.getCommandPosEntity();
-            if (victim != null && victim.isAlive()) {
+            LivingEntity victim = this.victim;
+            if (this.castDone && victim != null && victim.isAlive()) {
                 EntityType<?> targetType = this.getRandomCultistType(victim);
                 Player player = null;
                 if (this.heresiarch.getTrueOwner() instanceof Player p) {
@@ -1635,6 +1604,8 @@ public class HeresiarchServant extends CultistServant {
                 }
             }
 
+            this.victim = null;
+            this.castDone = false;
             this.heresiarch.setCommandPosEntity(null);
             this.coolDown = MathHelper.secondsToTicks(5);
         }

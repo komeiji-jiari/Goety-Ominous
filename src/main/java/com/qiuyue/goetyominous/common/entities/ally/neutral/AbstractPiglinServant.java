@@ -27,6 +27,7 @@ import com.mojang.datafixers.util.Pair;
 import com.qiuyue.goetyominous.common.blocks.CultStatueBlock;
 import com.qiuyue.goetyominous.common.blocks.entities.CultStatueBlockEntity;
 import com.qiuyue.goetyominous.common.entities.ally.mobs.*;
+import com.qiuyue.goetyominous.common.explore.IExpeditionChestLink;
 import com.qiuyue.goetyominous.common.init.ModEntityTypes;
 import com.qiuyue.goetyominous.common.init.ModTags;
 import com.qiuyue.goetyominous.common.items.ModItems;
@@ -89,7 +90,7 @@ import net.minecraftforge.event.ForgeEventFactory;
 import java.util.*;
 import java.util.function.Predicate;
 
-public abstract class AbstractPiglinServant extends Summoned implements ILooter, ICharmUser {
+public abstract class AbstractPiglinServant extends Summoned implements ILooter, ICharmUser, IExpeditionChestLink {
     protected static final EntityDataAccessor<Boolean> DATA_IMMUNE_TO_ZOMBIFICATION;
     protected static final int CONVERSION_TIME = 300;
     protected static final float PIGLIN_EYE_HEIGHT = 1.79F;
@@ -1721,6 +1722,11 @@ public abstract class AbstractPiglinServant extends Summoned implements ILooter,
 
     public boolean hasUsableChestLink() {
         return this.getUsableLootChestPos() != null;
+    }
+
+    @Override
+    public @Nullable BlockPos getExpeditionChestPos() {
+        return this.getUsableLootChestPos();
     }
 
     @Override

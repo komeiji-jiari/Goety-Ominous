@@ -239,28 +239,30 @@ public class VallumraptorServant extends AnimalSummon implements LaysEggs, IAnim
             hideProgress--;
         }
         
-        if (isRunning() && !hasRunningAttributes) {
-            hasRunningAttributes = true;
-            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(getRunningSpeed());
-        }
-        if (!isRunning() && hasRunningAttributes) {
-            hasRunningAttributes = false;
-            this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.2);
-        }
-        if (isElder() && !hasElderAttributes) {
-            hasElderAttributes = true;
-            this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(AcConfig.VallumraptorServantElderHealth.get());
-            this.getAttribute(Attributes.ARMOR).setBaseValue(AcConfig.VallumraptorServantElderArmor.get());
-            this.heal(36.0F);
-        }
-        if (!isElder() && hasElderAttributes) {
-            hasElderAttributes = false;
-            this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(AcConfig.VallumraptorServantHealth.get());
-            this.getAttribute(Attributes.ARMOR).setBaseValue(AcConfig.VallumraptorServantArmor.get());
-            this.heal(28.0F);
-        }
-        if (this.tickCount % (this.getHideFor() > 0 ? 15 : 100) == 0 && this.getHealth() < this.getMaxHealth()) {
-            this.heal(2);
+        if (!level().isClientSide) {
+            if (isRunning() && !hasRunningAttributes) {
+                hasRunningAttributes = true;
+                this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(getRunningSpeed());
+            }
+            if (!isRunning() && hasRunningAttributes) {
+                hasRunningAttributes = false;
+                this.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.2);
+            }
+            if (isElder() && !hasElderAttributes) {
+                hasElderAttributes = true;
+                this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(AcConfig.VallumraptorServantElderHealth.get());
+                this.getAttribute(Attributes.ARMOR).setBaseValue(AcConfig.VallumraptorServantElderArmor.get());
+                this.heal(36.0F);
+            }
+            if (!isElder() && hasElderAttributes) {
+                hasElderAttributes = false;
+                this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(AcConfig.VallumraptorServantHealth.get());
+                this.getAttribute(Attributes.ARMOR).setBaseValue(AcConfig.VallumraptorServantArmor.get());
+                this.heal(28.0F);
+            }
+            if (this.tickCount % (this.getHideFor() > 0 ? 15 : 100) == 0 && this.getHealth() < this.getMaxHealth()) {
+                this.heal(2);
+            }
         }
         if (!level().isClientSide) {
             this.puzzledTick(headPuzzleRot);

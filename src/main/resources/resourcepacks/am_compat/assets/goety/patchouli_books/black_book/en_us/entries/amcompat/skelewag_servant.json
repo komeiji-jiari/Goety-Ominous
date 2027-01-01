@@ -45,6 +45,10 @@
       "type": "patchouli:entity",
       "entity": "goetyominous:wither_skelewag_servant",
       "text": "You think this is hot?!"
+    },
+    {
+      "type": "text",
+      "text": "Feeding your Skelewag a Bone will heal it, and this applies to all variants."
     }
   ]
 }

@@ -291,7 +291,7 @@ public class MineGuardianServant extends Summoned {
             explodeProgress -= 0.5F;
         }
         if (this.isExploding()) {
-            if (explodeProgress >= 10.0F) {
+            if (!this.level().isClientSide && explodeProgress >= 10.0F) {
                 this.remove(RemovalReason.KILLED);
                 this.explode();
             }

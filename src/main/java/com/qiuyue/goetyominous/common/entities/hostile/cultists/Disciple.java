@@ -62,7 +62,6 @@ public class Disciple extends AbstractGOCultist implements ICultist {
     public int spellCooldown;
     public int fireBlastCooldown;
     public int meteorCooldown;
-    public int zombieVillagerCount;
     public int coolDown = 0;
 
     public AnimationState idleAnimationState = new AnimationState();
@@ -102,9 +101,9 @@ public class Disciple extends AbstractGOCultist implements ICultist {
     }
 
     public void setConfigurableAttributes() {
-        MobUtil.setBaseAttributes(this.getAttribute(Attributes.MAX_HEALTH), 50.0D);
-        MobUtil.setBaseAttributes(this.getAttribute(Attributes.ARMOR), 2.0D);
-        MobUtil.setBaseAttributes(this.getAttribute(Attributes.ATTACK_DAMAGE), 3.0D);
+        MobUtil.setBaseAttributes(this.getAttribute(Attributes.MAX_HEALTH), AttributesConfig.DiscipleHealth.get());
+        MobUtil.setBaseAttributes(this.getAttribute(Attributes.ARMOR), AttributesConfig.DiscipleArmor.get());
+        MobUtil.setBaseAttributes(this.getAttribute(Attributes.ATTACK_DAMAGE), AttributesConfig.DiscipleDamage.get());
     }
 
     protected SoundEvent getAmbientSound() {
@@ -147,7 +146,6 @@ public class Disciple extends AbstractGOCultist implements ICultist {
         pCompound.putInt("SpellCooldown", this.spellCooldown);
         pCompound.putInt("FireBlastCooldown", this.fireBlastCooldown);
         pCompound.putInt("MeteorCooldown", this.meteorCooldown);
-        pCompound.putInt("ZombieVillagerCount", this.zombieVillagerCount);
         pCompound.putInt("CoolDown", this.coolDown);
     }
 
@@ -161,9 +159,6 @@ public class Disciple extends AbstractGOCultist implements ICultist {
         }
         if (pCompound.contains("MeteorCooldown")) {
             this.meteorCooldown = pCompound.getInt("MeteorCooldown");
-        }
-        if (pCompound.contains("ZombieVillagerCount")) {
-            this.zombieVillagerCount = pCompound.getInt("ZombieVillagerCount");
         }
         if (pCompound.contains("CoolDown")) {
             this.coolDown = pCompound.getInt("CoolDown");
@@ -258,12 +253,6 @@ public class Disciple extends AbstractGOCultist implements ICultist {
             if (this.isCasting()) {
                 this.castingParticles();
             }
-        }
-
-        if (!this.level().isClientSide) {
-            List<ZombieVillagerServant> list = this.level().getEntitiesOfClass(ZombieVillagerServant.class, this.getBoundingBox().inflate(64.0D),
-                    entity -> entity instanceof IOwned && ((IOwned) entity).getTrueOwner() == this);
-            this.zombieVillagerCount = list.size();
         }
     }
 
@@ -386,9 +375,12 @@ public class Disciple extends AbstractGOCultist implements ICultist {
 
         private void selectSpell() {
             List<DiscipleSpell> spells = new ArrayList<>();
+            int zombieVillagerCount = Disciple.this.level().getEntitiesOfClass(ZombieVillagerServant.class,
+                    Disciple.this.getBoundingBox().inflate(64.0D),
+                    entity -> entity instanceof IOwned && ((IOwned) entity).getTrueOwner() == Disciple.this).size();
 
             for (DiscipleSpell spell : DiscipleSpell.values()) {
-                if (spell == DiscipleSpell.ZOMBIE_VILLAGER && Disciple.this.zombieVillagerCount >= 8) {
+                if (spell == DiscipleSpell.ZOMBIE_VILLAGER && zombieVillagerCount >= 8) {
                     continue;
                 }
                 if (spell == DiscipleSpell.METEOR && Disciple.this.meteorCooldown > 0) {
