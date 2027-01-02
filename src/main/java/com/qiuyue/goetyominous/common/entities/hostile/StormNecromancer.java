@@ -78,6 +78,14 @@ public class StormNecromancer extends AbstractStormNecromancer implements Enemy 
     }
 
     @Override
+    public void readAdditionalSaveData(CompoundTag pCompound) {
+        super.readAdditionalSaveData(pCompound);
+        if (this.hasCustomName()) {
+            this.bossInfo.setName(this.getDisplayName());
+        }
+    }
+
+    @Override
     public void setCustomName(@javax.annotation.Nullable Component name) {
         super.setCustomName(name);
         this.bossInfo.setName(this.getDisplayName());

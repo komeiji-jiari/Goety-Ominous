@@ -18,6 +18,7 @@ import com.Polarice3.Goety.common.entities.util.MagicLightningTrap;
 import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.config.ItemConfig;
 import com.Polarice3.Goety.config.MobsConfig;
+import com.Polarice3.Goety.config.SpellConfig;
 import com.Polarice3.Goety.init.ModSounds;
 import com.Polarice3.Goety.utils.*;
 import com.qiuyue.goetyominous.common.items.StormSoulJar;
@@ -47,7 +48,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.EnumSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
@@ -75,7 +75,7 @@ public class AbstractStormNecromancer extends AbstractNecromancer {
         this.goalSelector.addGoal(priority + 1, new MoveToSummonGoal());
         this.goalSelector.addGoal(priority + 1, new StormSummonServantSpell());
         this.goalSelector.addGoal(priority, new LightningStormGoal());
-        this.goalSelector.addGoal(priority + 2, ((AbstractNecromancer) this).new SummonUndeadGoal());
+        this.goalSelector.addGoal(priority + 2, new StormSummonUndeadGoal());
         this.goalSelector.addGoal(priority, new MonsoonSummonGoal());
     }
 
@@ -101,7 +101,7 @@ public class AbstractStormNecromancer extends AbstractNecromancer {
     }
 
     public int getSummonLimit(LivingEntity owner) {
-        return 8;
+        return SpellConfig.WitherNecromancerLimit.get();
     }
 
     protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
@@ -579,86 +579,18 @@ public class AbstractStormNecromancer extends AbstractNecromancer {
         }
     }
 
-    public class StormNecromancerRangedGoal extends Goal {
-        private final AbstractStormNecromancer mob;
-        @Nullable
-        private LivingEntity target;
-        private int attackTime = -1;
-        private final double speedModifier;
-        private int seeTime;
-        private final int attackInterval;
-        private final float attackRadius;
-        private final float attackRadiusSqr;
-
-        public StormNecromancerRangedGoal(AbstractStormNecromancer mob, double speed, int attackInterval, float attackRadius) {
-            this.mob = mob;
-            this.speedModifier = speed;
-            this.attackInterval = attackInterval;
-            this.attackRadius = attackRadius;
-            this.attackRadiusSqr = attackRadius * attackRadius;
-            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+    public class StormNecromancerRangedGoal extends AbstractNecromancer.NecromancerRangedGoal {
+        public StormNecromancerRangedGoal(AbstractNecromancer mob, double speed, int attackInterval, float attackRadius) {
+            super(mob, speed, attackInterval, attackRadius);
         }
 
+        @Override
         public boolean canUse() {
-            LivingEntity livingentity = this.mob.getTarget();
-            if (livingentity != null && livingentity.isAlive()) {
-                this.target = livingentity;
-                return !this.mob.isSpellCasting() && this.mob.hasLineOfSight(livingentity);
+            LivingEntity livingentity = AbstractStormNecromancer.this.getTarget();
+            if (livingentity != null) {
+                return super.canUse() && AbstractStormNecromancer.this.hasLineOfSight(livingentity);
             }
             return false;
-        }
-
-        public boolean canContinueToUse() {
-            return this.canUse() || (this.target != null && this.target.isAlive()
-                    && !this.mob.getNavigation().isDone() && !this.mob.isSpellCasting());
-        }
-
-        public void stop() {
-            this.mob.setShooting(false);
-            this.target = null;
-            this.seeTime = 0;
-            this.attackTime = -1;
-        }
-
-        public boolean requiresUpdateEveryTick() {
-            return true;
-        }
-
-        public void tick() {
-            if (this.target != null && !this.mob.isSpellCasting()) {
-                double d0 = this.mob.distanceToSqr(this.target.getX(), this.target.getY(), this.target.getZ());
-                boolean flag = this.mob.getSensing().hasLineOfSight(this.target);
-                if (flag) {
-                    ++this.seeTime;
-                } else {
-                    this.seeTime = 0;
-                }
-                if (d0 > (double) this.attackRadiusSqr) {
-                    this.mob.getNavigation().moveTo(this.target, this.speedModifier);
-                } else {
-                    this.mob.getNavigation().stop();
-                }
-                int speed = Mth.floor(Math.max(this.mob.getAttackSpeed(), 1.0F));
-                this.mob.getLookControl().setLookAt(this.target, 30.0F, 30.0F);
-                int attackIntervalMin = this.attackInterval / speed;
-                --this.attackTime;
-                if (this.attackTime <= 5) {
-                    this.mob.setShooting(true);
-                    if (this.mob.getCurrentAnimation() != this.mob.getAnimationState(ATTACK)) {
-                        this.mob.setAnimationState(ATTACK);
-                    }
-                }
-                if (this.attackTime == 0) {
-                    if (!flag) return;
-                    float f = (float) Math.sqrt(d0) / this.attackRadius;
-                    float f1 = Mth.clamp(f, 0.1F, 1.0F);
-                    this.mob.performRangedAttack(this.target, f1);
-                    this.attackTime = attackIntervalMin;
-                } else if (this.attackTime < 0) {
-                    this.mob.setShooting(false);
-                    this.attackTime = attackIntervalMin;
-                }
-            }
         }
     }
 
@@ -691,7 +623,8 @@ public class AbstractStormNecromancer extends AbstractNecromancer {
                     summoned.setTrueOwner(AbstractStormNecromancer.this);
                     summoned.moveTo(blockPos, 0.0F, 0.0F);
                     MobUtil.moveDownToGround(summoned);
-                    if (com.Polarice3.Goety.config.MobsConfig.NecromancerSummonsLife.get()) {
+                    if (!AbstractStormNecromancer.this.getType().is(com.Polarice3.Goety.init.ModTags.EntityTypes.MINI_BOSSES)
+                            && com.Polarice3.Goety.config.MobsConfig.NecromancerSummonsLife.get()) {
                         summoned.setLimitedLife(MobUtil.getSummonLifespan(serverLevel));
                     }
                     summoned.setPersistenceRequired();

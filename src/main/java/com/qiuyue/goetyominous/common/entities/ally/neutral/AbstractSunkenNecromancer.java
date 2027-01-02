@@ -16,10 +16,15 @@ import com.Polarice3.Goety.config.ItemConfig;
 import com.Polarice3.Goety.config.MobsConfig;
 import com.Polarice3.Goety.init.ModSounds;
 import com.Polarice3.Goety.utils.*;
+import com.Polarice3.Goety.common.entities.ai.ModLeaveWaterGoal;
+import com.Polarice3.Goety.common.entities.ai.path.GroundPathNavigatorFat;
 import com.Polarice3.Goety.common.entities.ai.path.ModWaterPathNavigation;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
+import net.minecraft.world.level.BlockGetter;
 import com.qiuyue.goetyominous.common.items.SunkenSoulJar;
 import com.qiuyue.goetyominous.config.AttributesConfig;
 import net.minecraft.core.BlockPos;
@@ -47,7 +52,6 @@ import net.minecraft.world.level.pathfinder.Path;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.EnumSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
@@ -60,12 +64,22 @@ public class AbstractSunkenNecromancer extends AbstractNecromancer {
 
     public AbstractSunkenNecromancer(EntityType<? extends AbstractNecromancer> type, Level level) {
         super(type, level);
-        this.setMaxUpStep(1.0F);
-        this.moveControl = new MoveHelperController(this);
+        this.setMaxUpStep(1.25F);
+        this.moveControl = new MoveHelperController(this, 2.0F);
         this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
         this.setPathfindingMalus(BlockPathTypes.WATER_BORDER, 0.0F);
         this.waterNavigation = new ModWaterPathNavigation(this, level);
-        this.groundNavigation = new GroundPathNavigation(this, level);
+        this.groundNavigation = new GroundPathNavigatorFat(this, level);
+    }
+
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        this.goalSelector.addGoal(1, new Summoned.GoToWaterGoal(this, 1.0D));
+        this.goalSelector.addGoal(4, new ModLeaveWaterGoal<>(this));
+        this.goalSelector.addGoal(5, new GoToBeachGoal(this, 1.0D));
+        this.goalSelector.addGoal(6, new SwimUpGoal(this, 1.0D, this.level().getSeaLevel()));
+        this.goalSelector.addGoal(7, new WaterWanderGoal<>(this));
     }
 
     @Override
@@ -75,11 +89,7 @@ public class AbstractSunkenNecromancer extends AbstractNecromancer {
 
     @Override
     public void projectileGoal(int priority) {
-        this.goalSelector.addGoal(priority, new PersistentRangedGoal(this, 1.0D, SHOOT_INTERVAL, 10.0F));
-    }
-
-    @Override
-    public void avoidGoal(int priority) {
+        this.goalSelector.addGoal(priority, new NecromancerRangedGoal(this, 1.0D, SHOOT_INTERVAL, 12.0F));
     }
 
     public void summonSpells(int priority) {
@@ -106,6 +116,10 @@ public class AbstractSunkenNecromancer extends AbstractNecromancer {
         MobUtil.setBaseAttributes(this.getAttribute(Attributes.ARMOR), AttributesConfig.SunkenNecromancerArmor.get());
         MobUtil.setBaseAttributes(this.getAttribute(Attributes.FOLLOW_RANGE), 16.0);
         MobUtil.setBaseAttributes(this.getAttribute(Attributes.ATTACK_DAMAGE), AttributesConfig.SunkenNecromancerDamage.get());
+    }
+
+    public Predicate<Entity> summonPredicate() {
+        return entity -> entity instanceof AbstractSunkenNecromancer;
     }
 
     public void setNecroLevel(int shot) {
@@ -515,12 +529,85 @@ public class AbstractSunkenNecromancer extends AbstractNecromancer {
         }
     }
 
+    static class GoToBeachGoal extends MoveToBlockGoal {
+        private final AbstractSunkenNecromancer necromancer;
+
+        public GoToBeachGoal(AbstractSunkenNecromancer necromancer, double speedModifier) {
+            super(necromancer, speedModifier, 8, 2);
+            this.necromancer = necromancer;
+        }
+
+        public boolean canUse() {
+            if (this.necromancer.getTrueOwner() != null && this.necromancer.isFollowing()) {
+                return false;
+            }
+            return super.canUse() && !this.necromancer.level().isDay() && this.necromancer.isInWater() && this.necromancer.getY() >= (double) (this.necromancer.level().getSeaLevel() - 3);
+        }
+
+        protected boolean isValidTarget(LevelReader level, BlockPos pos) {
+            BlockPos blockpos = pos.above();
+            return level.isEmptyBlock(blockpos) && level.isEmptyBlock(blockpos.above()) && level.getBlockState(pos).entityCanStandOn(level, pos, this.necromancer);
+        }
+
+        public void start() {
+            this.necromancer.setSearchingForLand(false);
+            this.necromancer.navigation = this.necromancer.groundNavigation;
+            super.start();
+        }
+    }
+
+    static class SwimUpGoal extends Goal {
+        private final AbstractSunkenNecromancer necromancer;
+        private final double speedModifier;
+        private final int seaLevel;
+        private boolean stuck;
+
+        public SwimUpGoal(AbstractSunkenNecromancer necromancer, double speedModifier, int seaLevel) {
+            this.necromancer = necromancer;
+            this.speedModifier = speedModifier;
+            this.seaLevel = seaLevel;
+        }
+
+        public boolean canUse() {
+            if (this.necromancer.getTrueOwner() != null && this.necromancer.isFollowing()) {
+                return false;
+            }
+            return !this.necromancer.level().isDay() && this.necromancer.isInWater() && this.necromancer.getY() < (double) (this.seaLevel - 2);
+        }
+
+        public boolean canContinueToUse() {
+            return this.canUse() && !this.stuck;
+        }
+
+        public void tick() {
+            if (this.necromancer.getY() < (double) (this.seaLevel - 1) && (this.necromancer.getNavigation().isDone() || this.necromancer.closeToNextPos())) {
+                Vec3 vec3 = DefaultRandomPos.getPosTowards(this.necromancer, 4, 8, new Vec3(this.necromancer.getX(), (double) (this.seaLevel - 1), this.necromancer.getZ()), (double) ((float) Math.PI / 2F));
+                if (vec3 == null) {
+                    this.stuck = true;
+                    return;
+                }
+                this.necromancer.getNavigation().moveTo(vec3.x, vec3.y, vec3.z, this.speedModifier);
+            }
+        }
+
+        public void start() {
+            this.necromancer.setSearchingForLand(true);
+            this.stuck = false;
+        }
+
+        public void stop() {
+            this.necromancer.setSearchingForLand(false);
+        }
+    }
+
     static class MoveHelperController extends MoveControl {
         private final AbstractSunkenNecromancer sunkenNecromancer;
+        private final float speedModifier2;
 
-        public MoveHelperController(AbstractSunkenNecromancer sunkenNecromancer) {
+        public MoveHelperController(AbstractSunkenNecromancer sunkenNecromancer, float speedModifier) {
             super(sunkenNecromancer);
             this.sunkenNecromancer = sunkenNecromancer;
+            this.speedModifier2 = speedModifier;
         }
 
         public void tick() {
@@ -530,7 +617,7 @@ public class AbstractSunkenNecromancer extends AbstractNecromancer {
                 if ((livingentity != null && livingentity.getY() > this.sunkenNecromancer.getY())
                         || this.sunkenNecromancer.searchingForLand
                         || (owner != null && owner.getY() > this.sunkenNecromancer.getY() && this.sunkenNecromancer.isFollowing())) {
-                    this.sunkenNecromancer.setDeltaMovement(this.sunkenNecromancer.getDeltaMovement().add(0.0D, 0.003D, 0.0D));
+                    this.sunkenNecromancer.setDeltaMovement(this.sunkenNecromancer.getDeltaMovement().add(0.0D, 0.002D, 0.0D));
                 }
 
                 if (this.operation != Operation.MOVE_TO || this.sunkenNecromancer.getNavigation().isDone()) {
@@ -546,104 +633,16 @@ public class AbstractSunkenNecromancer extends AbstractNecromancer {
                 float f = (float)(Mth.atan2(d2, d0) * (double)(180F / (float)Math.PI)) - 90.0F;
                 this.sunkenNecromancer.setYRot(this.rotlerp(this.sunkenNecromancer.getYRot(), f, 90.0F));
                 this.sunkenNecromancer.yBodyRot = this.sunkenNecromancer.getYRot();
-                float f1 = (float)(this.speedModifier * this.sunkenNecromancer.getAttributeValue(Attributes.MOVEMENT_SPEED));
+                float f1 = (float)(this.speedModifier * (double)this.speedModifier2 * this.sunkenNecromancer.getAttributeValue(Attributes.MOVEMENT_SPEED));
                 float f2 = Mth.lerp(0.125F, this.sunkenNecromancer.getSpeed(), f1);
                 this.sunkenNecromancer.setSpeed(f2);
-                this.sunkenNecromancer.setDeltaMovement(this.sunkenNecromancer.getDeltaMovement().add((double)f2 * d0 * 0.008D, (double)f2 * d1 * 0.15D, (double)f2 * d2 * 0.008D));
+                this.sunkenNecromancer.setDeltaMovement(this.sunkenNecromancer.getDeltaMovement().add((double)f2 * d0 * 0.005D, (double)f2 * d1 * 0.1D, (double)f2 * d2 * 0.005D));
             } else {
                 if (!this.sunkenNecromancer.onGround()) {
                     this.sunkenNecromancer.setDeltaMovement(this.sunkenNecromancer.getDeltaMovement().add(0.0D, -0.008D, 0.0D));
                 }
 
                 super.tick();
-            }
-        }
-    }
-
-    public static class PersistentRangedGoal extends Goal {
-        private final AbstractSunkenNecromancer mob;
-        @Nullable
-        private LivingEntity target;
-        private int attackTime = -1;
-        private final double speedModifier;
-        private int seeTime;
-        private final int attackInterval;
-        private final float attackRadius;
-        private final float attackRadiusSqr;
-
-        public PersistentRangedGoal(AbstractSunkenNecromancer mob, double speed, int attackInterval, float attackRadius) {
-            this.mob = mob;
-            this.speedModifier = speed;
-            this.attackInterval = attackInterval;
-            this.attackRadius = attackRadius;
-            this.attackRadiusSqr = attackRadius * attackRadius;
-            this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
-        }
-
-        public boolean canUse() {
-            LivingEntity livingentity = this.mob.getTarget();
-            if (livingentity != null && livingentity.isAlive()) {
-                this.target = livingentity;
-                return !this.mob.isSpellCasting();
-            } else {
-                return false;
-            }
-        }
-
-        public boolean canContinueToUse() {
-            return this.canUse() || (this.target != null && this.target.isAlive() && !this.mob.getNavigation().isDone() && !this.mob.isSpellCasting());
-        }
-
-        public void stop() {
-            this.mob.setShooting(false);
-            this.target = null;
-            this.seeTime = 0;
-            this.attackTime = -1;
-        }
-
-        public boolean requiresUpdateEveryTick() {
-            return true;
-        }
-
-        public void tick() {
-            if (this.target != null && !this.mob.isSpellCasting()) {
-                double d0 = this.mob.distanceToSqr(this.target.getX(), this.target.getY(), this.target.getZ());
-                boolean flag = this.mob.getSensing().hasLineOfSight(this.target);
-                if (flag) {
-                    ++this.seeTime;
-                } else {
-                    this.seeTime = 0;
-                }
-
-                if (d0 > (double) this.attackRadiusSqr) {
-                    this.mob.getNavigation().moveTo(this.target, this.speedModifier);
-                } else {
-                    this.mob.getNavigation().stop();
-                }
-
-                int speed = Mth.floor(Math.max(this.mob.getAttackSpeed(), 1.0F));
-                this.mob.getLookControl().setLookAt(this.target, 30.0F, 30.0F);
-                int attackIntervalMin = this.attackInterval / speed;
-                --this.attackTime;
-                if (this.attackTime <= 5) {
-                    this.mob.setShooting(true);
-                    if (this.mob.getCurrentAnimation() != this.mob.getAnimationState(ATTACK)) {
-                        this.mob.setAnimationState(ATTACK);
-                    }
-                }
-                if (this.attackTime == 0) {
-                    if (!flag) {
-                        return;
-                    }
-
-                    float f = (float) Math.sqrt(d0) / this.attackRadius;
-                    float f1 = Mth.clamp(f, 0.1F, 1.0F);
-                    this.mob.performRangedAttack(this.target, f1);
-                    this.attackTime = attackIntervalMin;
-                } else if (this.attackTime < 0) {
-                    this.mob.setShooting(false);
-                    this.attackTime = attackIntervalMin;
-                }
             }
         }
     }
